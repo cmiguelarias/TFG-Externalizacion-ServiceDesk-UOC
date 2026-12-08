@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visor documental · TFG Service Desk</title>
+<style>
+:root{color-scheme:light;--navy:#1f4e79;--blue:#4f81bd;--pale:#dce6f1;--ink:#1d344c;--line:#c8d6e4}*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:flex;flex-direction:column;height:100dvh}header{background:var(--navy);color:white;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header small{display:block;color:#dce6f1;font-size:12px;letter-spacing:.08em}h1{font-size:clamp(16px,2.2vw,22px);margin:2px 0 0;font-weight:650}header a{color:white;font-size:13px;text-decoration:none;border:1px solid #91b4d8;border-radius:6px;padding:7px 12px}.doc{background:white;border-bottom:1px solid var(--line);padding:12px 24px}.doc h2{margin:0;font-size:17px;font-weight:650}.doc small{color:#546d85}.toolbar{background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 24px}button,.tool{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--navy);padding:7px 12px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}button:hover,.tool:hover{background:#e8eff7}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e8a43b;outline-offset:2px}button:disabled{opacity:.45;cursor:default}#pct{min-width:62px;text-align:center;font-variant-numeric:tabular-nums;font-weight:650}.spacer{flex:1}.viewport{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#e6edf4;padding:24px;position:relative;touch-action:pan-x pan-y}.stage{width:max-content;min-width:100%;display:flex;justify-content:center;align-items:flex-start;min-height:100%}#graphic{display:block;max-width:none;height:auto;background:white;box-shadow:0 2px 14px #1f4e7922;user-select:none;-webkit-user-drag:none}#graphic[hidden]{display:none}#status{padding:24px;max-width:650px;text-align:center;margin:auto}.viewport:fullscreen{background:#e6edf4}.toolbar a[hidden]{display:none}footer{padding:7px 24px;background:white;border-top:1px solid var(--line);font-size:11px;color:#526b83;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.notice{font-size:12px;color:#526b83}#workspace{display:flex;flex:1;min-height:0;flex-direction:column}#workspace:fullscreen{background:#e6edf4}#workspace:fullscreen .viewport{flex:1}@media(max-width:600px){header,.doc,.toolbar,footer{padding-left:12px;padding-right:12px}.viewport{padding:10px}.toolbar{gap:4px}button,.tool{padding:6px 9px;font-size:13px}.spacer{display:none}}
+
+/* El modo compacto limita el panel, no la ventana del navegador. */
+body{height:100dvh;display:grid;place-items:center;padding:clamp(10px,2.4vw,36px);background:#dce6f1}
+#shell{width:min(100%,var(--panel-width,1200px));height:min(86dvh,900px);max-height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #b7c9da;border-radius:12px;background:white;box-shadow:0 12px 40px #1f4e7926}
+#shell header{padding:13px 20px}#shell .doc{padding:10px 20px}#shell .toolbar{padding:8px 16px}#shell footer{padding:7px 16px}#shell .viewport{padding:16px}
+body.expanded{padding:0}body.expanded #shell{width:100%;height:100dvh;max-height:100%;border:0;border-radius:0;box-shadow:none}
+#workspace:fullscreen{width:100%;height:100%;background:#e6edf4}
+#shell .toolbar button,#shell .toolbar .tool{font-size:13px;min-height:34px;padding:5px 9px}
+#popup-note{font-size:12px;color:#526b83;padding:7px 16px;background:#fff8e7;border-bottom:1px solid #e6d4a9}#popup-note[hidden],#popup[hidden]{display:none}
+@media(max-width:650px){body{padding:0}#shell{width:100%;height:100dvh;border:0;border-radius:0}#shell header,#shell .doc{padding:10px 12px}#shell .toolbar{padding:7px 9px}#shell .viewport{padding:9px}#shell footer{padding:6px 9px}}
+@media(max-height:500px){body{padding:0}#shell{height:100dvh;border:0;border-radius:0}#shell header,#shell .doc{padding-top:5px;padding-bottom:5px}#shell footer{display:none}}
+</style>
+</head>
+<body>
+<div id="shell">
+<header><div><small>TFG · INGENIERÍA INFORMÁTICA · UOC</small><h1>Planificación y gestión de la externalización de un Service Desk</h1></div><a href="https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC">Repositorio del TFG ↗</a></header>
+<section class="doc"><h2 id="title">Visor de figuras y tablas</h2><small>Consulta de documentación complementaria · Carlos Miguel Arias</small></section>
+<div id="workspace">
+<nav class="toolbar" aria-label="Controles del visor">
+<button id="minus" type="button" title="Reducir" aria-label="Reducir zoom">−</button><output id="pct" aria-live="polite">100 %</output><button id="plus" type="button" title="Ampliar" aria-label="Ampliar zoom">+</button><button id="fit" type="button">Ajustar ancho</button><button id="all" type="button">Ver completa</button><button id="reset" type="button">100 %</button><span class="spacer"></span><button id="layout" type="button" aria-pressed="false">Ocupar ventana</button><button id="popup" type="button">↗ Ventana independiente</button><button id="full" type="button">⛶ Pantalla completa</button><a id="download" class="tool" hidden download>↓ Descargar original</a>
+</nav>
+<div id="popup-note" role="status" hidden>El navegador no ha permitido abrir otra ventana. Puedes utilizar «Ocupar ventana» o ajustar manualmente su tamaño.</div>
+<main class="viewport" id="viewport"><div class="stage"><p id="status" role="status">Cargando documento…</p><img id="graphic" hidden alt=""></div></main>
+</div>
+<footer><span>Visor documental · TFG UOC</span><span>Usa + / − o Ctrl + rueda del ratón para ampliar.</span></footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const img=$('graphic'),view=$('viewport'),status=$('status'),workspace=$('workspace');
+const params=new URLSearchParams(location.search),file=params.get('archivo')||'';
+// Only approved image folders in this same repository are accepted.
+const valid=/^(Tablas|Figuras)\/[\p{L}\p{N} _.-]+\.(svg|png|jpe?g|webp)$/iu.test(file)&&!file.includes('..');
+const known={
+'Tablas/Tabla_01_Planificacion_general_por_fases.svg':'Tabla 1. Planificación general del proyecto por fases',
+'Tablas/Tabla_02_Planificacion_detallada.svg':'Tabla 2. Planificación detallada de actividades y entregas del proyecto'
+};
+let ready=false,scale=1,baseW=1,baseH=1,mode='width';
+const requestedWidth=Number(params.get('ancho'));
+const panelWidth=params.has('ancho')&&Number.isFinite(requestedWidth)?Math.max(640,Math.min(1800,requestedWidth)):1200;
+document.documentElement.style.setProperty('--panel-width',panelWidth+'px');
+function setLayout(expanded){document.body.classList.toggle('expanded',expanded);$('layout').textContent=expanded?'Vista compacta':'Ocupar ventana';$('layout').setAttribute('aria-pressed',String(expanded));if(ready&&mode!=='manual')requestAnimationFrame(()=>fit(mode));}
+setLayout(params.get('modo')==='amplio');
+$('layout').onclick=()=>setLayout(!document.body.classList.contains('expanded'));
+$('popup').onclick=()=>{const url=new URL(location.href);url.searchParams.set('modo','amplio');url.searchParams.set('ventana','1');const w=Math.min(panelWidth,screen.availWidth),h=Math.min(850,screen.availHeight);const left=Math.max(0,Math.round((screen.availWidth-w)/2)),top=Math.max(0,Math.round((screen.availHeight-h)/2));const win=window.open(url.href,'_blank',`popup=yes,width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`);if(win){try{win.opener=null;win.focus();}catch(e){}}else{$('popup-note').hidden=false;}};
+if(params.get('ventana')==='1')$('popup').hidden=true;
+
+function enable(b){for(const id of ['minus','plus','fit','all','reset'])$(id).disabled=!b;}
+function area(){const css=getComputedStyle(view);return {w:Math.max(1,view.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)-3),h:Math.max(1,view.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)-3)}}
+function setScale(s,anchor,requestedMode='manual'){
+ if(!ready)return;const rect=img.getBoundingClientRect();const vrect=view.getBoundingClientRect();const p=anchor||{x:vrect.left+view.clientWidth/2,y:vrect.top+view.clientHeight/2};const rx=(p.x-rect.left)/Math.max(1,rect.width),ry=(p.y-rect.top)/Math.max(1,rect.height);
+ scale=Math.max(.005,Math.min(16,s));mode=requestedMode;img.style.width=(baseW*scale)+'px';$('pct').textContent=(scale*100<1?(scale*100).toFixed(1):Math.round(scale*100))+' %';
+ if(requestedMode==='manual'){const after=img.getBoundingClientRect();view.scrollLeft+=after.left+after.width*rx-p.x;view.scrollTop+=after.top+after.height*ry-p.y;}else{view.scrollLeft=0;view.scrollTop=0;}
+}
+function fit(which){if(!ready)return;const a=area();setScale(which==='all'?Math.min(a.w/baseW,a.h/baseH):a.w/baseW,null,which);}
+enable(false);
+$('minus').onclick=()=>setScale(scale/1.25);$('plus').onclick=()=>setScale(scale*1.25);$('fit').onclick=()=>fit('width');$('all').onclick=()=>fit('all');$('reset').onclick=()=>setScale(1);
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(workspace.requestFullscreen)await workspace.requestFullscreen();else alert('Tu navegador no admite este modo. Puedes usar F11.');}catch(e){alert('No se pudo activar la pantalla completa. Puedes usar F11.');}};
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Salir de pantalla completa':'⛶ Pantalla completa';if(mode!=='manual')requestAnimationFrame(()=>fit(mode));});
+view.addEventListener('wheel',e=>{if(ready&&(e.ctrlKey||e.metaKey)){e.preventDefault();setScale(scale*(e.deltaY<0?1.15:1/1.15),{x:e.clientX,y:e.clientY});}},{passive:false});
+window.addEventListener('resize',()=>{if(mode!=='manual')fit(mode)});
+document.addEventListener('keydown',e=>{if(!ready||e.ctrlKey||e.metaKey||e.altKey||['INPUT','TEXTAREA'].includes(e.target.tagName))return;if(e.key==='+'||e.key==='='){e.preventDefault();setScale(scale*1.25);}if(e.key==='-'){e.preventDefault();setScale(scale/1.25);}});
+if(valid){
+ const url=new URL(file,location.href);const label=known[file]||file.split('/').pop().replace(/\.[^.]+$/,'').replace(/_/g,' ');
+ $('title').textContent=label;document.title=label+' · TFG UOC';img.alt=label;
+ img.onload=()=>{baseW=img.naturalWidth||1200;baseH=img.naturalHeight||800;ready=true;status.hidden=true;img.hidden=false;enable(true);$('download').href=url.href;$('download').download=file.split('/').pop();$('download').hidden=false;const initialZoom=Number(params.get('zoom'));if(params.has('zoom')&&Number.isFinite(initialZoom)&&initialZoom>0){setScale(initialZoom/100,null,'manual');view.scrollLeft=0;view.scrollTop=0;}else{fit('width');}};
+ img.onerror=()=>{status.textContent='No se ha podido cargar el archivo. Comprueba que su nombre y carpeta coinciden con el repositorio.';};
+ img.src=url.href;
+}else{status.replaceChildren();const p=document.createElement('p');p.textContent='Selecciona una tabla para iniciar el visor.';status.append(p);for(const [path,label] of Object.entries(known)){const a=document.createElement('a');a.textContent=label;a.href='?archivo='+encodeURIComponent(path);const row=document.createElement('p');row.append(a);status.append(row);}}
+</script>
+</body>
+</html>
