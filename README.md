@@ -48,22 +48,36 @@ Este repositorio constituye el espacio documental complementario de la memoria d
 
 ## 3. Estructura del proyecto
 
-```mermaid
-flowchart TD
-    A["Diagnóstico AS-IS"] --> B["Contratación y adjudicación"]
-    B --> C["Valoración económica"]
-    C --> D["Diseño del modelo TO-BE"]
-    D --> E["Planificación y transición"]
-    E --> F["Prestación del servicio"]
-    F --> G["Devolución y reversión"]
+El proyecto integra el diseño del modelo objetivo, la planificación del ciclo de prestación del servicio y los mecanismos transversales de gestión, seguimiento y mejora continua.
 
-    H["Gobernanza y organización"] --- D
-    H --- E
-    H --- F
-    I["Seguimiento, control, calidad y riesgos"] --- E
-    I --- F
-    I --- G
-    J["Mejora continua"] --- F
+```mermaid
+flowchart TB
+
+    subgraph DIS["01 · DISEÑO Y PLANIFICACIÓN DEL PROYECTO"]
+        direction LR
+        A("Diagnóstico<br/>AS-IS") --> B("Contratación y<br/>adjudicación")
+        B --> C("Valoración<br/>económica")
+        C --> D("Diseño del<br/>modelo TO-BE")
+    end
+
+    subgraph CIC["02 · CICLO DE PRESTACIÓN DEL SERVICIO"]
+        direction LR
+        E("Planificación y<br/>transición") --> F("Prestación<br/>del servicio")
+        F --> G("Devolución<br/>y reversión")
+    end
+
+    subgraph GES["03 · GESTIÓN TRANSVERSAL DEL PROYECTO"]
+        direction LR
+        H("Gobernanza y<br/>organización")
+        I("Gestión del<br/>conocimiento")
+        J("Seguimiento<br/>y control")
+        K("Calidad y<br/>riesgos")
+        L("Mejora<br/>continua")
+        H ~~~ I ~~~ J ~~~ K ~~~ L
+    end
+
+    DIS --> CIC
+    CIC -.- GES
 
     classDef principal fill:#1F4E79,color:#ffffff,stroke:#1F4E79
     classDef secundario fill:#DCE6F1,color:#1F4E79,stroke:#4F81BD
@@ -71,10 +85,17 @@ flowchart TD
 
     class A,B,C,D principal
     class E,F,G secundario
-    class H,I,J transversal
+    class H,I,J,K,L transversal
+
+    style DIS fill:#F2F6FB,stroke:#4F81BD,color:#1F4E79
+    style CIC fill:#F2F6FB,stroke:#4F81BD,color:#1F4E79
+    style GES fill:#F2F6FB,stroke:#4F81BD,color:#1F4E79
 ```
 
+Los mecanismos transversales apoyan el conjunto del proyecto y no constituyen una fase independiente de ejecución.
+
 ---
+
 
 ## 4. Repositorio documental
 
