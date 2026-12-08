@@ -41,6 +41,7 @@ Este repositorio constituye el espacio documental complementario de la memoria d
 - Definir el modelo organizativo, operativo y de gobernanza.
 - Planificar la transición, prestación y devolución del servicio.
 - Establecer mecanismos de seguimiento, control, calidad y gestión de riesgos.
+- Incorporar mecanismos de mejora continua.
 - Mantener la trazabilidad entre las necesidades identificadas, las soluciones adoptadas y las evidencias previstas.
 
 ---
@@ -55,9 +56,14 @@ flowchart TD
     D --> E["Planificación y transición"]
     E --> F["Prestación del servicio"]
     F --> G["Devolución y reversión"]
-    H["Gobernanza, riesgos, calidad y seguimiento"] --- E
+
+    H["Gobernanza y organización"] --- D
+    H --- E
     H --- F
-    H --- G
+    I["Seguimiento, control, calidad y riesgos"] --- E
+    I --- F
+    I --- G
+    J["Mejora continua"] --- F
 
     classDef principal fill:#1F4E79,color:#ffffff,stroke:#1F4E79
     classDef secundario fill:#DCE6F1,color:#1F4E79,stroke:#4F81BD
@@ -65,7 +71,7 @@ flowchart TD
 
     class A,B,C,D principal
     class E,F,G secundario
-    class H transversal
+    class H,I,J transversal
 ```
 
 ---
@@ -74,15 +80,15 @@ flowchart TD
 
 La documentación complementaria se organiza de acuerdo con el capítulo 10 de la memoria del TFG.
 
-| Anexo | Categoría documental | Contenido |
-|---|---|---|
-| A | Diagramas editables | Figuras, esquemas y representaciones gráficas del proyecto. |
-| B | Tablas, plantillas y matrices | Instrumentos de planificación, competencias, gobernanza, seguimiento y control. |
-| C | Documentación PDF | Cronogramas y documentación complementaria. |
-| D | Flujos de trabajo y checklists | Procedimientos y herramientas de apoyo operativo. |
-| E | Otros documentos de apoyo | Planificación del proyecto, diagnóstico AS-IS y análisis de requisitos contractuales. |
+| Anexo | Categoría documental | Contenido | Acceso |
+|:---:|---|---|:---:|
+| A | Diagramas editables | Figuras, esquemas y representaciones gráficas del proyecto. | [Consultar](./Anexo-A-Diagramas-editables/) |
+| B | Tablas, plantillas y matrices | Instrumentos de planificación, competencias, gobernanza, seguimiento y control. | [Consultar](./Anexo-B-Tablas-plantillas-matrices/) |
+| C | Documentación PDF | Cronogramas y documentación complementaria. | [Consultar](./Anexo-C-Documentacion-PDF/) |
+| D | Flujos de trabajo y checklists | Procedimientos y herramientas de apoyo operativo. | [Consultar](./Anexo-D-Flujos-y-checklists/) |
+| E | Otros documentos de apoyo | Planificación del proyecto, diagnóstico AS-IS y análisis de requisitos contractuales. | [Consultar](./Anexo-E-Documentos-de-apoyo/) |
 
-El índice de documentos se actualizará conforme se incorporen los entregables definitivos.
+La documentación se incorporará conforme se cierre el inventario definitivo de entregables.
 
 ---
 
