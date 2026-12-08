@@ -88,6 +88,14 @@ La documentación complementaria se organiza de acuerdo con el capítulo 10 de l
 | D | Flujos de trabajo y checklists | Procedimientos y herramientas de apoyo operativo. | [Consultar](./Anexo-D-Flujos-y-checklists/) |
 | E | Otros documentos de apoyo | Planificación del proyecto, diagnóstico AS-IS y análisis de requisitos contractuales. | [Consultar](./Anexo-E-Documentos-de-apoyo/) |
 
+### Índices complementarios de la memoria
+
+| Colección | Descripción | Acceso |
+|---|---|:---:|
+| Figuras | Diagramas, esquemas y representaciones gráficas de la memoria. | [Consultar figuras](./Figuras/) |
+| Tablas | Tablas y representaciones tabulares de la memoria. | [Consultar tablas](./Tablas/) |
+
+
 La documentación se incorporará conforme se cierre el inventario definitivo de entregables.
 
 ---
