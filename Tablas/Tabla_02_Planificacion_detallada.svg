@@ -1,0 +1,711 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1908" viewBox="0 0 1240 1908">
+<title>Planificación detallada de actividades y entregas del proyecto</title>
+<desc>Tabla vectorial reconstruida a partir de la captura de ProjectLibre facilitada. Fechas y duraciones originales conservadas; unidades traducidas al español.</desc>
+<rect width="1240" height="1908" fill="#FFFFFF"/>
+<rect width="1240" height="35" fill="#1F4E79"/>
+<text x="412.5" y="24" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Nombre</text>
+<text x="875.0" y="24" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Duración</text>
+<text x="1003.5" y="24" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Inicio</text>
+<text x="1161.0" y="24" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Terminado</text>
+<rect x="0" y="35" width="1240" height="28" fill="#1F4E79"/>
+<text x="13" y="55.65" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start">[Fase 0. Kick-off] Formalización de la Propuesta de TFG</text>
+<text x="875.0" y="55.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">3 días</text>
+<text x="1003.5" y="55.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">23/9/26, 8:00</text>
+<text x="1161.0" y="55.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">25/9/26, 17:00</text>
+<path d="M825 35v28" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M925 35v28" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M1082 35v28" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M0 63H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="63" width="1240" height="24" fill="#F6F8FB"/>
+<text x="25" y="81.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[F0] Formalización de la Propuesta de TFG</text>
+<text x="875.0" y="81.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">3 días</text>
+<text x="1003.5" y="81.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">23/9/26, 8:00</text>
+<text x="1161.0" y="81.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">25/9/26, 17:00</text>
+<path d="M825 63v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 63v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 63v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 87H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="87" width="1240" height="24" fill="#E6F0F6"/>
+<path d="M30 94.0l5 5 -5 5 -5 -5z" fill="#4F81BD"/>
+<text x="41" y="104.95" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="start">[H0] Fin de la formalización de la propuesta</text>
+<text x="875.0" y="105.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">0 días</text>
+<text x="1003.5" y="105.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">25/9/26, 17:00</text>
+<text x="1161.0" y="105.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">25/9/26, 17:00</text>
+<path d="M825 87v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 87v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 87v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 111H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="111" width="1240" height="28" fill="#1F4E79"/>
+<text x="13" y="131.65" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start">[Fase 1. PEC1] Planificación y definición del proyecto</text>
+<text x="875.0" y="131.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">10 días</text>
+<text x="1003.5" y="131.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">28/9/26, 8:00</text>
+<text x="1161.0" y="131.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">9/10/26, 17:00</text>
+<path d="M825 111v28" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M925 111v28" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M1082 111v28" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M0 139H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="139" width="1240" height="24" fill="#FFFFFF"/>
+<text x="25" y="157.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T1.1] Contexto y justificación del trabajo</text>
+<text x="875.0" y="157.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1 día</text>
+<text x="1003.5" y="157.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">28/9/26, 8:00</text>
+<text x="1161.0" y="157.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">28/9/26, 17:00</text>
+<path d="M825 139v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 139v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 139v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 163H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="163" width="1240" height="24" fill="#F6F8FB"/>
+<text x="25" y="181.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T1.2] Objetivos del trabajo</text>
+<text x="875.0" y="181.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1 día</text>
+<text x="1003.5" y="181.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">29/9/26, 8:00</text>
+<text x="1161.0" y="181.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">29/9/26, 17:00</text>
+<path d="M825 163v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 163v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 163v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 187H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="187" width="1240" height="24" fill="#FFFFFF"/>
+<text x="25" y="205.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T1.3] Análisis de sostenibilidad, impacto ético-social y diversidad</text>
+<text x="875.0" y="205.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1 día</text>
+<text x="1003.5" y="205.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">30/9/26, 8:00</text>
+<text x="1161.0" y="205.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">30/9/26, 17:00</text>
+<path d="M825 187v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 187v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 187v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 211H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="211" width="1240" height="24" fill="#F6F8FB"/>
+<text x="25" y="229.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T1.4] Enfoque y método de trabajo</text>
+<text x="875.0" y="229.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1 día</text>
+<text x="1003.5" y="229.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1/10/26, 8:00</text>
+<text x="1161.0" y="229.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1/10/26, 17:00</text>
+<path d="M825 211v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 211v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 211v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 235H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="235" width="1240" height="24" fill="#FFFFFF"/>
+<text x="25" y="253.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T1.5] Planificación del trabajo</text>
+<text x="875.0" y="253.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1 día</text>
+<text x="1003.5" y="253.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2/10/26, 8:00</text>
+<text x="1161.0" y="253.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2/10/26, 17:00</text>
+<path d="M825 235v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 235v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 235v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 259H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="259" width="1240" height="24" fill="#F6F8FB"/>
+<text x="25" y="277.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T1.6] Breve sumario de productos obtenidos</text>
+<text x="875.0" y="277.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1 día</text>
+<text x="1003.5" y="277.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">5/10/26, 8:00</text>
+<text x="1161.0" y="277.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">5/10/26, 17:00</text>
+<path d="M825 259v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 259v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 259v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 283H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="283" width="1240" height="24" fill="#FFFFFF"/>
+<text x="25" y="301.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T1.7] Breve descripción de los otros capítulos de la memoria</text>
+<text x="875.0" y="301.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1 día</text>
+<text x="1003.5" y="301.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">6/10/26, 8:00</text>
+<text x="1161.0" y="301.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">6/10/26, 17:00</text>
+<path d="M825 283v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 283v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 283v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 307H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="307" width="1240" height="24" fill="#F6F8FB"/>
+<text x="25" y="325.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T1.8] Declaración sobre el uso de Inteligencia Artificial generativa</text>
+<text x="875.0" y="325.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1 día</text>
+<text x="1003.5" y="325.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">7/10/26, 8:00</text>
+<text x="1161.0" y="325.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">7/10/26, 17:00</text>
+<path d="M825 307v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 307v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 307v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 331H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="331" width="1240" height="24" fill="#FFFFFF"/>
+<text x="25" y="349.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T1.9] Revisión final</text>
+<text x="875.0" y="349.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2 días</text>
+<text x="1003.5" y="349.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">8/10/26, 8:00</text>
+<text x="1161.0" y="349.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">9/10/26, 17:00</text>
+<path d="M825 331v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 331v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 331v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 355H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="355" width="1240" height="24" fill="#E6F0F6"/>
+<path d="M30 362.0l5 5 -5 5 -5 -5z" fill="#4F81BD"/>
+<text x="41" y="372.95" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="start">[H1] Cierre y entrega de la Fase 1 (PEC1)</text>
+<text x="875.0" y="373.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">0 días</text>
+<text x="1003.5" y="373.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">9/10/26, 17:00</text>
+<text x="1161.0" y="373.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">9/10/26, 17:00</text>
+<path d="M825 355v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 355v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 355v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 379H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="379" width="1240" height="28" fill="#1F4E79"/>
+<text x="13" y="399.65" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start">[Fase 2. PEC2] Análisis y formalización de la situación actual (AS-IS)</text>
+<text x="875.0" y="399.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">23 días</text>
+<text x="1003.5" y="399.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">12/10/26, 8:00</text>
+<text x="1161.0" y="399.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">11/11/26, 17:00</text>
+<path d="M825 379v28" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M925 379v28" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M1082 379v28" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M0 407H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="407" width="1240" height="24" fill="#F6F8FB"/>
+<text x="25" y="425.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T2.1] Marco teórico y análisis de referencias</text>
+<text x="875.0" y="425.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2 días</text>
+<text x="1003.5" y="425.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">12/10/26, 8:00</text>
+<text x="1161.0" y="425.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">13/10/26, 17:00</text>
+<path d="M825 407v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 407v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 407v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 431H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="431" width="1240" height="24" fill="#FFFFFF"/>
+<text x="25" y="449.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T2.2] Recopilación y análisis de información de la situación actual</text>
+<text x="875.0" y="449.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2 días</text>
+<text x="1003.5" y="449.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">14/10/26, 8:00</text>
+<text x="1161.0" y="449.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">15/10/26, 17:00</text>
+<path d="M825 431v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 431v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 431v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 455H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="455" width="1240" height="24" fill="#F6F8FB"/>
+<text x="25" y="473.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T2.3] Formalización de la situación actual (AS-IS)</text>
+<text x="875.0" y="473.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2 días</text>
+<text x="1003.5" y="473.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">16/10/26, 8:00</text>
+<text x="1161.0" y="473.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">19/10/26, 17:00</text>
+<path d="M825 455v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 455v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 455v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 479H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="479" width="1240" height="24" fill="#FFFFFF"/>
+<text x="25" y="497.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T2.4] Análisis de organización, cobertura, niveles de soporte y capacidad</text>
+<text x="875.0" y="497.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">3 días</text>
+<text x="1003.5" y="497.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">20/10/26, 8:00</text>
+<text x="1161.0" y="497.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">22/10/26, 17:00</text>
+<path d="M825 479v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 479v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 479v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 503H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="503" width="1240" height="24" fill="#F6F8FB"/>
+<text x="25" y="521.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T2.5] Análisis de canales, volumen de actividad y alcance del servicio</text>
+<text x="875.0" y="521.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">3 días</text>
+<text x="1003.5" y="521.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">23/10/26, 8:00</text>
+<text x="1161.0" y="521.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">27/10/26, 17:00</text>
+<path d="M825 503v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 503v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 503v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 527H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="527" width="1240" height="24" fill="#FFFFFF"/>
+<text x="25" y="545.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T2.6] Análisis de la gestión del conocimiento, procedimientos y herramientas</text>
+<text x="875.0" y="545.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">3 días</text>
+<text x="1003.5" y="545.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">28/10/26, 8:00</text>
+<text x="1161.0" y="545.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">30/10/26, 17:00</text>
+<path d="M825 527v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 527v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 527v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 551H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="551" width="1240" height="24" fill="#F6F8FB"/>
+<text x="25" y="569.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T2.7] Seguimiento, medición y situación actual de SLA/KPI</text>
+<text x="875.0" y="569.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">3 días</text>
+<text x="1003.5" y="569.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2/11/26, 8:00</text>
+<text x="1161.0" y="569.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">4/11/26, 17:00</text>
+<path d="M825 551v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 551v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 551v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 575H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="575" width="1240" height="24" fill="#FFFFFF"/>
+<text x="25" y="593.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T2.8] Diagnóstico, necesidades y riesgos de la situación actual</text>
+<text x="875.0" y="593.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2 días</text>
+<text x="1003.5" y="593.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">5/11/26, 8:00</text>
+<text x="1161.0" y="593.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">6/11/26, 17:00</text>
+<path d="M825 575v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 575v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 575v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 599H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="599" width="1240" height="24" fill="#F6F8FB"/>
+<text x="25" y="617.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T2.9] Línea base económica de la situación AS-IS</text>
+<text x="875.0" y="617.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1 día</text>
+<text x="1003.5" y="617.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">9/11/26, 8:00</text>
+<text x="1161.0" y="617.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">9/11/26, 17:00</text>
+<path d="M825 599v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 599v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 599v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 623H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="623" width="1240" height="24" fill="#FFFFFF"/>
+<text x="25" y="641.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T2.10] Revisión final</text>
+<text x="875.0" y="641.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2 días</text>
+<text x="1003.5" y="641.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">10/11/26, 8:00</text>
+<text x="1161.0" y="641.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">11/11/26, 17:00</text>
+<path d="M825 623v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 623v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 623v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 647H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="647" width="1240" height="24" fill="#E6F0F6"/>
+<path d="M30 654.0l5 5 -5 5 -5 -5z" fill="#4F81BD"/>
+<text x="41" y="664.95" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="start">[H2] Cierre y entrega de la Fase 2 (PEC2)</text>
+<text x="875.0" y="665.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">0 días</text>
+<text x="1003.5" y="665.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">11/11/26, 17:00</text>
+<text x="1161.0" y="665.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">11/11/26, 17:00</text>
+<path d="M825 647v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 647v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 647v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 671H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="671" width="1240" height="44" fill="#1F4E79"/>
+<text x="13" y="689.65" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start">[Fase 3. PEC3] Contratación, desarrollo del modelo objetivo (TO-BE), transición y</text>
+<text x="13" y="709.65" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start">seguimiento</text>
+<text x="875.0" y="699.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">643 días</text>
+<text x="1003.5" y="699.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">15/7/26, 8:00</text>
+<text x="1161.0" y="699.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">29/12/28, 17:00</text>
+<path d="M825 671v44" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M925 671v44" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M1082 671v44" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M0 715H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="715" width="1240" height="26" fill="#DCE6F1"/>
+<rect x="0" y="715" width="6" height="26" fill="#4F81BD"/>
+<text x="24" y="734.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#1F4E79" text-anchor="start">[Subfase 3A] Contratación, adjudicación y valoración económica</text>
+<text x="875.0" y="734.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">100 días</text>
+<text x="1003.5" y="734.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">15/7/26, 8:00</text>
+<text x="1161.0" y="734.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">1/12/26, 17:00</text>
+<path d="M825 715v26" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 715v26" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 715v26" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 741H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="741" width="1240" height="24" fill="#FFFFFF"/>
+<text x="37" y="759.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.1] Identificación y justificación de la necesidad de contratación</text>
+<text x="875.0" y="759.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1 día</text>
+<text x="1003.5" y="759.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">15/7/26, 8:00</text>
+<text x="1161.0" y="759.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">15/7/26, 17:00</text>
+<path d="M825 741v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 741v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 741v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 765H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="765" width="1240" height="24" fill="#EBF1F7"/>
+<text x="37" y="783.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#1F4E79" text-anchor="start">[T3.2] Preparación y aprobación del expediente de contratación</text>
+<text x="875.0" y="783.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">6 días</text>
+<text x="1003.5" y="783.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">15/7/26, 8:00</text>
+<text x="1161.0" y="783.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">22/7/26, 17:00</text>
+<path d="M825 765v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 765v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 765v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 789H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="789" width="1240" height="24" fill="#FFFFFF"/>
+<text x="49" y="807.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.2.1] Elaboración y aprobación del Pliego de Prescripciones Técnicas (PPT)</text>
+<text x="875.0" y="807.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">6 días</text>
+<text x="1003.5" y="807.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">15/7/26, 8:00</text>
+<text x="1161.0" y="807.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">22/7/26, 17:00</text>
+<path d="M825 789v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 789v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 789v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 813H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="813" width="1240" height="24" fill="#F6F8FB"/>
+<text x="49" y="831.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.2.2] Elaboración y aprobación del Pliego de Cláusulas Administrativas Particulares (PCAP)</text>
+<text x="875.0" y="831.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">6 días</text>
+<text x="1003.5" y="831.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">15/7/26, 8:00</text>
+<text x="1161.0" y="831.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">22/7/26, 17:00</text>
+<path d="M825 813v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 813v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 813v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 837H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="837" width="1240" height="24" fill="#FFFFFF"/>
+<text x="37" y="855.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.3] Publicación de la licitación y presentación de ofertas</text>
+<text x="875.0" y="855.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">22 días</text>
+<text x="1003.5" y="855.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">23/7/26, 8:00</text>
+<text x="1161.0" y="855.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">21/8/26, 17:00</text>
+<path d="M825 837v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 837v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 837v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 861H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="861" width="1240" height="24" fill="#F6F8FB"/>
+<text x="37" y="879.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.4] Valoración de ofertas por la Mesa de Contratación y propuesta de adjudicación</text>
+<text x="875.0" y="879.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">39 días</text>
+<text x="1003.5" y="879.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">8/9/26, 8:00</text>
+<text x="1161.0" y="879.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">30/10/26, 17:00</text>
+<path d="M825 861v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 861v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 861v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 885H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="885" width="1240" height="24" fill="#FFFFFF"/>
+<text x="37" y="903.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.5] Requerimiento y comprobación de la documentación del licitador propuesto</text>
+<text x="875.0" y="903.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">4 días</text>
+<text x="1003.5" y="903.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2/11/26, 8:00</text>
+<text x="1161.0" y="903.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">5/11/26, 17:00</text>
+<path d="M825 885v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 885v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 885v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 909H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="909" width="1240" height="24" fill="#F6F8FB"/>
+<text x="37" y="927.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.6] Fiscalización previa del compromiso de gasto por la Intervención Delegada (IGAE)</text>
+<text x="875.0" y="927.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2 días</text>
+<text x="1003.5" y="927.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">12/11/26, 8:00</text>
+<text x="1161.0" y="927.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">13/11/26, 17:00</text>
+<path d="M825 909v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 909v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 909v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 933H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="933" width="1240" height="24" fill="#FFFFFF"/>
+<text x="37" y="951.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.7] Adjudicación del contrato por el órgano de contratación competente</text>
+<text x="875.0" y="951.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1 día</text>
+<text x="1003.5" y="951.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">16/11/26, 8:00</text>
+<text x="1161.0" y="951.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">16/11/26, 17:00</text>
+<path d="M825 933v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 933v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 933v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 957H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="957" width="1240" height="24" fill="#F6F8FB"/>
+<text x="37" y="975.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.8] Notificación y publicación de la adjudicación</text>
+<text x="875.0" y="975.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1 día</text>
+<text x="1003.5" y="975.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">17/11/26, 8:00</text>
+<text x="1161.0" y="975.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">17/11/26, 17:00</text>
+<path d="M825 957v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 957v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 957v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 981H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="981" width="1240" height="24" fill="#FFFFFF"/>
+<text x="37" y="999.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.9] Formalización del contrato</text>
+<text x="875.0" y="999.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1 día</text>
+<text x="1003.5" y="999.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1/12/26, 8:00</text>
+<text x="1161.0" y="999.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1/12/26, 17:00</text>
+<path d="M825 981v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 981v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 981v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1005H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1005" width="1240" height="24" fill="#F6F8FB"/>
+<text x="37" y="1023.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.10] Valoración económica de la externalización</text>
+<text x="875.0" y="1023.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1 día</text>
+<text x="1003.5" y="1023.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">23/11/26, 8:00</text>
+<text x="1161.0" y="1023.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">23/11/26, 17:00</text>
+<path d="M825 1005v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1005v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1005v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1029H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1029" width="1240" height="24" fill="#E6F0F6"/>
+<path d="M42 1036.0l5 5 -5 5 -5 -5z" fill="#4F81BD"/>
+<text x="53" y="1046.95" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="start">[H3] Fin de la subfase de contratación, adjudicación y valoración económica</text>
+<text x="875.0" y="1047.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">0 días</text>
+<text x="1003.5" y="1047.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">1/12/26, 17:00</text>
+<text x="1161.0" y="1047.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">1/12/26, 17:00</text>
+<path d="M825 1029v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1029v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1029v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1053H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1053" width="1240" height="26" fill="#DCE6F1"/>
+<rect x="0" y="1053" width="6" height="26" fill="#4F81BD"/>
+<text x="24" y="1072.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#1F4E79" text-anchor="start">[Subfase 3B] Diseño del modelo objetivo (TO-BE)</text>
+<text x="875.0" y="1072.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">13 días</text>
+<text x="1003.5" y="1072.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">12/11/26, 8:00</text>
+<text x="1161.0" y="1072.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">30/11/26, 17:00</text>
+<path d="M825 1053v26" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1053v26" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1053v26" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1079H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1079" width="1240" height="24" fill="#FFFFFF"/>
+<text x="37" y="1097.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.11] Definición del alcance funcional del modelo objetivo</text>
+<text x="875.0" y="1097.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2 días</text>
+<text x="1003.5" y="1097.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">12/11/26, 8:00</text>
+<text x="1161.0" y="1097.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">13/11/26, 17:00</text>
+<path d="M825 1079v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1079v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1079v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1103H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1103" width="1240" height="24" fill="#F6F8FB"/>
+<text x="37" y="1121.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.12] Matriz de trazabilidad AS-IS – TO-BE – transición</text>
+<text x="875.0" y="1121.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2 días</text>
+<text x="1003.5" y="1121.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">16/11/26, 8:00</text>
+<text x="1161.0" y="1121.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">17/11/26, 17:00</text>
+<path d="M825 1103v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1103v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1103v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1127H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1127" width="1240" height="24" fill="#FFFFFF"/>
+<text x="37" y="1145.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.13] Alcance, procesos y responsabilidades</text>
+<text x="875.0" y="1145.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2 días</text>
+<text x="1003.5" y="1145.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">18/11/26, 8:00</text>
+<text x="1161.0" y="1145.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">19/11/26, 17:00</text>
+<path d="M825 1127v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1127v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1127v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1151H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1151" width="1240" height="24" fill="#F6F8FB"/>
+<text x="37" y="1169.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.14] Dimensionamiento y capacidad del servicio</text>
+<text x="875.0" y="1169.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2 días</text>
+<text x="1003.5" y="1169.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">20/11/26, 8:00</text>
+<text x="1161.0" y="1169.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">23/11/26, 17:00</text>
+<path d="M825 1151v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1151v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1151v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1175H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1175" width="1240" height="24" fill="#FFFFFF"/>
+<text x="37" y="1193.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.15] Modelo de relación y gobernanza</text>
+<text x="875.0" y="1193.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2 días</text>
+<text x="1003.5" y="1193.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">24/11/26, 8:00</text>
+<text x="1161.0" y="1193.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">25/11/26, 17:00</text>
+<path d="M825 1175v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1175v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1175v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1199H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1199" width="1240" height="24" fill="#F6F8FB"/>
+<text x="37" y="1217.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.16] SLA/ANS, OLA, métricas y KPI</text>
+<text x="875.0" y="1217.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2 días</text>
+<text x="1003.5" y="1217.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">26/11/26, 8:00</text>
+<text x="1161.0" y="1217.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">27/11/26, 17:00</text>
+<path d="M825 1199v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1199v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1199v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1223H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1223" width="1240" height="24" fill="#FFFFFF"/>
+<text x="37" y="1241.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.17] Gestión del conocimiento, formación y cambio organizativo</text>
+<text x="875.0" y="1241.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1 día</text>
+<text x="1003.5" y="1241.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">30/11/26, 8:00</text>
+<text x="1161.0" y="1241.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">30/11/26, 17:00</text>
+<path d="M825 1223v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1223v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1223v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1247H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1247" width="1240" height="24" fill="#E6F0F6"/>
+<path d="M42 1254.0l5 5 -5 5 -5 -5z" fill="#4F81BD"/>
+<text x="53" y="1264.95" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="start">[H4] Fin del diseño del modelo objetivo</text>
+<text x="875.0" y="1265.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">0 días</text>
+<text x="1003.5" y="1265.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">30/11/26, 17:00</text>
+<text x="1161.0" y="1265.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">30/11/26, 17:00</text>
+<path d="M825 1247v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1247v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1247v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1271H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1271" width="1240" height="26" fill="#DCE6F1"/>
+<rect x="0" y="1271" width="6" height="26" fill="#4F81BD"/>
+<text x="24" y="1290.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#1F4E79" text-anchor="start">[Subfase 3C] Transición al nuevo modelo de prestación</text>
+<text x="875.0" y="1290.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">23 días</text>
+<text x="1003.5" y="1290.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">1/12/26, 8:00</text>
+<text x="1161.0" y="1290.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">31/12/26, 17:00</text>
+<path d="M825 1271v26" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1271v26" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1271v26" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1297H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1297" width="1240" height="24" fill="#F6F8FB"/>
+<text x="37" y="1315.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.18] Planificación conjunta de la transición</text>
+<text x="875.0" y="1315.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">5 días</text>
+<text x="1003.5" y="1315.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2/12/26, 8:00</text>
+<text x="1161.0" y="1315.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">8/12/26, 17:00</text>
+<path d="M825 1297v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1297v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1297v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1321H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1321" width="1240" height="24" fill="#FFFFFF"/>
+<text x="37" y="1339.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.19] Visualización y transferencia del conocimiento</text>
+<text x="875.0" y="1339.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">8 días</text>
+<text x="1003.5" y="1339.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">9/12/26, 8:00</text>
+<text x="1161.0" y="1339.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">18/12/26, 17:00</text>
+<path d="M825 1321v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1321v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1321v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1345H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1345" width="1240" height="24" fill="#F6F8FB"/>
+<text x="37" y="1363.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.20] Operación supervisada y colaboración durante la transición</text>
+<text x="875.0" y="1363.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">9 días</text>
+<text x="1003.5" y="1363.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">21/12/26, 8:00</text>
+<text x="1161.0" y="1363.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">31/12/26, 17:00</text>
+<path d="M825 1345v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1345v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1345v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1369H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1369" width="1240" height="24" fill="#FFFFFF"/>
+<text x="37" y="1387.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.21] Gobernanza de la transición mediante comité de transición</text>
+<text x="875.0" y="1387.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">22 días</text>
+<text x="1003.5" y="1387.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2/12/26, 8:00</text>
+<text x="1161.0" y="1387.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">31/12/26, 17:00</text>
+<path d="M825 1369v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1369v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1369v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1393H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1393" width="1240" height="24" fill="#F6F8FB"/>
+<text x="37" y="1411.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.22] Definición de indicadores y evidencias de transición</text>
+<text x="875.0" y="1411.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">22 días</text>
+<text x="1003.5" y="1411.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2/12/26, 8:00</text>
+<text x="1161.0" y="1411.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">31/12/26, 17:00</text>
+<path d="M825 1393v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1393v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1393v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1417H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1417" width="1240" height="24" fill="#FFFFFF"/>
+<text x="37" y="1435.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.23] Gestión de riesgos de la transición</text>
+<text x="875.0" y="1435.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">22 días</text>
+<text x="1003.5" y="1435.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2/12/26, 8:00</text>
+<text x="1161.0" y="1435.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">31/12/26, 17:00</text>
+<path d="M825 1417v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1417v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1417v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1441H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1441" width="1240" height="24" fill="#F6F8FB"/>
+<text x="37" y="1459.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.24] Gestión de cambios durante la transición</text>
+<text x="875.0" y="1459.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">22 días</text>
+<text x="1003.5" y="1459.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">2/12/26, 8:00</text>
+<text x="1161.0" y="1459.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">31/12/26, 17:00</text>
+<path d="M825 1441v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1441v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1441v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1465H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1465" width="1240" height="24" fill="#FFFFFF"/>
+<text x="37" y="1483.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.25] Definición del modelo de continuidad, contingencia, calidad y mejora continua</text>
+<text x="875.0" y="1483.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">22 días</text>
+<text x="1003.5" y="1483.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1/12/26, 8:00</text>
+<text x="1161.0" y="1483.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">30/12/26, 17:00</text>
+<path d="M825 1465v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1465v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1465v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1489H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1489" width="1240" height="24" fill="#E6F0F6"/>
+<path d="M42 1496.0l5 5 -5 5 -5 -5z" fill="#4F81BD"/>
+<text x="53" y="1506.95" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="start">[H5] Hito de Transferencia del Servicio</text>
+<text x="875.0" y="1507.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">0 días</text>
+<text x="1003.5" y="1507.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">31/12/26, 17:00</text>
+<text x="1161.0" y="1507.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">31/12/26, 17:00</text>
+<path d="M825 1489v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1489v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1489v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1513H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1513" width="1240" height="26" fill="#DCE6F1"/>
+<rect x="0" y="1513" width="6" height="26" fill="#4F81BD"/>
+<text x="24" y="1532.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#1F4E79" text-anchor="start">[Subfase 3D] Prestación ordinaria, seguimiento y mejora continua del servicio</text>
+<text x="875.0" y="1532.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">521 días</text>
+<text x="1003.5" y="1532.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">1/1/27, 8:00</text>
+<text x="1161.0" y="1532.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">29/12/28, 17:00</text>
+<path d="M825 1513v26" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1513v26" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1513v26" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1539H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1539" width="1240" height="24" fill="#E6F0F6"/>
+<path d="M42 1546.0l5 5 -5 5 -5 -5z" fill="#4F81BD"/>
+<text x="53" y="1556.95" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="start">[H6] Inicio de la prestación ordinaria del servicio</text>
+<text x="875.0" y="1557.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">0 días</text>
+<text x="1003.5" y="1557.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">1/1/27, 8:00</text>
+<text x="1161.0" y="1557.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">1/1/27, 8:00</text>
+<path d="M825 1539v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1539v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1539v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1563H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1563" width="1240" height="24" fill="#EBF1F7"/>
+<text x="37" y="1581.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#1F4E79" text-anchor="start">[T3.26] Gobierno, control y seguimiento del servicio</text>
+<text x="875.0" y="1581.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">521 días</text>
+<text x="1003.5" y="1581.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">1/1/27, 8:00</text>
+<text x="1161.0" y="1581.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">29/12/28, 17:00</text>
+<path d="M825 1563v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1563v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1563v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1587H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1587" width="1240" height="24" fill="#F6F8FB"/>
+<text x="49" y="1605.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.26.1] 1.er Ciclo semestral de seguimiento, revisión y actualización de planes y controles</text>
+<text x="875.0" y="1605.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">128 días</text>
+<text x="1003.5" y="1605.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1/1/27, 8:00</text>
+<text x="1161.0" y="1605.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">29/6/27, 17:00</text>
+<path d="M825 1587v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1587v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1587v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1611H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1611" width="1240" height="24" fill="#FFFFFF"/>
+<text x="49" y="1629.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.26.2] 2º Ciclo semestral de seguimiento, revisión y actualización de planes y controles</text>
+<text x="875.0" y="1629.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">130 días</text>
+<text x="1003.5" y="1629.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1/7/27, 8:00</text>
+<text x="1161.0" y="1629.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">29/12/27, 17:00</text>
+<path d="M825 1611v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1611v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1611v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1635H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1635" width="1240" height="24" fill="#F6F8FB"/>
+<text x="49" y="1653.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.26.3] 3.er Ciclo semestral de seguimiento, revisión y actualización de planes y controles</text>
+<text x="875.0" y="1653.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">129 días</text>
+<text x="1003.5" y="1653.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1/1/28, 8:00</text>
+<text x="1161.0" y="1653.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">29/6/28, 17:00</text>
+<path d="M825 1635v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1635v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1635v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1659H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1659" width="1240" height="24" fill="#FFFFFF"/>
+<text x="49" y="1677.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T3.26.4] 4º Ciclo semestral de seguimiento, revisión y actualización de planes y controles</text>
+<text x="875.0" y="1677.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">130 días</text>
+<text x="1003.5" y="1677.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">1/7/28, 8:00</text>
+<text x="1161.0" y="1677.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">29/12/28, 17:00</text>
+<path d="M825 1659v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1659v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1659v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1683H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1683" width="1240" height="24" fill="#E6F0F6"/>
+<path d="M42 1690.0l5 5 -5 5 -5 -5z" fill="#4F81BD"/>
+<text x="53" y="1700.95" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="start">[H7] Fin previsto de la prestación ordinaria del servicio</text>
+<text x="875.0" y="1701.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">0 días</text>
+<text x="1003.5" y="1701.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">29/12/28, 17:00</text>
+<text x="1161.0" y="1701.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">29/12/28, 17:00</text>
+<path d="M825 1683v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1683v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1683v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1707H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1707" width="1240" height="24" fill="#E6F0F6"/>
+<path d="M30 1714.0l5 5 -5 5 -5 -5z" fill="#4F81BD"/>
+<text x="41" y="1724.95" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="start">[H8] Entrega Memoria TFG (PEC3)</text>
+<text x="875.0" y="1725.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">0 días</text>
+<text x="1003.5" y="1725.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">14/12/26, 17:00</text>
+<text x="1161.0" y="1725.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">14/12/26, 17:00</text>
+<path d="M825 1707v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1707v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1707v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1731H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1731" width="1240" height="28" fill="#1F4E79"/>
+<text x="13" y="1751.65" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start">[Fase 4. PEC4] Preparación y entrega del vídeo de presentación del proyecto</text>
+<text x="875.0" y="1751.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">19 días</text>
+<text x="1003.5" y="1751.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">15/12/26, 8:00</text>
+<text x="1161.0" y="1751.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">8/1/27, 17:00</text>
+<path d="M825 1731v28" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M925 1731v28" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M1082 1731v28" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M0 1759H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1759" width="1240" height="24" fill="#FFFFFF"/>
+<text x="25" y="1777.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T4.1] Preparación de la presentación y grabación del vídeo</text>
+<text x="875.0" y="1777.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">11 días</text>
+<text x="1003.5" y="1777.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">15/12/26, 8:00</text>
+<text x="1161.0" y="1777.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">29/12/26, 17:00</text>
+<path d="M825 1759v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1759v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1759v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1783H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1783" width="1240" height="24" fill="#F6F8FB"/>
+<text x="25" y="1801.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T4.2] Revisión final y entrega de la PEC4</text>
+<text x="875.0" y="1801.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">8 días</text>
+<text x="1003.5" y="1801.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">30/12/26, 8:00</text>
+<text x="1161.0" y="1801.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">8/1/27, 17:00</text>
+<path d="M825 1783v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1783v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1783v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1807H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1807" width="1240" height="24" fill="#E6F0F6"/>
+<path d="M30 1814.0l5 5 -5 5 -5 -5z" fill="#4F81BD"/>
+<text x="41" y="1824.95" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="start">[H9] Cierre y entrega de la PEC4</text>
+<text x="875.0" y="1825.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">0 días</text>
+<text x="1003.5" y="1825.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">8/1/27, 17:00</text>
+<text x="1161.0" y="1825.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">8/1/27, 17:00</text>
+<path d="M825 1807v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1807v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1807v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1831H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1831" width="1240" height="28" fill="#1F4E79"/>
+<text x="13" y="1851.65" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start">[Fase 5. PEC5] Defensa y evaluación del proyecto</text>
+<text x="875.0" y="1851.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">12 días</text>
+<text x="1003.5" y="1851.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">11/1/27, 8:00</text>
+<text x="1161.0" y="1851.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">26/1/27, 17:00</text>
+<path d="M825 1831v28" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M925 1831v28" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M1082 1831v28" stroke="#7595B2" stroke-width="0.8"/>
+<path d="M0 1859H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1859" width="1240" height="24" fill="#FFFFFF"/>
+<text x="25" y="1877.3" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#182C3E" text-anchor="start">[T5.1] Preparación y defensa del TFG</text>
+<text x="875.0" y="1877.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">11 días</text>
+<text x="1003.5" y="1877.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">11/1/27, 8:00</text>
+<text x="1161.0" y="1877.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#182C3E" text-anchor="middle">25/1/27, 17:00</text>
+<path d="M825 1859v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1859v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1859v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1883H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0" y="1883" width="1240" height="24" fill="#E6F0F6"/>
+<path d="M30 1890.0l5 5 -5 5 -5 -5z" fill="#4F81BD"/>
+<text x="41" y="1900.95" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="start">[H10] Evaluación externa y cierre de la PEC5</text>
+<text x="875.0" y="1901.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">0 días</text>
+<text x="1003.5" y="1901.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">26/1/27, 17:00</text>
+<text x="1161.0" y="1901.0" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#1F4E79" text-anchor="middle">26/1/27, 17:00</text>
+<path d="M825 1883v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M925 1883v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M1082 1883v24" stroke="#C8D5E0" stroke-width="0.8"/>
+<path d="M0 1907H1240" stroke="#C8D5E0" stroke-width="0.8"/>
+<rect x="0.5" y="0.5" width="1239" height="1907" fill="none" stroke="#A8BDCF"/>
+</svg>
