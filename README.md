@@ -1,4 +1,6 @@
 
+![Portada del TFG](./Portada_TFG_GitHub_1280x640.jpg)
+
 # Planificación y gestión de la externalización de un Service Desk
 
 ![UOC](https://img.shields.io/badge/Universidad-UOC-000078?style=for-the-badge)
