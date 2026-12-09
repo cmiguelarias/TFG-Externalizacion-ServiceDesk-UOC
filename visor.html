@@ -38,7 +38,7 @@ const $=id=>document.getElementById(id);
 const img=$('graphic'),view=$('viewport'),status=$('status'),workspace=$('workspace');
 const params=new URLSearchParams(location.search),file=params.get('archivo')||'';
 // Only approved image folders in this same repository are accepted.
-const valid=/^(Tablas|Figuras)\/[\p{L}\p{N} _.-]+\.(svg|png|jpe?g|webp)$/iu.test(file)&&!file.includes('..');
+const valid=/^(Tablas|Figuras|Recursos-de-consulta)\/(?:[\p{L}\p{N} _.-]+\/)*[\p{L}\p{N} _.-]+\.(svg|png|jpe?g|webp)$/iu.test(file)&&!file.includes('..');
 const known={
 'Tablas/Tabla_01_Planificacion_general_por_fases.svg':'Tabla 1. Planificación general del proyecto por fases',
 'Tablas/Tabla_02_Planificacion_detallada.svg':'Tabla 2. Planificación detallada de actividades y entregas del proyecto'
