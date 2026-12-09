@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="459" viewBox="0 0 1100 459" role="img" aria-label="Plan de Control Interno y auditorías">
+<rect width="1100" height="459" fill="white"/>
+<rect x="4" y="4" width="356" height="224" rx="5" fill="#e6eff6" stroke="#a9c1d3" stroke-width="1"/>
+<rect x="4" y="4" width="356" height="34" rx="5" fill="#204b70"/>
+<rect x="4" y="31" width="356" height="7" rx="0" fill="#204b70"/>
+<text x="182.0" y="27" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">PRESTACIÓN</text>
+<rect x="5" y="40" width="354" height="45" rx="0" fill="#ffffff"/>
+<text x="15" y="58" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#203344">Cumplimiento de ANS</text>
+<text x="15" y="77" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#204b70">Mensual</text>
+<path d="M13 85 H351" stroke="#a9c1d3" stroke-width=".7"/>
+<text x="15" y="104" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#203344">Adecuación de perfiles adscritos</text>
+<text x="15" y="123" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#204b70">Mensual / por evento</text>
+<path d="M13 131 H351" stroke="#a9c1d3" stroke-width=".7"/>
+<rect x="5" y="132" width="354" height="45" rx="0" fill="#ffffff"/>
+<text x="15" y="150" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#203344">Calidad de entregables</text>
+<text x="15" y="169" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#204b70">Por entregable</text>
+<path d="M13 177 H351" stroke="#a9c1d3" stroke-width=".7"/>
+<text x="15" y="196" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#203344">Procedimientos operativos</text>
+<text x="15" y="215" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#204b70">Trimestral</text>
+<rect x="372" y="4" width="356" height="224" rx="5" fill="#e1f1ed" stroke="#a6ccc4" stroke-width="1"/>
+<rect x="372" y="4" width="356" height="34" rx="5" fill="#147d7a"/>
+<rect x="372" y="31" width="356" height="7" rx="0" fill="#147d7a"/>
+<text x="550.0" y="27" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">CALIDAD</text>
+<rect x="373" y="40" width="354" height="45" rx="0" fill="#ffffff"/>
+<text x="383" y="58" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#203344">Auditoría interna de calidad</text>
+<text x="383" y="77" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#147d7a">Semestral</text>
+<path d="M381 85 H719" stroke="#a6ccc4" stroke-width=".7"/>
+<text x="383" y="104" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#203344">Auditoría externa de certificación</text>
+<text x="383" y="123" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#147d7a">Anual</text>
+<path d="M381 131 H719" stroke="#a6ccc4" stroke-width=".7"/>
+<rect x="373" y="132" width="354" height="45" rx="0" fill="#ffffff"/>
+<text x="383" y="150" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#203344">Auditoría de documentación</text>
+<text x="383" y="169" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#147d7a">Semestral</text>
+<rect x="740" y="4" width="356" height="224" rx="5" fill="#eee8f4" stroke="#c5b3d4" stroke-width="1"/>
+<rect x="740" y="4" width="356" height="34" rx="5" fill="#72538c"/>
+<rect x="740" y="31" width="356" height="7" rx="0" fill="#72538c"/>
+<text x="918.0" y="27" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">SEGURIDAD Y NORMATIVA</text>
+<rect x="741" y="40" width="354" height="45" rx="0" fill="#ffffff"/>
+<text x="751" y="58" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#203344">Cumplimiento del ENS</text>
+<text x="751" y="77" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#72538c">Semestral</text>
+<path d="M749 85 H1087" stroke="#c5b3d4" stroke-width=".7"/>
+<text x="751" y="104" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#203344">Cumplimiento del RGPD</text>
+<text x="751" y="123" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#72538c">Anual</text>
+<path d="M749 131 H1087" stroke="#c5b3d4" stroke-width=".7"/>
+<rect x="741" y="132" width="354" height="45" rx="0" fill="#ffffff"/>
+<text x="751" y="150" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#203344">Seguimiento del marco normativo</text>
+<text x="751" y="169" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#72538c">Continuo</text>
+<rect x="4" y="240" width="1092" height="28" rx="4" fill="#e1eaf2"/>
+<text x="550" y="259" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#204b70" text-anchor="middle">RESPONSABILIDADES DEL PCI</text>
+<rect x="4" y="277" width="356" height="114" rx="5" fill="#e6eff6" stroke="#a9c1d3" stroke-width="1"/>
+<rect x="4" y="277" width="356" height="30" rx="5" fill="#204b70"/>
+<rect x="4" y="301" width="356" height="6" rx="0" fill="#204b70"/>
+<text x="182" y="298" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="middle">RESPONSABLE DEL SERVICIO</text>
+<text x="182" y="329" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#203344" text-anchor="middle">Aprueba el PCI</text>
+<text x="182" y="351" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#203344" text-anchor="middle">Decide el escalado de</text>
+<text x="182" y="373" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#203344" text-anchor="middle">no conformidades graves</text>
+<rect x="372" y="277" width="356" height="114" rx="5" fill="#e1f1ed" stroke="#a6ccc4" stroke-width="1"/>
+<rect x="372" y="277" width="356" height="30" rx="5" fill="#147d7a"/>
+<rect x="372" y="301" width="356" height="6" rx="0" fill="#147d7a"/>
+<text x="550" y="298" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="middle">RESPONSABLE DE CALIDAD</text>
+<text x="550" y="329" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#203344" text-anchor="middle">Ejecuta los controles</text>
+<text x="550" y="351" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#203344" text-anchor="middle">Coordina las auditorías</text>
+<text x="550" y="373" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#203344" text-anchor="middle">con independencia operativa</text>
+<rect x="740" y="277" width="356" height="114" rx="5" fill="#f8edda" stroke="#d7bb88" stroke-width="1"/>
+<rect x="740" y="277" width="356" height="30" rx="5" fill="#a67523"/>
+<rect x="740" y="301" width="356" height="6" rx="0" fill="#a67523"/>
+<text x="918" y="298" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="middle">CGP</text>
+<text x="918" y="329" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#203344" text-anchor="middle">Comunica las desviaciones</text>
+<text x="918" y="351" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#203344" text-anchor="middle">Coordina las actuaciones</text>
+<text x="918" y="373" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#203344" text-anchor="middle">derivadas</text>
+<rect x="4" y="404" width="1092" height="51" rx="4" fill="#204b70"/>
+<text x="550" y="425" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="white" text-anchor="middle">REGISTRO DE LOS RESULTADOS</text>
+<text x="550" y="446" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="white" text-anchor="middle">Fecha · Responsable · Hallazgos · Acciones correctoras</text>
+</svg>
