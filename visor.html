@@ -41,7 +41,8 @@ const params=new URLSearchParams(location.search),file=params.get('archivo')||''
 const valid=/^(Tablas|Figuras|Recursos-de-consulta)\/(?:[\p{L}\p{N} _.-]+\/)*[\p{L}\p{N} _.-]+\.(svg|png|jpe?g|webp)$/iu.test(file)&&!file.includes('..');
 const known={
 'Tablas/Tabla_01_Planificacion_general_por_fases.svg':'Tabla 1. Planificación general del proyecto por fases',
-'Tablas/Tabla_02_Planificacion_detallada.svg':'Tabla 2. Planificación detallada de actividades y entregas del proyecto'
+'Tablas/Tabla_02_Planificacion_detallada.svg':'Tabla 2. Planificación detallada de actividades y entregas del proyecto',
+'Recursos-de-consulta/5.9.1-Gestion-de-riesgos/Registro_integrado_21_riesgos.svg':'Registro integrado de los 21 riesgos del proyecto'
 };
 let ready=false,scale=1,baseW=1,baseH=1,mode='width';
 const requestedWidth=Number(params.get('ancho'));
@@ -74,7 +75,7 @@ if(valid){
  img.onload=()=>{baseW=img.naturalWidth||1200;baseH=img.naturalHeight||800;ready=true;status.hidden=true;img.hidden=false;enable(true);$('download').href=url.href;$('download').download=file.split('/').pop();$('download').hidden=false;const initialZoom=Number(params.get('zoom'));if(params.has('zoom')&&Number.isFinite(initialZoom)&&initialZoom>0){setScale(initialZoom/100,null,'manual');view.scrollLeft=0;view.scrollTop=0;}else{fit('width');}};
  img.onerror=()=>{status.textContent='No se ha podido cargar el archivo. Comprueba que su nombre y carpeta coinciden con el repositorio.';};
  img.src=url.href;
-}else{status.replaceChildren();const p=document.createElement('p');p.textContent='Selecciona una tabla para iniciar el visor.';status.append(p);for(const [path,label] of Object.entries(known)){const a=document.createElement('a');a.textContent=label;a.href='?archivo='+encodeURIComponent(path);const row=document.createElement('p');row.append(a);status.append(row);}}
+}else{status.replaceChildren();const p=document.createElement('p');p.textContent='Selecciona un recurso para iniciar el visor.';status.append(p);for(const [path,label] of Object.entries(known)){const a=document.createElement('a');a.textContent=label;a.href='?archivo='+encodeURIComponent(path);const row=document.createElement('p');row.append(a);status.append(row);}}
 </script>
 </body>
 </html>
