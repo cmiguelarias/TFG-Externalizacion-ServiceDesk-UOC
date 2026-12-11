@@ -1,0 +1,425 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1240" viewBox="0 0 1900 1240" role="img">
+  <title>Planificación general de las fases académicas, subfases de la PEC3 y ejecución contractual</title>
+  <desc>Periodos e hitos asociados extraídos del cronograma de ProjectLibre. La fase 3 del cronograma maestro abarca hasta 2028, pero su periodo académico finaliza el 14 de diciembre de 2026.</desc>
+  <rect x="0.00" y="0.00" width="1900.00" height="1240.00" rx="0" fill="white" stroke="none" stroke-width="1"/>
+  <rect x="14.00" y="12.00" width="1086.00" height="70.00" rx="8" fill="#EAF1F8" stroke="none" stroke-width="1"/>
+  <text x="29.00" y="40.00" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#16456E">Fase / subfase o actividad</text>
+  <text x="695.00" y="40.00" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#16456E">Periodo</text>
+  <text x="963.00" y="40.00" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#16456E">Hito asociado</text>
+  <text x="29.00" y="66.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#52677A">Planificación maestra · ProjectLibre</text>
+  <rect x="1115.00" y="12.00" width="152.04" height="33.00" rx="5" fill="#16456E" stroke="none" stroke-width="1"/>
+  <text x="1191.02" y="36.00" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="white">2026</text>
+  <rect x="1269.04" y="12.00" width="303.56" height="33.00" rx="5" fill="#16456E" stroke="none" stroke-width="1"/>
+  <text x="1420.82" y="36.00" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="white">2027</text>
+  <rect x="1574.60" y="12.00" width="304.40" height="33.00" rx="5" fill="#16456E" stroke="none" stroke-width="1"/>
+  <text x="1726.80" y="36.00" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="white">2028</text>
+  <rect x="1115.00" y="48.00" width="75.02" height="34.00" rx="3" fill="#EAF1F8" stroke="none" stroke-width="1"/>
+  <text x="1152.51" y="72.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16456E">Jul</text>
+  <rect x="1192.02" y="48.00" width="75.02" height="34.00" rx="3" fill="#EAF1F8" stroke="none" stroke-width="1"/>
+  <text x="1229.53" y="72.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16456E">Oct</text>
+  <rect x="1269.04" y="48.00" width="73.34" height="34.00" rx="3" fill="#EAF1F8" stroke="none" stroke-width="1"/>
+  <text x="1305.71" y="72.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16456E">Ene</text>
+  <rect x="1344.38" y="48.00" width="74.18" height="34.00" rx="3" fill="#EAF1F8" stroke="none" stroke-width="1"/>
+  <text x="1381.47" y="72.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16456E">Abr</text>
+  <rect x="1420.56" y="48.00" width="75.02" height="34.00" rx="3" fill="#EAF1F8" stroke="none" stroke-width="1"/>
+  <text x="1458.07" y="72.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16456E">Jul</text>
+  <rect x="1497.58" y="48.00" width="75.02" height="34.00" rx="3" fill="#EAF1F8" stroke="none" stroke-width="1"/>
+  <text x="1535.09" y="72.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16456E">Oct</text>
+  <rect x="1574.60" y="48.00" width="74.18" height="34.00" rx="3" fill="#EAF1F8" stroke="none" stroke-width="1"/>
+  <text x="1611.69" y="72.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16456E">Ene</text>
+  <rect x="1650.78" y="48.00" width="74.18" height="34.00" rx="3" fill="#EAF1F8" stroke="none" stroke-width="1"/>
+  <text x="1687.87" y="72.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16456E">Abr</text>
+  <rect x="1726.96" y="48.00" width="75.02" height="34.00" rx="3" fill="#EAF1F8" stroke="none" stroke-width="1"/>
+  <text x="1764.47" y="72.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16456E">Jul</text>
+  <rect x="1803.98" y="48.00" width="75.02" height="34.00" rx="3" fill="#EAF1F8" stroke="none" stroke-width="1"/>
+  <text x="1841.49" y="72.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16456E">Oct</text>
+  <rect x="14.00" y="91.00" width="1866.00" height="38.00" rx="5" fill="#70409A" stroke="none" stroke-width="1"/>
+  <text x="29.00" y="118.00" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="white">PLANIFICACIÓN ACADÉMICA</text>
+  <text x="1862.00" y="117.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="600" text-anchor="end" fill="white">23/09/2026 – 25/01/2027</text>
+  <rect x="14.00" y="129.00" width="1866.00" height="57.00" rx="0" fill="#F5F8FB" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="129.00" x2="1114.00" y2="186.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="129.00" x2="1191.02" y2="186.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="129.00" x2="1268.04" y2="186.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="129.00" x2="1343.38" y2="186.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="129.00" x2="1419.56" y2="186.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="129.00" x2="1496.58" y2="186.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="129.00" x2="1573.60" y2="186.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="129.00" x2="1649.78" y2="186.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="129.00" x2="1725.96" y2="186.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="129.00" x2="1802.98" y2="186.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="129.00" x2="1880.00" y2="186.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="129.00" x2="565.00" y2="186.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="129.00" x2="825.00" y2="186.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="129.00" x2="1100.00" y2="186.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="186.00" x2="1880.00" y2="186.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="165.09" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">Fase 0 · Formalización de la propuesta de TFG</text>
+  <text x="695.00" y="165.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">23/09/26 – 25/09/26</text>
+  <text x="839.00" y="147.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#70409A">HA0</text>
+  <text x="839.00" y="165.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Fin de la propuesta</text>
+  <rect x="1184.32" y="148.00" width="2.51" height="19.00" rx="1.2557377049180332" fill="#70409A" stroke="none" stroke-width="1"/>
+  <path d="M1186.00 150.5 L1193.00 157.5 L1186.00 164.5 L1179.00 157.5Z" fill="#70409A" stroke="white" stroke-width="1.3"/>
+  <rect x="14.00" y="186.00" width="1866.00" height="57.00" rx="0" fill="white" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="186.00" x2="1114.00" y2="243.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="186.00" x2="1191.02" y2="243.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="186.00" x2="1268.04" y2="243.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="186.00" x2="1343.38" y2="243.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="186.00" x2="1419.56" y2="243.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="186.00" x2="1496.58" y2="243.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="186.00" x2="1573.60" y2="243.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="186.00" x2="1649.78" y2="243.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="186.00" x2="1725.96" y2="243.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="186.00" x2="1802.98" y2="243.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="186.00" x2="1880.00" y2="243.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="186.00" x2="565.00" y2="243.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="186.00" x2="825.00" y2="243.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="186.00" x2="1100.00" y2="243.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="243.00" x2="1880.00" y2="243.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="209.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">Fase 1 · PEC1: Planificación y definición del</text>
+  <text x="29.00" y="234.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">proyecto</text>
+  <text x="695.00" y="222.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">28/09/26 – 09/10/26</text>
+  <text x="839.00" y="204.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#70409A">HA1</text>
+  <text x="839.00" y="222.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Cierre y entrega PEC1</text>
+  <rect x="1188.51" y="205.00" width="10.05" height="19.00" rx="3" fill="#70409A" stroke="none" stroke-width="1"/>
+  <path d="M1197.72 207.5 L1204.72 214.5 L1197.72 221.5 L1190.72 214.5Z" fill="#70409A" stroke="white" stroke-width="1.3"/>
+  <rect x="14.00" y="243.00" width="1866.00" height="57.00" rx="0" fill="#F5F8FB" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="243.00" x2="1114.00" y2="300.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="243.00" x2="1191.02" y2="300.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="243.00" x2="1268.04" y2="300.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="243.00" x2="1343.38" y2="300.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="243.00" x2="1419.56" y2="300.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="243.00" x2="1496.58" y2="300.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="243.00" x2="1573.60" y2="300.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="243.00" x2="1649.78" y2="300.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="243.00" x2="1725.96" y2="300.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="243.00" x2="1802.98" y2="300.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="243.00" x2="1880.00" y2="300.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="243.00" x2="565.00" y2="300.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="243.00" x2="825.00" y2="300.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="243.00" x2="1100.00" y2="300.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="300.00" x2="1880.00" y2="300.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="266.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">Fase 2 · PEC2: Análisis y formalización de la</text>
+  <text x="29.00" y="291.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">situación actual (AS-IS)</text>
+  <text x="695.00" y="279.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">12/10/26 – 11/11/26</text>
+  <text x="839.00" y="261.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#70409A">HA2</text>
+  <text x="839.00" y="279.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Cierre y entrega PEC2</text>
+  <rect x="1200.23" y="262.00" width="25.95" height="19.00" rx="3" fill="#70409A" stroke="none" stroke-width="1"/>
+  <path d="M1225.34 264.5 L1232.34 271.5 L1225.34 278.5 L1218.34 271.5Z" fill="#70409A" stroke="white" stroke-width="1.3"/>
+  <rect x="14.00" y="300.00" width="1866.00" height="57.00" rx="0" fill="white" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="300.00" x2="1114.00" y2="357.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="300.00" x2="1191.02" y2="357.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="300.00" x2="1268.04" y2="357.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="300.00" x2="1343.38" y2="357.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="300.00" x2="1419.56" y2="357.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="300.00" x2="1496.58" y2="357.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="300.00" x2="1573.60" y2="357.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="300.00" x2="1649.78" y2="357.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="300.00" x2="1725.96" y2="357.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="300.00" x2="1802.98" y2="357.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="300.00" x2="1880.00" y2="357.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="300.00" x2="565.00" y2="357.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="300.00" x2="825.00" y2="357.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="300.00" x2="1100.00" y2="357.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="357.00" x2="1880.00" y2="357.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="323.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">Fase 3 · PEC3: Contratación, desarrollo del</text>
+  <text x="29.00" y="348.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">modelo objetivo (TO-BE), transición y seguimiento</text>
+  <text x="695.00" y="336.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">12/11/26 – 14/12/26</text>
+  <text x="839.00" y="318.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#70409A">HA3</text>
+  <text x="839.00" y="336.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Entrega de la memoria PEC3</text>
+  <rect x="1226.18" y="319.00" width="27.63" height="19.00" rx="3" fill="#70409A" stroke="none" stroke-width="1"/>
+  <path d="M1252.97 321.5 L1259.97 328.5 L1252.97 335.5 L1245.97 328.5Z" fill="#70409A" stroke="white" stroke-width="1.3"/>
+  <rect x="14.00" y="357.00" width="1866.00" height="57.00" rx="0" fill="#F5F8FB" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="357.00" x2="1114.00" y2="414.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="357.00" x2="1191.02" y2="414.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="357.00" x2="1268.04" y2="414.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="357.00" x2="1343.38" y2="414.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="357.00" x2="1419.56" y2="414.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="357.00" x2="1496.58" y2="414.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="357.00" x2="1573.60" y2="414.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="357.00" x2="1649.78" y2="414.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="357.00" x2="1725.96" y2="414.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="357.00" x2="1802.98" y2="414.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="357.00" x2="1880.00" y2="414.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="357.00" x2="565.00" y2="414.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="357.00" x2="825.00" y2="414.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="357.00" x2="1100.00" y2="414.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="414.00" x2="1880.00" y2="414.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="380.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">Fase 4 · PEC4: Preparación y entrega del vídeo de</text>
+  <text x="29.00" y="405.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">presentación</text>
+  <text x="695.00" y="393.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">15/12/26 – 08/01/27</text>
+  <text x="839.00" y="375.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#70409A">HA4</text>
+  <text x="839.00" y="393.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Cierre y entrega PEC4</text>
+  <rect x="1253.81" y="376.00" width="20.93" height="19.00" rx="3" fill="#70409A" stroke="none" stroke-width="1"/>
+  <path d="M1273.90 378.5 L1280.90 385.5 L1273.90 392.5 L1266.90 385.5Z" fill="#70409A" stroke="white" stroke-width="1.3"/>
+  <rect x="14.00" y="414.00" width="1866.00" height="57.00" rx="0" fill="white" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="414.00" x2="1114.00" y2="471.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="414.00" x2="1191.02" y2="471.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="414.00" x2="1268.04" y2="471.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="414.00" x2="1343.38" y2="471.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="414.00" x2="1419.56" y2="471.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="414.00" x2="1496.58" y2="471.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="414.00" x2="1573.60" y2="471.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="414.00" x2="1649.78" y2="471.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="414.00" x2="1725.96" y2="471.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="414.00" x2="1802.98" y2="471.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="414.00" x2="1880.00" y2="471.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="414.00" x2="565.00" y2="471.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="414.00" x2="825.00" y2="471.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="414.00" x2="1100.00" y2="471.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="471.00" x2="1880.00" y2="471.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="450.09" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">Fase 5 · PEC5: Defensa y evaluación del proyecto</text>
+  <text x="695.00" y="450.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">11/01/27 – 25/01/27</text>
+  <text x="839.00" y="432.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#70409A">HA5</text>
+  <text x="839.00" y="450.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Evaluación externa y cierre</text>
+  <text x="839.00" y="468.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">PEC5</text>
+  <rect x="1276.41" y="433.00" width="12.56" height="19.00" rx="3" fill="#70409A" stroke="none" stroke-width="1"/>
+  <path d="M1288.13 435.5 L1295.13 442.5 L1288.13 449.5 L1281.13 442.5Z" fill="#70409A" stroke="white" stroke-width="1.3"/>
+  <rect x="14.00" y="479.00" width="1866.00" height="38.00" rx="5" fill="#287842" stroke="none" stroke-width="1"/>
+  <text x="29.00" y="506.00" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="white">PEC3 · SUBFASES DEL PROYECTO Y CIERRE DOCUMENTAL</text>
+  <text x="1862.00" y="505.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="600" text-anchor="end" fill="white">15/07/2026 – 31/12/2028</text>
+  <rect x="14.00" y="517.00" width="1866.00" height="57.00" rx="0" fill="#F5F8FB" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="517.00" x2="1114.00" y2="574.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="517.00" x2="1191.02" y2="574.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="517.00" x2="1268.04" y2="574.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="517.00" x2="1343.38" y2="574.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="517.00" x2="1419.56" y2="574.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="517.00" x2="1496.58" y2="574.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="517.00" x2="1573.60" y2="574.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="517.00" x2="1649.78" y2="574.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="517.00" x2="1725.96" y2="574.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="517.00" x2="1802.98" y2="574.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="517.00" x2="1880.00" y2="574.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="517.00" x2="565.00" y2="574.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="517.00" x2="825.00" y2="574.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="517.00" x2="1100.00" y2="574.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="574.00" x2="1880.00" y2="574.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="540.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">3A · Contratación, adjudicación y valoración</text>
+  <text x="29.00" y="565.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">económica</text>
+  <text x="695.00" y="553.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">15/07/26 – 02/12/26</text>
+  <text x="839.00" y="535.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#287842">HP1</text>
+  <text x="839.00" y="553.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Fin de contratación,</text>
+  <text x="839.00" y="571.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">adjudicación y valoración</text>
+  <rect x="1125.72" y="536.00" width="118.04" height="19.00" rx="3" fill="#287842" stroke="none" stroke-width="1"/>
+  <path d="M1242.92 538.5 L1249.92 545.5 L1242.92 552.5 L1235.92 545.5Z" fill="#287842" stroke="white" stroke-width="1.3"/>
+  <rect x="14.00" y="574.00" width="1866.00" height="57.00" rx="0" fill="white" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="574.00" x2="1114.00" y2="631.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="574.00" x2="1191.02" y2="631.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="574.00" x2="1268.04" y2="631.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="574.00" x2="1343.38" y2="631.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="574.00" x2="1419.56" y2="631.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="574.00" x2="1496.58" y2="631.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="574.00" x2="1573.60" y2="631.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="574.00" x2="1649.78" y2="631.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="574.00" x2="1725.96" y2="631.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="574.00" x2="1802.98" y2="631.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="574.00" x2="1880.00" y2="631.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="574.00" x2="565.00" y2="631.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="574.00" x2="825.00" y2="631.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="574.00" x2="1100.00" y2="631.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="631.00" x2="1880.00" y2="631.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="610.09" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">3B · Diseño del modelo objetivo (TO-BE)</text>
+  <text x="695.00" y="610.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">12/11/26 – 30/11/26</text>
+  <text x="839.00" y="592.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#287842">HP2</text>
+  <text x="839.00" y="610.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Fin del diseño inicial TO-BE</text>
+  <rect x="1226.18" y="593.00" width="15.91" height="19.00" rx="3" fill="#287842" stroke="none" stroke-width="1"/>
+  <path d="M1241.25 595.5 L1248.25 602.5 L1241.25 609.5 L1234.25 602.5Z" fill="#287842" stroke="white" stroke-width="1.3"/>
+  <rect x="14.00" y="631.00" width="1866.00" height="57.00" rx="0" fill="#F5F8FB" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="631.00" x2="1114.00" y2="688.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="631.00" x2="1191.02" y2="688.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="631.00" x2="1268.04" y2="688.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="631.00" x2="1343.38" y2="688.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="631.00" x2="1419.56" y2="688.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="631.00" x2="1496.58" y2="688.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="631.00" x2="1573.60" y2="688.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="631.00" x2="1649.78" y2="688.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="631.00" x2="1725.96" y2="688.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="631.00" x2="1802.98" y2="688.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="631.00" x2="1880.00" y2="688.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="631.00" x2="565.00" y2="688.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="631.00" x2="825.00" y2="688.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="631.00" x2="1100.00" y2="688.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="688.00" x2="1880.00" y2="688.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="667.09" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">3C · Transición al nuevo modelo de prestación</text>
+  <text x="695.00" y="667.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">01/12/26 – 31/12/26</text>
+  <text x="839.00" y="649.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#287842">HP3</text>
+  <text x="839.00" y="667.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Transferencia del servicio</text>
+  <rect x="1242.09" y="650.00" width="25.95" height="19.00" rx="3" fill="#287842" stroke="none" stroke-width="1"/>
+  <path d="M1267.20 652.5 L1274.20 659.5 L1267.20 666.5 L1260.20 659.5Z" fill="#287842" stroke="white" stroke-width="1.3"/>
+  <rect x="14.00" y="688.00" width="1866.00" height="57.00" rx="0" fill="white" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="688.00" x2="1114.00" y2="745.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="688.00" x2="1191.02" y2="745.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="688.00" x2="1268.04" y2="745.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="688.00" x2="1343.38" y2="745.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="688.00" x2="1419.56" y2="745.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="688.00" x2="1496.58" y2="745.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="688.00" x2="1573.60" y2="745.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="688.00" x2="1649.78" y2="745.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="688.00" x2="1725.96" y2="745.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="688.00" x2="1802.98" y2="745.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="688.00" x2="1880.00" y2="745.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="688.00" x2="565.00" y2="745.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="688.00" x2="825.00" y2="745.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="688.00" x2="1100.00" y2="745.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="745.00" x2="1880.00" y2="745.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="711.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">3D · Prestación ordinaria, seguimiento y mejora</text>
+  <text x="29.00" y="736.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">continua del servicio</text>
+  <text x="695.00" y="724.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">01/01/27 – 31/12/28</text>
+  <text x="839.00" y="706.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#287842">HP4 y HP5</text>
+  <text x="839.00" y="724.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Inicio y fin de la prestación</text>
+  <rect x="1268.04" y="707.00" width="611.96" height="19.00" rx="3" fill="#287842" stroke="none" stroke-width="1"/>
+  <path d="M1268.04 709.5 L1275.04 716.5 L1268.04 723.5 L1261.04 716.5Z" fill="#287842" stroke="white" stroke-width="1.3"/>
+  <path d="M1879.16 709.5 L1886.16 716.5 L1879.16 723.5 L1872.16 716.5Z" fill="#287842" stroke="white" stroke-width="1.3"/>
+  <rect x="14.00" y="745.00" width="1866.00" height="57.00" rx="0" fill="#F5F8FB" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="745.00" x2="1114.00" y2="802.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="745.00" x2="1191.02" y2="802.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="745.00" x2="1268.04" y2="802.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="745.00" x2="1343.38" y2="802.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="745.00" x2="1419.56" y2="802.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="745.00" x2="1496.58" y2="802.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="745.00" x2="1573.60" y2="802.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="745.00" x2="1649.78" y2="802.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="745.00" x2="1725.96" y2="802.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="745.00" x2="1802.98" y2="802.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="745.00" x2="1880.00" y2="802.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="745.00" x2="565.00" y2="802.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="745.00" x2="825.00" y2="802.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="745.00" x2="1100.00" y2="802.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="802.00" x2="1880.00" y2="802.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="781.09" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">3E · Devolución del servicio y reversión</text>
+  <text x="695.00" y="781.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">01/01/27 – 31/12/28</text>
+  <text x="839.00" y="763.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#287842">HP6</text>
+  <text x="839.00" y="781.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Devolución y cierre contractual</text>
+  <rect x="1268.04" y="764.00" width="611.96" height="19.00" rx="3" fill="#287842" stroke="none" stroke-width="1"/>
+  <rect x="1854.89" y="764.00" width="25.11" height="19.00" rx="3" fill="#087E8C" stroke="none" stroke-width="1"/>
+  <path d="M1879.16 766.5 L1886.16 773.5 L1879.16 780.5 L1872.16 773.5Z" fill="#287842" stroke="white" stroke-width="1.3"/>
+  <rect x="14.00" y="802.00" width="1866.00" height="57.00" rx="0" fill="#F1EAF8" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="802.00" x2="1114.00" y2="859.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="802.00" x2="1191.02" y2="859.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="802.00" x2="1268.04" y2="859.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="802.00" x2="1343.38" y2="859.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="802.00" x2="1419.56" y2="859.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="802.00" x2="1496.58" y2="859.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="802.00" x2="1573.60" y2="859.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="802.00" x2="1649.78" y2="859.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="802.00" x2="1725.96" y2="859.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="802.00" x2="1802.98" y2="859.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="802.00" x2="1880.00" y2="859.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="802.00" x2="565.00" y2="859.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="802.00" x2="825.00" y2="859.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="802.00" x2="1100.00" y2="859.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="859.00" x2="1880.00" y2="859.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="825.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">3F · Elaboración, validación y cierre documental</text>
+  <text x="29.00" y="850.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">de la PEC3</text>
+  <text x="695.00" y="838.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">12/11/26 – 14/12/26</text>
+  <text x="839.00" y="820.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#70409A">HA3</text>
+  <text x="839.00" y="838.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Entrega de la memoria PEC3</text>
+  <rect x="1226.18" y="821.00" width="27.63" height="19.00" rx="3" fill="#70409A" stroke="none" stroke-width="1"/>
+  <path d="M1252.97 823.5 L1259.97 830.5 L1252.97 837.5 L1245.97 830.5Z" fill="#70409A" stroke="white" stroke-width="1.3"/>
+  <rect x="14.00" y="867.00" width="1866.00" height="38.00" rx="5" fill="#16456E" stroke="none" stroke-width="1"/>
+  <text x="29.00" y="894.00" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="white">PREPARACIÓN Y EJECUCIÓN CONTRACTUAL</text>
+  <text x="1862.00" y="893.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="600" text-anchor="end" fill="white">25 meses · 01/12/2026 – 31/12/2028</text>
+  <rect x="14.00" y="905.00" width="1866.00" height="57.00" rx="0" fill="#F5F8FB" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="905.00" x2="1114.00" y2="962.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="905.00" x2="1191.02" y2="962.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="905.00" x2="1268.04" y2="962.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="905.00" x2="1343.38" y2="962.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="905.00" x2="1419.56" y2="962.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="905.00" x2="1496.58" y2="962.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="905.00" x2="1573.60" y2="962.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="905.00" x2="1649.78" y2="962.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="905.00" x2="1725.96" y2="962.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="905.00" x2="1802.98" y2="962.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="905.00" x2="1880.00" y2="962.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="905.00" x2="565.00" y2="962.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="905.00" x2="825.00" y2="962.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="905.00" x2="1100.00" y2="962.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="962.00" x2="1880.00" y2="962.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="928.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">Movilización anticipada del equipo del</text>
+  <text x="29.00" y="953.59" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">adjudicatario</text>
+  <text x="695.00" y="941.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">03/11/26 – 30/11/26</text>
+  <text x="839.00" y="940.10" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#52677A">Previo al contrato</text>
+  <rect x="1218.64" y="924.00" width="23.44" height="19.00" rx="3" fill="#A86B0B" stroke="none" stroke-width="1"/>
+  <rect x="14.00" y="962.00" width="1866.00" height="57.00" rx="0" fill="white" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="962.00" x2="1114.00" y2="1019.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="962.00" x2="1191.02" y2="1019.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="962.00" x2="1268.04" y2="1019.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="962.00" x2="1343.38" y2="1019.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="962.00" x2="1419.56" y2="1019.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="962.00" x2="1496.58" y2="1019.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="962.00" x2="1573.60" y2="1019.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="962.00" x2="1649.78" y2="1019.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="962.00" x2="1725.96" y2="1019.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="962.00" x2="1802.98" y2="1019.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="962.00" x2="1880.00" y2="1019.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="962.00" x2="565.00" y2="1019.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="962.00" x2="825.00" y2="1019.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="962.00" x2="1100.00" y2="1019.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="1019.00" x2="1880.00" y2="1019.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="998.09" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">Planificación y transición (1 mes)</text>
+  <text x="695.00" y="998.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">01/12/26 – 31/12/26</text>
+  <text x="839.00" y="980.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#A86B0B">HP3</text>
+  <text x="839.00" y="998.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Transferencia del servicio</text>
+  <rect x="1242.09" y="981.00" width="25.95" height="19.00" rx="3" fill="#A86B0B" stroke="none" stroke-width="1"/>
+  <path d="M1267.20 983.5 L1274.20 990.5 L1267.20 997.5 L1260.20 990.5Z" fill="#A86B0B" stroke="white" stroke-width="1.3"/>
+  <rect x="14.00" y="1019.00" width="1866.00" height="57.00" rx="0" fill="#F5F8FB" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="1019.00" x2="1114.00" y2="1076.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="1019.00" x2="1191.02" y2="1076.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="1019.00" x2="1268.04" y2="1076.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="1019.00" x2="1343.38" y2="1076.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="1019.00" x2="1419.56" y2="1076.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="1019.00" x2="1496.58" y2="1076.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="1019.00" x2="1573.60" y2="1076.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="1019.00" x2="1649.78" y2="1076.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="1019.00" x2="1725.96" y2="1076.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="1019.00" x2="1802.98" y2="1076.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="1019.00" x2="1880.00" y2="1076.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="1019.00" x2="565.00" y2="1076.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="1019.00" x2="825.00" y2="1076.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="1019.00" x2="1100.00" y2="1076.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="1076.00" x2="1880.00" y2="1076.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="1055.09" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">Prestación ordinaria del servicio (24 meses)</text>
+  <text x="695.00" y="1055.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">01/01/27 – 31/12/28</text>
+  <text x="839.00" y="1037.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#3B76AD">HP4 y HP5</text>
+  <text x="839.00" y="1055.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Inicio y fin de la prestación</text>
+  <rect x="1268.04" y="1038.00" width="611.96" height="19.00" rx="3" fill="#3B76AD" stroke="none" stroke-width="1"/>
+  <path d="M1268.04 1040.5 L1275.04 1047.5 L1268.04 1054.5 L1261.04 1047.5Z" fill="#3B76AD" stroke="white" stroke-width="1.3"/>
+  <path d="M1879.16 1040.5 L1886.16 1047.5 L1879.16 1054.5 L1872.16 1047.5Z" fill="#3B76AD" stroke="white" stroke-width="1.3"/>
+  <text x="1573.60" y="1054.50" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="white">24 meses</text>
+  <rect x="14.00" y="1076.00" width="1866.00" height="57.00" rx="0" fill="white" stroke="none" stroke-width="1"/>
+  <line x1="1114.00" y1="1076.00" x2="1114.00" y2="1133.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1191.02" y1="1076.00" x2="1191.02" y2="1133.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1268.04" y1="1076.00" x2="1268.04" y2="1133.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1343.38" y1="1076.00" x2="1343.38" y2="1133.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1419.56" y1="1076.00" x2="1419.56" y2="1133.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1496.58" y1="1076.00" x2="1496.58" y2="1133.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1573.60" y1="1076.00" x2="1573.60" y2="1133.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1649.78" y1="1076.00" x2="1649.78" y2="1133.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1725.96" y1="1076.00" x2="1725.96" y2="1133.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1802.98" y1="1076.00" x2="1802.98" y2="1133.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="1880.00" y1="1076.00" x2="1880.00" y2="1133.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="565.00" y1="1076.00" x2="565.00" y2="1133.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="825.00" y1="1076.00" x2="825.00" y2="1133.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="1100.00" y1="1076.00" x2="1100.00" y2="1133.00" stroke="#DDE5EC" stroke-width="1"/>
+  <line x1="14.00" y1="1133.00" x2="1880.00" y2="1133.00" stroke="#E0E7EE" stroke-width="1"/>
+  <text x="29.00" y="1112.09" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">Ejecución de la devolución (30 días)</text>
+  <text x="695.00" y="1112.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">02/12/28 – 31/12/28</text>
+  <text x="839.00" y="1094.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#087E8C">HP6</text>
+  <text x="839.00" y="1112.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Cierre contractual</text>
+  <rect x="1854.89" y="1095.00" width="25.11" height="19.00" rx="3" fill="#087E8C" stroke="none" stroke-width="1"/>
+  <path d="M1879.16 1097.5 L1886.16 1104.5 L1879.16 1111.5 L1872.16 1104.5Z" fill="#087E8C" stroke="white" stroke-width="1.3"/>
+  <rect x="14.00" y="1141.00" width="1866.00" height="91.00" rx="8" fill="#F7F9FC" stroke="#D8E1EA" stroke-width="1"/>
+  <rect x="30.00" y="1154.00" width="18.00" height="18.00" rx="3" fill="#70409A" stroke="none" stroke-width="1"/>
+  <text x="56.00" y="1170.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#203448">Académica / documental</text>
+  <rect x="389.00" y="1154.00" width="18.00" height="18.00" rx="3" fill="#287842" stroke="none" stroke-width="1"/>
+  <text x="415.00" y="1170.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#203448">Proyecto</text>
+  <rect x="625.00" y="1154.00" width="18.00" height="18.00" rx="3" fill="#A86B0B" stroke="none" stroke-width="1"/>
+  <text x="651.00" y="1170.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#203448">Preparación / transición</text>
+  <rect x="1010.00" y="1154.00" width="18.00" height="18.00" rx="3" fill="#3B76AD" stroke="none" stroke-width="1"/>
+  <text x="1036.00" y="1170.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#203448">Prestación</text>
+  <rect x="1260.00" y="1154.00" width="18.00" height="18.00" rx="3" fill="#087E8C" stroke="none" stroke-width="1"/>
+  <text x="1286.00" y="1170.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#203448">Devolución efectiva</text>
+  <path d="M1606.00 1156 L1613.00 1163 L1606.00 1170 L1599.00 1163Z" fill="#16456E" stroke="white" stroke-width="1.3"/>
+  <text x="1624.00" y="1170.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#203448">Hito previsto</text>
+  <text x="30.00" y="1197.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#52677A">La subfase 3F tiene carácter académico y documental y se asocia a HA3 (entrega de la PEC3). HP4: inicio de la prestación; HP5: fin previsto.</text>
+  <text x="30.00" y="1223.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#52677A">La movilización queda fuera de los 25 meses de contrato. La devolución coincide con los últimos 30 días de prestación. La prórroga no forma parte del cronograma base.</text>
+</svg>
