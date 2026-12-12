@@ -7,7 +7,10 @@ Numeración correlativa única, según el orden de referencia en la memoria. Los
 | 01 | Planificación maestra del proyecto en ProjectLibre | POD | [Descargar](./Anexo-01-Planificacion-maestra-del-proyecto.pod) |
 | 02 | Diagnóstico detallado AS-IS del Service Desk | PDF | [Consultar](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-02-Diagnostico-detallado-AS-IS-Service-Desk.pdf) · [Descargar](https://raw.githubusercontent.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/main/Anexos/Anexo-02-Diagnostico-detallado-AS-IS-Service-Desk.pdf) |
 | 03 | Estudio comparativo y valoración técnica y económica de las ofertas (EVA) | PDF | [Consultar](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-03-Estudio-comparativo-y-valoracion-de-ofertas-EVA.pdf) · [Descargar](https://raw.githubusercontent.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/main/Anexos/Anexo-03-Estudio-comparativo-y-valoracion-de-ofertas-EVA.pdf) |
+| 04 | Matriz de competencias y polivalencia del modelo TO-BE | XLSX | [Descargar Excel](https://raw.githubusercontent.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/main/Anexos/Anexo-04-Matriz-de-competencias-y-polivalencia-TO-BE.xlsx) |
 
 Aplicación asociada al Anexo 03: [EVA – Evaluación y Valoración de Ofertas](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/EVA/).
+
+El Anexo 04 contiene la plantilla de evaluación de 27 ámbitos para cinco técnicos internos y siete externos, con escala C0–C4. Las valoraciones individuales se entregan sin cumplimentar; los objetivos son configurables y se validan durante la transición (apartado 5.4.5.1 de la memoria).
 
 [Volver al repositorio principal](../README.md)
