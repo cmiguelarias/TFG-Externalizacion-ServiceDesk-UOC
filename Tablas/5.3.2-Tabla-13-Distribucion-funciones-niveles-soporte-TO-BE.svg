@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1522" height="766" viewBox="0 0 1522 766" role="img" aria-labelledby="title"><title id="title">Tabla 13. Distribución de funciones por nivel de soporte del modelo TO-BE</title><rect width="1522" height="766" fill="#FFFFFF"/>
+<rect x="6" y="6" width="196" height="72" fill="#153E68" stroke="#153E68" stroke-width="1.1"/>
+<text x="19" y="49.5" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#FFFFFF">Nivel</text>
+<rect x="202" y="6" width="244" height="72" fill="#153E68" stroke="#153E68" stroke-width="1.1"/>
+<text x="215" y="36.5" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#FFFFFF">Clave de</text>
+<text x="215" y="62.5" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#FFFFFF">intervención</text>
+<rect x="446" y="6" width="370" height="72" fill="#153E68" stroke="#153E68" stroke-width="1.1"/>
+<text x="459" y="49.5" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#FFFFFF">Funciones principales</text>
+<rect x="816" y="6" width="350" height="72" fill="#153E68" stroke="#153E68" stroke-width="1.1"/>
+<text x="829" y="49.5" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#FFFFFF">Equipo interno</text>
+<rect x="1166" y="6" width="350" height="72" fill="#153E68" stroke="#153E68" stroke-width="1.1"/>
+<text x="1179" y="49.5" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#FFFFFF">Equipo externo</text>
+<rect x="6" y="78" width="196" height="126" fill="#D9E8F7" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="104" y="135.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">Nivel 1</text>
+<text x="104" y="161.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">(N1)</text>
+<rect x="202" y="78" width="244" height="126" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="324" y="122.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">Operativa y</text>
+<text x="324" y="148.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">atención</text>
+<text x="324" y="174.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">multicanal</text>
+<rect x="446" y="78" width="370" height="126" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="459" y="122.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">Prestación ordinaria</text>
+<text x="459" y="148.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">ejecutada por el proveedor</text>
+<text x="459" y="174.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">externo con control interno.</text>
+<rect x="816" y="78" width="350" height="126" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="829" y="122.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">Supervisión, auditoría y</text>
+<text x="829" y="148.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">facilitación de la</text>
+<text x="829" y="174.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">operativa.</text>
+<rect x="1166" y="78" width="350" height="126" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="1179" y="109.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">Atención multicanal,</text>
+<text x="1179" y="135.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">registro, clasificación,</text>
+<text x="1179" y="161.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">diagnóstico inicial,</text>
+<text x="1179" y="187.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">resolución y escalado.</text>
+<rect x="6" y="204" width="196" height="178" fill="#D9EDE5" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="104" y="287.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">Nivel 2</text>
+<text x="104" y="313.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">(N2)</text>
+<rect x="202" y="204" width="244" height="178" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="324" y="287.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">Soporte</text>
+<text x="324" y="313.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">especializado</text>
+<rect x="446" y="204" width="370" height="178" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="459" y="274.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">Ejecución externa con</text>
+<text x="459" y="300.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">apoyo técnico y supervisión</text>
+<text x="459" y="326.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">del equipo interno.</text>
+<rect x="816" y="204" width="350" height="178" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="829" y="235.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">Supervisión y auditoría de</text>
+<text x="829" y="261.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">las actuaciones en sus</text>
+<text x="829" y="287.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">respectivas áreas de</text>
+<text x="829" y="313.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">especialización.</text>
+<text x="829" y="339.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">Asesoramiento y</text>
+<text x="829" y="365.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">facilitación técnica.</text>
+<rect x="1166" y="204" width="350" height="178" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="1179" y="261.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">Resolución avanzada de</text>
+<text x="1179" y="287.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">incidencias y peticiones</text>
+<text x="1179" y="313.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">de los distintos ámbitos</text>
+<text x="1179" y="339.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">funcionales del servicio.</text>
+<rect x="6" y="382" width="196" height="100" fill="#E7DEF3" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="104" y="413.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">Nivel 2 –</text>
+<text x="104" y="439.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">VIP y</text>
+<text x="104" y="465.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">altos cargos</text>
+<rect x="202" y="382" width="244" height="100" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="324" y="426.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">Atención</text>
+<text x="324" y="452.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">prioritaria</text>
+<rect x="446" y="382" width="370" height="100" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="459" y="413.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">Cobertura prioritaria con</text>
+<text x="459" y="439.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">polivalencia del equipo</text>
+<text x="459" y="465.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">externo.</text>
+<rect x="816" y="382" width="350" height="100" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="829" y="413.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">Supervisión y auditoría</text>
+<text x="829" y="439.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">de la calidad de la</text>
+<text x="829" y="465.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">atención.</text>
+<rect x="1166" y="382" width="350" height="100" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="1179" y="413.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">Atención especializada y</text>
+<text x="1179" y="439.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">prioritaria, con horarios</text>
+<text x="1179" y="465.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">diferenciados.</text>
+<rect x="6" y="482" width="196" height="126" fill="#F5EACD" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="104" y="539.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">Nivel 3</text>
+<text x="104" y="565.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">(N3)</text>
+<rect x="202" y="482" width="244" height="126" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="324" y="526.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">Escalado</text>
+<text x="324" y="552.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">técnico</text>
+<text x="324" y="578.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">especializado</text>
+<rect x="446" y="482" width="370" height="126" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="459" y="526.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">El escalado superior se</text>
+<text x="459" y="552.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">canaliza y gestiona por el</text>
+<text x="459" y="578.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">personal interno.</text>
+<rect x="816" y="482" width="350" height="126" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="829" y="526.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">Gestión, coordinación y</text>
+<text x="829" y="552.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">seguimiento de los</text>
+<text x="829" y="578.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">escalados superiores.</text>
+<rect x="1166" y="482" width="350" height="126" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="1179" y="513.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">Diagnóstico,</text>
+<text x="1179" y="539.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">documentación, traslado al</text>
+<text x="1179" y="565.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">equipo interno y</text>
+<text x="1179" y="591.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">seguimiento.</text>
+<rect x="6" y="608" width="196" height="152" fill="#D8EBED" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="104" y="665.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">Nivel 4</text>
+<text x="104" y="691.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">(N4) /</text>
+<text x="104" y="717.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">terceros</text>
+<rect x="202" y="608" width="244" height="152" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="324" y="665.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">Proveedores y</text>
+<text x="324" y="691.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">servicios</text>
+<text x="324" y="717.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364A">externos</text>
+<rect x="446" y="608" width="370" height="152" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="459" y="652.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">La relación con terceros,</text>
+<text x="459" y="678.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">garantías y proveedores</text>
+<text x="459" y="704.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">externos se canaliza a</text>
+<text x="459" y="730.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">través del equipo interno.</text>
+<rect x="816" y="608" width="350" height="152" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="829" y="639.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">Gestión y coordinación de</text>
+<text x="829" y="665.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">los escalados a</text>
+<text x="829" y="691.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">fabricantes,</text>
+<text x="829" y="717.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">mantenimientos, garantías</text>
+<text x="829" y="743.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">y otros proveedores.</text>
+<rect x="1166" y="608" width="350" height="152" fill="#FFFFFF" stroke="#B7C4D0" stroke-width="1.1"/>
+<text x="1179" y="639.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">Diagnóstico,</text>
+<text x="1179" y="665.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">documentación, gestión</text>
+<text x="1179" y="691.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">técnica y seguimiento de</text>
+<text x="1179" y="717.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">las actuaciones</text>
+<text x="1179" y="743.5" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#20364A">derivadas.</text>
+</svg>
