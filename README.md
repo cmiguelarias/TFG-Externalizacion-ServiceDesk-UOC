@@ -122,6 +122,7 @@ El [visor documental](https://cmiguelarias.github.io/TFG-Externalizacion-Service
 | 02 | Diagnóstico detallado AS-IS del Service Desk. | [Consultar PDF](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-02-Diagnostico-detallado-AS-IS-Service-Desk.pdf) |
 | 03 | Estudio comparativo y valoración técnica y económica de las ofertas (EVA). | [Consultar PDF](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-03-Estudio-comparativo-y-valoracion-de-ofertas-EVA.pdf) · [Descargar PDF](./Anexos/Anexo-03-Estudio-comparativo-y-valoracion-de-ofertas-EVA.pdf) |
 | 04 | Matriz de competencias y polivalencia del modelo TO-BE. | [Consultar online](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fcmiguelarias%2FTFG-Externalizacion-ServiceDesk-UOC%2Fmain%2FAnexos%2FAnexo-04-Matriz-de-competencias-y-polivalencia-TO-BE.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/main/Anexos/Anexo-04-Matriz-de-competencias-y-polivalencia-TO-BE.xlsx) |
+| 05 | Planificación y seguimiento de reuniones y acuerdos. | [Consultar online](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fcmiguelarias%2FTFG-Externalizacion-ServiceDesk-UOC%2Fmain%2FAnexos%2FAnexo-05-Planificacion-y-seguimiento-de-reuniones-y-acuerdos.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/main/Anexos/Anexo-05-Planificacion-y-seguimiento-de-reuniones-y-acuerdos.xlsx) |
 
 ---
 
@@ -201,6 +202,7 @@ La documentación publicada se limita a los entregables de elaboración propia a
 | 0.2 | Incorporación de EVA, Anexo 03 y accesos a los tres desarrollos tecnológicos. |
 | 0.3 | Incorporación de GTC para la planificación de turnos y guardias. |
 | 0.4 | Incorporación del Anexo 04: matriz editable de competencias y polivalencia. |
+| 0.5 | Incorporación del Anexo 05: planificación y seguimiento de reuniones y acuerdos. |
 | 1.0 | Versión definitiva prevista para la entrega final del TFG. |
 
 ---
