@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1728" height="864" viewBox="0 0 1728 864" role="img" aria-labelledby="title">
+<title id="title">Estructura de apoyo, gestión y prestación del servicio (TO-BE)</title>
+<defs>
+<linearGradient id="navy" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#08608E"/><stop offset="1" stop-color="#063E6C"/></linearGradient>
+<linearGradient id="blue" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#F3FAFE"/><stop offset="1" stop-color="#D9EFFB"/></linearGradient>
+<linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#C9EDFC"/><stop offset="1" stop-color="#A6DDF5"/></linearGradient>
+<linearGradient id="purple" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#FBF6FF"/><stop offset="1" stop-color="#E8D8F7"/></linearGradient>
+<linearGradient id="green" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#F3FCEF"/><stop offset="1" stop-color="#DDF3D4"/></linearGradient>
+<linearGradient id="personPurple" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#B387D5"/><stop offset="1" stop-color="#57309B"/></linearGradient>
+<linearGradient id="personGreen" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#8DCB32"/><stop offset="1" stop-color="#20841F"/></linearGradient>
+<linearGradient id="cyan" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#43C8EF"/><stop offset="1" stop-color="#0479B9"/></linearGradient>
+<linearGradient id="suit" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#178EC6"/><stop offset="1" stop-color="#064267"/></linearGradient>
+<g id="people"><circle cx="60" cy="21" r="18"/><circle cx="21" cy="35" r="13"/><circle cx="99" cy="35" r="13"/><path d="M5 86V66Q5 48 21 48T37 66V86Z M83 86V66Q83 48 99 48T115 66V86Z"/><path d="M29 90V65Q29 43 60 43T91 65V90Z" stroke="#FFFFFF" stroke-width="2.5"/></g>
+<marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6 0 12Z" fill="#0877B4"/></marker>
+</defs>
+<rect width="1728" height="864" fill="#FFFFFF"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#0B243C">
+<rect x="7" y="7" width="1714" height="80" rx="26" fill="url(#navy)"/>
+<text x="864" y="57" text-anchor="middle" fill="#FFFFFF" font-size="41" font-weight="700">Estructura de apoyo, gestión y prestación del servicio (TO-BE)</text>
+<rect x="8" y="173" width="1712" height="677" rx="35" fill="none" stroke="#2587C0" stroke-width="2.4" stroke-dasharray="9 7"/>
+<g fill="none" stroke="#086BA2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M230 216V166Q230 143 253 143H1477Q1502 143 1502 168V338"/>
+<path d="M474 383Q495 383 495 407V467Q495 487 521 487"/>
+<path d="M474 587Q495 587 495 563V507Q495 487 521 487"/>
+</g>
+<g fill="none" stroke="#0877B4" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow)">
+<path d="M893 349V409"/><path d="M893 561V633"/><path d="M1260 487H1304"/>
+</g>
+<rect x="391" y="111" width="956" height="66" rx="26" fill="url(#sky)"/>
+<text x="869" y="152" font-size="32" font-weight="700" text-anchor="middle">Estructuras de apoyo y respaldo del adjudicatario</text>
+<!-- PMO -->
+<rect x="23" y="217" width="452" height="196" rx="26" fill="url(#blue)" stroke="#82BFE1" stroke-width="2.5"/>
+<g transform="translate(52 245)" stroke-linejoin="round" stroke-linecap="round">
+<rect x="6" y="15" width="82" height="99" rx="9" fill="#FFFFFF" stroke="#086292" stroke-width="7"/>
+<path d="M26 17V8H38Q38 -3 47 -3T56 8H68V25H26Z" fill="#0876AD"/>
+<g fill="none" stroke="#36941D" stroke-width="5"><path d="M19 43L25 49 36 36M19 66L25 72 36 59M19 89L25 95 36 82"/></g>
+<path d="M47 45H73M47 68H73M47 91H73" stroke="#78AAC8" stroke-width="4"/>
+<g transform="translate(88 100)" fill="#075F95"><path d="M-5 -20H5L7 -14 12 -11 18 -13 23 -5 18 0 18 4 22 9 17 17 10 15 6 18 5 23H-5L-7 18 -12 15 -18 17 -23 9 -18 4 -18 0 -23 -5 -18 -13 -12 -11 -7 -14Z"/><circle r="7" fill="#FFFFFF"/></g></g>
+<path d="M169 242V383" stroke="#6CA8C8" stroke-width="2"/>
+<text x="186" y="268" font-size="35" font-weight="700">PMO</text>
+<text x="186" y="299" font-size="23" font-style="italic">(Project Management Office)</text>
+<path d="M186 314H452" stroke="#6CA8C8" stroke-width="1.8"/>
+<text x="186" y="347" font-size="24">Apoyo metodológico,</text><text x="186" y="377" font-size="24">documental e indicadores.</text>
+<!-- Centros de Competencia -->
+<rect x="23" y="439" width="452" height="373" rx="26" fill="url(#blue)" stroke="#82BFE1" stroke-width="2.5"/>
+<g transform="translate(49 463)" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round">
+<path d="M52 51L104 77 52 104 0 77Z" fill="#449C26"/><path d="M52 25L104 51 52 78 0 51Z" fill="#138DAE"/><path d="M52 0L104 26 52 52 0 26Z" fill="url(#cyan)"/>
+</g>
+<path d="M169 459V605" stroke="#6CA8C8" stroke-width="2"/>
+<text x="189" y="486" font-size="34" font-weight="700">Centros de</text><text x="189" y="525" font-size="34" font-weight="700">Competencia</text>
+<path d="M189 543H452" stroke="#6CA8C8" stroke-width="1.8"/>
+<text x="189" y="575" font-size="24">Especialización, refuerzos</text><text x="189" y="605" font-size="24">y sustituciones.</text>
+<rect x="37" y="634" width="425" height="160" rx="24" fill="url(#green)"/>
+<g transform="translate(57 674)" fill="url(#personGreen)"><circle cx="60" cy="21" r="18"/><circle cx="21" cy="35" r="13"/><circle cx="99" cy="35" r="13"/><path d="M5 86V66Q5 48 21 48T37 66V86Z M83 86V66Q83 48 99 48T115 66V86Z"/><path d="M29 90V65Q29 43 60 43T91 65V90Z" stroke="#FFFFFF" stroke-width="2.5"/></g>
+<path d="M193 654V774" stroke="#7CAF5E" stroke-width="2"/>
+<text x="214" y="673" font-size="25" font-weight="700">&gt; 100 profesionales</text><text x="214" y="705" font-size="24">distribuidos entre</text><text x="214" y="737" font-size="24">Madrid, Valladolid,</text><text x="214" y="769" font-size="24">Sevilla y Barcelona.</text>
+<!-- Responsable del Servicio -->
+<rect x="509" y="214" width="767" height="135" rx="25" fill="url(#blue)" stroke="#4E9ED0" stroke-width="2.5"/>
+<g transform="translate(540 225)">
+<circle cx="56" cy="57" r="55" fill="url(#sky)"/>
+<path d="M10 107V92Q12 76 41 68L56 82 71 68Q100 76 102 92V107Z" fill="url(#suit)"/>
+<path d="M40 68L56 82 72 68 66 106H46Z" fill="#FFFFFF"/><path d="M56 80L64 88 60 93 64 106H48L52 93 48 88Z" fill="#197FB4"/>
+<path d="M43 57H69V72Q56 88 43 72Z" fill="#EAA16A"/>
+<path d="M34 22Q34 7 56 7T78 22V42Q78 64 56 69 34 64 34 42Z" fill="#FFC38E"/>
+<path d="M33 35V20Q33 4 56 3Q84 4 80 27L78 37 71 23Q53 32 41 22L37 35Z" fill="#073C60"/>
+</g>
+<path d="M673 233V329" stroke="#6CA8C8" stroke-width="2"/>
+<text x="695" y="263" font-size="34" font-weight="700">Responsable del Servicio (RS)</text><text x="695" y="307" font-size="24">Supervisión estratégica, calidad y gestión de riesgos.</text>
+<!-- CGP -->
+<rect x="521" y="415" width="739" height="146" rx="25" fill="url(#purple)" stroke="#A77BD0" stroke-width="2.5"/>
+<g transform="translate(540 446)" fill="url(#personPurple)"><circle cx="60" cy="21" r="18"/><circle cx="21" cy="35" r="13"/><circle cx="99" cy="35" r="13"/><path d="M5 86V66Q5 48 21 48T37 66V86Z M83 86V66Q83 48 99 48T115 66V86Z"/><path d="M29 90V65Q29 43 60 43T91 65V90Z" stroke="#FFFFFF" stroke-width="2.5"/></g>
+<path d="M674 433V540" stroke="#A17BCD" stroke-width="2"/>
+<text x="694" y="458" font-size="28" font-weight="700" fill="#321661">Coordinador Global del Proyecto (CGP)</text>
+<text x="694" y="498" font-size="24">Dirección y coordinación de la prestación externa</text><text x="694" y="530" font-size="24">y enlace con el equipo interno.</text>
+<!-- Gestor de Transición -->
+<rect x="1308" y="338" width="401" height="256" rx="25" fill="url(#blue)" stroke="#82BFE1" stroke-width="2.5"/>
+<g transform="translate(1386 414)">
+<path d="M-40 -5A41 41 0 0 1 32 -26" fill="none" stroke="url(#cyan)" stroke-width="11" stroke-linecap="round"/><path d="M22 -34L42 -19 40 -43Z" fill="#078DC7"/>
+<path d="M40 7A41 41 0 0 1 -32 28" fill="none" stroke="#54A71A" stroke-width="11" stroke-linecap="round"/><path d="M-22 36L-42 21 -40 45Z" fill="#388F19"/>
+<g fill="#08669C"><path d="M-5 -23H5L7 -16 13 -13 20 -15 25 -6 19 0 19 5 24 11 19 19 12 17 6 21 5 26H-5L-7 21 -13 17 -20 19 -25 11 -19 5 -19 0 -25 -6 -20 -15 -13 -13 -7 -16Z"/><circle r="9" fill="#F2F9FD"/></g>
+</g>
+<path d="M1448 359V458" stroke="#6CA8C8" stroke-width="2"/>
+<text x="1466" y="392" font-size="33" font-weight="700">Gestor de</text><text x="1466" y="430" font-size="33" font-weight="700">Transición</text>
+<path d="M1466 459H1683" stroke="#6CA8C8" stroke-width="1.8"/>
+<text x="1349" y="499" font-size="25">Planificación, transición,</text><text x="1349" y="531" font-size="25">transferencia de conocimiento</text><text x="1349" y="563" font-size="25">y devolución del servicio.</text>
+<!-- Equipo técnico -->
+<rect x="521" y="639" width="752" height="169" rx="26" fill="url(#green)" stroke="#7DBB4D" stroke-width="2.5"/>
+<g transform="translate(561 675)" stroke-linecap="round" stroke-linejoin="round">
+<rect x="17" y="0" width="103" height="74" rx="6" stroke="#075777" stroke-width="7" fill="#FFFFFF"/><path d="M2 84H135Q135 98 121 98H15Q2 98 2 84Z" fill="#075777"/><path d="M55 86H81" stroke="#B6DBE5" stroke-width="4"/>
+<g stroke="#0A80BA" stroke-width="8" fill="none"><path d="M48 20L87 58M88 20L49 58"/><path d="M43 16L53 27M92 16L81 27"/></g>
+</g>
+<path d="M726 659V787" stroke="#80AE62" stroke-width="2"/>
+<text x="752" y="686" font-size="34" font-weight="700">Equipo técnico externo</text><text x="752" y="722" font-size="29" font-weight="700">7 técnicos (N1/N2)</text>
+<path d="M752 737H1248" stroke="#80AE62" stroke-width="1.8"/>
+<text x="752" y="771" font-size="24">Atención, ejecución y resolución del servicio.</text>
+</g></svg>
