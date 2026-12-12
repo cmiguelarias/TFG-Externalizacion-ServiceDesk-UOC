@@ -121,7 +121,7 @@ El [visor documental](https://cmiguelarias.github.io/TFG-Externalizacion-Service
 | 01 | Planificación maestra del proyecto (ProjectLibre). | [Descargar POD](https://raw.githubusercontent.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/main/Anexos/Anexo-01-Planificacion-maestra-del-proyecto.pod) |
 | 02 | Diagnóstico detallado AS-IS del Service Desk. | [Consultar PDF](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-02-Diagnostico-detallado-AS-IS-Service-Desk.pdf) |
 | 03 | Estudio comparativo y valoración técnica y económica de las ofertas (EVA). | [Consultar PDF](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-03-Estudio-comparativo-y-valoracion-de-ofertas-EVA.pdf) · [Descargar PDF](./Anexos/Anexo-03-Estudio-comparativo-y-valoracion-de-ofertas-EVA.pdf) |
-| 04 | Matriz de competencias y polivalencia del modelo TO-BE. | [Descargar Excel](https://raw.githubusercontent.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/main/Anexos/Anexo-04-Matriz-de-competencias-y-polivalencia-TO-BE.xlsx) |
+| 04 | Matriz de competencias y polivalencia del modelo TO-BE. | [Consultar online](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fcmiguelarias%2FTFG-Externalizacion-ServiceDesk-UOC%2Fmain%2FAnexos%2FAnexo-04-Matriz-de-competencias-y-polivalencia-TO-BE.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/main/Anexos/Anexo-04-Matriz-de-competencias-y-polivalencia-TO-BE.xlsx) |
 
 ---
 
