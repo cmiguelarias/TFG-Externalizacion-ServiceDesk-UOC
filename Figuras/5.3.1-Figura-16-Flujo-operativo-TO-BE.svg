@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2052" height="122" viewBox="0 0 2052 122" role="img" aria-labelledby="title"><title id="title">Flujo operativo del modelo TO-BE</title><rect width="2052" height="122" fill="#FFFFFF"/><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#687984"/></marker></defs>
+<rect x="8" y="10" width="182" height="102" rx="12" fill="#DBE8F5" stroke="#365F91" stroke-width="2.3"/>
+<text x="99.0" y="69.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#20384C">Recepción</text>
+<path d="M192 61.0 H211" fill="none" stroke="#687984" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="214" y="10" width="182" height="102" rx="12" fill="#DBE8F5" stroke="#365F91" stroke-width="2.3"/>
+<text x="305.0" y="69.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#20384C">Registro</text>
+<path d="M398 61.0 H417" fill="none" stroke="#687984" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="420" y="10" width="182" height="102" rx="12" fill="#E9E0F3" stroke="#70558E" stroke-width="2.3"/>
+<text x="511.0" y="69.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#20384C">Clasificación</text>
+<path d="M604 61.0 H623" fill="none" stroke="#687984" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="626" y="10" width="182" height="102" rx="12" fill="#E9E0F3" stroke="#70558E" stroke-width="2.3"/>
+<text x="717.0" y="69.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#20384C">Priorización</text>
+<path d="M810 61.0 H829" fill="none" stroke="#687984" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="832" y="10" width="182" height="102" rx="12" fill="#D9EEE8" stroke="#287B72" stroke-width="2.3"/>
+<text x="923.0" y="69.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#20384C">Diagnóstico</text>
+<path d="M1016 61.0 H1035" fill="none" stroke="#687984" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="1038" y="10" width="182" height="102" rx="12" fill="#D9EEE8" stroke="#287B72" stroke-width="2.3"/>
+<text x="1129.0" y="56.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#20384C">Resolución</text>
+<text x="1129.0" y="83.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#20384C">o escalado</text>
+<path d="M1222 61.0 H1241" fill="none" stroke="#687984" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="1244" y="10" width="182" height="102" rx="12" fill="#F5E9CE" stroke="#927036" stroke-width="2.3"/>
+<text x="1335.0" y="69.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#20384C">Seguimiento</text>
+<path d="M1428 61.0 H1447" fill="none" stroke="#687984" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="1450" y="10" width="182" height="102" rx="12" fill="#F5E9CE" stroke="#927036" stroke-width="2.3"/>
+<text x="1541.0" y="69.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#20384C">Confirmación</text>
+<path d="M1634 61.0 H1653" fill="none" stroke="#687984" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="1656" y="10" width="182" height="102" rx="12" fill="#E2EED9" stroke="#48783B" stroke-width="2.3"/>
+<text x="1747.0" y="69.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#20384C">Cierre</text>
+<path d="M1840 61.0 H1859" fill="none" stroke="#687984" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="1862" y="10" width="182" height="102" rx="12" fill="#E2EED9" stroke="#48783B" stroke-width="2.3"/>
+<text x="1953.0" y="69.0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#20384C">Satisfacción</text>
+</svg>
