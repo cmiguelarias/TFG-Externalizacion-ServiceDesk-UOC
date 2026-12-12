@@ -22,13 +22,13 @@
 <g color="#0D4F82"><use href="#clipboard" x="46" y="45" width="58" height="60"/><use href="#doc" x="599" y="45" width="55" height="61"/><use href="#hands" x="1178" y="47" width="90" height="64"/></g>
 <path d="M128 32v100M679 32v100M1281 32v100" stroke="#226D9E" stroke-width="2"/>
 <text class="top" x="149" y="57">Diagnóstico AS-IS</text><text class="copy" x="149" y="94">Necesidades, fortalezas</text><text class="copy" x="149" y="125">y limitaciones identificadas.</text>
-<text class="top" x="700" y="57">PCAP y PPT</text><text class="copy" x="700" y="94">Requisitos contractuales</text><text class="copy" x="700" y="125">(administrativos, técnicos y funcionales).</text>
+<text class="top" x="700" y="57">PCAP y PPT</text><text class="copy" x="700" y="94">Requisitos contractuales</text><text class="copy" x="700" y="125" style="font-size:22.5px">(administrativos, técnicos y funcionales).</text>
 <text class="top" x="1301" y="48" style="font-size:26px">Propuesta técnica del adjudicatario</text>
 <text class="copy" x="1310" y="81">Personal adscrito/desplazado <tspan fill="#086AB0" font-weight="700">+</tspan></text>
 <text class="copy" x="1310" y="108">Compromisos de ejecución <tspan fill="#086AB0" font-weight="700">+</tspan></text>
 <text class="copy" x="1310" y="135">Iniciativas de valor añadido.</text>
 </g>
-<path class="line" d="M283 149v28H1478v-28M855 149v28M907 177v24" marker-end="url(#arrow)"/>
+<path class="line" d="M283 149v28H1478v-28M855 149v28"/><path class="line" d="M907 177v24" marker-end="url(#arrow)"/>
 <rect x="454" y="202" width="903" height="65" rx="33" fill="url(#dark)"/>
 <g color="white"><use href="#target" x="529" y="210" width="50" height="50"/></g><path d="M607 212v45" stroke="white" stroke-width="3"/><text class="head" x="640" y="245" style="font-size:34px">Diseño del modelo objetivo (TO-BE)</text>
 <path class="line" d="M907 267v22H449v27" marker-end="url(#arrow)"/><path class="line" d="M907 289h459v27" marker-end="url(#arrow)"/>
@@ -39,7 +39,7 @@
 <text class="head" x="143" y="354">Definición del modelo y trazabilidad</text><text class="head" x="1045" y="354">Diseño del servicio</text>
 <g class="num"><text x="60" y="404">5.1</text><text x="86" y="440">5.1.1</text><text x="86" y="476">5.1.2</text><text x="60" y="512">5.2</text><text x="960" y="401">5.3</text><text x="960" y="433">5.4</text><text x="960" y="465">5.5</text><text x="960" y="497">5.6</text><text x="960" y="529">5.7</text></g>
 <g class="copy"><text x="164" y="404">Definición del modelo objetivo (TO-BE)</text><text x="194" y="440">Requisitos contractuales del servicio</text><text x="194" y="476">Alcance funcional del modelo objetivo</text><text x="164" y="512">Matriz de trazabilidad AS-IS – TO-BE – transición</text><text x="1067" y="401">Procesos operativos y responsabilidades</text><text x="1067" y="433">Dimensionamiento, perfiles y cobertura</text><text x="1067" y="465">Modelo de relación y gobernanza</text><text x="1067" y="497">Niveles de servicio, OLA y KPI</text><text x="1067" y="529">Gestión del conocimiento, formación y cambio organizativo</text></g>
-<path class="line" d="M456 550v16H1358v-16M456 566v34" marker-end="url(#arrow)"/><path class="line" d="M1358 566v34" marker-end="url(#arrow)"/>
+<path class="line" d="M456 550v16H1358v-16"/><path class="line" d="M456 566v34" marker-end="url(#arrow)"/><path class="line" d="M1358 566v34" marker-end="url(#arrow)"/>
 <rect class="frame" x="21" y="601" width="871" height="190" rx="16"/><rect class="frame" x="922" y="601" width="871" height="190" rx="16"/>
 <path d="M37 601H876Q892 601 892 617V656H21V617Q21 601 37 601ZM938 601H1777Q1793 601 1793 617V656H922V617Q922 601 938 601Z" fill="url(#blue)"/>
 <g color="white"><use href="#cal" x="51" y="607" width="44" height="44"/><use href="#bars" x="950" y="607" width="44" height="44"/></g><path d="M119 612v34M1022 612v34" stroke="white" stroke-width="3"/>
