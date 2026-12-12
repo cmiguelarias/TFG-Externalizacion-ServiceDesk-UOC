@@ -107,13 +107,33 @@ La documentación complementaria se organiza mediante una numeración única de 
 | Figuras | Diagramas y representaciones gráficas de la memoria. | [Consultar figuras](./Figuras/) |
 | Tablas | Tablas de la memoria disponibles para consulta ampliada. | [Consultar tablas](./Tablas/) |
 | Recursos de consulta | Cronogramas, glosario, registros y otros recursos de apoyo. | [Consultar recursos](./Recursos-de-consulta/) |
-| SCSP | Sistema de Control y Seguimiento del Proyecto. | [Acceder a la aplicación](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/SCSP/) |
+| EVA | Evaluación y Valoración de Ofertas. | [Acceder a EVA](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/EVA/) |
+| Cuadro de mando | Prototipo interactivo de seguimiento del servicio. | [Acceder al cuadro de mando](https://cool-mock-77628942.figma.site/) |
+| SCSP | Sistema de Control y Seguimiento del Proyecto. | [Acceder a SCSP](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/SCSP/) |
 
 El [visor documental](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html) permite ampliar las figuras y consultar los PDF publicados. El inventario se completa conforme se consolidan los entregables.
 
+### Anexos disponibles
+
+| Anexo | Denominación | Acceso |
+|---|---|---|
+| 01 | Planificación maestra del proyecto (ProjectLibre). | [Descargar POD](https://raw.githubusercontent.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/main/Anexos/Anexo-01-Planificacion-maestra-del-proyecto.pod) |
+| 02 | Diagnóstico detallado AS-IS del Service Desk. | [Consultar PDF](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-02-Diagnostico-detallado-AS-IS-Service-Desk.pdf) |
+| 03 | Estudio comparativo y valoración técnica y económica de las ofertas (EVA). | [Consultar PDF](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-03-Estudio-comparativo-y-valoracion-de-ofertas-EVA.pdf) · [Descargar PDF](./Anexos/Anexo-03-Estudio-comparativo-y-valoracion-de-ofertas-EVA.pdf) |
+
 ---
 
-## 5. Prototipo del cuadro de mando
+## 5. Aplicaciones y prototipos del proyecto
+
+### 5.1. EVA – Evaluación y Valoración de Ofertas
+
+Aplicación de elaboración propia vinculada al apartado 3.4 de la memoria y al Anexo 03. Reproduce el ejercicio académico de evaluación de tres ofertas, aplica los 13 subcriterios técnicos (49 puntos), el umbral mínimo de 24,5 puntos y la fórmula de valoración económica (51 puntos). Facilita el análisis comparativo, la clasificación y la exportación de resultados.
+
+[Acceder a EVA](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/EVA/) · [Consultar código fuente](./EVA/index.html) · [Consultar Anexo 03](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-03-Estudio-comparativo-y-valoracion-de-ofertas-EVA.pdf)
+
+Las puntuaciones y la clasificación corresponden a una simulación académica; no constituyen una valoración oficial de la Mesa de Contratación.
+
+### 5.2. Prototipo del cuadro de mando
 
 El proyecto incorpora un prototipo de cuadro de mando para representar los mecanismos de seguimiento y control del modelo objetivo de prestación del servicio.
 
@@ -122,6 +142,12 @@ El prototipo contempla la visualización de indicadores, acuerdos de nivel de se
 [Consultar prototipo interactivo del cuadro de mando](https://cool-mock-77628942.figma.site)
 
 Los datos representados en el prototipo tienen carácter simulado y finalidad académica.
+
+### 5.3. SCSP – Sistema de Control y Seguimiento del Proyecto
+
+Aplicación de elaboración propia destinada al control de actividades, cronograma, hitos, obligaciones, entregables, evidencias, desviaciones y acciones correctivas del proyecto.
+
+[Acceder a SCSP](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/SCSP/) · [Consultar código fuente](./SCSP/index.html)
 
 ---
 
@@ -136,6 +162,7 @@ Los datos representados en el prototipo tienen carácter simulado y finalidad ac
 | Microsoft Word | Elaboración de la memoria del TFG. |
 | Figma | Prototipado del cuadro de mando. |
 | GitHub / GitHub Pages | Repositorio documental, control de versiones y publicación de recursos. |
+| EVA | Evaluación comparativa académica de ofertas técnicas y económicas. |
 | SCSP | Control y seguimiento de actividades, hitos y evidencias del proyecto. |
 | LCSP | Marco normativo de la contratación pública. |
 
@@ -158,6 +185,7 @@ La documentación publicada se limita a los entregables de elaboración propia a
 | Versión | Descripción |
 |---|---|
 | 0.1 | Creación y estructuración inicial del repositorio documental. |
+| 0.2 | Incorporación de EVA, Anexo 03 y accesos a los tres desarrollos tecnológicos. |
 | 1.0 | Versión definitiva prevista para la entrega final del TFG. |
 
 ---
