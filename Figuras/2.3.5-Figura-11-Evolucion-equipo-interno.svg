@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="350" viewBox="0 0 1500 350">
+<rect width="1500" height="350" fill="white"/>
+<rect x="5" y="5" width="1490" height="340" rx="24" fill="white" stroke="#1766A1" stroke-width="2.5"/>
+<g font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle">
+<rect x="28" y="27" width="555" height="85" rx="17" fill="#DCEAF8"/>
+<rect x="635" y="27" width="252" height="85" rx="17" fill="#FAD9D9"/>
+<rect x="940" y="27" width="532" height="85" rx="17" fill="#DCEAF8"/>
+<text x="305.5" y="62" font-size="31" font-weight="700" fill="#092B55">Equipo en el AS-IS</text>
+<text x="305.5" y="93" font-size="27" font-weight="400" fill="#172B40">(inicio del diagnóstico)</text>
+<text x="761" y="61" font-size="24" font-weight="700" fill="#172031">Reducción durante</text>
+<text x="761" y="93" font-size="24" font-weight="700" fill="#172031">el proyecto</text>
+<text x="1206" y="62" font-size="31" font-weight="700" fill="#092B55">Equipo interno previsto</text>
+<text x="1206" y="93" font-size="27" font-weight="400" fill="#172B40">(tras los cambios)</text>
+<g transform="translate(73.0 132)" fill="#07548C"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+</g>
+<g transform="translate(139.4 132)" fill="#07548C"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+</g>
+<g transform="translate(205.8 132)" fill="#07548C"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+</g>
+<g transform="translate(272.20000000000005 132)" fill="#07548C"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+</g>
+<g transform="translate(338.6 132)" fill="#07548C"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+</g>
+<g transform="translate(405.0 132)" fill="#07548C"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+</g>
+<g transform="translate(471.40000000000003 132)" fill="#07548C"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+</g>
+<g transform="translate(537.8000000000001 132)" fill="#07548C"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+</g>
+<g transform="translate(694 132)" fill="#BFC1C3"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+<path d="M-16 46 L16 78 M16 46 L-16 78" stroke="#D71920" stroke-width="8" fill="none" stroke-linecap="square"/>
+</g>
+<g transform="translate(761 132)" fill="#BFC1C3"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+<path d="M-16 46 L16 78 M16 46 L-16 78" stroke="#D71920" stroke-width="8" fill="none" stroke-linecap="square"/>
+</g>
+<g transform="translate(828 132)" fill="#BFC1C3"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+<path d="M-16 46 L16 78 M16 46 L-16 78" stroke="#D71920" stroke-width="8" fill="none" stroke-linecap="square"/>
+</g>
+<g transform="translate(1046 132)" fill="#07548C"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+</g>
+<g transform="translate(1126 132)" fill="#07548C"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+</g>
+<g transform="translate(1206 132)" fill="#07548C"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+</g>
+<g transform="translate(1286 132)" fill="#07548C"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+</g>
+<g transform="translate(1366 132)" fill="#07548C"><circle cx="0" cy="15" r="14"/><path d="M-23 51 Q-23 34 -7 33 L7 33 Q23 34 23 51 L23 60 Q23 66 16 66 L14 66 L14 91 Q14 97 8 97 H-8 Q-14 97 -14 91 L-14 66 H-16 Q-23 66 -23 60Z"/>
+</g>
+<path d="M584 180 H616 V170 L637 184 L616 198 V188 H584Z" fill="#07548C"/>
+<path d="M890 180 H922 V170 L943 184 L922 198 V188 H890Z" fill="#07548C"/>
+<rect x="28" y="254" width="555" height="68" rx="17" fill="#DCEAF8"/>
+<rect x="635" y="254" width="252" height="68" rx="17" fill="#EDEEEF"/>
+<rect x="940" y="254" width="532" height="68" rx="17" fill="#DCEAF8"/>
+<text x="305.5" y="298" font-size="34" font-weight="700" fill="#092B55">8 técnicos internos</text>
+<text x="761" y="298" font-size="34" font-weight="700" fill="#171717">− 3 técnicos</text>
+<text x="1206" y="298" font-size="34" font-weight="700" fill="#092B55">5 técnicos internos</text>
+</g></svg>
