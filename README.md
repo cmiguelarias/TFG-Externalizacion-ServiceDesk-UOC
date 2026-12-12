@@ -99,25 +99,17 @@ Los mecanismos transversales apoyan el conjunto del proyecto y no constituyen un
 
 ## 4. Repositorio documental
 
-La documentación complementaria se organiza de acuerdo con el capítulo 10 de la memoria del TFG.
+La documentación complementaria se organiza mediante una numeración única de anexos, siguiendo su orden de aparición en la memoria. Las figuras, tablas y recursos de consulta mantienen una identificación independiente.
 
-| Anexo | Categoría documental | Contenido | Acceso |
-|:---:|---|---|:---:|
-| A | Diagramas editables | Figuras, esquemas y representaciones gráficas del proyecto. | [Consultar](./Anexo-A-Diagramas-editables/) |
-| B | Tablas, plantillas y matrices | Instrumentos de planificación, competencias, gobernanza, seguimiento y control. | [Consultar](./Anexo-B-Tablas-plantillas-matrices/) |
-| C | Documentación PDF | Cronogramas y documentación complementaria. | [Consultar](./Anexo-C-Documentacion-PDF/) |
-| D | Flujos de trabajo y checklists | Procedimientos y herramientas de apoyo operativo. | [Consultar](./Anexo-D-Flujos-y-checklists/) |
-| E | Otros documentos de apoyo | Planificación del proyecto, diagnóstico AS-IS y análisis de requisitos contractuales. | [Consultar](./Anexo-E-Documentos-de-apoyo/) |
+| Colección | Contenido | Acceso |
+|---|---|---|
+| Anexos | Documentos complementarios y ficheros editables numerados. | [Consultar anexos](./Anexos/) |
+| Figuras | Diagramas y representaciones gráficas de la memoria. | [Consultar figuras](./Figuras/) |
+| Tablas | Tablas de la memoria disponibles para consulta ampliada. | [Consultar tablas](./Tablas/) |
+| Recursos de consulta | Cronogramas, glosario, registros y otros recursos de apoyo. | [Consultar recursos](./Recursos-de-consulta/) |
+| SCSP | Sistema de Control y Seguimiento del Proyecto. | [Acceder a la aplicación](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/SCSP/) |
 
-### Índices complementarios de la memoria
-
-| Colección | Descripción | Acceso |
-|---|---|:---:|
-| Figuras | Diagramas, esquemas y representaciones gráficas de la memoria. | [Consultar figuras](./Figuras/) |
-| Tablas | Tablas y representaciones tabulares de la memoria. | [Consultar tablas](./Tablas/) |
-
-
-La documentación se incorporará conforme se cierre el inventario definitivo de entregables.
+El [visor documental](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html) permite ampliar las figuras y consultar los PDF publicados. El inventario se completa conforme se consolidan los entregables.
 
 ---
 
@@ -143,7 +135,8 @@ Los datos representados en el prototipo tienen carácter simulado y finalidad ac
 | Microsoft Excel | Tablas, matrices y herramientas de gestión. |
 | Microsoft Word | Elaboración de la memoria del TFG. |
 | Figma | Prototipado del cuadro de mando. |
-| GitHub | Repositorio documental y control de versiones. |
+| GitHub / GitHub Pages | Repositorio documental, control de versiones y publicación de recursos. |
+| SCSP | Control y seguimiento de actividades, hitos y evidencias del proyecto. |
 | LCSP | Marco normativo de la contratación pública. |
 
 ---
