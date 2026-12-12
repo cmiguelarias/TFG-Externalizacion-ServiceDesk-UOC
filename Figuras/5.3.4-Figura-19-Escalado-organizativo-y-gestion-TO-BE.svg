@@ -49,13 +49,13 @@
 </g>
 <path d="M75 208V235" fill="none" stroke="#188477" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="86" y="215.5" font-family="Arial, Liberation Sans, sans-serif" font-size="10.2" font-weight="700" fill="#172F3A" text-anchor="start"><tspan x="86" dy="0">Coordinador interno (CI)</tspan></text>
-<text x="86" y="226.3" font-family="Arial, Liberation Sans, sans-serif" font-size="8.9" font-weight="400" fill="#273F49" text-anchor="start"><tspan x="86" dy="0">Coordinación general, resolución de dudas</tspan><tspan x="86" dy="9.6">organizativas y definición de procedimientos.</tspan></text>
+<text x="86" y="226.3" font-family="Arial, Liberation Sans, sans-serif" font-size="8.4" font-weight="400" fill="#273F49" text-anchor="start"><tspan x="86" dy="0">Coordinación general, resolución de dudas</tspan><tspan x="86" dy="9.6">organizativas y definición de procedimientos.</tspan></text>
 <rect x="8" y="250" width="242" height="36" rx="5" fill="#E5F3DC" stroke="#C5D8E5" stroke-width="0.6"/>
 <g transform="translate(25 253)" stroke="#299544" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <path d="M3 16v-3a12 12 0 0 1 24 0v3M27 21q0 7-11 7"/><rect x="1" y="13" width="6" height="10" rx="2" fill="currentColor"/><rect x="23" y="13" width="6" height="10" rx="2"/><path d="M14 28h4"/>
 </g>
 <path d="M75 254V282" fill="none" stroke="#299544" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="86" y="262" font-family="Arial, Liberation Sans, sans-serif" font-size="10.2" font-weight="700" fill="#172F3A" text-anchor="start"><tspan x="86" dy="0">Gestor Interno del Servicio (GIS)</tspan></text>
+<text x="86" y="262" font-family="Arial, Liberation Sans, sans-serif" font-size="9.5" font-weight="700" fill="#172F3A" text-anchor="start"><tspan x="86" dy="0">Gestor Interno del Servicio (GIS)</tspan></text>
 <text x="86" y="272.8" font-family="Arial, Liberation Sans, sans-serif" font-size="8.9" font-weight="400" fill="#273F49" text-anchor="start"><tspan x="86" dy="0">Supervisión, control operativo</tspan><tspan x="86" dy="9.6">y autorizaciones.</tspan></text>
 <rect x="8" y="298" width="272" height="38" rx="5" fill="#E5F3DC" stroke="#C5D8E5" stroke-width="0.6"/>
 <g transform="translate(25 302)" stroke="#299544" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
@@ -63,14 +63,14 @@
 <circle cx="15" cy="5" r="4" fill="#299544"/><path d="M7 23v-6q0-6 8-6t8 6v6z" fill="#299544" stroke="#fff" stroke-width=".7"/>
 </g>
 <path d="M75 302V332" fill="none" stroke="#299544" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="86" y="311" font-family="Arial, Liberation Sans, sans-serif" font-size="10.2" font-weight="700" fill="#172F3A" text-anchor="start"><tspan x="86" dy="0">Técnicos internos especializados</tspan></text>
+<text x="86" y="311" font-family="Arial, Liberation Sans, sans-serif" font-size="9.8" font-weight="700" fill="#172F3A" text-anchor="start"><tspan x="86" dy="0">Técnicos internos especializados</tspan></text>
 <text x="86" y="321.8" font-family="Arial, Liberation Sans, sans-serif" font-size="8.9" font-weight="400" fill="#273F49" text-anchor="start"><tspan x="86" dy="0">Supervisión, auditoría, facilitación</tspan><tspan x="86" dy="9.6">y actuaciones reservadas.</tspan></text>
 <rect x="319" y="79" width="237" height="61" rx="5" fill="#EDE3F8" stroke="#C5D8E5" stroke-width="0.6"/>
 <g transform="translate(336 94.5)" stroke="#7851A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <rect x="3" y="7" width="24" height="17" rx="2"/><path d="M10 7V3h10v4M3 13q12 7 24 0M13 15h4"/>
 </g>
 <path d="M386 83V136" fill="none" stroke="#7851A2" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="397" y="98.8" font-family="Arial, Liberation Sans, sans-serif" font-size="10.2" font-weight="700" fill="#172F3A" text-anchor="start"><tspan x="397" dy="0">Responsable del Servicio (RS)</tspan></text>
+<text x="397" y="98.8" font-family="Arial, Liberation Sans, sans-serif" font-size="9.5" font-weight="700" fill="#172F3A" text-anchor="start"><tspan x="397" dy="0">Responsable del Servicio (RS)</tspan></text>
 <text x="397" y="109.6" font-family="Arial, Liberation Sans, sans-serif" font-size="8.9" font-weight="400" fill="#273F49" text-anchor="start"><tspan x="397" dy="0">Dirección técnica del servicio.</tspan><tspan x="397" dy="9.6">Supervisión estratégica, calidad</tspan><tspan x="397" dy="9.6">y gestión de riesgos superiores.</tspan></text>
 <rect x="319" y="253" width="237" height="37" rx="5" fill="#EDE3F8" stroke="#C5D8E5" stroke-width="0.6"/>
 <g transform="translate(336 256.5)" stroke="#7851A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
@@ -78,8 +78,8 @@
 <circle cx="15" cy="5" r="4" fill="#7851A2"/><path d="M7 23v-6q0-6 8-6t8 6v6z" fill="#7851A2" stroke="#fff" stroke-width=".7"/>
 </g>
 <path d="M386 257V286" fill="none" stroke="#7851A2" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="397" y="265.5" font-family="Arial, Liberation Sans, sans-serif" font-size="10.2" font-weight="700" fill="#172F3A" text-anchor="start"><tspan x="397" dy="0">Coordinador Global del Proyecto (CGP)</tspan></text>
-<text x="397" y="276.3" font-family="Arial, Liberation Sans, sans-serif" font-size="8.9" font-weight="400" fill="#273F49" text-anchor="start"><tspan x="397" dy="0">Organización y dirección de la prestación</tspan><tspan x="397" dy="9.6">externa y coordinación con el equipo interno.</tspan></text>
+<text x="397" y="265.5" font-family="Arial, Liberation Sans, sans-serif" font-size="8.1" font-weight="700" fill="#172F3A" text-anchor="start"><tspan x="397" dy="0">Coordinador Global del Proyecto (CGP)</tspan></text>
+<text x="397" y="276.3" font-family="Arial, Liberation Sans, sans-serif" font-size="7.5" font-weight="400" fill="#273F49" text-anchor="start"><tspan x="397" dy="0">Organización y dirección de la prestación</tspan><tspan x="397" dy="9.6">externa y coordinación con el equipo interno.</tspan></text>
 <rect x="319" y="304" width="237" height="39" rx="5" fill="#D8EDFA" stroke="#C5D8E5" stroke-width="0.6"/>
 <g transform="translate(336 308.5)" stroke="#1876A7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <rect x="5" y="3" width="20" height="16" rx="1"/><path d="M5 19l-4 6h28l-4-6M11 22h8"/>
@@ -96,7 +96,7 @@
 <path d="M195 191V198H410V253" fill="none" stroke="#1876A7" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ab)"/>
 <path d="M437 304V290" fill="none" stroke="#1876A7" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ab)"/>
 <path d="M470 253V140" fill="none" stroke="#1876A7" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ab)"/>
-<path d="M302 275H267" fill="none" stroke="#1876A7" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ab)" marker-start="url(#ab)"/>
+<path d="M250 275H319" fill="none" stroke="#1876A7" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ab)" marker-start="url(#ab)"/>
 <text x="284" y="267" font-family="Arial, Liberation Sans, sans-serif" font-size="8.2" font-weight="700" fill="#1876A7" text-anchor="middle"><tspan x="284" dy="0">Interlocución</tspan></text>
 <path d="M144 336V369" fill="none" stroke="#80939D" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ax)" marker-start="url(#ax)" stroke-dasharray="4 3"/>
 <text x="154" y="363" font-family="Arial, Liberation Sans, sans-serif" font-size="8" font-weight="400" fill="#71838A" text-anchor="start"><tspan x="154" dy="0">Coordinación técnica</tspan></text>
@@ -116,7 +116,7 @@
 </g>
 <path d="M357 391V411" fill="none" stroke="#1876A7" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="369" y="398" font-family="Arial, Liberation Sans, sans-serif" font-size="9.6" font-weight="700" fill="#192F3B" text-anchor="start"><tspan x="369" dy="0">Nivel 4 (N4) / Terceros</tspan></text>
-<text x="369" y="408" font-family="Arial, Liberation Sans, sans-serif" font-size="8.2" font-weight="400" fill="#203E4D" text-anchor="start"><tspan x="369" dy="0">Fabricantes, mantenimientos, garantías y proveedores</tspan></text>
+<text x="369" y="408" font-family="Arial, Liberation Sans, sans-serif" font-size="6.9" font-weight="400" fill="#203E4D" text-anchor="start"><tspan x="369" dy="0">Fabricantes, mantenimientos, garantías y proveedores</tspan></text>
 <rect x="16" y="418" width="248" height="26" rx="4" fill="#DCECF8" stroke="#B0CBE0" stroke-width="0.6"/>
 <g transform="translate(30 416)" stroke="#1876A7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <rect x="6" y="2" width="18" height="25" rx="2"/><path d="M10 7h3m4 0h3m-10 5h3m4 0h3m-10 5h3m4 0h3m-10 5h3m4 0h3M3 27h24"/>
@@ -129,5 +129,5 @@
 <path d="M2 9L15 2 28 9zM3 26h24M5 23h20M8 11v11M15 11v11M22 11v11" stroke-width="2.7"/>
 </g>
 <path d="M357 421V441" fill="none" stroke="#1876A7" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="369" y="428" font-family="Arial, Liberation Sans, sans-serif" font-size="9.6" font-weight="700" fill="#192F3B" text-anchor="start"><tspan x="369" dy="0">Otras administraciones / ministerios</tspan></text>
+<text x="369" y="428" font-family="Arial, Liberation Sans, sans-serif" font-size="8.6" font-weight="700" fill="#192F3B" text-anchor="start"><tspan x="369" dy="0">Otras administraciones / ministerios</tspan></text>
 <text x="369" y="438" font-family="Arial, Liberation Sans, sans-serif" font-size="8.2" font-weight="400" fill="#203E4D" text-anchor="start"><tspan x="369" dy="0">Gestión y coordinación externa</tspan></text></svg>
