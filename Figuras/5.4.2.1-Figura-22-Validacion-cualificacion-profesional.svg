@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1728" height="770" viewBox="0 0 1728 770" role="img" aria-labelledby="title">
+<title id="title">Validación de los perfiles profesionales</title>
+<defs>
+<linearGradient id="header" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#064B80"/><stop offset="1" stop-color="#073E6D"/></linearGradient>
+<linearGradient id="card" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#E9F5FC"/><stop offset="1" stop-color="#E0EFF9"/></linearGradient>
+<linearGradient id="result" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#EAF5DF"/><stop offset="1" stop-color="#E0F1D6"/></linearGradient>
+<g id="check"><circle r="33" fill="#348600" stroke="white" stroke-width="4"/><path d="M-15 -1L-5 10 16 -12" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+<rect width="1728" height="770" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="28" y="24" width="1672" height="108" rx="29" fill="url(#header)"/>
+<text x="864" y="92" text-anchor="middle" font-size="54" font-weight="700" fill="#FFFFFF">Validación de los perfiles profesionales</text>
+<g stroke="#0865A2" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M302 408V465H1426V408"/><path d="M864 408V524"/><path d="M845 504L864 524 883 504"/>
+</g>
+<g>
+<rect x="28" y="196" width="548" height="212" rx="28" fill="url(#card)" stroke="#509AC8" stroke-width="4.5"/>
+<rect x="600" y="196" width="528" height="212" rx="28" fill="url(#card)" stroke="#509AC8" stroke-width="4.5"/>
+<rect x="1152" y="196" width="548" height="212" rx="28" fill="url(#card)" stroke="#509AC8" stroke-width="4.5"/>
+<use href="#check" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#check" x="537" y="199"/>
+<use href="#check" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#check" x="1088" y="199"/>
+<use href="#check" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#check" x="1661" y="199"/>
+</g>
+<g fill="#08669E"><circle cx="127" cy="302" r="55"/><circle cx="697" cy="302" r="55"/><circle cx="1249" cy="302" r="55"/></g>
+<g stroke="#4594C6" stroke-width="3.5" stroke-linecap="round"><path d="M211 252V352"/><path d="M774 252V352"/><path d="M1326 252V352"/></g>
+<g transform="translate(127 302)" stroke="white" stroke-width="4.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-38 -9L0 -25 38 -9 0 7Z"/><path d="M-24 -2V16Q0 33 24 16V-2M0 -9L26 1V18"/>
+</g>
+<g transform="translate(697 302)" fill="white">
+<path d="M-25 16L-34 40 -17 35 -9 46 0 26 10 46 18 35 34 40 25 16Z"/>
+<path d="M0 -38L9 -32 20 -33 25 -23 35 -18 34 -7 40 3 33 12 32 23 21 27 14 35 3 32 -7 37 -17 31 -28 30 -32 19 -39 11 -35 0 -38 -11 -28 -17 -24 -28 -13 -29Z"/>
+<circle r="27" fill="#08669E"/><circle r="23" fill="none" stroke="white" stroke-width="3"/><path d="M0 -17L5 -5 18 -5 8 3 12 16 0 8 -12 16 -8 3 -18 -5 -5 -5Z"/>
+</g>
+<g transform="translate(1249 302)" fill="white">
+<path d="M-9 -39H9L12 -28 20 -24 31 -28 40 -13 31 -5 31 5 40 13 31 28 20 24 12 28 9 39H-9L-12 28 -20 24 -31 28 -40 13 -31 5 -31 -5 -40 -13 -31 -28 -20 -24 -12 -28Z"/><circle r="16" fill="#08669E"/>
+</g>
+<g fill="#073E6D"><text x="238" y="289" font-size="48" font-weight="700">Formación</text><text x="238" y="344" font-size="35">Titulación exigida</text>
+<text x="800" y="289" font-size="45" font-weight="700">Experiencia</text><text x="800" y="344" font-size="35">Acreditación</text>
+<text x="1348" y="289" font-size="43" font-weight="700">Competencias</text><text x="1348" y="344" font-size="34">Capacidad técnica</text></g>
+<rect x="314" y="540" width="1100" height="200" rx="32" fill="url(#result)" stroke="#388327" stroke-width="5"/>
+<g transform="translate(408 575)" stroke="#095D96" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="0" y="16" width="112" height="116" rx="10" fill="#FFFFFF"/>
+<path d="M31 17V6H43Q43 -6 56 -6T69 6H81V28H31Z" fill="#BFDCF0"/>
+<path d="M20 53L28 61 43 45M20 84L28 92 43 76M55 54H90M55 85H90"/>
+</g>
+<use href="#check" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#check" x="522" y="680"/>
+<path d="M595 579V704" stroke="#75A74C" stroke-width="4" stroke-linecap="round"/>
+<text x="649" y="627" font-size="57" font-weight="700" fill="#254F16">Validación del perfil</text>
+<text x="649" y="690" font-size="39" fill="#284C23">Adecuación a los requisitos del PPT</text>
+</g></svg>
