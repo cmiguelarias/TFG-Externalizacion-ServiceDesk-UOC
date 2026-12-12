@@ -110,6 +110,7 @@ La documentación complementaria se organiza mediante una numeración única de 
 | EVA | Evaluación y Valoración de Ofertas. | [Acceder a EVA](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/EVA/) |
 | Cuadro de mando | Prototipo interactivo de seguimiento del servicio. | [Acceder al cuadro de mando](https://cool-mock-77628942.figma.site/) |
 | SCSP | Sistema de Control y Seguimiento del Proyecto. | [Acceder a SCSP](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/SCSP/) |
+| GTC | Gestión de Turnos y Cobertura de los equipos interno y externo. | [Acceder a GTC](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/GTC/) |
 
 El [visor documental](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html) permite ampliar las figuras y consultar los PDF publicados. El inventario se completa conforme se consolidan los entregables.
 
@@ -151,6 +152,16 @@ Aplicación de elaboración propia destinada al control de actividades, cronogra
 
 ---
 
+### 5.4. GTC – Gestión de Turnos y Cobertura
+
+Aplicación de elaboración propia vinculada a los apartados 5.4.3 y 5.4.3.1 de la memoria. Facilita la planificación semanal de los equipos interno y externo, la presencialidad, las ausencias, los turnos, los festivos y la distribución de guardias. Incorpora comprobaciones de cobertura general, atención a altos cargos y horario crítico, así como exportación de cuadrantes y almacenamiento local en el navegador.
+
+[Acceder a GTC](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/GTC/) · [Consultar código fuente](./GTC/index.html)
+
+Los turnos y los objetivos de dotación iniciales son ejemplos académicos configurables. Las franjas completas del régimen 12x7, las jornadas y la distribución de recursos se deben concretar con el adjudicatario; la herramienta no acredita el cumplimiento efectivo del contrato.
+
+---
+
 ## 6. Herramientas y marcos de referencia
 
 | Herramienta o marco | Aplicación en el proyecto |
@@ -164,6 +175,7 @@ Aplicación de elaboración propia destinada al control de actividades, cronogra
 | GitHub / GitHub Pages | Repositorio documental, control de versiones y publicación de recursos. |
 | EVA | Evaluación comparativa académica de ofertas técnicas y económicas. |
 | SCSP | Control y seguimiento de actividades, hitos y evidencias del proyecto. |
+| GTC | Planificación semanal de turnos, presencialidad, cobertura y guardias. |
 | LCSP | Marco normativo de la contratación pública. |
 
 ---
@@ -186,6 +198,7 @@ La documentación publicada se limita a los entregables de elaboración propia a
 |---|---|
 | 0.1 | Creación y estructuración inicial del repositorio documental. |
 | 0.2 | Incorporación de EVA, Anexo 03 y accesos a los tres desarrollos tecnológicos. |
+| 0.3 | Incorporación de GTC para la planificación de turnos y guardias. |
 | 1.0 | Versión definitiva prevista para la entrega final del TFG. |
 
 ---
