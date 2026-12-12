@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2320" height="1084" viewBox="0 0 2320 1084" role="img" aria-labelledby="title"><title id="title">Tabla 14. Distribución de responsabilidades sobre las herramientas y recursos tecnológicos del modelo TO-BE</title><rect width="2320" height="1084" fill="#FFFFFF"/><rect x="0" y="0" width="565" height="46" fill="#095184" stroke="#86A9C3" stroke-width="1" rx="0"/>
+<text x="282.5" y="30" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" fill="#FFF" text-anchor="middle">Herramienta o recurso</text>
+<rect x="565" y="0" width="575" height="46" fill="#095184" stroke="#86A9C3" stroke-width="1" rx="0"/>
+<text x="852.5" y="30" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" fill="#FFF" text-anchor="middle">Funcionalidad</text>
+<rect x="1140" y="0" width="580" height="46" fill="#095184" stroke="#86A9C3" stroke-width="1" rx="0"/>
+<text x="1430" y="30" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" fill="#FFF" text-anchor="middle">Equipo interno</text>
+<rect x="1720" y="0" width="600" height="46" fill="#095184" stroke="#86A9C3" stroke-width="1" rx="0"/>
+<text x="2020" y="30" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" fill="#FFF" text-anchor="middle">Equipo externo</text>
+<rect x="0" y="46" width="2320" height="36" fill="#C9EDCE" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<circle cx="23" cy="64" r="11" fill="#278743"/><path d="M17 64l4 4 8-9" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+<text x="45" y="71" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#23343F" text-anchor="start">Herramientas con acceso y uso por el equipo externo</text>
+<rect x="0" y="82" width="565" height="42" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 86)" stroke-linecap="round" stroke-linejoin="round">
+<text x="0" y="23" font-family="Arial,sans-serif" font-size="24" font-style="italic" font-weight="700" fill="#0876B8">GLPI</text>
+</g>
+<text x="76" y="110" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">GLPI</text>
+<rect x="565" y="82" width="575" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="110" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Gestión de solicitudes e inventario.</text>
+<rect x="1140" y="82" width="580" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="110" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Administración, supervisión y auditoría.</text>
+<rect x="1720" y="82" width="600" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1732" y="110" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Atención, resolución y seguimiento de solicitudes.</text>
+<rect x="0" y="124" width="565" height="42" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 128)" stroke-linecap="round" stroke-linejoin="round">
+<text x="1" y="23" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#E31A26">myQ</text>
+</g>
+<text x="76" y="152" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">MyQ</text>
+<rect x="565" y="124" width="575" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="152" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Gestión centralizada de impresión.</text>
+<rect x="1140" y="124" width="580" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="152" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Administración y control de políticas.</text>
+<rect x="1720" y="124" width="600" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1732" y="152" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Gestión operativa y resolución de incidencias.</text>
+<rect x="0" y="166" width="565" height="42" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 170)" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#0876B8" stroke-width="3" fill="none"><path d="M12 17v-2a14 14 0 0 1 28 0v2M40 23q0 8-11 8"/><rect x="7" y="14" width="8" height="13" rx="3" fill="#0876B8"/><rect x="37" y="14" width="8" height="13" rx="3" fill="#0876B8"/></g>
+</g>
+<text x="76" y="194" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Plataforma Call Center</text>
+<rect x="565" y="166" width="575" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="194" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Gestión de llamadas, colas y estadísticas de atención.</text>
+<rect x="1140" y="166" width="580" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="194" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Administración, configuración y control de indicadores.</text>
+<rect x="1720" y="166" width="600" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1732" y="194" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Recepción y atención de llamadas de usuarios.</text>
+<rect x="0" y="208" width="565" height="42" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 212)" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#0876B8" stroke-width="2.4" fill="none"><rect x="5" y="3" width="38" height="24" rx="2"/><path d="M17 31h14M24 27v4M10 19l10-10m-9 0h9v9m18-6L28 22m0-9v9h9"/></g>
+</g>
+<text x="76" y="236" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Herramienta de control remoto</text>
+<rect x="565" y="208" width="575" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="236" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Conexión remota y asistencia técnica a los equipos.</text>
+<rect x="1140" y="208" width="580" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="236" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Administración, control de accesos y auditoría.</text>
+<rect x="1720" y="208" width="600" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1732" y="236" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Diagnóstico y resolución remota de incidencias.</text>
+<rect x="0" y="250" width="565" height="63" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 264.5)" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#0876B8" stroke-width="2.5" fill="#E1F3FF"><path d="M24 2L5 12l19 10 19-10zM5 18l19 10 19-10M5 24l19 10 19-10"/></g>
+</g>
+<text x="76" y="276" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Plataforma de peticiones de otros</text>
+<text x="76" y="301" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">organismos</text>
+<rect x="565" y="250" width="575" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="288.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Solicitudes sobre infraestructuras compartidas.</text>
+<rect x="1140" y="250" width="580" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="288.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Interlocución, escalado y seguimiento.</text>
+<rect x="1720" y="250" width="600" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1732" y="288.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Diagnóstico y apoyo técnico.</text>
+<rect x="0" y="313" width="565" height="63" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 327.5)" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#0876B8" stroke-width="2" fill="none"><rect x="6" y="3" width="36" height="24" rx="2" fill="#BCE9FF"/><path d="M2 32h44l-4-5H6z"/><circle cx="24" cy="15" r="8"/><path d="M16 15h16M24 7q-8 8 0 16q8-8 0-16"/></g>
+</g>
+<text x="76" y="351.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Intranet corporativa</text>
+<rect x="565" y="313" width="575" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="339" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Recursos internos y peticiones a otras unidades</text>
+<text x="577" y="364" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">(Oficialía).</text>
+<rect x="1140" y="313" width="580" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="351.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Coordinación y gestión de peticiones.</text>
+<rect x="1720" y="313" width="600" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1732" y="351.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Consulta y actuaciones autorizadas.</text>
+<rect x="0" y="376" width="565" height="42" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 380)" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="31" cy="14" r="12" fill="#1C9F9D"/><circle cx="39" cy="24" r="8" fill="#36C2BA"/><rect x="5" y="6" width="26" height="25" rx="3" fill="#087D76"/><text x="18" y="25" text-anchor="middle" fill="#FFF" font-family="Arial" font-weight="bold" font-size="19">S</text>
+</g>
+<text x="76" y="404" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">SharePoint Online</text>
+<rect x="565" y="376" width="575" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="404" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Procedimientos, flujos, checklists y guías.</text>
+<rect x="1140" y="376" width="580" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="404" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Revisión, validación y aprobación documental.</text>
+<rect x="1720" y="376" width="600" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1732" y="404" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Consulta, aplicación y propuestas de actualización.</text>
+<rect x="0" y="418" width="565" height="63" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 432.5)" stroke-linecap="round" stroke-linejoin="round">
+<rect x="14" y="4" width="29" height="27" rx="2" fill="#15945B"/><path d="M27 5v25M15 13h27M15 22h27" stroke="#C1E6CB"/><rect x="5" y="8" width="26" height="22" rx="2" fill="#06683E"/><text x="18" y="25" text-anchor="middle" fill="#FFF" font-family="Arial" font-size="17" font-weight="bold">X</text>
+</g>
+<text x="76" y="456.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Fichero de responsables y autorizados</text>
+<rect x="565" y="418" width="575" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="444" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Relación de responsables y usuarios autorizados por</text>
+<text x="577" y="469" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">unidad.</text>
+<rect x="1140" y="418" width="580" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="456.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Mantenimiento, validación y control.</text>
+<rect x="1720" y="418" width="600" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1732" y="456.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Consulta según alcance del servicio.</text>
+<rect x="0" y="481" width="565" height="63" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 495.5)" stroke-linecap="round" stroke-linejoin="round">
+<rect x="14" y="4" width="29" height="27" rx="2" fill="#15945B"/><path d="M27 5v25M15 13h27M15 22h27" stroke="#C1E6CB"/><rect x="5" y="8" width="26" height="22" rx="2" fill="#06683E"/><text x="18" y="25" text-anchor="middle" fill="#FFF" font-family="Arial" font-size="17" font-weight="bold">X</text>
+</g>
+<text x="76" y="519.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Fichero de préstamo de licencias</text>
+<rect x="565" y="481" width="575" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="507" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Control de la asignación y préstamo temporal de</text>
+<text x="577" y="532" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">licencias.</text>
+<rect x="1140" y="481" width="580" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="519.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Gestión, autorización y seguimiento de préstamos.</text>
+<rect x="1720" y="481" width="600" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1732" y="519.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Consulta y actualización de estados.</text>
+<rect x="0" y="544" width="565" height="63" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 558.5)" stroke-linecap="round" stroke-linejoin="round">
+<rect x="14" y="4" width="29" height="27" rx="2" fill="#15945B"/><path d="M27 5v25M15 13h27M15 22h27" stroke="#C1E6CB"/><rect x="5" y="8" width="26" height="22" rx="2" fill="#06683E"/><text x="18" y="25" text-anchor="middle" fill="#FFF" font-family="Arial" font-size="17" font-weight="bold">X</text>
+</g>
+<text x="76" y="582.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Catálogo de software permitido</text>
+<rect x="565" y="544" width="575" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="570" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Relación de software autorizado y restringido para su</text>
+<text x="577" y="595" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">instalación.</text>
+<rect x="1140" y="544" width="580" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="582.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Definición, actualización y control del catálogo.</text>
+<rect x="1720" y="544" width="600" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1732" y="582.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Consulta y aplicación del catálogo.</text>
+<rect x="0" y="607" width="2320" height="36" fill="#FFDDAA" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(0 608)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M17 14V9a7 7 0 0 1 14 0v5" fill="none" stroke="#36434D" stroke-width="3.5"/><rect x="12" y="13" width="24" height="18" rx="3" fill="#36434D"/><path d="M24 19v6" stroke="#FFF" stroke-width="2.4"/>
+</g>
+<text x="45" y="632" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#23343F" text-anchor="start">Herramientas sin acceso ni operaciones por el equipo externo (inicialmente)</text>
+<rect x="0" y="643" width="565" height="42" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 647)" stroke-linecap="round" stroke-linejoin="round">
+<rect x="15" y="1" width="19" height="31" rx="3" fill="#0876B8"/><rect x="19" y="5" width="11" height="21" rx="1" fill="#E1F4FF"/><circle cx="24.5" cy="29" r="1.5" fill="#FFF"/>
+</g>
+<text x="76" y="671" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Consola UEM (móviles)</text>
+<rect x="565" y="643" width="575" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="671" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Gestión de dispositivos móviles.</text>
+<rect x="1140" y="643" width="580" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="671" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Enrolado, configuración, soporte y administración.</text>
+<rect x="1720" y="643" width="600" height="42" fill="#E5E8EC" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(1725 647)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M17 14V9a7 7 0 0 1 14 0v5" fill="none" stroke="#36434D" stroke-width="3.5"/><rect x="12" y="13" width="24" height="18" rx="3" fill="#36434D"/><path d="M24 19v6" stroke="#FFF" stroke-width="2.4"/>
+</g>
+<text x="1772" y="671" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Sin acceso ni operaciones inicialmente.</text>
+<rect x="0" y="685" width="565" height="42" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 689)" stroke-linecap="round" stroke-linejoin="round">
+<text x="0" y="21" font-family="Arial" font-weight="700" font-size="11.5" fill="#086BBA">easyvista</text>
+</g>
+<text x="76" y="713" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">EasyVista (Telefonía)</text>
+<rect x="565" y="685" width="575" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="713" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Tickets de telefonía fija y móvil.</text>
+<rect x="1140" y="685" width="580" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="713" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Gestión de tickets, escalado e interlocución.</text>
+<rect x="1720" y="685" width="600" height="42" fill="#E5E8EC" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(1725 689)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M17 14V9a7 7 0 0 1 14 0v5" fill="none" stroke="#36434D" stroke-width="3.5"/><rect x="12" y="13" width="24" height="18" rx="3" fill="#36434D"/><path d="M24 19v6" stroke="#FFF" stroke-width="2.4"/>
+</g>
+<text x="1772" y="713" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Sin acceso ni operaciones inicialmente.</text>
+<rect x="0" y="727" width="565" height="42" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 731)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 2L43 9v9q-3 10-19 15Q8 28 5 18V9z" stroke="#0876B8" stroke-width="2.5" fill="#D9F0FF"/><circle cx="24" cy="15" r="4" fill="#0876B8"/><path d="M17 25v-3q7-7 14 0v3" fill="#0876B8"/>
+</g>
+<text x="76" y="755" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Consola IAM</text>
+<rect x="565" y="727" width="575" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="755" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Gestión de identidades y accesos.</text>
+<rect x="1140" y="727" width="580" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="755" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Control de permisos y autorizaciones.</text>
+<rect x="1720" y="727" width="600" height="42" fill="#E5E8EC" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(1725 731)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M17 14V9a7 7 0 0 1 14 0v5" fill="none" stroke="#36434D" stroke-width="3.5"/><rect x="12" y="13" width="24" height="18" rx="3" fill="#36434D"/><path d="M24 19v6" stroke="#FFF" stroke-width="2.4"/>
+</g>
+<text x="1772" y="755" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Sin acceso ni operaciones inicialmente.</text>
+<rect x="0" y="769" width="565" height="42" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 773)" stroke-linecap="round" stroke-linejoin="round">
+<g fill="#187BBC"><rect x="4" y="3" width="27" height="23" rx="2"/><rect x="20" y="10" width="25" height="22" rx="2" fill="#26A6E5"/><path d="M10 21q4-8 9 0" fill="#FFF"/><circle cx="14.5" cy="12" r="3" fill="#FFF"/><path d="M25 14h15v10H25z" fill="#C5E8FF"/></g>
+</g>
+<text x="76" y="797" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Directorio Activo (AD)</text>
+<rect x="565" y="769" width="575" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="797" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Gestión de usuarios y equipos.</text>
+<rect x="1140" y="769" width="580" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="797" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Administración y delegación de permisos.</text>
+<rect x="1720" y="769" width="600" height="42" fill="#E5E8EC" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(1725 773)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M17 14V9a7 7 0 0 1 14 0v5" fill="none" stroke="#36434D" stroke-width="3.5"/><rect x="12" y="13" width="24" height="18" rx="3" fill="#36434D"/><path d="M24 19v6" stroke="#FFF" stroke-width="2.4"/>
+</g>
+<text x="1772" y="797" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Sin acceso ni operaciones inicialmente.</text>
+<rect x="0" y="811" width="565" height="63" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 825.5)" stroke-linecap="round" stroke-linejoin="round">
+<g><rect x="10" y="3" width="14" height="14" fill="#F25022"/><rect x="26" y="3" width="14" height="14" fill="#7FBA00"/><rect x="10" y="19" width="14" height="14" fill="#00A4EF"/><rect x="26" y="19" width="14" height="14" fill="#FFB900"/></g>
+</g>
+<text x="76" y="849.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Tenant Microsoft 365</text>
+<rect x="565" y="811" width="575" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="849.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Identidades, invitados, SharePoint y licencias (Fabric).</text>
+<rect x="1140" y="811" width="580" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="837" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Gestión de identidades, accesos, licencias y</text>
+<text x="1152" y="862" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">administración.</text>
+<rect x="1720" y="811" width="600" height="63" fill="#E5E8EC" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(1725 825.5)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M17 14V9a7 7 0 0 1 14 0v5" fill="none" stroke="#36434D" stroke-width="3.5"/><rect x="12" y="13" width="24" height="18" rx="3" fill="#36434D"/><path d="M24 19v6" stroke="#FFF" stroke-width="2.4"/>
+</g>
+<text x="1772" y="849.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Sin acceso ni operaciones inicialmente.</text>
+<rect x="0" y="874" width="565" height="63" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 888.5)" stroke-linecap="round" stroke-linejoin="round">
+<g><rect x="8" y="3" width="15" height="12" fill="#E24B36"/><rect x="8" y="17" width="15" height="15" fill="#20A5D8"/><rect x="25" y="3" width="17" height="29" fill="#3B88C3"/></g>
+</g>
+<text x="76" y="912.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Registro 2.0 (FNMT-RCM)</text>
+<rect x="565" y="874" width="575" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="900" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Registro y tramitación de certificados de empleado</text>
+<text x="577" y="925" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">público.</text>
+<rect x="1140" y="874" width="580" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="912.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Operaciones de registro por personal habilitado.</text>
+<rect x="1720" y="874" width="600" height="63" fill="#E5E8EC" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(1725 888.5)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M17 14V9a7 7 0 0 1 14 0v5" fill="none" stroke="#36434D" stroke-width="3.5"/><rect x="12" y="13" width="24" height="18" rx="3" fill="#36434D"/><path d="M24 19v6" stroke="#FFF" stroke-width="2.4"/>
+</g>
+<text x="1772" y="912.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Sin acceso ni operaciones inicialmente.</text>
+<rect x="0" y="937" width="565" height="42" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 941)" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#0876B8" fill="none" stroke-width="1.7"><circle cx="8" cy="16" r="6"/><path d="M8 16q-2-5 2-3q4 4-2 7"/></g><text x="16" y="20" font-family="Arial" font-size="11" font-weight="700" fill="#0876B8">pentaho</text>
+</g>
+<text x="76" y="965" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Pentaho (FNMT-RCM)</text>
+<rect x="565" y="937" width="575" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="965" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Informes de certificados de empleado público.</text>
+<rect x="1140" y="937" width="580" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="965" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Consulta, seguimiento y elaboración de informes.</text>
+<rect x="1720" y="937" width="600" height="42" fill="#E5E8EC" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(1725 941)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M17 14V9a7 7 0 0 1 14 0v5" fill="none" stroke="#36434D" stroke-width="3.5"/><rect x="12" y="13" width="24" height="18" rx="3" fill="#36434D"/><path d="M24 19v6" stroke="#FFF" stroke-width="2.4"/>
+</g>
+<text x="1772" y="965" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Sin acceso ni operaciones inicialmente.</text>
+<rect x="0" y="979" width="565" height="42" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 983)" stroke-linecap="round" stroke-linejoin="round">
+<rect x="16" y="4" width="28" height="27" rx="2" fill="#1786D4"/><path d="M17 16l13 8 14-8" fill="none" stroke="#CBEAFF" stroke-width="2"/><rect x="4" y="7" width="25" height="23" rx="2" fill="#0666AC"/><text x="16" y="24" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#FFF">O</text>
+</g>
+<text x="76" y="1007" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Buzones compartidos</text>
+<rect x="565" y="979" width="575" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="1007" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Inventario, impresión, telefonía y atención general.</text>
+<rect x="1140" y="979" width="580" height="42" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="1007" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Atención, gestión y control de comunicaciones.</text>
+<rect x="1720" y="979" width="600" height="42" fill="#E5E8EC" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(1725 983)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M17 14V9a7 7 0 0 1 14 0v5" fill="none" stroke="#36434D" stroke-width="3.5"/><rect x="12" y="13" width="24" height="18" rx="3" fill="#36434D"/><path d="M24 19v6" stroke="#FFF" stroke-width="2.4"/>
+</g>
+<text x="1772" y="1007" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Sin acceso ni operaciones inicialmente.</text>
+<rect x="0" y="1021" width="565" height="63" fill="#E4EFF7" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(10 1035.5)" stroke-linecap="round" stroke-linejoin="round">
+<text x="24" y="29" text-anchor="middle" font-family="Arial" font-size="29" font-weight="700" fill="#D51C22">A</text>
+</g>
+<text x="76" y="1047" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Paneles de fabricantes de software</text>
+<text x="76" y="1072" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">(AutoCAD, Adobe, Presto, etc.)</text>
+<rect x="565" y="1021" width="575" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="577" y="1059.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Asignación y retirada de licencias.</text>
+<rect x="1140" y="1021" width="580" height="63" fill="#FFFFFF" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<text x="1152" y="1047" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">Administración, asignación, retirada y control de</text>
+<text x="1152" y="1072" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#23343F" text-anchor="start">licencias.</text>
+<rect x="1720" y="1021" width="600" height="63" fill="#E5E8EC" stroke="#AAC3D7" stroke-width="1" rx="0"/>
+<g transform="translate(1725 1035.5)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M17 14V9a7 7 0 0 1 14 0v5" fill="none" stroke="#36434D" stroke-width="3.5"/><rect x="12" y="13" width="24" height="18" rx="3" fill="#36434D"/><path d="M24 19v6" stroke="#FFF" stroke-width="2.4"/>
+</g>
+<text x="1772" y="1059.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#23343F" text-anchor="start">Sin acceso ni operaciones inicialmente.</text></svg>
