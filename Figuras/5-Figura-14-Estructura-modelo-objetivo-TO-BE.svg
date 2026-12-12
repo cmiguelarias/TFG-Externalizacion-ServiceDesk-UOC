@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1814" height="832" viewBox="0 0 1814 832" role="img" aria-labelledby="title desc">
+<title id="title">Estructura de desarrollo del modelo objetivo (TO-BE)</title>
+<desc id="desc">Diagnóstico AS-IS, PCAP y PPT y propuesta técnica del adjudicatario como entradas al diseño del modelo objetivo. La propuesta incluye personal adscrito o desplazado, compromisos de ejecución e iniciativas de valor añadido.</desc>
+<defs>
+<linearGradient id="pale" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E8F4FC"/><stop offset="1" stop-color="#F0F7FC"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#126CA9"/><stop offset="1" stop-color="#08629E"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#075389"/><stop offset="1" stop-color="#064373"/></linearGradient>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" viewBox="0 0 8 8"><path d="M0 0L8 4 0 8Z" fill="#0877BD"/></marker>
+<style>text{font-family:Arial,'Liberation Sans',sans-serif;fill:#132D47} .top{font-size:29px;font-weight:700;fill:#0C3F70}.copy{font-size:25px}.head{font-size:31px;font-weight:700;fill:white}.num{font-size:26px;font-weight:700;fill:#0C3F70}.line{fill:none;stroke:#0877BD;stroke-width:4;stroke-linejoin:round}.icon{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.frame{fill:url(#pale);stroke:#1766AA;stroke-width:1.6}</style>
+<symbol id="clipboard" viewBox="0 0 48 48"><g class="icon"><rect x="7" y="9" width="34" height="36" rx="3"/><rect x="16" y="3" width="16" height="10" rx="2" fill="#E8F4FC"/><path d="m12 22 4 4 7-8m3 5h9M12 33l4 4 7-8m3 5h9"/></g></symbol>
+<symbol id="doc" viewBox="0 0 48 48"><g class="icon"><path d="M9 3h21l10 10v32H9zM30 3v11h10M15 22h19M15 30h19M15 38h13"/></g></symbol>
+<symbol id="hands" viewBox="0 0 60 48"><g class="icon"><path d="M3 9 14 3 26 11 15 34 3 27ZM57 9 46 3 35 10 46 34 57 27ZM18 12l9-4 9 3 11 20-6 7-15-13-5 5-6-4 8-11 7-2 14 13M18 32l5 8 4-2 4 6 5-3 4 2 4-5M25 29l13 11M29 25l14 12"/></g></symbol>
+<symbol id="target" viewBox="0 0 48 48"><g class="icon"><circle cx="23" cy="25" r="20"/><circle cx="23" cy="25" r="13"/><circle cx="23" cy="25" r="5"/><path d="M23 25 43 5m-8 7V4l8-3v8l5 2-8 6h-5"/></g></symbol>
+<symbol id="layers" viewBox="0 0 48 48"><g class="icon"><path d="m3 14 21-11 21 11-21 11ZM3 24l21 11 21-11M3 34l21 11 21-11"/></g></symbol>
+<symbol id="org" viewBox="0 0 48 48"><g class="icon"><rect x="18" y="3" width="12" height="11" rx="2"/><rect x="2" y="32" width="12" height="11" rx="2"/><rect x="18" y="32" width="12" height="11" rx="2"/><rect x="34" y="32" width="12" height="11" rx="2"/><path d="M24 14v18M8 32V23h32v9"/></g></symbol>
+<symbol id="cal" viewBox="0 0 48 48"><g class="icon"><rect x="4" y="8" width="40" height="36" rx="4"/><path d="M14 3v12M34 3v12M4 20h40M13 28h8m6 0h8M13 36h8m6 0h8"/></g></symbol>
+<symbol id="bars" viewBox="0 0 48 48"><g class="icon"><path d="M3 3v42h43M10 40V29h7v11m5 0V22h7v18m5 0V10h7v30"/></g></symbol>
+</defs>
+<rect width="1814" height="832" fill="white"/>
+<g>
+<rect class="frame" x="16" y="16" width="535" height="133" rx="16"/><rect class="frame" x="573" y="16" width="563" height="133" rx="16"/><rect class="frame" x="1157" y="16" width="641" height="133" rx="16"/>
+<g color="#0D4F82"><use href="#clipboard" x="46" y="45" width="58" height="60"/><use href="#doc" x="599" y="45" width="55" height="61"/><use href="#hands" x="1178" y="47" width="90" height="64"/></g>
+<path d="M128 32v100M679 32v100M1281 32v100" stroke="#226D9E" stroke-width="2"/>
+<text class="top" x="149" y="57">Diagnóstico AS-IS</text><text class="copy" x="149" y="94">Necesidades, fortalezas</text><text class="copy" x="149" y="125">y limitaciones identificadas.</text>
+<text class="top" x="700" y="57">PCAP y PPT</text><text class="copy" x="700" y="94">Requisitos contractuales</text><text class="copy" x="700" y="125">(administrativos, técnicos y funcionales).</text>
+<text class="top" x="1301" y="48" style="font-size:26px">Propuesta técnica del adjudicatario</text>
+<text class="copy" x="1310" y="81">Personal adscrito/desplazado <tspan fill="#086AB0" font-weight="700">+</tspan></text>
+<text class="copy" x="1310" y="108">Compromisos de ejecución <tspan fill="#086AB0" font-weight="700">+</tspan></text>
+<text class="copy" x="1310" y="135">Iniciativas de valor añadido.</text>
+</g>
+<path class="line" d="M283 149v28H1478v-28M855 149v28M907 177v24" marker-end="url(#arrow)"/>
+<rect x="454" y="202" width="903" height="65" rx="33" fill="url(#dark)"/>
+<g color="white"><use href="#target" x="529" y="210" width="50" height="50"/></g><path d="M607 212v45" stroke="white" stroke-width="3"/><text class="head" x="640" y="245" style="font-size:34px">Diseño del modelo objetivo (TO-BE)</text>
+<path class="line" d="M907 267v22H449v27" marker-end="url(#arrow)"/><path class="line" d="M907 289h459v27" marker-end="url(#arrow)"/>
+<rect class="frame" x="21" y="318" width="871" height="232" rx="16"/><rect class="frame" x="922" y="318" width="871" height="232" rx="16"/>
+<path d="M37 318H876Q892 318 892 334V371H21V334Q21 318 37 318ZM938 318H1777Q1793 318 1793 334V371H922V334Q922 318 938 318Z" fill="url(#blue)"/>
+<g color="white"><use href="#layers" x="51" y="323" width="44" height="44"/><use href="#org" x="950" y="323" width="44" height="44"/></g>
+<path d="M119 328v33M1022 328v33" stroke="white" stroke-width="3"/>
+<text class="head" x="143" y="354">Definición del modelo y trazabilidad</text><text class="head" x="1045" y="354">Diseño del servicio</text>
+<g class="num"><text x="60" y="404">5.1</text><text x="86" y="440">5.1.1</text><text x="86" y="476">5.1.2</text><text x="60" y="512">5.2</text><text x="960" y="401">5.3</text><text x="960" y="433">5.4</text><text x="960" y="465">5.5</text><text x="960" y="497">5.6</text><text x="960" y="529">5.7</text></g>
+<g class="copy"><text x="164" y="404">Definición del modelo objetivo (TO-BE)</text><text x="194" y="440">Requisitos contractuales del servicio</text><text x="194" y="476">Alcance funcional del modelo objetivo</text><text x="164" y="512">Matriz de trazabilidad AS-IS – TO-BE – transición</text><text x="1067" y="401">Procesos operativos y responsabilidades</text><text x="1067" y="433">Dimensionamiento, perfiles y cobertura</text><text x="1067" y="465">Modelo de relación y gobernanza</text><text x="1067" y="497">Niveles de servicio, OLA y KPI</text><text x="1067" y="529">Gestión del conocimiento, formación y cambio organizativo</text></g>
+<path class="line" d="M456 550v16H1358v-16M456 566v34" marker-end="url(#arrow)"/><path class="line" d="M1358 566v34" marker-end="url(#arrow)"/>
+<rect class="frame" x="21" y="601" width="871" height="190" rx="16"/><rect class="frame" x="922" y="601" width="871" height="190" rx="16"/>
+<path d="M37 601H876Q892 601 892 617V656H21V617Q21 601 37 601ZM938 601H1777Q1793 601 1793 617V656H922V617Q922 601 938 601Z" fill="url(#blue)"/>
+<g color="white"><use href="#cal" x="51" y="607" width="44" height="44"/><use href="#bars" x="950" y="607" width="44" height="44"/></g><path d="M119 612v34M1022 612v34" stroke="white" stroke-width="3"/>
+<text class="head" x="143" y="638">Planificación y control del servicio</text><text class="head" x="1045" y="638">Evaluación del modelo</text>
+<g class="num"><text x="60" y="692">5.8</text><text x="60" y="762">5.9</text><text x="960" y="692">5.10</text><text x="960" y="730">5.11</text></g>
+<g class="copy"><text x="164" y="692">Planificación, transición y ciclo de vida del servicio</text><text x="164" y="725">Transición · prestación y mejora · devolución y reversión</text><text x="164" y="762">Gestión de riesgos y aseguramiento de la calidad</text><text x="1067" y="692">Validación del modelo TO-BE</text><text x="1067" y="730">Resultados, impactos y limitaciones</text></g>
+</svg>
