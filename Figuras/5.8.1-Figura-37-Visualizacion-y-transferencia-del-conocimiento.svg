@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="1020" viewBox="0 0 1408 1020" role="img"><title>Visualización y transferencia del conocimiento</title><desc>Actuaciones, ámbitos revisados, matriz de competencias y resultado esperado antes de la toma de control.</desc>
+<defs>
+<linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#204E75"/><stop offset="1" stop-color="#0A345E"/></linearGradient>
+<linearGradient id="blue" x2="1" y2="1"><stop stop-color="#438FC3"/><stop offset="1" stop-color="#2375A9"/></linearGradient>
+<linearGradient id="green" x2="1" y2="1"><stop stop-color="#65A45B"/><stop offset="1" stop-color="#45863F"/></linearGradient>
+<linearGradient id="purple" x2="1" y2="1"><stop stop-color="#896BB1"/><stop offset="1" stop-color="#70539D"/></linearGradient>
+<linearGradient id="amber" x2="1" y2="1"><stop stop-color="#EB9A42"/><stop offset="1" stop-color="#D47B29"/></linearGradient>
+<linearGradient id="teal" x2="1" y2="1"><stop stop-color="#337A8D"/><stop offset="1" stop-color="#246679"/></linearGradient>
+</defs><rect width="1408" height="1020" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<rect x="8" y="10" width="1392" height="94" rx="22" fill="url(#navy)" stroke="none" stroke-width="0"/>
+<text x="704" y="69" font-size="42" fill="#FFFFFF" font-weight="700" text-anchor="middle">VISUALIZACIÓN Y TRANSFERENCIA DEL CONOCIMIENTO</text>
+<rect x="8" y="132" width="324" height="307" rx="24" fill="url(#blue)" stroke="none" stroke-width="0"/>
+<g transform="translate(120 145) scale(1.05)" stroke="#FFFFFF" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="6" y="7" width="74" height="51" rx="4"/><path d="M43 58v10M27 69h32"/><circle cx="43" cy="24" r="9"/><path d="M25 46q18-20 36 0M51 53q23-24 47 0q-24 24-47 0z"/><circle cx="75" cy="53" r="7"/></g>
+<text x="170.0" y="300" font-size="34" fill="white" font-weight="700" text-anchor="middle">Observación de</text>
+<text x="170.0" y="339" font-size="34" fill="white" font-weight="700" text-anchor="middle">la operativa</text>
+<rect x="24" y="371" width="292" height="53" rx="12" fill="#D7EBFA" stroke="none" stroke-width="0"/>
+<text x="170.0" y="405" font-size="26" fill="#142E47" font-weight="400" text-anchor="middle">shadowing directo</text>
+<path d="M335 284h25m-10 -10 10 10-10 10" fill="none" stroke="#204E75" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="364" y="132" width="324" height="307" rx="24" fill="url(#green)" stroke="none" stroke-width="0"/>
+<g transform="translate(476 145) scale(1.05)" stroke="#FFFFFF" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="34" y="7" width="61" height="44" rx="3"/><path d="M56 19h26M56 32h17"/><circle cx="19" cy="25" r="9"/><path d="M8 70V45q0-12 11-12t12 12v25M19 48v22M30 43l18-14"/><circle cx="61" cy="61" r="8"/><circle cx="86" cy="61" r="8"/><path d="M49 85q0-15 12-15t12 15M74 85q0-15 12-15t12 15"/></g>
+<text x="526.0" y="300" font-size="34" fill="white" font-weight="700" text-anchor="middle">Formación</text>
+<text x="526.0" y="339" font-size="34" fill="white" font-weight="700" text-anchor="middle">práctica</text>
+<rect x="380" y="371" width="292" height="53" rx="12" fill="#E0F2DB" stroke="none" stroke-width="0"/>
+<text x="526.0" y="405" font-size="26" fill="#142E47" font-weight="400" text-anchor="middle">aprendizaje guiado</text>
+<path d="M691 284h25m-10 -10 10 10-10 10" fill="none" stroke="#204E75" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="720" y="132" width="324" height="307" rx="24" fill="url(#purple)" stroke="none" stroke-width="0"/>
+<g transform="translate(832 145) scale(1.05)" stroke="#FFFFFF" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<circle cx="36" cy="19" r="13"/><path d="M9 78V60q0-23 27-23 14 0 23 10M32 65v17"/><circle cx="75" cy="42" r="11"/><path d="M55 80q0-22 20-22t20 22"/><rect x="45" y="69" width="56" height="20" rx="3"/><path d="M40 89h66"/></g>
+<text x="882.0" y="300" font-size="34" fill="white" font-weight="700" text-anchor="middle">Colaboración</text>
+<text x="882.0" y="339" font-size="34" fill="white" font-weight="700" text-anchor="middle">supervisada</text>
+<rect x="736" y="371" width="292" height="53" rx="12" fill="#E8DEF4" stroke="none" stroke-width="0"/>
+<text x="882.0" y="405" font-size="26" fill="#142E47" font-weight="400" text-anchor="middle">ejecución acompañada</text>
+<path d="M1047 284h25m-10 -10 10 10-10 10" fill="none" stroke="#204E75" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1076" y="132" width="324" height="307" rx="24" fill="url(#amber)" stroke="none" stroke-width="0"/>
+<g transform="translate(1188 145) scale(1.05)" stroke="#FFFFFF" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="16" y="14" width="64" height="75" rx="5"/><rect x="32" y="5" width="32" height="18" rx="5"/><path d="M27 36l6 6 10-12M49 37h18M27 56l6 6 10-12M49 57h18"/><circle cx="79" cy="75" r="20" fill="none"/><path d="M69 75l7 7 12-15"/></g>
+<text x="1238.0" y="300" font-size="34" fill="white" font-weight="700" text-anchor="middle">Verificación del</text>
+<text x="1238.0" y="339" font-size="34" fill="white" font-weight="700" text-anchor="middle">conocimiento</text>
+<rect x="1092" y="371" width="292" height="53" rx="12" fill="#FCE6CA" stroke="none" stroke-width="0"/>
+<text x="1238.0" y="393" font-size="23" fill="#142E47" font-weight="400" text-anchor="middle">antes de la toma</text>
+<text x="1238.0" y="417" font-size="23" fill="#142E47" font-weight="400" text-anchor="middle">de control</text>
+<rect x="8" y="473" width="1392" height="290" rx="20" fill="#F5FAFC" stroke="#337A8D" stroke-width="2"/>
+<rect x="8" y="473" width="1392" height="62" rx="18" fill="url(#teal)" stroke="none" stroke-width="0"/>
+<rect x="8" y="510" width="1392" height="25" rx="0" fill="url(#teal)" stroke="none" stroke-width="0"/>
+<text x="704" y="516" font-size="40" fill="white" font-weight="700" text-anchor="middle">Ámbitos revisados</text>
+<rect x="24" y="548" width="264" height="143" rx="16" fill="#D6EAF3" stroke="none" stroke-width="0"/>
+<g transform="translate(128 556) scale(0.55)" stroke="#205579" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M22 8h37l19 19v62H22zM59 8v20h19M34 42h32M34 55h32M34 68h24"/></g>
+<text x="156.0" y="662" font-size="28" fill="#15344E" font-weight="700" text-anchor="middle">Procedimientos</text>
+<rect x="298" y="548" width="264" height="143" rx="16" fill="#D6EAF3" stroke="none" stroke-width="0"/>
+<g transform="translate(402 556) scale(0.55)" stroke="#205579" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M19 13l17 15-6 10-16-4-7-15 10 5 6-7zM34 36l48 46M68 28l-45 47M64 17l13-10 13 13-9 13-10-8M18 72l8 8-8 9-9-9z"/></g>
+<text x="430.0" y="662" font-size="28" fill="#15344E" font-weight="700" text-anchor="middle">Herramientas</text>
+<rect x="572" y="548" width="264" height="143" rx="16" fill="#D6EAF3" stroke="none" stroke-width="0"/>
+<g transform="translate(676 556) scale(0.55)" stroke="#205579" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M16 53V39a34 34 0 0 1 68 0v14M84 67v8q0 12-28 12"/><rect x="8" y="45" width="20" height="28" rx="7"/><rect x="72" y="45" width="20" height="28" rx="7"/><rect x="45" y="82" width="15" height="8" rx="4"/></g>
+<text x="704.0" y="640" font-size="28" fill="#15344E" font-weight="700" text-anchor="middle">Canales de</text>
+<text x="704.0" y="669" font-size="28" fill="#15344E" font-weight="700" text-anchor="middle">atención</text>
+<rect x="846" y="548" width="264" height="143" rx="16" fill="#D6EAF3" stroke="none" stroke-width="0"/>
+<g transform="translate(950 556) scale(0.55)" stroke="#205579" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="38" y="7" width="24" height="21" rx="3"/><path d="M50 28v21M15 49h70M15 49v14M50 49v14M85 49v14"/><rect x="4" y="63" width="22" height="22" rx="3"/><rect x="39" y="63" width="22" height="22" rx="3"/><rect x="74" y="63" width="22" height="22" rx="3"/></g>
+<text x="978.0" y="640" font-size="28" fill="#15344E" font-weight="700" text-anchor="middle">Circuitos de</text>
+<text x="978.0" y="669" font-size="28" fill="#15344E" font-weight="700" text-anchor="middle">escalado</text>
+<rect x="1120" y="548" width="264" height="143" rx="16" fill="#D6EAF3" stroke="none" stroke-width="0"/>
+<g transform="translate(1224 556) scale(0.55)" stroke="#205579" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M50 9 94 32 50 55 6 32zM6 48l44 23 44-23M6 64l44 23 44-23"/></g>
+<text x="1252.0" y="640" font-size="28" fill="#15344E" font-weight="700" text-anchor="middle">Solicitudes</text>
+<text x="1252.0" y="669" font-size="28" fill="#15344E" font-weight="700" text-anchor="middle">en curso</text>
+<rect x="9" y="705" width="1390" height="57" rx="10" fill="#D6EAF3" stroke="none" stroke-width="0"/>
+<text x="704" y="743" font-size="31" fill="#15344E" font-weight="400" text-anchor="middle">Priorización según criticidad</text>
+<rect x="8" y="789" width="1392" height="83" rx="16" fill="#E2E9F0" stroke="none" stroke-width="0"/>
+<text x="704" y="823" font-size="24" fill="#204E75" font-weight="700" text-anchor="middle">BASE DE APOYO</text>
+<text x="704" y="854" font-size="30" fill="#142E47" font-weight="400" text-anchor="middle">Matriz de competencias y polivalencia (5.4.5.1 y Anexo 04)</text>
+<rect x="8" y="894" width="1392" height="112" rx="18" fill="#DFEEF5" stroke="#204E75" stroke-width="2"/>
+<text x="704" y="934" font-size="26" fill="#204E75" font-weight="700" text-anchor="middle">RESULTADO ESPERADO</text>
+<text x="704" y="974" font-size="33" fill="#15344E" font-weight="700" text-anchor="middle">Documentación operativa actualizada y conocimientos verificados</text>
+</g></svg>
