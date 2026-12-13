@@ -25,7 +25,7 @@
 
 ---
 
-## 1. Presentación del proyecto
+## Presentación del proyecto
 
 El proyecto aborda la planificación y gestión de la externalización de un Service Desk en el ámbito de la Administración General del Estado, tomando como referencia las buenas prácticas de ITIL 4 y la gestión de proyectos de tecnologías de la información.
 
@@ -35,7 +35,7 @@ Este repositorio constituye el espacio documental complementario de la memoria d
 
 ---
 
-## 2. Objetivos del proyecto
+## Objetivos del proyecto
 
 - Caracterizar la situación inicial del Service Desk (AS-IS).
 - Identificar las necesidades y limitaciones del servicio.
@@ -50,7 +50,7 @@ Este repositorio constituye el espacio documental complementario de la memoria d
 
 ---
 
-## 3. Estructura del proyecto
+## Estructura del proyecto
 
 El proyecto integra el diseño del modelo objetivo, la planificación del ciclo de prestación del servicio y los mecanismos transversales de gestión, seguimiento y mejora continua.
 
@@ -101,7 +101,7 @@ Los mecanismos transversales apoyan el conjunto del proyecto y no constituyen un
 ---
 
 
-## 4. Repositorio documental
+## Repositorio documental
 
 La documentación complementaria se organiza mediante una numeración única de anexos, siguiendo su orden de aparición en la memoria. Las figuras, tablas y recursos de consulta mantienen una identificación independiente.
 
@@ -135,11 +135,11 @@ El [visor documental](https://cmiguelarias.github.io/TFG-Externalizacion-Service
 
 ---
 
-## 5. Aplicaciones y prototipos del proyecto
+## Aplicaciones y prototipos del proyecto
 
 Los cuatro desarrollos funcionales (EVA, GTC, CMIS y SCSP) son accesibles desde el [ETP – Ecosistema Tecnológico del Proyecto](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/ETP/), que facilita su consulta conjunta sin sustituir sus funcionalidades específicas.
 
-### 5.1. EVA – Evaluación y Valoración de Ofertas
+### EVA – Evaluación y Valoración de Ofertas
 
 Aplicación de elaboración propia vinculada al apartado 3.4 de la memoria y al Anexo 03. Reproduce el ejercicio académico de evaluación de tres ofertas, aplica los 13 subcriterios técnicos (49 puntos), el umbral mínimo de 24,5 puntos y la fórmula de valoración económica (51 puntos). Facilita el análisis comparativo, la clasificación y la exportación de resultados.
 
@@ -147,7 +147,7 @@ Aplicación de elaboración propia vinculada al apartado 3.4 de la memoria y al 
 
 Las puntuaciones y la clasificación corresponden a una simulación académica; no constituyen una valoración oficial de la Mesa de Contratación.
 
-### 5.2. CMIS – Cuadro de Mando Integral del Servicio
+### CMIS – Cuadro de Mando Integral del Servicio
 
 CMIS es el prototipo interactivo desarrollado en Figma Make, vinculado al apartado 5.6.1.4 de la memoria. Representa los mecanismos de medición, monitorización y seguimiento del modelo objetivo de prestación del servicio (TO-BE), tomando como referencia la tabla 27 y el Anexo 06.
 
@@ -161,7 +161,7 @@ La matriz integrada recoge 57 elementos de medición y control: 20 controles ANS
 
 [Consultar figura 29: alcance del modelo integrado de medición](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Figuras/5.6.1.2-Figura-29-Alcance-modelo-integrado-medicion-seguimiento.svg) · [Consultar tabla 28: procedencia y desarrollo del modelo TO-BE](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Tablas/5.6.1.2-Tabla-28-Procedencia-desarrollo-modelo-medicion-TO-BE.svg)
 
-### 5.3. SCSP – Sistema de Control y Seguimiento del Proyecto
+### SCSP – Sistema de Control y Seguimiento del Proyecto
 
 Aplicación de elaboración propia destinada al control de actividades, cronograma, hitos, obligaciones, entregables, evidencias, desviaciones y acciones correctivas del proyecto.
 
@@ -169,7 +169,7 @@ Aplicación de elaboración propia destinada al control de actividades, cronogra
 
 ---
 
-### 5.4. GTC – Gestión de Turnos y Cobertura
+### GTC – Gestión de Turnos y Cobertura
 
 Aplicación de elaboración propia vinculada a los apartados 5.4.3 y 5.4.3.1 de la memoria. Facilita la planificación semanal de los equipos interno y externo, la presencialidad, las ausencias, los turnos, los festivos y la distribución de guardias. Incorpora comprobaciones de cobertura general, atención a altos cargos y horario crítico, así como exportación de cuadrantes y almacenamiento local en el navegador.
 
@@ -179,7 +179,7 @@ Los turnos y los objetivos de dotación iniciales son ejemplos académicos confi
 
 ---
 
-### 5.5. ETP – Ecosistema Tecnológico del Proyecto
+### ETP – Ecosistema Tecnológico del Proyecto
 
 Portal web de elaboración propia, vinculado al apartado 5.9.7 de la memoria. Constituye el punto de acceso centralizado a los cuatro desarrollos funcionales y a los recursos documentales del TFG. Relaciona las aplicaciones con el ciclo de vida del proyecto e incorpora un catálogo de anexos, figuras, tablas y recursos de consulta, con búsqueda, filtros y enlaces de visualización y descarga.
 
@@ -189,7 +189,7 @@ El ETP se publica en una carpeta independiente mediante GitHub Pages. Es un port
 
 ---
 
-## 6. Herramientas y marcos de referencia
+## Herramientas y marcos de referencia
 
 | Herramienta o marco | Aplicación en el proyecto |
 |---|---|
@@ -209,7 +209,7 @@ El ETP se publica en una carpeta independiente mediante GitHub Pages. Es un port
 
 ---
 
-## 7. Alcance académico y tratamiento de la información
+## Alcance académico y tratamiento de la información
 
 Este repositorio forma parte de un Trabajo Final de Grado desarrollado con finalidad académica.
 
@@ -221,7 +221,7 @@ La documentación publicada se limita a los entregables de elaboración propia a
 
 ---
 
-## 8. Control de versiones
+## Control de versiones
 
 | Versión | Descripción |
 |---|---|
@@ -238,7 +238,7 @@ La documentación publicada se limita a los entregables de elaboración propia a
 
 ---
 
-## 9. Autoría
+## Autoría
 
 **Carlos Miguel Arias**
 
