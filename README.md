@@ -132,6 +132,7 @@ El [visor documental](https://cmiguelarias.github.io/TFG-Externalizacion-Service
 | 07 | Plan de innovación, automatización y transformación del servicio (2027–2028). | [Consultar PDF](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-07-Plan-de-innovacion-automatizacion-y-transformacion-del-servicio-2027-2028.pdf) · [Descargar PDF](./Anexos/Anexo-07-Plan-de-innovacion-automatizacion-y-transformacion-del-servicio-2027-2028.pdf) |
 | 08 | Plan de devolución del servicio y reversión. | [Consultar PDF](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-08-Plan-de-devolucion-del-servicio-y-reversion.pdf) · [Descargar PDF](./Anexos/Anexo-08-Plan-de-devolucion-del-servicio-y-reversion.pdf) |
 | 09 | Registro integrado de riesgos del proyecto. | [Consultar PDF](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-09-Registro-integrado-de-riesgos-del-proyecto.pdf) · [Descargar PDF](./Anexos/Anexo-09-Registro-integrado-de-riesgos-del-proyecto.pdf) |
+| 10 | Ecosistema tecnológico, herramientas y control de versiones del proyecto. | [Consultar PDF](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-10-Ecosistema-tecnologico-herramientas-y-control-de-versiones-del-proyecto.pdf) · [Descargar PDF](https://raw.githubusercontent.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/main/Anexos/Anexo-10-Ecosistema-tecnologico-herramientas-y-control-de-versiones-del-proyecto.pdf) |
 
 ---
 
@@ -185,7 +186,7 @@ Portal web de elaboración propia, vinculado al apartado 5.9.7 de la memoria. Co
 
 [Acceder al ETP](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/ETP/) · [Consultar código fuente](./ETP/index.html)
 
-El ETP se publica en una carpeta independiente mediante GitHub Pages. Es un portal de navegación y consulta, no una quinta aplicación funcional de gestión. Las aplicaciones mantienen su independencia; los enlaces no implican integración automática, sincronización de datos ni conexiones mediante API.
+El ETP se publica en una carpeta independiente mediante GitHub Pages. Es el quinto desarrollo propio del proyecto, concebido como portal de navegación y consulta de las cuatro aplicaciones especializadas. Las aplicaciones mantienen su independencia; los enlaces no implican integración automática, sincronización de datos ni conexiones mediante API.
 
 ---
 
