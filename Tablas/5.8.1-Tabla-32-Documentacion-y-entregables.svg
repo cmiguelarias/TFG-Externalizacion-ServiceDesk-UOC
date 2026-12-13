@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2199" viewBox="0 0 1800 2199" role="img"><title>Documentación y entregables del proyecto de externalización</title><desc>Tabla 32. Cinco bloques de entregables, 38 correspondencias, seis anexos y cuatro aplicaciones. Los productos de apoyo no constituyen nuevas obligaciones contractuales. Las correspondencias pueden repetir productos.</desc><rect width="1800" height="2199" fill="#ffffff"/><g font-family="Arial, Helvetica, sans-serif">
+<rect x="3" y="3" width="1279" height="52" fill="#204E75" stroke="#204E75" stroke-width="1.5"/>
+<rect x="1282" y="3" width="515" height="52" fill="#204E75" stroke="#204E75" stroke-width="1.5"/>
+<text x="19" y="39" font-size="32" font-weight="700" fill="#ffffff" text-anchor="start">Productos desarrollados en el proyecto</text>
+<text x="1297" y="39" font-size="32" font-weight="700" fill="#ffffff" text-anchor="start">Referencia</text>
+<rect x="3" y="55" width="1794" height="45" fill="#447EAC" stroke="#447EAC" stroke-width="1.5"/>
+<text x="19" y="87" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">01. PLAN GENERAL DE LOS SERVICIOS</text>
+<rect x="3" y="100" width="1279" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="100" width="515" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="133" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Valoración de ofertas y selección de la solución de referencia (EVA)</text>
+<text x="1297" y="133" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">3.4 / Anexo 03</text>
+<rect x="3" y="148" width="1279" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="148" width="515" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="181" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Requisitos contractuales y alcance funcional</text>
+<text x="1297" y="181" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.1.1 – 5.1.2</text>
+<rect x="3" y="196" width="1279" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="196" width="515" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="229" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Matriz de trazabilidad AS-IS – TO-BE</text>
+<text x="1297" y="229" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.2</text>
+<rect x="3" y="244" width="1279" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="244" width="515" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="277" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Modelo operativo y flujo de atención</text>
+<text x="1297" y="277" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.3.1</text>
+<rect x="3" y="292" width="1279" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="292" width="515" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="325" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Niveles de soporte y escalado</text>
+<text x="1297" y="325" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.3.2</text>
+<rect x="3" y="340" width="1279" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="340" width="515" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="373" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Distribución de responsabilidades</text>
+<text x="1297" y="373" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.3.4</text>
+<rect x="3" y="388" width="1279" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="388" width="515" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="421" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Dimensionamiento del equipo</text>
+<text x="1297" y="421" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.4.2</text>
+<rect x="3" y="436" width="1279" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="436" width="515" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="469" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Horarios, cobertura y aplicación GTC</text>
+<text x="1297" y="469" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.4.3</text>
+<rect x="3" y="484" width="1279" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="484" width="515" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="517" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Estructura de gobierno</text>
+<text x="1297" y="517" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.5.1</text>
+<rect x="3" y="532" width="1279" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="532" width="515" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="565" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Matriz integrada de ANS/SLA, OLA y KPI</text>
+<text x="1297" y="565" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.6.1.1 – 5.6.1.2 / Anexo 06</text>
+<rect x="3" y="580" width="1279" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="580" width="515" height="48" fill="#EAF1F7" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="613" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Planificación del catálogo de servicios ponderado</text>
+<text x="1297" y="613" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.8.3.4</text>
+<rect x="3" y="628" width="1794" height="45" fill="#548263" stroke="#548263" stroke-width="1.5"/>
+<text x="19" y="660" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">02. PLAN DE MANTENIMIENTO Y SOPORTE DE SISTEMAS</text>
+<rect x="3" y="673" width="1279" height="48" fill="#EAF3EC" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="673" width="515" height="48" fill="#EAF3EC" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="706" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Procedimientos operativos y control de resolución</text>
+<text x="1297" y="706" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.3.3</text>
+<rect x="3" y="721" width="1279" height="48" fill="#EAF3EC" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="721" width="515" height="48" fill="#EAF3EC" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="754" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Distribución de responsabilidades</text>
+<text x="1297" y="754" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.3.4</text>
+<rect x="3" y="769" width="1279" height="48" fill="#EAF3EC" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="769" width="515" height="48" fill="#EAF3EC" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="802" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Matriz de herramientas y recursos tecnológicos</text>
+<text x="1297" y="802" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.3.5</text>
+<rect x="3" y="817" width="1279" height="48" fill="#EAF3EC" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="817" width="515" height="48" fill="#EAF3EC" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="850" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Estructuras de apoyo y respaldo</text>
+<text x="1297" y="850" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.4.4</text>
+<rect x="3" y="865" width="1279" height="48" fill="#EAF3EC" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="865" width="515" height="48" fill="#EAF3EC" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="898" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Continuidad del servicio</text>
+<text x="1297" y="898" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.8.3.1</text>
+<rect x="3" y="913" width="1794" height="45" fill="#80649B" stroke="#80649B" stroke-width="1.5"/>
+<text x="19" y="945" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">03. ANÁLISIS Y PROPUESTA DE MODIFICACIÓN DE LA HERRAMIENTA DE TICKETING</text>
+<rect x="3" y="958" width="1279" height="48" fill="#F0EBF5" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="958" width="515" height="48" fill="#F0EBF5" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="991" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Diagnóstico y necesidades del AS-IS</text>
+<text x="1297" y="991" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">2.3.2 – 2.3.4 / Anexo 02</text>
+<rect x="3" y="1006" width="1279" height="48" fill="#F0EBF5" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1006" width="515" height="48" fill="#F0EBF5" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1039" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Flujo del ticket y control de resolución</text>
+<text x="1297" y="1039" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.3.3</text>
+<rect x="3" y="1054" width="1279" height="48" fill="#F0EBF5" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1054" width="515" height="48" fill="#F0EBF5" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1087" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Modelo de utilización de GLPI</text>
+<text x="1297" y="1087" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.3.5</text>
+<rect x="3" y="1102" width="1279" height="48" fill="#F0EBF5" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1102" width="515" height="48" fill="#F0EBF5" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1135" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Matriz integrada de ANS/SLA, OLA y KPI</text>
+<text x="1297" y="1135" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.6.1.1 – 5.6.1.2 / Anexo 06</text>
+<rect x="3" y="1150" width="1279" height="48" fill="#F0EBF5" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1150" width="515" height="48" fill="#F0EBF5" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1183" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Planificación de la configuración y validación de los mecanismos de medición</text>
+<text x="1297" y="1183" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.6.1.3</text>
+<rect x="3" y="1198" width="1279" height="48" fill="#F0EBF5" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1198" width="515" height="48" fill="#F0EBF5" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1231" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Prototipo interactivo del cuadro de mando CMIS</text>
+<text x="1297" y="1231" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.6.1.4</text>
+<rect x="3" y="1246" width="1794" height="45" fill="#468580" stroke="#468580" stroke-width="1.5"/>
+<text x="19" y="1278" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">04. PLAN DE TRANSICIÓN DEL SERVICIO Y CONOCIMIENTO</text>
+<rect x="3" y="1291" width="1279" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1291" width="515" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1324" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Matriz de trazabilidad</text>
+<text x="1297" y="1324" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.2</text>
+<rect x="3" y="1339" width="1279" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1339" width="515" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1372" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Matriz de competencias y polivalencia</text>
+<text x="1297" y="1372" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.4.5.1 / Anexo 04</text>
+<rect x="3" y="1387" width="1279" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1387" width="515" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1420" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Cronograma de gobernanza</text>
+<text x="1297" y="1420" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.5.2 / Anexo 05</text>
+<rect x="3" y="1435" width="1279" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1435" width="515" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1468" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Registro de reuniones y acuerdos</text>
+<text x="1297" y="1468" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.5.3 / Anexo 05</text>
+<rect x="3" y="1483" width="1279" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1483" width="515" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1516" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Gestión documental</text>
+<text x="1297" y="1516" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.7.1</text>
+<rect x="3" y="1531" width="1279" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1531" width="515" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1564" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Planificación de la formación</text>
+<text x="1297" y="1564" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.7.2</text>
+<rect x="3" y="1579" width="1279" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1579" width="515" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1612" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Cronograma y fases de la transición</text>
+<text x="1297" y="1612" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.8 / Anexo 01</text>
+<rect x="3" y="1627" width="1279" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1627" width="515" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1660" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Seguimiento y control de riesgos de la transición</text>
+<text x="1297" y="1660" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.8.1.1</text>
+<rect x="3" y="1675" width="1279" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1675" width="515" height="48" fill="#E5F1EF" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1708" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Matriz de evidencias y criterios de aceptación</text>
+<text x="1297" y="1708" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.8.2</text>
+<rect x="3" y="1723" width="1794" height="45" fill="#927B43" stroke="#927B43" stroke-width="1.5"/>
+<text x="19" y="1755" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">05. PLAN DE ASEGURAMIENTO DE LA CALIDAD (PAC)</text>
+<rect x="3" y="1768" width="1279" height="48" fill="#F4EFE2" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1768" width="515" height="48" fill="#F4EFE2" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1801" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Gestión de riesgos</text>
+<text x="1297" y="1801" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.9.1</text>
+<rect x="3" y="1816" width="1279" height="48" fill="#F4EFE2" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1816" width="515" height="48" fill="#F4EFE2" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1849" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Marco de aseguramiento de la calidad</text>
+<text x="1297" y="1849" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.9.2</text>
+<rect x="3" y="1864" width="1279" height="48" fill="#F4EFE2" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1864" width="515" height="48" fill="#F4EFE2" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1897" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Plan de Control Interno y auditorías</text>
+<text x="1297" y="1897" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.9.3</text>
+<rect x="3" y="1912" width="1279" height="48" fill="#F4EFE2" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1912" width="515" height="48" fill="#F4EFE2" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1945" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Gestión de no conformidades</text>
+<text x="1297" y="1945" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.9.4</text>
+<rect x="3" y="1960" width="1279" height="48" fill="#F4EFE2" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="1960" width="515" height="48" fill="#F4EFE2" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="1993" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Matriz de evidencias de cumplimiento</text>
+<text x="1297" y="1993" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.9.5</text>
+<rect x="3" y="2008" width="1279" height="48" fill="#F4EFE2" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="2008" width="515" height="48" fill="#F4EFE2" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="2041" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Control de incumplimientos, penalizaciones y penalidades</text>
+<text x="1297" y="2041" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.6.1.5</text>
+<rect x="3" y="2056" width="1279" height="48" fill="#F4EFE2" stroke="#D0D9E2" stroke-width="1.5"/>
+<rect x="1282" y="2056" width="515" height="48" fill="#F4EFE2" stroke="#D0D9E2" stroke-width="1.5"/>
+<text x="19" y="2089" font-size="31" font-weight="400" fill="#233746" text-anchor="start">Sistema de Control y Seguimiento del Proyecto (SCSP)</text>
+<text x="1297" y="2089" font-size="29" font-weight="400" fill="#204E75" text-anchor="start">5.9.6</text>
+<rect x="3" y="2104" width="448.5" height="92" fill="#E5EDF4" stroke="#CBD8E3" stroke-width="1.5"/>
+<text x="227.25" y="2143" font-size="36" font-weight="700" fill="#204E75" text-anchor="middle">5</text>
+<text x="227.25" y="2176" font-size="25" font-weight="400" fill="#204E75" text-anchor="middle">Entregables</text>
+<rect x="451.5" y="2104" width="448.5" height="92" fill="#E5EDF4" stroke="#CBD8E3" stroke-width="1.5"/>
+<text x="675.75" y="2143" font-size="36" font-weight="700" fill="#204E75" text-anchor="middle">38</text>
+<text x="675.75" y="2176" font-size="25" font-weight="400" fill="#204E75" text-anchor="middle">Correspondencias</text>
+<rect x="900" y="2104" width="448.5" height="92" fill="#E5EDF4" stroke="#CBD8E3" stroke-width="1.5"/>
+<text x="1124.25" y="2143" font-size="36" font-weight="700" fill="#204E75" text-anchor="middle">6/6</text>
+<text x="1124.25" y="2176" font-size="25" font-weight="400" fill="#204E75" text-anchor="middle">Anexos</text>
+<rect x="1348.5" y="2104" width="448.5" height="92" fill="#E5EDF4" stroke="#CBD8E3" stroke-width="1.5"/>
+<text x="1572.75" y="2143" font-size="36" font-weight="700" fill="#204E75" text-anchor="middle">4/4</text>
+<text x="1572.75" y="2176" font-size="25" font-weight="400" fill="#204E75" text-anchor="middle">Aplicaciones</text>
+</g></svg>
