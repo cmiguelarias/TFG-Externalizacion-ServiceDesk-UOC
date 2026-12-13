@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="338" viewBox="0 0 1600 338" role="img"><title>Actuaciones de la preparación inicial del servicio</title><rect width="1600" height="338" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<rect x="4" y="4" width="1592" height="43" rx="5" fill="#204E75" stroke="none" stroke-width="0"/>
+<text x="800" y="34" font-size="30" font-weight="700" fill="white" text-anchor="middle">PREPARACIÓN INICIAL DEL SERVICIO</text>
+<rect x="4" y="61" width="386" height="167" rx="8" fill="#EAF1F7" stroke="#447EAC" stroke-width="1.6"/>
+<rect x="4" y="61" width="386" height="47" rx="7" fill="#447EAC" stroke="none" stroke-width="0"/>
+<rect x="4" y="100" width="386" height="8" rx="0" fill="#447EAC" stroke="none" stroke-width="0"/>
+<text x="197.0" y="92" font-size="28" font-weight="700" fill="white" text-anchor="middle">Arranque y coordinación</text>
+<text x="197.0" y="137" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Reunión de arranque</text>
+<text x="197.0" y="170" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Validación de la planificación</text>
+<text x="197.0" y="203" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Equipo y responsabilidades</text>
+<path d="M197.0 229 V250" stroke="#708698" stroke-width="2.5" fill="none"/>
+<rect x="406" y="61" width="386" height="167" rx="8" fill="#EAF3EC" stroke="#548263" stroke-width="1.6"/>
+<rect x="406" y="61" width="386" height="47" rx="7" fill="#548263" stroke="none" stroke-width="0"/>
+<rect x="406" y="100" width="386" height="8" rx="0" fill="#548263" stroke="none" stroke-width="0"/>
+<text x="599.0" y="92" font-size="28" font-weight="700" fill="white" text-anchor="middle">Contraste del servicio</text>
+<text x="599.0" y="137" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Entrevistas con responsables</text>
+<text x="599.0" y="170" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Alcance y procedimientos</text>
+<text x="599.0" y="203" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Volúmenes y dependencias</text>
+<path d="M599.0 229 V250" stroke="#708698" stroke-width="2.5" fill="none"/>
+<rect x="808" y="61" width="386" height="167" rx="8" fill="#F0EBF5" stroke="#80649B" stroke-width="1.6"/>
+<rect x="808" y="61" width="386" height="47" rx="7" fill="#80649B" stroke="none" stroke-width="0"/>
+<rect x="808" y="100" width="386" height="8" rx="0" fill="#80649B" stroke="none" stroke-width="0"/>
+<text x="1001.0" y="92" font-size="28" font-weight="700" fill="white" text-anchor="middle">Acogida y medios</text>
+<text x="1001.0" y="137" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Incorporación del equipo</text>
+<text x="1001.0" y="170" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Accesos y medios</text>
+<text x="1001.0" y="203" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Distribución de turnos</text>
+<path d="M1001.0 229 V250" stroke="#708698" stroke-width="2.5" fill="none"/>
+<rect x="1210" y="61" width="386" height="167" rx="8" fill="#E5F1EF" stroke="#468580" stroke-width="1.6"/>
+<rect x="1210" y="61" width="386" height="47" rx="7" fill="#468580" stroke="none" stroke-width="0"/>
+<rect x="1210" y="100" width="386" height="8" rx="0" fill="#468580" stroke="none" stroke-width="0"/>
+<text x="1403.0" y="92" font-size="28" font-weight="700" fill="white" text-anchor="middle">Revisión operativa</text>
+<text x="1403.0" y="137" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Herramientas y canales</text>
+<text x="1403.0" y="170" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Indicadores existentes</text>
+<text x="1403.0" y="203" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Contraste AS-IS / TO-BE</text>
+<path d="M1403.0 229 V250" stroke="#708698" stroke-width="2.5" fill="none"/>
+<path d="M197 250 H1403 M800 250 V268 M792 260 L800 268 L808 260" stroke="#708698" stroke-width="2.5" fill="none"/>
+<rect x="4" y="274" width="1592" height="60" rx="6" fill="#DCE7F0" stroke="#B8CBD9" stroke-width="1.5"/>
+<text x="800" y="297" font-size="21" font-weight="700" fill="#204E75" text-anchor="middle">RESULTADO PREVISTO</text>
+<text x="800" y="322" font-size="27" font-weight="400" fill="#204E75" text-anchor="middle">Base para la elaboración, revisión y validación de los entregables del adjudicatario</text>
+</g></svg>
