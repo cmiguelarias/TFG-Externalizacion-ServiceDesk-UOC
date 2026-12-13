@@ -8,6 +8,10 @@
 ![ITIL](https://img.shields.io/badge/Marco_de_referencia-ITIL_4-4F81BD?style=for-the-badge)
 ![Estado](https://img.shields.io/badge/Estado-En_desarrollo-4F81BD?style=for-the-badge)
 
+> **[Acceder al ETP – Ecosistema Tecnológico del Proyecto](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/ETP/)**
+>
+> Portal de acceso centralizado a EVA, GTC, CMIS y SCSP, así como a los anexos, figuras, tablas y recursos de consulta del TFG.
+
 ## Información académica
 
 | Concepto | Información |
@@ -103,6 +107,7 @@ La documentación complementaria se organiza mediante una numeración única de 
 
 | Colección | Contenido | Acceso |
 |---|---|---|
+| ETP | Portal de acceso a las cuatro aplicaciones y al catálogo documental del proyecto. | [Acceder al ETP](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/ETP/) |
 | Anexos | Documentos complementarios y ficheros editables numerados. | [Consultar anexos](./Anexos/) |
 | Figuras | Diagramas y representaciones gráficas de la memoria. | [Consultar figuras](./Figuras/) |
 | Tablas | Tablas de la memoria disponibles para consulta ampliada. | [Consultar tablas](./Tablas/) |
@@ -126,10 +131,13 @@ El [visor documental](https://cmiguelarias.github.io/TFG-Externalizacion-Service
 | 06 | Matriz integrada de ANS/SLA, OLA y KPI. | [Consultar online](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fcmiguelarias%2FTFG-Externalizacion-ServiceDesk-UOC%2Fmain%2FAnexos%2FAnexo-06-Matriz-integrada-ANS-SLA-OLA-KPI.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/main/Anexos/Anexo-06-Matriz-integrada-ANS-SLA-OLA-KPI.xlsx) |
 | 07 | Plan de innovación, automatización y transformación del servicio (2027–2028). | [Consultar PDF](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-07-Plan-de-innovacion-automatizacion-y-transformacion-del-servicio-2027-2028.pdf) · [Descargar PDF](./Anexos/Anexo-07-Plan-de-innovacion-automatizacion-y-transformacion-del-servicio-2027-2028.pdf) |
 | 08 | Plan de devolución del servicio y reversión. | [Consultar PDF](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-08-Plan-de-devolucion-del-servicio-y-reversion.pdf) · [Descargar PDF](./Anexos/Anexo-08-Plan-de-devolucion-del-servicio-y-reversion.pdf) |
+| 09 | Registro integrado de riesgos del proyecto. | [Consultar PDF](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-09-Registro-integrado-de-riesgos-del-proyecto.pdf) · [Descargar PDF](./Anexos/Anexo-09-Registro-integrado-de-riesgos-del-proyecto.pdf) |
 
 ---
 
 ## 5. Aplicaciones y prototipos del proyecto
+
+Los cuatro desarrollos funcionales (EVA, GTC, CMIS y SCSP) son accesibles desde el [ETP – Ecosistema Tecnológico del Proyecto](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/ETP/), que facilita su consulta conjunta sin sustituir sus funcionalidades específicas.
 
 ### 5.1. EVA – Evaluación y Valoración de Ofertas
 
@@ -171,6 +179,16 @@ Los turnos y los objetivos de dotación iniciales son ejemplos académicos confi
 
 ---
 
+### 5.5. ETP – Ecosistema Tecnológico del Proyecto
+
+Portal web de elaboración propia, vinculado al apartado 5.9.7 de la memoria. Constituye el punto de acceso centralizado a los cuatro desarrollos funcionales y a los recursos documentales del TFG. Relaciona las aplicaciones con el ciclo de vida del proyecto e incorpora un catálogo de anexos, figuras, tablas y recursos de consulta, con búsqueda, filtros y enlaces de visualización y descarga.
+
+[Acceder al ETP](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/ETP/) · [Consultar código fuente](./ETP/index.html)
+
+El ETP se publica en una carpeta independiente mediante GitHub Pages. Es un portal de navegación y consulta, no una quinta aplicación funcional de gestión. Las aplicaciones mantienen su independencia; los enlaces no implican integración automática, sincronización de datos ni conexiones mediante API.
+
+---
+
 ## 6. Herramientas y marcos de referencia
 
 | Herramienta o marco | Aplicación en el proyecto |
@@ -186,6 +204,7 @@ Los turnos y los objetivos de dotación iniciales son ejemplos académicos confi
 | EVA | Evaluación comparativa académica de ofertas técnicas y económicas. |
 | SCSP | Control y seguimiento de actividades, hitos y evidencias del proyecto. |
 | GTC | Planificación semanal de turnos, presencialidad, cobertura y guardias. |
+| ETP | Acceso centralizado a los desarrollos tecnológicos y a los recursos documentales del proyecto. |
 | LCSP | Marco normativo de la contratación pública. |
 
 ---
@@ -214,6 +233,7 @@ La documentación publicada se limita a los entregables de elaboración propia a
 | 0.6 | Incorporación de la figura 29 y publicación del Anexo 06 en Excel. |
 | 0.7 | Identificación del cuadro de mando como CMIS y actualización de su descripción funcional. |
 | 0.8 | Actualización de la descripción de CMIS y publicación de la figura 31 basada en su nueva vista resumen. |
+| 0.9 | Incorporación del Anexo 09 y publicación del portal ETP v1.0 como acceso centralizado a los desarrollos y recursos documentales. |
 | 1.0 | Versión definitiva prevista para la entrega final del TFG. |
 
 ---
