@@ -1,116 +1,116 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1719" viewBox="0 0 1200 1719" role="img"><title>Matriz integrada de control de incumplimientos</title><desc>Tabla 29. Ajustes del PPT, penalidades del PCAP y condiciones de aplicación. Representación vectorial para la memoria del TFG.</desc><rect width="1200" height="1719" fill="#FFFFFF"/><g font-family="Arial, Helvetica, sans-serif">
-<rect x="5" y="5" width="1190" height="57" fill="#204E75" stroke="none" stroke-width="1"/>
-<text x="600" y="42.50" font-size="30" fill="#FFFFFF" font-weight="700" text-anchor="middle"><tspan x="600" dy="0">MATRIZ INTEGRADA DE CONTROL DE INCUMPLIMIENTOS</tspan></text>
-<rect x="5" y="62" width="1190" height="48" fill="#447EAC" stroke="none" stroke-width="1"/>
-<text x="600" y="93.50" font-size="25" fill="#FFFFFF" font-weight="700" text-anchor="middle"><tspan x="600" dy="0">01. Ajustes asociados a la disponibilidad y calidad del servicio (PPT · 6.1)</tspan></text>
-<rect x="5" y="110" width="680" height="47" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
-<text x="18" y="140.10" font-size="22" fill="#244F78" font-weight="700" text-anchor="start"><tspan x="18" dy="0">Circunstancia</tspan></text>
-<rect x="685" y="110" width="205" height="47" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
-<text x="787.5" y="140.10" font-size="22" fill="#244F78" font-weight="700" text-anchor="middle"><tspan x="787.5" dy="0">Penalización</tspan></text>
-<rect x="890" y="110" width="305" height="47" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
-<text x="903" y="140.10" font-size="22" fill="#244F78" font-weight="700" text-anchor="start"><tspan x="903" dy="0">Unidad o referencia</tspan></text>
-<rect x="5" y="157" width="680" height="74" fill="#FFFFFF" stroke="#A9C0D4" stroke-width="1"/>
-<text x="18" y="187.18" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="18" dy="0">Falta de prestación de alguno de los servicios contratados</tspan><tspan x="18" dy="26.84">por causas imputables al adjudicatario.</tspan></text>
-<rect x="685" y="157" width="205" height="74" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
-<text x="787.5" y="201.80" font-size="26" fill="#244F78" font-weight="700" text-anchor="middle"><tspan x="787.5" dy="0">2,5 %</tspan></text>
-<rect x="890" y="157" width="305" height="74" fill="#FFFFFF" stroke="#A9C0D4" stroke-width="1"/>
-<text x="903" y="200.60" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="903" dy="0">Por cada día</tspan></text>
-<rect x="5" y="231" width="680" height="74" fill="#F3F7FA" stroke="#A9C0D4" stroke-width="1"/>
-<text x="18" y="261.18" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="18" dy="0">Incidencia transmitida como P1 no resuelta por N2 por causas</tspan><tspan x="18" dy="26.84">imputables al adjudicatario.</tspan></text>
-<rect x="685" y="231" width="205" height="74" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
-<text x="787.5" y="275.80" font-size="26" fill="#244F78" font-weight="700" text-anchor="middle"><tspan x="787.5" dy="0">1 %</tspan></text>
-<rect x="890" y="231" width="305" height="74" fill="#F3F7FA" stroke="#A9C0D4" stroke-width="1"/>
-<text x="903" y="274.60" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="903" dy="0">Por cada incidencia</tspan></text>
-<rect x="5" y="305" width="680" height="74" fill="#FFFFFF" stroke="#A9C0D4" stroke-width="1"/>
-<text x="18" y="335.18" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="18" dy="0">Baja calidad: 25 % de solicitudes e incidencias mensuales sin</tspan><tspan x="18" dy="26.84">atender por causas imputables al adjudicatario.</tspan></text>
-<rect x="685" y="305" width="205" height="74" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
-<text x="787.5" y="349.80" font-size="26" fill="#244F78" font-weight="700" text-anchor="middle"><tspan x="787.5" dy="0">2 %</tspan></text>
-<rect x="890" y="305" width="305" height="74" fill="#FFFFFF" stroke="#A9C0D4" stroke-width="1"/>
-<text x="903" y="348.60" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="903" dy="0">Periodo de facturación</tspan></text>
-<rect x="5" y="379" width="680" height="53" fill="#F3F7FA" stroke="#A9C0D4" stroke-width="1"/>
-<text x="18" y="412.10" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="18" dy="0">Incumplimiento de los indicadores de N1.</tspan></text>
-<rect x="685" y="379" width="205" height="53" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
-<text x="787.5" y="413.30" font-size="26" fill="#244F78" font-weight="700" text-anchor="middle"><tspan x="787.5" dy="0">1 %</tspan></text>
-<rect x="890" y="379" width="305" height="53" fill="#F3F7FA" stroke="#A9C0D4" stroke-width="1"/>
-<text x="903" y="412.10" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="903" dy="0">Periodo de facturación</tspan></text>
-<rect x="5" y="432" width="410" height="60" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
-<text x="210" y="469.50" font-size="25" fill="#244F78" font-weight="700" text-anchor="middle"><tspan x="210" dy="0">Provisión = 100 % − p</tspan></text>
-<rect x="415" y="432" width="780" height="60" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
-<text x="428" y="468.60" font-size="22" fill="#244F78" font-weight="400" text-anchor="start"><tspan x="428" dy="0">p: porcentaje acumulado de penalizaciones del periodo de facturación.</tspan></text>
-<rect x="5" y="505" width="1190" height="46" fill="#B96C76" stroke="none" stroke-width="1"/>
-<text x="600" y="535.50" font-size="25" fill="#FFFFFF" font-weight="700" text-anchor="middle"><tspan x="600" dy="0">02. Penalidades contractuales (PCAP · N.1, N.3 y cláusula 21)</tspan></text>
-<rect x="5" y="551" width="680" height="47" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
-<text x="18" y="581.10" font-size="22" fill="#873843" font-weight="700" text-anchor="start"><tspan x="18" dy="0">Circunstancia</tspan></text>
-<rect x="685" y="551" width="205" height="47" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
-<text x="787.5" y="581.10" font-size="22" fill="#873843" font-weight="700" text-anchor="middle"><tspan x="787.5" dy="0">Penalización</tspan></text>
-<rect x="890" y="551" width="305" height="47" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
-<text x="903" y="581.10" font-size="22" fill="#873843" font-weight="700" text-anchor="start"><tspan x="903" dy="0">Unidad o referencia</tspan></text>
-<rect x="5" y="598" width="680" height="101" fill="#FFFFFF" stroke="#D7ADB2" stroke-width="1"/>
-<text x="18" y="628.26" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="18" dy="0">N.1. Cumplimiento defectuoso: 25 % de peticiones e</tspan><tspan x="18" dy="26.84">incidencias mensuales sin atender en los tiempos de</tspan><tspan x="18" dy="26.84">respuesta del PPT por causas imputables al adjudicatario.</tspan></text>
-<rect x="685" y="598" width="205" height="101" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
-<text x="787.5" y="656.00" font-size="25" fill="#873843" font-weight="700" text-anchor="middle"><tspan x="787.5" dy="0">Hasta el 10 %</tspan></text>
-<rect x="890" y="598" width="305" height="101" fill="#FFFFFF" stroke="#D7ADB2" stroke-width="1"/>
-<text x="903" y="655.10" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="903" dy="0">Precio del contrato</tspan></text>
-<rect x="5" y="699" width="680" height="101" fill="#FCF6F6" stroke="#D7ADB2" stroke-width="1"/>
-<text x="18" y="729.26" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="18" dy="0">N.3. Retirada, sustitución o reducción de los medios</tspan><tspan x="18" dy="26.84">personales comprometidos sin autorización previa del órgano</tspan><tspan x="18" dy="26.84">de contratación.</tspan></text>
-<rect x="685" y="699" width="205" height="101" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
-<text x="787.5" y="757.00" font-size="25" fill="#873843" font-weight="700" text-anchor="middle"><tspan x="787.5" dy="0">1 %</tspan></text>
-<rect x="890" y="699" width="305" height="101" fill="#FCF6F6" stroke="#D7ADB2" stroke-width="1"/>
-<text x="903" y="742.68" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="903" dy="0">Precio de adjudicación,</tspan><tspan x="903" dy="26.84">IVA excluido</tspan></text>
-<rect x="5" y="800" width="490" height="74" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
-<text x="250" y="830.18" font-size="22" fill="#873843" font-weight="700" text-anchor="middle"><tspan x="250" dy="0">Límite individual: 10 % del precio del</tspan><tspan x="250" dy="26.84">contrato</tspan></text>
-<rect x="495" y="800" width="490" height="74" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
-<text x="740" y="830.18" font-size="22" fill="#873843" font-weight="700" text-anchor="middle"><tspan x="740" dy="0">Límite acumulado: 50 % del precio del</tspan><tspan x="740" dy="26.84">contrato</tspan></text>
-<rect x="985" y="800" width="210" height="74" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
-<text x="1090" y="843.60" font-size="22" fill="#873843" font-weight="700" text-anchor="middle"><tspan x="1090" dy="0">IVA excluido</tspan></text>
-<rect x="5" y="887" width="1190" height="46" fill="#4F876C" stroke="none" stroke-width="1"/>
-<text x="600" y="917.50" font-size="25" fill="#FFFFFF" font-weight="700" text-anchor="middle"><tspan x="600" dy="0">03. Condiciones de aplicación, validación y control</tspan></text>
-<rect x="5" y="933" width="260" height="47" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="18" y="963.10" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18" dy="0">Elemento de control</tspan></text>
-<rect x="265" y="933" width="465" height="47" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="497.5" y="963.10" font-size="22" fill="#285C43" font-weight="700" text-anchor="middle"><tspan x="497.5" dy="0">PPT · Ajustes de provisión</tspan></text>
-<rect x="730" y="933" width="465" height="47" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="962.5" y="963.10" font-size="22" fill="#285C43" font-weight="700" text-anchor="middle"><tspan x="962.5" dy="0">PCAP · Penalidades contractuales</tspan></text>
-<rect x="5" y="980" width="260" height="101" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="18" y="1037.10" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18" dy="0">Evaluación y cálculo</tspan></text>
-<rect x="265" y="980" width="465" height="101" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
-<text x="278" y="1010.26" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="278" dy="0">Según las circunstancias y la</tspan><tspan x="278" dy="26.84">imputabilidad previstas. Factores</tspan><tspan x="278" dy="26.84">correctores previamente acordados.</tspan></text>
-<rect x="730" y="980" width="465" height="101" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
-<text x="743" y="1010.26" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="743" dy="0">Proporcionalidad a la gravedad del</tspan><tspan x="743" dy="26.84">incumplimiento y procedimiento</tspan><tspan x="743" dy="26.84">contractual.</tspan></text>
-<rect x="5" y="1081" width="260" height="101" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="18" y="1124.68" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18" dy="0">Alegaciones y</tspan><tspan x="18" dy="26.84">medición</tspan></text>
-<rect x="265" y="1081" width="465" height="101" fill="#F3F8F5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="278" y="1111.26" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="278" dy="0">Alegaciones por causas justificadas.</tspan><tspan x="278" dy="26.84">Valor objetivo si no se puede medir o no</tspan><tspan x="278" dy="26.84">hay muestra significativa.</tspan></text>
-<rect x="730" y="1081" width="465" height="101" fill="#F3F8F5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="743" y="1124.68" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="743" dy="0">Alegaciones conforme al procedimiento</tspan><tspan x="743" dy="26.84">contractual.</tspan></text>
-<rect x="5" y="1182" width="260" height="74" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="18" y="1225.60" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18" dy="0">Validación y decisión</tspan></text>
-<rect x="265" y="1182" width="465" height="74" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
-<text x="278" y="1212.18" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="278" dy="0">Supervisión de los resultados por la</tspan><tspan x="278" dy="26.84">organización.</tspan></text>
-<rect x="730" y="1182" width="465" height="74" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
-<text x="743" y="1212.18" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="743" dy="0">Órgano de contratación, a propuesta del</tspan><tspan x="743" dy="26.84">RC.</tspan></text>
-<rect x="5" y="1256" width="260" height="74" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="18" y="1286.18" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18" dy="0">Aplicación</tspan><tspan x="18" dy="26.84">económica</tspan></text>
-<rect x="265" y="1256" width="465" height="74" fill="#F3F8F5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="278" y="1286.18" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="278" dy="0">Ajuste del indicador de provisión del</tspan><tspan x="278" dy="26.84">periodo de facturación.</tspan></text>
-<rect x="730" y="1256" width="465" height="74" fill="#F3F8F5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="743" y="1286.18" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="743" dy="0">Deducción de pagos o, cuando proceda, de</tspan><tspan x="743" dy="26.84">la garantía constituida.</tspan></text>
-<rect x="5" y="1330" width="260" height="128" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="18" y="1387.18" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18" dy="0">Seguimiento</tspan><tspan x="18" dy="26.84">acumulado</tspan></text>
-<rect x="265" y="1330" width="465" height="128" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
-<text x="278" y="1360.34" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="278" dy="0">Posible resolución del contrato cuando</tspan><tspan x="278" dy="26.84">los ajustes económicos acumulados</tspan><tspan x="278" dy="26.84">superen el 10 % del importe total de</tspan><tspan x="278" dy="26.84">adjudicación.</tspan></text>
-<rect x="730" y="1330" width="465" height="128" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
-<text x="743" y="1387.18" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="743" dy="0">Límite acumulado del 50 % del precio del</tspan><tspan x="743" dy="26.84">contrato, IVA excluido.</tspan></text>
-<rect x="5" y="1458" width="260" height="155" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="18" y="1528.68" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18" dy="0">Estabilización de</tspan><tspan x="18" dy="26.84">indicadores</tspan></text>
-<rect x="265" y="1458" width="465" height="155" fill="#F3F8F5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="278" y="1488.42" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="278" dy="0">Tres meses para indicadores nuevos o</tspan><tspan x="278" dy="26.84">modificados, previo acuerdo y según la</tspan><tspan x="278" dy="26.84">propuesta técnica, sin penalizaciones</tspan><tspan x="278" dy="26.84">sobre estos indicadores ni exención de</tspan><tspan x="278" dy="26.84">los compromisos preexistentes.</tspan></text>
-<rect x="730" y="1458" width="465" height="155" fill="#F3F8F5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="962.5" y="1542.10" font-size="22" fill="#202B34" font-weight="400" text-anchor="middle"><tspan x="962.5" dy="0">—</tspan></text>
-<rect x="5" y="1613" width="260" height="101" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
-<text x="18" y="1656.68" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18" dy="0">Control del</tspan><tspan x="18" dy="26.84">proyecto</tspan></text>
-<rect x="265" y="1613" width="465" height="101" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
-<text x="278" y="1670.10" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="278" dy="0">Registro y seguimiento en CMIS.</tspan></text>
-<rect x="730" y="1613" width="465" height="101" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
-<text x="743" y="1643.26" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="743" dy="0">No se automatiza la aplicación ni la</tspan><tspan x="743" dy="26.84">acumulación de ambos regímenes por un</tspan><tspan x="743" dy="26.84">mismo hecho.</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1490" viewBox="0 0 1400 1490" role="img"><title>Matriz integrada de control de incumplimientos</title><desc>Tabla 29. Ajustes del PPT, penalidades del PCAP y condiciones de aplicación. Representación vectorial para la memoria del TFG.</desc><rect width="1400" height="1490" fill="#FFFFFF"/><g font-family="Arial, Helvetica, sans-serif">
+<rect x="5.00" y="5" width="1390.00" height="52" fill="#204E75" stroke="none" stroke-width="1"/>
+<text x="700.00" y="40.75" font-size="30" fill="#FFFFFF" font-weight="700" text-anchor="middle"><tspan x="700.00" dy="0">MATRIZ INTEGRADA DE CONTROL DE INCUMPLIMIENTOS</tspan></text>
+<rect x="5.00" y="57" width="1390.00" height="46" fill="#447EAC" stroke="none" stroke-width="1"/>
+<text x="700.00" y="88.13" font-size="25" fill="#FFFFFF" font-weight="700" text-anchor="middle"><tspan x="700.00" dy="0">01. Ajustes asociados a la disponibilidad y calidad del servicio (PPT · 6.1)</tspan></text>
+<rect x="5.00" y="103" width="794.29" height="44" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
+<text x="18.00" y="132.15" font-size="22" fill="#244F78" font-weight="700" text-anchor="start"><tspan x="18.00" dy="0">Circunstancia</tspan></text>
+<rect x="799.29" y="103" width="239.45" height="44" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
+<text x="919.01" y="132.15" font-size="22" fill="#244F78" font-weight="700" text-anchor="middle"><tspan x="919.01" dy="0">Penalización</tspan></text>
+<rect x="1038.74" y="103" width="356.26" height="44" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
+<text x="1051.74" y="132.15" font-size="22" fill="#244F78" font-weight="700" text-anchor="start"><tspan x="1051.74" dy="0">Unidad o referencia</tspan></text>
+<rect x="5.00" y="147" width="794.29" height="68" fill="#FFFFFF" stroke="#A9C0D4" stroke-width="1"/>
+<text x="18.00" y="175.28" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="18.00" dy="0">Falta de prestación de alguno de los servicios contratados por causas</tspan><tspan x="18.00" dy="25.74">imputables al adjudicatario.</tspan></text>
+<rect x="799.29" y="147" width="239.45" height="68" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
+<text x="919.01" y="189.45" font-size="26" fill="#244F78" font-weight="700" text-anchor="middle"><tspan x="919.01" dy="0">2,5 %</tspan></text>
+<rect x="1038.74" y="147" width="356.26" height="68" fill="#FFFFFF" stroke="#A9C0D4" stroke-width="1"/>
+<text x="1051.74" y="188.15" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="1051.74" dy="0">Por cada día</tspan></text>
+<rect x="5.00" y="215" width="794.29" height="68" fill="#F3F7FA" stroke="#A9C0D4" stroke-width="1"/>
+<text x="18.00" y="243.28" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="18.00" dy="0">Incidencia transmitida como P1 no resuelta por N2 por causas</tspan><tspan x="18.00" dy="25.74">imputables al adjudicatario.</tspan></text>
+<rect x="799.29" y="215" width="239.45" height="68" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
+<text x="919.01" y="257.45" font-size="26" fill="#244F78" font-weight="700" text-anchor="middle"><tspan x="919.01" dy="0">1 %</tspan></text>
+<rect x="1038.74" y="215" width="356.26" height="68" fill="#F3F7FA" stroke="#A9C0D4" stroke-width="1"/>
+<text x="1051.74" y="256.15" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="1051.74" dy="0">Por cada incidencia</tspan></text>
+<rect x="5.00" y="283" width="794.29" height="68" fill="#FFFFFF" stroke="#A9C0D4" stroke-width="1"/>
+<text x="18.00" y="311.28" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="18.00" dy="0">Baja calidad: 25 % de solicitudes e incidencias mensuales sin atender por</tspan><tspan x="18.00" dy="25.74">causas imputables al adjudicatario.</tspan></text>
+<rect x="799.29" y="283" width="239.45" height="68" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
+<text x="919.01" y="325.45" font-size="26" fill="#244F78" font-weight="700" text-anchor="middle"><tspan x="919.01" dy="0">2 %</tspan></text>
+<rect x="1038.74" y="283" width="356.26" height="68" fill="#FFFFFF" stroke="#A9C0D4" stroke-width="1"/>
+<text x="1051.74" y="324.15" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="1051.74" dy="0">Periodo de facturación</tspan></text>
+<rect x="5.00" y="351" width="794.29" height="47" fill="#F3F7FA" stroke="#A9C0D4" stroke-width="1"/>
+<text x="18.00" y="381.65" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="18.00" dy="0">Incumplimiento de los indicadores de N1.</tspan></text>
+<rect x="799.29" y="351" width="239.45" height="47" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
+<text x="919.01" y="382.95" font-size="26" fill="#244F78" font-weight="700" text-anchor="middle"><tspan x="919.01" dy="0">1 %</tspan></text>
+<rect x="1038.74" y="351" width="356.26" height="47" fill="#F3F7FA" stroke="#A9C0D4" stroke-width="1"/>
+<text x="1051.74" y="381.65" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="1051.74" dy="0">Periodo de facturación</tspan></text>
+<rect x="5.00" y="398" width="478.91" height="46" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
+<text x="244.45" y="429.13" font-size="25" fill="#244F78" font-weight="700" text-anchor="middle"><tspan x="244.45" dy="0">Provisión = 100 % − p</tspan></text>
+<rect x="483.91" y="398" width="911.09" height="46" fill="#DFEAF4" stroke="#A9C0D4" stroke-width="1"/>
+<text x="496.91" y="428.15" font-size="22" fill="#244F78" font-weight="400" text-anchor="start"><tspan x="496.91" dy="0">p: porcentaje acumulado de penalizaciones del periodo de facturación.</tspan></text>
+<rect x="5.00" y="456" width="1390.00" height="46" fill="#B96C76" stroke="none" stroke-width="1"/>
+<text x="700.00" y="487.13" font-size="25" fill="#FFFFFF" font-weight="700" text-anchor="middle"><tspan x="700.00" dy="0">02. Penalidades contractuales (PCAP · N.1, N.3 y cláusula 21)</tspan></text>
+<rect x="5.00" y="502" width="794.29" height="44" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
+<text x="18.00" y="531.15" font-size="22" fill="#873843" font-weight="700" text-anchor="start"><tspan x="18.00" dy="0">Circunstancia</tspan></text>
+<rect x="799.29" y="502" width="239.45" height="44" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
+<text x="919.01" y="531.15" font-size="22" fill="#873843" font-weight="700" text-anchor="middle"><tspan x="919.01" dy="0">Penalización</tspan></text>
+<rect x="1038.74" y="502" width="356.26" height="44" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
+<text x="1051.74" y="531.15" font-size="22" fill="#873843" font-weight="700" text-anchor="start"><tspan x="1051.74" dy="0">Unidad o referencia</tspan></text>
+<rect x="5.00" y="546" width="794.29" height="94" fill="#FFFFFF" stroke="#D7ADB2" stroke-width="1"/>
+<text x="18.00" y="574.41" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="18.00" dy="0">N.1. Cumplimiento defectuoso: 25 % de peticiones e incidencias</tspan><tspan x="18.00" dy="25.74">mensuales sin atender en los tiempos de respuesta del PPT por causas</tspan><tspan x="18.00" dy="25.74">imputables al adjudicatario.</tspan></text>
+<rect x="799.29" y="546" width="239.45" height="94" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
+<text x="919.01" y="601.13" font-size="25" fill="#873843" font-weight="700" text-anchor="middle"><tspan x="919.01" dy="0">Hasta el 10 %</tspan></text>
+<rect x="1038.74" y="546" width="356.26" height="94" fill="#FFFFFF" stroke="#D7ADB2" stroke-width="1"/>
+<text x="1051.74" y="600.15" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="1051.74" dy="0">Precio del contrato</tspan></text>
+<rect x="5.00" y="640" width="794.29" height="68" fill="#FCF6F6" stroke="#D7ADB2" stroke-width="1"/>
+<text x="18.00" y="668.28" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="18.00" dy="0">N.3. Retirada, sustitución o reducción de los medios personales</tspan><tspan x="18.00" dy="25.74">comprometidos sin autorización previa del órgano de contratación.</tspan></text>
+<rect x="799.29" y="640" width="239.45" height="68" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
+<text x="919.01" y="682.13" font-size="25" fill="#873843" font-weight="700" text-anchor="middle"><tspan x="919.01" dy="0">1 %</tspan></text>
+<rect x="1038.74" y="640" width="356.26" height="68" fill="#FCF6F6" stroke="#D7ADB2" stroke-width="1"/>
+<text x="1051.74" y="668.28" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="1051.74" dy="0">Precio de adjudicación, IVA</tspan><tspan x="1051.74" dy="25.74">excluido</tspan></text>
+<rect x="5.00" y="708" width="572.35" height="44" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
+<text x="291.18" y="737.15" font-size="22" fill="#873843" font-weight="700" text-anchor="middle"><tspan x="291.18" dy="0">Límite individual: 10 % del precio del contrato</tspan></text>
+<rect x="577.35" y="708" width="572.35" height="44" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
+<text x="863.53" y="737.15" font-size="22" fill="#873843" font-weight="700" text-anchor="middle"><tspan x="863.53" dy="0">Límite acumulado: 50 % del precio del contrato</tspan></text>
+<rect x="1149.71" y="708" width="245.29" height="44" fill="#F4E0E2" stroke="#D7ADB2" stroke-width="1"/>
+<text x="1272.35" y="737.15" font-size="22" fill="#873843" font-weight="700" text-anchor="middle"><tspan x="1272.35" dy="0">IVA excluido</tspan></text>
+<rect x="5.00" y="764" width="1390.00" height="46" fill="#4F876C" stroke="none" stroke-width="1"/>
+<text x="700.00" y="795.13" font-size="25" fill="#FFFFFF" font-weight="700" text-anchor="middle"><tspan x="700.00" dy="0">03. Condiciones de aplicación, validación y control</tspan></text>
+<rect x="5.00" y="810" width="303.70" height="44" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="18.00" y="839.15" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18.00" dy="0">Elemento de control</tspan></text>
+<rect x="308.70" y="810" width="543.15" height="44" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="580.27" y="839.15" font-size="22" fill="#285C43" font-weight="700" text-anchor="middle"><tspan x="580.27" dy="0">PPT · Ajustes de provisión</tspan></text>
+<rect x="851.85" y="810" width="543.15" height="44" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="1123.42" y="839.15" font-size="22" fill="#285C43" font-weight="700" text-anchor="middle"><tspan x="1123.42" dy="0">PCAP · Penalidades contractuales</tspan></text>
+<rect x="5.00" y="854" width="303.70" height="94" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="18.00" y="908.15" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18.00" dy="0">Evaluación y cálculo</tspan></text>
+<rect x="308.70" y="854" width="543.15" height="94" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
+<text x="321.70" y="882.41" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="321.70" dy="0">Según las circunstancias y la imputabilidad</tspan><tspan x="321.70" dy="25.74">previstas. Factores correctores previamente</tspan><tspan x="321.70" dy="25.74">acordados.</tspan></text>
+<rect x="851.85" y="854" width="543.15" height="94" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
+<text x="864.85" y="895.28" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="864.85" dy="0">Proporcionalidad a la gravedad del</tspan><tspan x="864.85" dy="25.74">incumplimiento y procedimiento contractual.</tspan></text>
+<rect x="5.00" y="948" width="303.70" height="94" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="18.00" y="1002.15" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18.00" dy="0">Alegaciones y medición</tspan></text>
+<rect x="308.70" y="948" width="543.15" height="94" fill="#F3F8F5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="321.70" y="976.41" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="321.70" dy="0">Alegaciones por causas justificadas. Valor</tspan><tspan x="321.70" dy="25.74">objetivo si no se puede medir o no hay muestra</tspan><tspan x="321.70" dy="25.74">significativa.</tspan></text>
+<rect x="851.85" y="948" width="543.15" height="94" fill="#F3F8F5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="864.85" y="989.28" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="864.85" dy="0">Alegaciones conforme al procedimiento</tspan><tspan x="864.85" dy="25.74">contractual.</tspan></text>
+<rect x="5.00" y="1042" width="303.70" height="68" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="18.00" y="1083.15" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18.00" dy="0">Validación y decisión</tspan></text>
+<rect x="308.70" y="1042" width="543.15" height="68" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
+<text x="321.70" y="1070.28" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="321.70" dy="0">Supervisión de los resultados por la</tspan><tspan x="321.70" dy="25.74">organización.</tspan></text>
+<rect x="851.85" y="1042" width="543.15" height="68" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
+<text x="864.85" y="1083.15" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="864.85" dy="0">Órgano de contratación, a propuesta del RC.</tspan></text>
+<rect x="5.00" y="1110" width="303.70" height="68" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="18.00" y="1151.15" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18.00" dy="0">Aplicación económica</tspan></text>
+<rect x="308.70" y="1110" width="543.15" height="68" fill="#F3F8F5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="321.70" y="1138.28" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="321.70" dy="0">Ajuste del indicador de provisión del periodo de</tspan><tspan x="321.70" dy="25.74">facturación.</tspan></text>
+<rect x="851.85" y="1110" width="543.15" height="68" fill="#F3F8F5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="864.85" y="1138.28" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="864.85" dy="0">Deducción de pagos o, cuando proceda, de la</tspan><tspan x="864.85" dy="25.74">garantía constituida.</tspan></text>
+<rect x="5.00" y="1178" width="303.70" height="94" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="18.00" y="1232.15" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18.00" dy="0">Seguimiento acumulado</tspan></text>
+<rect x="308.70" y="1178" width="543.15" height="94" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
+<text x="321.70" y="1206.41" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="321.70" dy="0">Posible resolución del contrato cuando los</tspan><tspan x="321.70" dy="25.74">ajustes económicos acumulados superen el 10 %</tspan><tspan x="321.70" dy="25.74">del importe total de adjudicación.</tspan></text>
+<rect x="851.85" y="1178" width="543.15" height="94" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
+<text x="864.85" y="1219.28" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="864.85" dy="0">Límite acumulado del 50 % del precio del</tspan><tspan x="864.85" dy="25.74">contrato, IVA excluido.</tspan></text>
+<rect x="5.00" y="1272" width="303.70" height="145" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="18.00" y="1338.78" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18.00" dy="0">Estabilización de</tspan><tspan x="18.00" dy="25.74">indicadores</tspan></text>
+<rect x="308.70" y="1272" width="543.15" height="145" fill="#F3F8F5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="321.70" y="1300.17" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="321.70" dy="0">Tres meses para indicadores nuevos o</tspan><tspan x="321.70" dy="25.74">modificados, previo acuerdo y según la</tspan><tspan x="321.70" dy="25.74">propuesta técnica, sin penalizaciones sobre</tspan><tspan x="321.70" dy="25.74">estos indicadores ni exención de los</tspan><tspan x="321.70" dy="25.74">compromisos preexistentes.</tspan></text>
+<rect x="851.85" y="1272" width="543.15" height="145" fill="#F3F8F5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="1123.42" y="1351.65" font-size="22" fill="#202B34" font-weight="400" text-anchor="middle"><tspan x="1123.42" dy="0">—</tspan></text>
+<rect x="5.00" y="1417" width="303.70" height="68" fill="#DFEEE5" stroke="#AEC9B8" stroke-width="1"/>
+<text x="18.00" y="1458.15" font-size="22" fill="#285C43" font-weight="700" text-anchor="start"><tspan x="18.00" dy="0">Control del proyecto</tspan></text>
+<rect x="308.70" y="1417" width="543.15" height="68" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
+<text x="321.70" y="1458.15" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="321.70" dy="0">Registro y seguimiento en CMIS.</tspan></text>
+<rect x="851.85" y="1417" width="543.15" height="68" fill="#FFFFFF" stroke="#AEC9B8" stroke-width="1"/>
+<text x="864.85" y="1445.28" font-size="22" fill="#202B34" font-weight="400" text-anchor="start"><tspan x="864.85" dy="0">No se automatiza la aplicación ni la acumulación</tspan><tspan x="864.85" dy="25.74">de ambos regímenes por un mismo hecho.</tspan></text>
 </g></svg>
