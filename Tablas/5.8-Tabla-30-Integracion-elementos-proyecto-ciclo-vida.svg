@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1600 1600"><title>Integración de los elementos del proyecto y ciclo de vida del servicio</title><defs><linearGradient id="gradLightBlue" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#d9e9f8"/><stop offset="100%" stop-color="#eef5fb"/></linearGradient><linearGradient id="gradLightGreen" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#d8efe8"/><stop offset="100%" stop-color="#eef8f3"/></linearGradient><linearGradient id="gradGreenDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00735c"/><stop offset="100%" stop-color="#0a846d"/></linearGradient><linearGradient id="gradBlueDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0f4a8a"/><stop offset="100%" stop-color="#0b5798"/></linearGradient><linearGradient id="gradGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#d7921a"/><stop offset="100%" stop-color="#e8aa34"/></linearGradient><linearGradient id="gradMint" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#d5f0de"/><stop offset="100%" stop-color="#eef8f2"/></linearGradient><linearGradient id="gradPurpleLight" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#eadff4"/><stop offset="100%" stop-color="#f5effa"/></linearGradient><linearGradient id="gradCap6" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00722f"/><stop offset="100%" stop-color="#1a8b42"/></linearGradient></defs><rect width="1600" height="1600" fill="#ffffff"/><g font-family="Arial, Helvetica, sans-serif">
+<rect x="25" y="30" width="1550" height="100" rx="12" fill="url(#gradLightBlue)" stroke="#173f71" stroke-width="3"/>
+<text x="800" y="72" font-size="28" font-weight="700" fill="#081a42" text-anchor="middle">CAP. 2. DIAGNÓSTICO AS-IS Y NECESIDADES</text>
+<text x="800" y="108" font-size="24" font-weight="500" fill="#111" text-anchor="middle">Justificación del proyecto</text>
+<rect x="25" y="165" width="1550" height="72" rx="12" fill="url(#gradLightBlue)" stroke="#173f71" stroke-width="3"/>
+<text x="800" y="213" font-size="26" font-weight="700" fill="#081a42" text-anchor="middle">CAP. 3. CONTRATACIÓN Y ADJUDICACIÓN</text>
+<rect x="25" y="275" width="1550" height="72" rx="12" fill="url(#gradLightBlue)" stroke="#173f71" stroke-width="3"/>
+<text x="800" y="323" font-size="26" font-weight="700" fill="#081a42" text-anchor="middle">CAP. 4. VALORACIÓN ECONÓMICA</text>
+<line x1="800" y1="130" x2="800" y2="146" stroke="#163f72" stroke-width="5"/>
+<polygon points="786,146 814,146 800,162" fill="#163f72"/>
+<line x1="800" y1="237" x2="800" y2="256" stroke="#163f72" stroke-width="5"/>
+<polygon points="786,256 814,256 800,272" fill="#163f72"/>
+<line x1="800" y1="347" x2="800" y2="367" stroke="#163f72" stroke-width="5"/>
+<polygon points="786,367 814,367 800,383" fill="#163f72"/>
+<rect x="25" y="395" width="1550" height="340" rx="16" fill="url(#gradGreenDark)" stroke="#0a6e59" stroke-width="2"/>
+<rect x="40" y="453" width="1520" height="55" rx="10" fill="url(#gradLightGreen)" stroke="none" stroke-width="0"/>
+<text x="800" y="435" font-size="32" font-weight="800" fill="white" text-anchor="middle">APDOS. 5.1–5.7. DISEÑO DEL MODELO TO-BE</text>
+<text x="800" y="491" font-size="25" font-weight="700" fill="#111" text-anchor="middle">Alcance y matriz de trazabilidad</text>
+<rect x="40" y="508" width="1520" height="212" rx="0" fill="#f8fbfa" stroke="none" stroke-width="0"/>
+<line x1="800" y1="508" x2="800" y2="720" stroke="#2d8c79" stroke-width="2.2"/>
+<line x1="40" y1="561" x2="1560" y2="561" stroke="#2d8c79" stroke-width="2.2"/>
+<line x1="40" y1="614" x2="1560" y2="614" stroke="#2d8c79" stroke-width="2.2"/>
+<line x1="40" y1="667" x2="1560" y2="667" stroke="#2d8c79" stroke-width="2.2"/>
+<text x="420" y="544.5" font-size="24" font-weight="500" fill="#111" text-anchor="middle">Modelo operativo</text>
+<text x="1180" y="544.5" font-size="24" font-weight="500" fill="#111" text-anchor="middle">Dimensionamiento y perfiles</text>
+<text x="420" y="597.5" font-size="24" font-weight="500" fill="#111" text-anchor="middle">Competencias y polivalencia</text>
+<text x="1180" y="597.5" font-size="24" font-weight="500" fill="#111" text-anchor="middle">Gobernanza y coordinación</text>
+<text x="420" y="650.5" font-size="24" font-weight="500" fill="#111" text-anchor="middle">ANS, OLA y KPI</text>
+<text x="1180" y="650.5" font-size="24" font-weight="500" fill="#111" text-anchor="middle">Cuadro de mando CMIS</text>
+<text x="420" y="703.5" font-size="24" font-weight="500" fill="#111" text-anchor="middle">Control de penalizaciones y penalidades</text>
+<text x="1180" y="703.5" font-size="24" font-weight="500" fill="#111" text-anchor="middle">Conocimiento y formación</text>
+<line x1="800" y1="735" x2="800" y2="749" stroke="#163f72" stroke-width="5"/>
+<polygon points="786,749 814,749 800,765" fill="#163f72"/>
+<rect x="25" y="775" width="1550" height="460" rx="16" fill="url(#gradBlueDark)" stroke="#0b4a87" stroke-width="2"/>
+<text x="800" y="817" font-size="29" font-weight="800" fill="white" text-anchor="middle">APDO. 5.8. PLANIFICACIÓN Y CICLO DE VIDA DEL SERVICIO</text>
+<rect x="43" y="847" width="1045" height="370" rx="16" fill="#f8f9fd" stroke="none" stroke-width="0"/>
+<rect x="53" y="853" width="1025" height="62" rx="8" fill="#eef1fb" stroke="#b7c4db" stroke-width="2"/>
+<text x="565.5" y="893" font-size="24" font-weight="800" fill="#1a1f3d" text-anchor="middle">Movilización anticipada</text>
+<rect x="53" y="915" width="1025" height="58" rx="8" fill="#ffffff" stroke="#b7c4db" stroke-width="1.7"/>
+<text x="565.5" y="953" font-size="22" font-weight="800" fill="#111" text-anchor="middle">Fase 01. Planificación y transición · 1–31 de diciembre de 2026</text>
+<rect x="53" y="973" width="1025" height="56" rx="8" fill="#ffffff" stroke="#b7c4db" stroke-width="1.7"/>
+<text x="565.5" y="1011" font-size="22" font-weight="800" fill="#111" text-anchor="middle">Hito de transferencia · 31/12/2026</text>
+<rect x="53" y="1029" width="1025" height="82" rx="8" fill="#ffffff" stroke="#b7c4db" stroke-width="1.7"/>
+<text x="565.5" y="1062" font-size="22" font-weight="800" fill="#111" text-anchor="middle">Fase 02. Prestación · 2027–2028 (24 meses)</text>
+<text x="565.5" y="1092" font-size="17" font-weight="500" fill="#333" text-anchor="middle">Posible prórroga de 12 meses (fuera de la planificación base)</text>
+<rect x="63" y="1127" width="1005" height="78" rx="16" fill="url(#gradBlueDark)" stroke="#5fa4e1" stroke-width="2"/>
+<text x="565.5" y="1162" font-size="24" font-weight="800" fill="white" text-anchor="middle">Fase 03. Devolución y Plan de Reversión</text>
+<text x="565.5" y="1197" font-size="18" font-weight="500" fill="white" text-anchor="middle">Últimos 30 días de ejecución · solapada con la prestación</text>
+<rect x="1105" y="851" width="470" height="366" rx="18" fill="url(#gradGold)" stroke="#e6b155" stroke-width="2"/>
+<text x="1340" y="909" font-size="30" font-weight="800" fill="white" text-anchor="middle">APDO. 5.9. GESTIÓN DE</text>
+<text x="1340" y="947" font-size="30" font-weight="800" fill="white" text-anchor="middle">RIESGOS Y ASEGURAMIENTO</text>
+<text x="1340" y="985" font-size="30" font-weight="800" fill="white" text-anchor="middle">DE LA CALIDAD</text>
+<line x1="1150" y1="1041" x2="1530" y2="1041" stroke="white" stroke-width="3"/>
+<text x="1340" y="1106" font-size="28" font-weight="500" fill="white" text-anchor="middle">Aplicación transversal</text>
+<text x="1340" y="1148" font-size="28" font-weight="500" fill="white" text-anchor="middle">a todo el ciclo de vida</text>
+<line x1="800" y1="1235" x2="800" y2="1259" stroke="#163f72" stroke-width="5"/>
+<polygon points="786,1259 814,1259 800,1275" fill="#163f72"/>
+<rect x="25" y="1285" width="1550" height="62" rx="12" fill="url(#gradMint)" stroke="#2f8d5c" stroke-width="2.5"/>
+<text x="800" y="1326" font-size="27" font-weight="800" fill="#081a42" text-anchor="middle">APDO. 5.10. VALIDACIÓN DEL MODELO TO-BE</text>
+<line x1="800" y1="1348" x2="800" y2="1369" stroke="#163f72" stroke-width="5"/>
+<polygon points="786,1369 814,1369 800,1385" fill="#163f72"/>
+<rect x="25" y="1395" width="1550" height="74" rx="12" fill="url(#gradPurpleLight)" stroke="#7b5aa6" stroke-width="2.5"/>
+<text x="800" y="1442" font-size="27" font-weight="800" fill="#081a42" text-anchor="middle">APDO. 5.11. RESULTADOS, IMPACTOS Y LIMITACIONES</text>
+<line x1="800" y1="1469" x2="800" y2="1491" stroke="#163f72" stroke-width="5"/>
+<polygon points="786,1491 814,1491 800,1507" fill="#163f72"/>
+<rect x="25" y="1515" width="1550" height="68" rx="12" fill="url(#gradCap6)" stroke="#0b6f3a" stroke-width="2.5"/>
+<text x="800" y="1559" font-size="28" font-weight="800" fill="white" text-anchor="middle">CAP. 6. CONCLUSIONES GENERALES DEL TFG</text>
+</g></svg>
