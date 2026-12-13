@@ -141,9 +141,9 @@ Las puntuaciones y la clasificación corresponden a una simulación académica; 
 
 CMIS es el prototipo interactivo desarrollado en Figma Make, vinculado al apartado 5.6.1.4 de la memoria. Representa los mecanismos de medición, monitorización y seguimiento del modelo objetivo de prestación del servicio (TO-BE), tomando como referencia la tabla 27 y el Anexo 06.
 
-El diseño funcional se organiza en cuatro módulos: vista resumen, detalle de indicadores, incumplimientos y penalizaciones, e informe de seguimiento. Contempla la consulta mensual, trimestral, semestral y anual de resultados.
+El diseño funcional se organiza en cuatro módulos: vista resumen, detalle de indicadores, incumplimientos y penalizaciones, e informe de seguimiento. La vista resumen publicada incorpora el catálogo de 57 elementos de medición y control, los seis indicadores ejecutivos y la selección mensual, trimestral, semestral y anual para los ejercicios 2027 y 2028.
 
-[Acceder al prototipo interactivo CMIS](https://cool-mock-77628942.figma.site)
+[Acceder al prototipo interactivo CMIS](https://cool-mock-77628942.figma.site/) · [Consultar figura 31: representación funcional de CMIS](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Figuras/5.6.1.4-Figura-31-Representacion-funcional-CMIS.svg)
 
 Los datos representados en el prototipo tienen carácter simulado y finalidad académica.
 
@@ -211,6 +211,7 @@ La documentación publicada se limita a los entregables de elaboración propia a
 | 0.5 | Incorporación del Anexo 05: planificación y seguimiento de reuniones y acuerdos. |
 | 0.6 | Incorporación de la figura 29 y publicación del Anexo 06 en Excel. |
 | 0.7 | Identificación del cuadro de mando como CMIS y actualización de su descripción funcional. |
+| 0.8 | Actualización de la descripción de CMIS y publicación de la figura 31 basada en su nueva vista resumen. |
 | 1.0 | Versión definitiva prevista para la entrega final del TFG. |
 
 ---
