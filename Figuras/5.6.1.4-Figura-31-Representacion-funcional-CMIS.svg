@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="850" viewBox="0 0 1000 850" role="img"><title>CMIS — Vista resumen, abril 2027</title><desc>Representación vectorial abreviada de la interfaz publicada. Datos simulados con finalidad académica.</desc><g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="998" height="848" rx="7" fill="#edf2f7" stroke="#c4d2df"/>
+<rect x="1" y="1" width="998" height="76" rx="5" fill="#204e75" stroke="none"/>
+<text x="20" y="33" font-size="34" fill="#fff" font-weight="700" text-anchor="start">CMIS</text>
+<text x="20" y="58" font-size="21" fill="#fff" font-weight="400" text-anchor="start">Cuadro de Mando Integral del Servicio</text>
+<text x="980" y="32" font-size="24" fill="#fff" font-weight="700" text-anchor="end">ABRIL 2027</text>
+<text x="980" y="57" font-size="17" fill="#dceaf5" font-weight="400" text-anchor="end">Prestación 2027–2028</text>
+<rect x="1" y="77" width="998" height="47" rx="0" fill="#fff" stroke="#d4dfe8"/>
+<text x="20" y="106" font-size="17" fill="#204e75" font-weight="700" text-anchor="start">Vista resumen</text>
+<text x="210" y="106" font-size="17" fill="#526c80" font-weight="400" text-anchor="start">Detalle de indicadores</text>
+<text x="445" y="106" font-size="17" fill="#526c80" font-weight="400" text-anchor="start">Incumplimientos y penalizaciones</text>
+<text x="777" y="106" font-size="17" fill="#526c80" font-weight="400" text-anchor="start">Informe de seguimiento</text>
+<rect x="17" y="120" width="166" height="4" rx="0" fill="#3d80b2" stroke="none"/>
+<rect x="14" y="134" width="972" height="66" rx="5" fill="#fff" stroke="#d4dfe8"/>
+<text x="26" y="153" font-size="13" fill="#526c80" font-weight="700" text-anchor="start">PERIODICIDAD</text>
+<rect x="26" y="161" width="124" height="29" rx="4" fill="#3b71a3" stroke="#d9e3eb"/>
+<text x="88" y="181" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">Mensual</text>
+<rect x="158" y="161" width="124" height="29" rx="4" fill="#f2f5f8" stroke="#d9e3eb"/>
+<text x="220" y="181" font-size="16" fill="#204e75" font-weight="400" text-anchor="middle">Trimestral</text>
+<rect x="290" y="161" width="124" height="29" rx="4" fill="#f2f5f8" stroke="#d9e3eb"/>
+<text x="352" y="181" font-size="16" fill="#204e75" font-weight="400" text-anchor="middle">Semestral</text>
+<rect x="422" y="161" width="124" height="29" rx="4" fill="#f2f5f8" stroke="#d9e3eb"/>
+<text x="484" y="181" font-size="16" fill="#204e75" font-weight="400" text-anchor="middle">Anual</text>
+<text x="570" y="153" font-size="13" fill="#526c80" font-weight="700" text-anchor="start">EJERCICIO</text>
+<rect x="570" y="161" width="110" height="29" rx="5" fill="#fff" stroke="#d9e3eb"/>
+<text x="581" y="181" font-size="16" fill="#233e52" font-weight="400" text-anchor="start">2027  ▾</text>
+<text x="700" y="153" font-size="13" fill="#526c80" font-weight="700" text-anchor="start">PERIODO</text>
+<rect x="700" y="161" width="116" height="29" rx="5" fill="#fff" stroke="#d9e3eb"/>
+<text x="711" y="181" font-size="16" fill="#233e52" font-weight="400" text-anchor="start">Abril  ▾</text>
+<text x="840" y="153" font-size="13" fill="#526c80" font-weight="700" text-anchor="start">COMPARACIÓN</text>
+<text x="840" y="181" font-size="17" fill="#204e75" font-weight="700" text-anchor="start">Marzo 2027</text>
+<rect x="14" y="208" width="972" height="32" rx="5" fill="#fff" stroke="#d4dfe8"/>
+<text x="26" y="229" font-size="17" fill="#204e75" font-weight="700" text-anchor="start">Datos simulados con finalidad académica · Tabla 27 · Anexo 06</text>
+<rect x="14" y="248" width="972" height="68" rx="5" fill="#204e75" stroke="none"/>
+<text x="26" y="269" font-size="13" fill="#d5e5f1" font-weight="700" text-anchor="start">VISTA EJECUTIVA</text>
+<text x="26" y="297" font-size="25" fill="#fff" font-weight="700" text-anchor="start">Estado general del servicio</text>
+<rect x="586" y="258" width="91" height="48" rx="5" fill="#386287" stroke="none"/>
+<text x="631" y="280" font-size="23" fill="#fff" font-weight="700" text-anchor="middle">57</text>
+<text x="631" y="298" font-size="13" fill="#fff" font-weight="400" text-anchor="middle">Elementos</text>
+<rect x="684" y="258" width="91" height="48" rx="5" fill="#386287" stroke="none"/>
+<text x="729" y="280" font-size="23" fill="#fff" font-weight="700" text-anchor="middle">20</text>
+<text x="729" y="298" font-size="13" fill="#fff" font-weight="400" text-anchor="middle">ANS/SLA</text>
+<rect x="782" y="258" width="91" height="48" rx="5" fill="#386287" stroke="none"/>
+<text x="827" y="280" font-size="23" fill="#fff" font-weight="700" text-anchor="middle">6</text>
+<text x="827" y="298" font-size="13" fill="#fff" font-weight="400" text-anchor="middle">OLA</text>
+<rect x="880" y="258" width="91" height="48" rx="5" fill="#386287" stroke="none"/>
+<text x="925" y="280" font-size="23" fill="#fff" font-weight="700" text-anchor="middle">31</text>
+<text x="925" y="298" font-size="13" fill="#fff" font-weight="400" text-anchor="middle">KPI</text>
+<rect x="14" y="325" width="320" height="84" rx="5" fill="#fff" stroke="#d4dfe8"/>
+<rect x="14" y="325" width="320" height="4" rx="0" fill="#ab3847" stroke="none"/>
+<text x="26" y="348" font-size="17" fill="#204e75" font-weight="700" text-anchor="start">Cumplimiento ANS/SLA</text>
+<text x="26" y="380" font-size="32" fill="#ab3847" font-weight="700" text-anchor="start">77,8 %</text>
+<text x="26" y="400" font-size="15" fill="#526c80" font-weight="400" text-anchor="start">14 de 18 evaluables</text>
+<rect x="340" y="325" width="320" height="84" rx="5" fill="#fff" stroke="#d4dfe8"/>
+<rect x="340" y="325" width="320" height="4" rx="0" fill="#347259" stroke="none"/>
+<text x="352" y="348" font-size="17" fill="#204e75" font-weight="700" text-anchor="start">Objetivos OLA en plazo</text>
+<text x="352" y="380" font-size="32" fill="#347259" font-weight="700" text-anchor="start">92,5 %</text>
+<text x="352" y="400" font-size="15" fill="#526c80" font-weight="400" text-anchor="start">1.387 de 1.500</text>
+<rect x="666" y="325" width="320" height="84" rx="5" fill="#fff" stroke="#d4dfe8"/>
+<rect x="666" y="325" width="320" height="4" rx="0" fill="#8d6816" stroke="none"/>
+<text x="678" y="348" font-size="17" fill="#204e75" font-weight="700" text-anchor="start">Satisfacción de usuarios</text>
+<text x="678" y="380" font-size="32" fill="#8d6816" font-weight="700" text-anchor="start">82 %</text>
+<text x="678" y="400" font-size="15" fill="#526c80" font-weight="400" text-anchor="start">Objetivo >80 %</text>
+<rect x="14" y="416" width="320" height="84" rx="5" fill="#fff" stroke="#d4dfe8"/>
+<rect x="14" y="416" width="320" height="4" rx="0" fill="#9a6532" stroke="none"/>
+<text x="26" y="439" font-size="17" fill="#204e75" font-weight="700" text-anchor="start">Volumen de actividad</text>
+<text x="26" y="471" font-size="32" fill="#9a6532" font-weight="700" text-anchor="start">1.245</text>
+<text x="26" y="491" font-size="15" fill="#526c80" font-weight="400" text-anchor="start">772 incidencias · 473 peticiones</text>
+<rect x="340" y="416" width="320" height="84" rx="5" fill="#fff" stroke="#d4dfe8"/>
+<rect x="340" y="416" width="320" height="4" rx="0" fill="#8d6816" stroke="none"/>
+<text x="352" y="439" font-size="17" fill="#204e75" font-weight="700" text-anchor="start">Pendientes al cierre</text>
+<text x="352" y="471" font-size="32" fill="#8d6816" font-weight="700" text-anchor="start">82</text>
+<text x="352" y="491" font-size="15" fill="#526c80" font-weight="400" text-anchor="start">Backlog de incidencias</text>
+<rect x="666" y="416" width="320" height="84" rx="5" fill="#fff" stroke="#d4dfe8"/>
+<rect x="666" y="416" width="320" height="4" rx="0" fill="#6b5794" stroke="none"/>
+<text x="678" y="439" font-size="17" fill="#204e75" font-weight="700" text-anchor="start">Eficiencia y calidad</text>
+<text x="678" y="471" font-size="32" fill="#6b5794" font-weight="700" text-anchor="start">25/31</text>
+<text x="678" y="491" font-size="15" fill="#526c80" font-weight="400" text-anchor="start">KPI con datos simulados</text>
+<rect x="14" y="514" width="475" height="286" rx="5" fill="#fff" stroke="#d4dfe8"/>
+<rect x="497" y="514" width="489" height="286" rx="5" fill="#fff" stroke="#d4dfe8"/>
+<text x="26" y="539" font-size="19" fill="#204e75" font-weight="700" text-anchor="start">Incidencias y peticiones por prioridad</text>
+<text x="509" y="539" font-size="19" fill="#204e75" font-weight="700" text-anchor="start">Ocho ANS generales</text>
+<rect x="15" y="549" width="473" height="26" rx="0" fill="#dce8f2" stroke="none"/>
+<rect x="498" y="549" width="487" height="26" rx="0" fill="#dce8f2" stroke="none"/>
+<text x="26" y="567" font-size="14" fill="#204e75" font-weight="700" text-anchor="start">CONTROL</text>
+<text x="323" y="567" font-size="14" fill="#204e75" font-weight="700" text-anchor="middle">RESP.</text>
+<text x="437" y="567" font-size="14" fill="#204e75" font-weight="700" text-anchor="middle">RESOL.</text>
+<text x="509" y="567" font-size="14" fill="#204e75" font-weight="700" text-anchor="start">INDICADOR</text>
+<text x="966" y="567" font-size="14" fill="#204e75" font-weight="700" text-anchor="end">RESULTADO</text>
+<rect x="15" y="576" width="473" height="30" rx="0" fill="#fff" stroke="none"/>
+<text x="26" y="596" font-size="17" fill="#233e52" font-weight="400" text-anchor="start">Incidencias P1</text>
+<text x="323" y="596" font-size="17" fill="#347259" font-weight="700" text-anchor="middle">100 %</text>
+<text x="437" y="596" font-size="17" fill="#347259" font-weight="700" text-anchor="middle">100 %</text>
+<rect x="15" y="606" width="473" height="30" rx="0" fill="#f1f5f8" stroke="none"/>
+<text x="26" y="626" font-size="17" fill="#233e52" font-weight="400" text-anchor="start">Incidencias P2</text>
+<text x="323" y="626" font-size="17" fill="#347259" font-weight="700" text-anchor="middle">94 %</text>
+<text x="437" y="626" font-size="17" fill="#8d6816" font-weight="700" text-anchor="middle">92 %</text>
+<rect x="15" y="636" width="473" height="30" rx="0" fill="#fff" stroke="none"/>
+<text x="26" y="656" font-size="17" fill="#233e52" font-weight="400" text-anchor="start">Incidencias P3</text>
+<text x="323" y="656" font-size="17" fill="#347259" font-weight="700" text-anchor="middle">93 %</text>
+<text x="437" y="656" font-size="17" fill="#ab3847" font-weight="700" text-anchor="middle">89 %</text>
+<rect x="15" y="666" width="473" height="30" rx="0" fill="#f1f5f8" stroke="none"/>
+<text x="26" y="686" font-size="17" fill="#233e52" font-weight="400" text-anchor="start">Peticiones P1</text>
+<text x="323" y="686" font-size="17" fill="#347259" font-weight="700" text-anchor="middle">100 %</text>
+<text x="437" y="686" font-size="17" fill="#347259" font-weight="700" text-anchor="middle">100 %</text>
+<rect x="15" y="696" width="473" height="30" rx="0" fill="#fff" stroke="none"/>
+<text x="26" y="716" font-size="17" fill="#233e52" font-weight="400" text-anchor="start">Peticiones P2</text>
+<text x="323" y="716" font-size="17" fill="#347259" font-weight="700" text-anchor="middle">94 %</text>
+<text x="437" y="716" font-size="17" fill="#8d6816" font-weight="700" text-anchor="middle">92 %</text>
+<rect x="15" y="726" width="473" height="30" rx="0" fill="#f1f5f8" stroke="none"/>
+<text x="26" y="746" font-size="17" fill="#233e52" font-weight="400" text-anchor="start">Peticiones P3</text>
+<text x="323" y="746" font-size="17" fill="#8d6816" font-weight="700" text-anchor="middle">92 %</text>
+<text x="437" y="746" font-size="17" fill="#ab3847" font-weight="700" text-anchor="middle">89 %</text>
+<rect x="498" y="576" width="487" height="27" rx="0" fill="#fff" stroke="none"/>
+<text x="509" y="594" font-size="16" fill="#233e52" font-weight="400" text-anchor="start">Atención telefónica</text>
+<text x="966" y="594" font-size="17" fill="#ab3847" font-weight="700" text-anchor="end">93 %</text>
+<rect x="498" y="603" width="487" height="27" rx="0" fill="#f1f5f8" stroke="none"/>
+<text x="509" y="621" font-size="16" fill="#233e52" font-weight="400" text-anchor="start">Escalado P1</text>
+<text x="966" y="621" font-size="17" fill="#8d6816" font-weight="700" text-anchor="end">100 %</text>
+<rect x="498" y="630" width="487" height="27" rx="0" fill="#fff" stroke="none"/>
+<text x="509" y="648" font-size="16" fill="#233e52" font-weight="400" text-anchor="start">Demandas no atendidas</text>
+<text x="966" y="648" font-size="17" fill="#8d6816" font-weight="700" text-anchor="end">2,4 %</text>
+<rect x="498" y="657" width="487" height="27" rx="0" fill="#f1f5f8" stroke="none"/>
+<text x="509" y="675" font-size="16" fill="#233e52" font-weight="400" text-anchor="start">Registro de peticiones no web</text>
+<text x="966" y="675" font-size="17" fill="#ab3847" font-weight="700" text-anchor="end">91 %</text>
+<rect x="498" y="684" width="487" height="27" rx="0" fill="#fff" stroke="none"/>
+<text x="509" y="702" font-size="16" fill="#233e52" font-weight="400" text-anchor="start">Incidencias resueltas por N1</text>
+<text x="966" y="702" font-size="17" fill="#8d6816" font-weight="700" text-anchor="end">17 %</text>
+<rect x="498" y="711" width="487" height="27" rx="0" fill="#f1f5f8" stroke="none"/>
+<text x="509" y="729" font-size="16" fill="#233e52" font-weight="400" text-anchor="start">Satisfacción de usuarios</text>
+<text x="966" y="729" font-size="17" fill="#8d6816" font-weight="700" text-anchor="end">82 %</text>
+<rect x="498" y="738" width="487" height="27" rx="0" fill="#fff" stroke="none"/>
+<text x="509" y="756" font-size="16" fill="#233e52" font-weight="400" text-anchor="start">Rotación del personal</text>
+<text x="966" y="756" font-size="17" fill="#526c80" font-weight="700" text-anchor="end">N/E</text>
+<rect x="498" y="765" width="487" height="27" rx="0" fill="#f1f5f8" stroke="none"/>
+<text x="509" y="783" font-size="16" fill="#233e52" font-weight="400" text-anchor="start">Incorporación por rotación</text>
+<text x="966" y="783" font-size="17" fill="#526c80" font-weight="700" text-anchor="end">N/E</text>
+<text x="26" y="788" font-size="13" fill="#526c80" font-weight="400" text-anchor="start">Respuesta y resolución evaluadas por separado.</text>
+<text x="500" y="830" font-size="16" fill="#526c80" font-weight="400" text-anchor="middle">Representación abreviada de la vista resumen · Datos simulados</text>
+</g></svg>
