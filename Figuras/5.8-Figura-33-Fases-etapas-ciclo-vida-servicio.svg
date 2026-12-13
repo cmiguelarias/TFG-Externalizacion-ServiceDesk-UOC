@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1280" viewBox="0 0 1200 1280" role="img"><title>Estructura de las fases y etapas del ciclo de vida del servicio</title><desc>Planificación y transición en diciembre de 2026, prestación en 2027 y 2028 y devolución solapada con la prestación. Posible prórroga en 2029.</desc><rect width="1200" height="1280" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<rect x="8" y="6" width="1184" height="64" rx="8" fill="#204E75" stroke="none" stroke-width="0"/>
+<text x="600" y="33" font-size="27" font-weight="700" fill="white" text-anchor="middle">5.8.1. FASE 01. PLANIFICACIÓN Y TRANSICIÓN</text>
+<text x="600" y="57" font-size="22" font-weight="400" fill="white" text-anchor="middle">1–31 de diciembre de 2026 · 31 días</text>
+<path d="M600 70 L600 82 M300 82 L900 82" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M300 82 L300 92" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M293 91 L300 101 L307 91" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M900 82 L900 92" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M893 91 L900 101 L907 91" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="8" y="103" width="584" height="240" rx="8" fill="#F8FAFB" stroke="#CCD8DF" stroke-width="1.8"/>
+<rect x="17" y="112" width="566" height="58" rx="8" fill="#467AA5" stroke="none" stroke-width="0"/>
+<text x="300" y="136" font-size="27" font-weight="700" fill="white" text-anchor="middle">a) Preparación</text>
+<text x="300" y="160" font-size="22" font-weight="400" fill="white" text-anchor="middle">1–14 de diciembre</text>
+<rect x="17" y="179" width="566" height="64" rx="8" fill="#E3EDF6" stroke="none" stroke-width="0"/>
+<rect x="17" y="271" width="566" height="63" rx="8" fill="#E3EDF6" stroke="none" stroke-width="0"/>
+<text x="300" y="219" font-size="26" font-weight="700" fill="#233B4C" text-anchor="middle">1. Preparación inicial</text>
+<path d="M300 246 L300 258" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M293 257 L300 267 L307 257" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="300" y="311" font-size="25" font-weight="700" fill="#233B4C" text-anchor="middle">2. Planificación de la transferencia</text>
+<rect x="608" y="103" width="584" height="240" rx="8" fill="#F8FAFB" stroke="#CCD8DF" stroke-width="1.8"/>
+<rect x="617" y="112" width="566" height="58" rx="8" fill="#53804D" stroke="none" stroke-width="0"/>
+<text x="900" y="136" font-size="27" font-weight="700" fill="white" text-anchor="middle">b) Transferencia</text>
+<text x="900" y="160" font-size="22" font-weight="400" fill="white" text-anchor="middle">15–31 de diciembre</text>
+<rect x="617" y="179" width="566" height="64" rx="8" fill="#E4EFE0" stroke="none" stroke-width="0"/>
+<rect x="617" y="271" width="566" height="63" rx="8" fill="#E4EFE0" stroke="none" stroke-width="0"/>
+<text x="900" y="205" font-size="24" font-weight="700" fill="#233B4C" text-anchor="middle">1. Visualización y transferencia</text>
+<text x="900" y="231" font-size="24" font-weight="700" fill="#233B4C" text-anchor="middle">del conocimiento</text>
+<path d="M900 246 L900 258" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M893 257 L900 267 L907 257" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="900" y="311" font-size="25" font-weight="700" fill="#233B4C" text-anchor="middle">2. Toma de control</text>
+<rect x="8" y="354" width="1184" height="60" rx="8" fill="#F2E9D4" stroke="none" stroke-width="0"/>
+<text x="600" y="379" font-size="25" font-weight="700" fill="#6B542D" text-anchor="middle">Seguimiento y control de riesgos de la transición</text>
+<text x="600" y="401" font-size="22" font-weight="400" fill="#6B542D" text-anchor="middle">Aplicación transversal a la preparación y la transferencia</text>
+<path d="M600 416 L600 427" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M593 426 L600 436 L607 426" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="8" y="438" width="1184" height="64" rx="8" fill="#204E75" stroke="none" stroke-width="0"/>
+<text x="600" y="465" font-size="27" font-weight="700" fill="white" text-anchor="middle">5.8.2. HITO DE TRANSFERENCIA DEL SERVICIO</text>
+<text x="600" y="489" font-size="22" font-weight="400" fill="white" text-anchor="middle">31/12/2026 · Validación de evidencias y aceptación formal</text>
+<path d="M600 503 L600 514" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M593 513 L600 523 L607 513" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="8" y="525" width="1184" height="293" rx="8" fill="#FBF8F1" stroke="#D5C5A3" stroke-width="1.5"/>
+<rect x="8" y="525" width="1184" height="64" rx="8" fill="#9B773E" stroke="none" stroke-width="0"/>
+<text x="600" y="552" font-size="27" font-weight="700" fill="white" text-anchor="middle">5.8.3. FASE 02. PRESTACIÓN DEL SERVICIO</text>
+<text x="600" y="576" font-size="22" font-weight="400" fill="white" text-anchor="middle">1 de enero de 2027 – 31 de diciembre de 2028 · 24 meses</text>
+<rect x="18" y="599" width="577" height="84" rx="8" fill="#DFEAF4" stroke="none" stroke-width="0"/>
+<rect x="18" y="599" width="6" height="84" rx="2" fill="#467AA5" stroke="none" stroke-width="0"/>
+<text x="306.5" y="621" font-size="21" font-weight="700" fill="#467AA5" text-anchor="middle">5.8.3.1</text>
+<text x="306.5" y="653" font-size="26" font-weight="700" fill="#233B4C" text-anchor="middle">Continuidad del servicio</text>
+<rect x="605" y="599" width="577" height="84" rx="8" fill="#E2EFE0" stroke="none" stroke-width="0"/>
+<rect x="605" y="599" width="6" height="84" rx="2" fill="#53804D" stroke="none" stroke-width="0"/>
+<text x="893.5" y="621" font-size="21" font-weight="700" fill="#53804D" text-anchor="middle">5.8.3.2</text>
+<text x="893.5" y="647" font-size="24" font-weight="700" fill="#233B4C" text-anchor="middle">Ciclo de mejora continua</text>
+<text x="893.5" y="672" font-size="23" font-weight="400" fill="#233B4C" text-anchor="middle">e incorporación de nuevas necesidades</text>
+<rect x="18" y="693" width="577" height="84" rx="8" fill="#ECE5F3" stroke="none" stroke-width="0"/>
+<rect x="18" y="693" width="6" height="84" rx="2" fill="#786594" stroke="none" stroke-width="0"/>
+<text x="306.5" y="715" font-size="21" font-weight="700" fill="#786594" text-anchor="middle">5.8.3.3</text>
+<text x="306.5" y="741" font-size="24" font-weight="700" fill="#233B4C" text-anchor="middle">Oficina de Transformación</text>
+<text x="306.5" y="766" font-size="23" font-weight="700" fill="#233B4C" text-anchor="middle">y Comité de Innovación</text>
+<rect x="605" y="693" width="577" height="84" rx="8" fill="#DDEEEA" stroke="none" stroke-width="0"/>
+<rect x="605" y="693" width="6" height="84" rx="2" fill="#467F79" stroke="none" stroke-width="0"/>
+<text x="893.5" y="715" font-size="21" font-weight="700" fill="#467F79" text-anchor="middle">5.8.3.4</text>
+<text x="893.5" y="741" font-size="24" font-weight="700" fill="#233B4C" text-anchor="middle">Catálogo de servicios ponderado,</text>
+<text x="893.5" y="766" font-size="23" font-weight="700" fill="#233B4C" text-anchor="middle">innovación y automatización</text>
+<text x="600" y="805" font-size="22" font-weight="400" fill="#6B542D" text-anchor="middle">Posible prórroga de 12 meses · fuera de la planificación base</text>
+<path d="M600 820 L600 839" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M593 838 L600 848 L607 838" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="670" y="824" width="512" height="24" rx="5" fill="#EEE8F4" stroke="none" stroke-width="0"/>
+<text x="926" y="842" font-size="19" font-weight="700" fill="#5F4F79" text-anchor="middle">Devolución solapada con la prestación</text>
+<rect x="8" y="850" width="1184" height="277" rx="8" fill="#F8F6FA" stroke="#C9BDD8" stroke-width="1.5"/>
+<rect x="8" y="850" width="1184" height="64" rx="8" fill="#786594" stroke="none" stroke-width="0"/>
+<text x="600" y="877" font-size="27" font-weight="700" fill="white" text-anchor="middle">5.8.4. FASE 03. DEVOLUCIÓN DEL SERVICIO Y PLAN DE REVERSIÓN</text>
+<text x="600" y="901" font-size="22" font-weight="400" fill="white" text-anchor="middle">Últimos 30 días de ejecución · 2–31 de diciembre de 2028 (plan base)</text>
+<rect x="18" y="924" width="565" height="92" rx="8" fill="#ECE7F3" stroke="none" stroke-width="0"/>
+<rect x="617" y="924" width="565" height="92" rx="8" fill="#ECE7F3" stroke="none" stroke-width="0"/>
+<text x="300.5" y="949" font-size="21" font-weight="700" fill="#65527E" text-anchor="middle">5.8.4.1.</text>
+<text x="300.5" y="984" font-size="25" font-weight="700" fill="#233B4C" text-anchor="middle">Preparación de la devolución</text>
+<text x="899.5" y="949" font-size="21" font-weight="700" fill="#65527E" text-anchor="middle">5.8.4.2.</text>
+<text x="899.5" y="979" font-size="24" font-weight="700" fill="#233B4C" text-anchor="middle">Ejecución y verificación</text>
+<text x="899.5" y="1004" font-size="24" font-weight="700" fill="#233B4C" text-anchor="middle">de la devolución</text>
+<path d="M588 970 L610 970 M602 963 L611 970 L602 977" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="18" y="1025" width="1164" height="51" rx="8" fill="#DFD6EC" stroke="none" stroke-width="0"/>
+<text x="600" y="1057" font-size="24" font-weight="700" fill="#5F4F79" text-anchor="middle">5.8.4.3. Garantías durante la devolución · aplicación transversal</text>
+<text x="600" y="1106" font-size="23" font-weight="400" fill="#5F4F79" text-anchor="middle">Con prórroga: devolución del 2 al 31 de diciembre de 2029</text>
+<path d="M600 1128 L600 1141" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M593 1140 L600 1150 L607 1140" stroke="#788A99" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="8" y="1152" width="1184" height="120" rx="8" fill="#204E75" stroke="none" stroke-width="0"/>
+<text x="600" y="1184" font-size="27" font-weight="700" fill="white" text-anchor="middle">CIERRE DEL SERVICIO Y ACEPTACIÓN DE LA DEVOLUCIÓN</text>
+<text x="600" y="1215" font-size="25" font-weight="400" fill="white" text-anchor="middle">31/12/2028 · Fin de la planificación base</text>
+<text x="600" y="1246" font-size="22" font-weight="400" fill="#DCEAF5" text-anchor="middle">Con prórroga: cierre el 31/12/2029</text>
+</g></svg>
