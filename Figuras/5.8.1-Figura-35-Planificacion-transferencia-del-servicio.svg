@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="406" viewBox="0 0 1600 406" role="img"><title>Planificación de la transferencia del servicio</title><desc>Cuatro ámbitos complementarios de planificación, coordinación transversal y condición de inicio de la transferencia.</desc><rect width="1600" height="406" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<rect x="4" y="4" width="1592" height="43" rx="6" fill="#204E75" stroke="none" stroke-width="0"/>
+<text x="800" y="34" font-size="30" font-weight="700" fill="white" text-anchor="middle">PLANIFICACIÓN DE LA TRANSFERENCIA DEL SERVICIO</text>
+<rect x="4" y="61" width="386" height="167" rx="8" fill="#EAF1F7" stroke="#447EAC" stroke-width="1.6"/>
+<rect x="4" y="61" width="386" height="47" rx="7" fill="#447EAC" stroke="none" stroke-width="0"/>
+<rect x="4" y="100" width="386" height="8" rx="0" fill="#447EAC" stroke="none" stroke-width="0"/>
+<text x="197" y="92" font-size="28" font-weight="700" fill="white" text-anchor="middle">Capacitación</text>
+<text x="197" y="137" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Plan de formación</text>
+<text x="197" y="170" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Sesiones técnicas</text>
+<text x="197" y="203" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Verificación del conocimiento</text>
+<path d="M197 229 V247" stroke="#708698" stroke-width="2.5" fill="none"/>
+<rect x="406" y="61" width="386" height="167" rx="8" fill="#EAF3EC" stroke="#548263" stroke-width="1.6"/>
+<rect x="406" y="61" width="386" height="47" rx="7" fill="#548263" stroke="none" stroke-width="0"/>
+<rect x="406" y="100" width="386" height="8" rx="0" fill="#548263" stroke="none" stroke-width="0"/>
+<text x="599" y="92" font-size="28" font-weight="700" fill="white" text-anchor="middle">Gestión documental</text>
+<text x="599" y="137" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Revisión y clasificación</text>
+<text x="599" y="170" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Actualización documental</text>
+<text x="599" y="203" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Nuevos procedimientos</text>
+<path d="M599 229 V247" stroke="#708698" stroke-width="2.5" fill="none"/>
+<rect x="808" y="61" width="386" height="167" rx="8" fill="#F0EBF5" stroke="#80649B" stroke-width="1.6"/>
+<rect x="808" y="61" width="386" height="47" rx="7" fill="#80649B" stroke="none" stroke-width="0"/>
+<rect x="808" y="100" width="386" height="8" rx="0" fill="#80649B" stroke="none" stroke-width="0"/>
+<text x="1001" y="92" font-size="28" font-weight="700" fill="white" text-anchor="middle">Plan de transferencia</text>
+<text x="1001" y="137" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Actividades y calendario</text>
+<text x="1001" y="170" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Recursos y accesos</text>
+<text x="1001" y="203" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Reuniones técnicas</text>
+<path d="M1001 229 V247" stroke="#708698" stroke-width="2.5" fill="none"/>
+<rect x="1210" y="61" width="386" height="167" rx="8" fill="#E5F1EF" stroke="#468580" stroke-width="1.6"/>
+<rect x="1210" y="61" width="386" height="47" rx="7" fill="#468580" stroke="none" stroke-width="0"/>
+<rect x="1210" y="100" width="386" height="8" rx="0" fill="#468580" stroke="none" stroke-width="0"/>
+<text x="1403" y="92" font-size="28" font-weight="700" fill="white" text-anchor="middle">Riesgos y continuidad</text>
+<text x="1403" y="137" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Identificación de riesgos</text>
+<text x="1403" y="170" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Medidas preventivas</text>
+<text x="1403" y="203" font-size="26" font-weight="400" fill="#233746" text-anchor="middle">Plan de contingencia</text>
+<path d="M1403 229 V247" stroke="#708698" stroke-width="2.5" fill="none"/>
+<path d="M197 247 H1403 M800 247 V260 M792 252 L800 260 L808 252" stroke="#708698" stroke-width="2.5" fill="none"/>
+<rect x="4" y="265" width="1592" height="54" rx="6" fill="#E5EDF4" stroke="#B8CBD9" stroke-width="1.5"/>
+<text x="800" y="286" font-size="21" font-weight="700" fill="#204E75" text-anchor="middle">COORDINACIÓN Y SEGUIMIENTO TRANSVERSAL</text>
+<text x="800" y="309" font-size="25" font-weight="400" fill="#204E75" text-anchor="middle">CGP y Gestor de Transición · Responsables de la organización · Comité de Transición</text>
+<path d="M800 320 V333 M792 325 L800 333 L808 325" stroke="#708698" stroke-width="2.5" fill="none"/>
+<rect x="4" y="338" width="1592" height="64" rx="6" fill="#F4EFE2" stroke="#C5AC71" stroke-width="1.5"/>
+<text x="800" y="362" font-size="21" font-weight="700" fill="#6B542D" text-anchor="middle">CONDICIÓN DE INICIO DE LA TRANSFERENCIA</text>
+<text x="800" y="389" font-size="27" font-weight="400" fill="#6B542D" text-anchor="middle">Aprobación del Plan General de los Servicios por la organización</text>
+</g></svg>
