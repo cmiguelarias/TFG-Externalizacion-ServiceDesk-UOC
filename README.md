@@ -108,7 +108,7 @@ La documentación complementaria se organiza mediante una numeración única de 
 | Tablas | Tablas de la memoria disponibles para consulta ampliada. | [Consultar tablas](./Tablas/) |
 | Recursos de consulta | Cronogramas, glosario, registros y otros recursos de apoyo. | [Consultar recursos](./Recursos-de-consulta/) |
 | EVA | Evaluación y Valoración de Ofertas. | [Acceder a EVA](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/EVA/) |
-| Cuadro de mando | Prototipo interactivo de seguimiento del servicio. | [Acceder al cuadro de mando](https://cool-mock-77628942.figma.site/) |
+| CMIS | Cuadro de Mando Integral del Servicio. Prototipo interactivo de medición, monitorización y seguimiento. | [Acceder a CMIS](https://cool-mock-77628942.figma.site/) |
 | SCSP | Sistema de Control y Seguimiento del Proyecto. | [Acceder a SCSP](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/SCSP/) |
 | GTC | Gestión de Turnos y Cobertura de los equipos interno y externo. | [Acceder a GTC](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/GTC/) |
 
@@ -137,13 +137,13 @@ Aplicación de elaboración propia vinculada al apartado 3.4 de la memoria y al 
 
 Las puntuaciones y la clasificación corresponden a una simulación académica; no constituyen una valoración oficial de la Mesa de Contratación.
 
-### 5.2. Prototipo del cuadro de mando
+### 5.2. CMIS – Cuadro de Mando Integral del Servicio
 
-El proyecto incorpora un prototipo de cuadro de mando para representar los mecanismos de seguimiento y control del modelo objetivo de prestación del servicio.
+CMIS es el prototipo interactivo desarrollado en Figma Make, vinculado al apartado 5.6.1.4 de la memoria. Representa los mecanismos de medición, monitorización y seguimiento del modelo objetivo de prestación del servicio (TO-BE), tomando como referencia la tabla 27 y el Anexo 06.
 
-El prototipo contempla la visualización de indicadores, acuerdos de nivel de servicio (ANS), incumplimientos, penalizaciones e información de seguimiento.
+El diseño funcional se organiza en cuatro módulos: vista resumen, detalle de indicadores, incumplimientos y penalizaciones, e informe de seguimiento. Contempla la consulta mensual, trimestral, semestral y anual de resultados.
 
-[Consultar prototipo interactivo del cuadro de mando](https://cool-mock-77628942.figma.site)
+[Acceder al prototipo interactivo CMIS](https://cool-mock-77628942.figma.site)
 
 Los datos representados en el prototipo tienen carácter simulado y finalidad académica.
 
@@ -178,7 +178,8 @@ Los turnos y los objetivos de dotación iniciales son ejemplos académicos confi
 | ProjectLibre | Planificación y cronograma del proyecto. |
 | Microsoft Excel | Tablas, matrices y herramientas de gestión. |
 | Microsoft Word | Elaboración de la memoria del TFG. |
-| Figma | Prototipado del cuadro de mando. |
+| Figma Make | Desarrollo del prototipo interactivo CMIS. |
+| CMIS | Medición, monitorización y seguimiento del servicio. |
 | GitHub / GitHub Pages | Repositorio documental, control de versiones y publicación de recursos. |
 | EVA | Evaluación comparativa académica de ofertas técnicas y económicas. |
 | SCSP | Control y seguimiento de actividades, hitos y evidencias del proyecto. |
@@ -209,6 +210,7 @@ La documentación publicada se limita a los entregables de elaboración propia a
 | 0.4 | Incorporación del Anexo 04: matriz editable de competencias y polivalencia. |
 | 0.5 | Incorporación del Anexo 05: planificación y seguimiento de reuniones y acuerdos. |
 | 0.6 | Incorporación de la figura 29 y publicación del Anexo 06 en Excel. |
+| 0.7 | Identificación del cuadro de mando como CMIS y actualización de su descripción funcional. |
 | 1.0 | Versión definitiva prevista para la entrega final del TFG. |
 
 ---
