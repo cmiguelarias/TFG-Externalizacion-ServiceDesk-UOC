@@ -123,6 +123,7 @@ El [visor documental](https://cmiguelarias.github.io/TFG-Externalizacion-Service
 | 03 | Estudio comparativo y valoración técnica y económica de las ofertas (EVA). | [Consultar PDF](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Anexos/Anexo-03-Estudio-comparativo-y-valoracion-de-ofertas-EVA.pdf) · [Descargar PDF](./Anexos/Anexo-03-Estudio-comparativo-y-valoracion-de-ofertas-EVA.pdf) |
 | 04 | Matriz de competencias y polivalencia del modelo TO-BE. | [Consultar online](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fcmiguelarias%2FTFG-Externalizacion-ServiceDesk-UOC%2Fmain%2FAnexos%2FAnexo-04-Matriz-de-competencias-y-polivalencia-TO-BE.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/main/Anexos/Anexo-04-Matriz-de-competencias-y-polivalencia-TO-BE.xlsx) |
 | 05 | Planificación y seguimiento de reuniones y acuerdos. | [Consultar online](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fcmiguelarias%2FTFG-Externalizacion-ServiceDesk-UOC%2Fmain%2FAnexos%2FAnexo-05-Planificacion-y-seguimiento-de-reuniones-y-acuerdos.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/main/Anexos/Anexo-05-Planificacion-y-seguimiento-de-reuniones-y-acuerdos.xlsx) |
+| 06 | Matriz integrada de ANS/SLA, OLA y KPI. | Pendiente de publicación del fichero Excel. |
 
 ---
 
@@ -145,6 +146,10 @@ El prototipo contempla la visualización de indicadores, acuerdos de nivel de se
 [Consultar prototipo interactivo del cuadro de mando](https://cool-mock-77628942.figma.site)
 
 Los datos representados en el prototipo tienen carácter simulado y finalidad académica.
+
+La matriz integrada recoge 57 elementos de medición y control: 20 controles ANS/SLA, 6 objetivos operativos OLA y 31 KPI y métricas adicionales. Incluye la procedencia de los indicadores, criterios de cálculo, fuentes, periodicidades, responsabilidades y registro de resultados. Los OLA se someten a validación durante la transición; el registro no contiene resultados de ejecución.
+
+[Consultar figura 29: alcance del modelo integrado de medición](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Figuras/5.6.1.2-Figura-29-Alcance-modelo-integrado-medicion-seguimiento.svg) · [Consultar tabla 28: procedencia y desarrollo del modelo TO-BE](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Tablas/5.6.1.2-Tabla-28-Procedencia-desarrollo-modelo-medicion-TO-BE.svg)
 
 ### 5.3. SCSP – Sistema de Control y Seguimiento del Proyecto
 
@@ -203,6 +208,7 @@ La documentación publicada se limita a los entregables de elaboración propia a
 | 0.3 | Incorporación de GTC para la planificación de turnos y guardias. |
 | 0.4 | Incorporación del Anexo 04: matriz editable de competencias y polivalencia. |
 | 0.5 | Incorporación del Anexo 05: planificación y seguimiento de reuniones y acuerdos. |
+| 0.6 | Incorporación de la figura 29 y documentación del Anexo 06 pendiente de publicación del Excel. |
 | 1.0 | Versión definitiva prevista para la entrega final del TFG. |
 
 ---
