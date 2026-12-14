@@ -39,3 +39,6 @@ Rediseño de inicio, navegación, panel dinámico, accesos rápidos y tarjetas; 
 
 ## ETP 2.1 BETA — 14/12/2026 · CAM-68
 Promoción autorizada de dev.2 a producción académica, etiquetas de entorno adaptadas y línea base 2.0 archivada. [Commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6fcd6a3de707466cfceb3805d228db89be3cc3ab). Anexo 14 propuesto; validación real de Pages pendiente. No se modifican las demás aplicaciones.
+
+## ETP 2.1-dev.3 — 14/12/2026 · CAM-69
+Biblioteca avanzada con filtros combinados, ordenación, fichas, lista/tarjetas, enlaces y texto Word, favoritos locales, exportación CSV y comprobación individual HTTP HEAD. Se mantienen los 70 recursos originales y se añaden 2 borradores diferenciados. Historial individual de recursos pendiente. [Desarrollo](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/4bb2e71c360cf8419ececd9351f01757a8bb326b) · [Beta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/e636c7ef25211cec564848c507c66ce1d55e2d31). Validación real pendiente.
