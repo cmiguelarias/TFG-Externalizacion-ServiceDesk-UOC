@@ -1,8 +1,8 @@
-name: CAM-178.2 - Compilar CMIS producción
+name: CAM-179.1 - Compilar CMIS producción
 on:
   push:
     branches:
-      - cam-178-prod-navigation
+      - cam-179-prod-colors
     paths:
       - CMIS-src/**
       - .github/workflows/cmis-production-build.yml
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/cam-178-prod-navigation'
+    if: github.ref == 'refs/heads/cam-179-prod-colors'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -73,7 +73,7 @@ jobs:
           if-no-files-found: error
       - name: Incorporar salida compilada a la rama de migración
         run: |
-          test "$GITHUB_REF" = 'refs/heads/cam-178-prod-navigation'
+          test "$GITHUB_REF" = 'refs/heads/cam-179-prod-colors'
           rm -rf CMIS
           mkdir CMIS
           cp -a CMIS-src/dist/. CMIS/
@@ -84,6 +84,6 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'CAM-178.2: compilar CMIS para GitHub Pages'
-          git pull --rebase origin cam-178-prod-navigation
-          git push origin HEAD:refs/heads/cam-178-prod-navigation
+          git commit -m 'CAM-179.1: compilar CMIS para GitHub Pages'
+          git pull --rebase origin cam-179-prod-colors
+          git push origin HEAD:refs/heads/cam-179-prod-colors
