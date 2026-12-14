@@ -5,7 +5,7 @@
 |---|---|---|
 | dev.1 | Entorno beta y clave local separada | Código publicado; Pages y pruebas pendientes |
 | dev.2 | Diseño, navegación y calendario | Código publicado; validación pendiente |
-| dev.3 | Equipos, perfiles y jornadas configurables | Propuesto |
+| dev.3 | Equipos, perfiles y jornadas configurables | Refuerzos implementados; validación y perfiles arbitrarios pendientes |
 | dev.4 | Reglas de cobertura, turnos y guardias parametrizables | Propuesto |
 | dev.5 | Ausencias, sustituciones y planificación mensual | Propuesto |
 | dev.6 | Múltiples servicios, informes e intercambio SCSP | Propuesto |
