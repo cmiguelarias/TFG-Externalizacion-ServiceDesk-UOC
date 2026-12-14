@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="424" viewBox="0 0 1080 424" role="img" aria-labelledby="title desc">
+<title id="title">Estructura del proyecto</title>
+<desc id="desc">Diseño y planificación: diagnóstico AS-IS, contratación y adjudicación, valoración económica y modelo TO-BE. Ciclo de prestación: planificación y transición, prestación del servicio, devolución y reversión. Gestión transversal: gobernanza, conocimiento, seguimiento, calidad y mejora continua.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#1F4E79"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="10" y="10" width="1060" height="108" rx="8" fill="#F2F6FB" stroke="#4F81BD" stroke-width="1.5"/>
+<text x="540" y="37" font-size="19" font-weight="700" fill="#1F4E79" text-anchor="middle">01 · DISEÑO Y PLANIFICACIÓN DEL PROYECTO</text>
+<rect x="41" y="52" width="224" height="52" rx="7" fill="#1F4E79" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="153" y="72" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600"><tspan x="153">Diagnóstico</tspan><tspan x="153" dy="20">AS-IS</tspan></text><path d="M269 78 H294" fill="none" stroke="#1F4E79" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="299" y="52" width="224" height="52" rx="7" fill="#1F4E79" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="411" y="72" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600"><tspan x="411">Contratación y</tspan><tspan x="411" dy="20">adjudicación</tspan></text><path d="M527 78 H552" fill="none" stroke="#1F4E79" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="557" y="52" width="224" height="52" rx="7" fill="#1F4E79" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="669" y="72" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600"><tspan x="669">Valoración</tspan><tspan x="669" dy="20">económica</tspan></text><path d="M785 78 H810" fill="none" stroke="#1F4E79" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="815" y="52" width="224" height="52" rx="7" fill="#1F4E79" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="927" y="72" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600"><tspan x="927">Diseño del</tspan><tspan x="927" dy="20">modelo TO-BE</tspan></text>
+<rect x="10" y="158" width="1060" height="108" rx="8" fill="#F2F6FB" stroke="#4F81BD" stroke-width="1.5"/>
+<text x="540" y="185" font-size="19" font-weight="700" fill="#1F4E79" text-anchor="middle">02 · CICLO DE PRESTACIÓN DEL SERVICIO</text>
+<rect x="61" y="200" width="290" height="52" rx="7" fill="#DCE6F1" stroke="#4F81BD" stroke-width="1.4"/>
+<text x="206" y="220" text-anchor="middle" fill="#1F4E79" font-size="18" font-weight="600"><tspan x="206">Planificación y</tspan><tspan x="206" dy="20">transición</tspan></text><path d="M355 226 H390" fill="none" stroke="#1F4E79" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="395" y="200" width="290" height="52" rx="7" fill="#DCE6F1" stroke="#4F81BD" stroke-width="1.4"/>
+<text x="540" y="220" text-anchor="middle" fill="#1F4E79" font-size="18" font-weight="600"><tspan x="540">Prestación</tspan><tspan x="540" dy="20">del servicio</tspan></text><path d="M689 226 H724" fill="none" stroke="#1F4E79" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="729" y="200" width="290" height="52" rx="7" fill="#DCE6F1" stroke="#4F81BD" stroke-width="1.4"/>
+<text x="874" y="220" text-anchor="middle" fill="#1F4E79" font-size="18" font-weight="600"><tspan x="874">Devolución</tspan><tspan x="874" dy="20">y reversión</tspan></text>
+<rect x="10" y="306" width="1060" height="108" rx="8" fill="#F2F6FB" stroke="#4F81BD" stroke-width="1.5"/>
+<text x="540" y="333" font-size="19" font-weight="700" fill="#1F4E79" text-anchor="middle">03 · GESTIÓN TRANSVERSAL DEL PROYECTO</text>
+<rect x="30" y="348" width="192" height="52" rx="7" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="126" y="368" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600"><tspan x="126">Gobernanza y</tspan><tspan x="126" dy="20">organización</tspan></text>
+<rect x="237" y="348" width="192" height="52" rx="7" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="333" y="368" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600"><tspan x="333">Gestión del</tspan><tspan x="333" dy="20">conocimiento</tspan></text>
+<rect x="444" y="348" width="192" height="52" rx="7" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="540" y="368" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600"><tspan x="540">Seguimiento</tspan><tspan x="540" dy="20">y control</tspan></text>
+<rect x="651" y="348" width="192" height="52" rx="7" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="747" y="368" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600"><tspan x="747">Calidad y</tspan><tspan x="747" dy="20">riesgos</tspan></text>
+<rect x="858" y="348" width="192" height="52" rx="7" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="954" y="368" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600"><tspan x="954">Mejora</tspan><tspan x="954" dy="20">continua</tspan></text>
+<path d="M540 119 V153" fill="none" stroke="#1F4E79" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540 267 V305" fill="none" stroke="#4F81BD" stroke-width="2" stroke-dasharray="5 5"/>
+</g></svg>
