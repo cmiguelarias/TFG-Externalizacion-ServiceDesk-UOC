@@ -32,3 +32,6 @@ Cartera local de hasta 20 servicios independientes, iniciados con plantilla acad
 
 ### CAM-80 — GTC 2.1-RC1
 Refuerzo de validación de importaciones, solapamientos, objetivos enteros, formato compatible SCSP y bloqueo de guardado de cartera inválida. Inspección estática sin IDs duplicados y núcleo idéntico a dev.6. Valoración general favorable del usuario sobre dev.6, no ejecución individual de pruebas. Plan de pruebas y acta parcial separados; pruebas P08-P16 pendientes. Producción original intacta.
+
+### CAM-81 — GTC 3.0 BETA
+Promoción a producción autorizada por el usuario. Archivo GTC-2.0 idéntico al original (blob d0af121b1111075faa24f9c831adeb52a5ac0cc5). Producción nueva usa GTC-PROD-PORTFOLIO-v1; migra estado válido de GTC-TFG-v1 y conserva la clave anterior. Preproducción RC1 conserva su propia cartera. Bloqueo de escritura si estado anterior inválido. El archivo histórico utiliza la clave antigua, por lo que se recomienda solo consulta y no editarlo tras migración. No hay sincronización entre navegadores. Commit archivo 83a3d0345672de63ccc7090d735991d47dbf84cd; promoción e097002d9b38ca4682dae6679680cd8db5a3b681. Pruebas de navegador e integración formal pendientes.
