@@ -1,0 +1,13 @@
+/* CAM-186: geometría y tipografía comunes; conserva colores semánticos existentes */
+@media screen{
+#cards.cards,.eva-kpis,.gtc-month-stats,.kpi-grid,.evo-stats{gap:10px}
+#cards .card,.eva-kpi,.gtc-month-stat,.kpi-grid .kpi-card,.evo-tile{box-sizing:border-box;min-width:0;border-radius:10px;padding:12px;box-shadow:0 2px 8px #17365008;overflow-wrap:anywhere}
+#cards .card strong,.eva-kpi b,.gtc-month-stat strong,.kpi-grid .kpi-card>strong,.evo-tile strong{font-family:inherit;font-size:clamp(20px,2.1vw,26px);font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+#cards .card .muted,.eva-kpi span,.eva-kpi small,.kpi-grid .kpi-card p,.evo-tile small{font-size:11px;line-height:1.4}
+.scsp-metric-icon,.gtc-metric{width:32px;height:32px;flex:0 0 32px;border-radius:8px}
+.scsp-metric-icon svg,.gtc-metric svg{width:19px;height:19px}
+#cards button:focus-visible,.eva-kpis button:focus-visible,.gtc-month-stats button:focus-visible,.kpi-grid button:focus-visible,.evo-tile a:focus-visible,.ans148-stats button:focus-visible,.alerts153-stats button:focus-visible{outline:2px solid var(--app-primary,#123451);outline-offset:2px}
+}
+@media screen and (max-width:600px){
+#cards .card,.eva-kpi,.gtc-month-stat,.kpi-grid .kpi-card,.evo-tile{padding:9px}
+}
