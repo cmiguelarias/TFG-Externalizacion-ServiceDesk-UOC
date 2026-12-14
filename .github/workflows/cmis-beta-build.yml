@@ -2,7 +2,7 @@ name: CAM-178 - Compilar CMIS-BETA
 on:
   push:
     branches:
-      - cam-178-ecosystem-nav
+      - cam-178-prod-navigation
     paths:
       - CMIS-BETA-src/**
       - .github/workflows/cmis-beta-build.yml
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/cam-178-ecosystem-nav'
+    if: github.ref == 'refs/heads/cam-178-prod-navigation'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -93,7 +93,7 @@ jobs:
           if-no-files-found: error
       - name: Incorporar salida compilada a la rama de migración
         run: |
-          test "$GITHUB_REF" = 'refs/heads/cam-178-ecosystem-nav'
+          test "$GITHUB_REF" = 'refs/heads/cam-178-prod-navigation'
           rm -rf CMIS-BETA
           mkdir CMIS-BETA
           cp -a CMIS-BETA-src/dist/. CMIS-BETA/
@@ -105,4 +105,4 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'CAM-178: compilar CMIS-BETA para GitHub Pages'
-          git push origin HEAD:refs/heads/cam-178-ecosystem-nav
+          git push origin HEAD:refs/heads/cam-178-prod-navigation
