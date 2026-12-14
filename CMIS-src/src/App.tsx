@@ -152,9 +152,41 @@ const initialBreaches: BreachRecord[] = [
     resolved: 0,
   },
 ];
-const BREACH_STORAGE_KEY = "CMIS-PROD:service-desk-incumplimientos-v1";
-const ACTION_STORAGE_KEY = "CMIS-PROD:cmis-acciones-contractuales-v1";
-const MEASUREMENT_STORAGE_KEY = "CMIS-PROD:cmis-mediciones-v2";
+type Service156 = {id:string; name:string};
+const serviceRegistry156 = "CMIS-PROD:services-v1";
+const defaultService156:Service156={id:"service-desk",name:"Service Desk"};
+function readServices156():Service156[]{
+  try {
+    const raw:unknown=JSON.parse(localStorage.getItem(serviceRegistry156)??"[]");
+    if(!Array.isArray(raw))return [defaultService156];
+    const seen=new Set([defaultService156.id]);
+    return [defaultService156,...raw.filter((x):x is Service156=>{if(!x||typeof x.id!=="string"||!/^svc-[a-z0-9-]+$/.test(x.id)||typeof x.name!=="string"||!x.name.trim()||seen.has(x.id))return false;seen.add(x.id);return true;})];
+  } catch{return [defaultService156];}
+}
+const services156=readServices156();
+const activeService156=services156.find(s=>s.id===new URLSearchParams(location.search).get("service"))??defaultService156;
+const isDefault156=activeService156.id===defaultService156.id;
+const scope156=(key:string)=>isDefault156?key:key+":service:"+activeService156.id;
+function switchService156(id:string){
+  const url=new URL(location.href);
+  if(id===defaultService156.id)url.searchParams.delete("service");else url.searchParams.set("service",id);
+  location.assign(url.href);
+}
+function ServiceSelector156(){
+  const [name,setName]=useState("");
+  const [error,setError]=useState("");
+  const create=()=>{
+    const clean=name.trim();
+    if(!clean||clean.length>80||services156.some(s=>s.name.toLowerCase()===clean.toLowerCase())){setError("Introduce un nombre único de 1 a 80 caracteres.");return;}
+    const id="svc-"+crypto.randomUUID();
+    try{localStorage.setItem(serviceRegistry156,JSON.stringify([...readServices156(),{id,name:clean}].filter(s=>s.id!==defaultService156.id)));}catch{setError("No se pudo guardar el servicio.");return;}
+    switchService156(id);
+  };
+  return <section className="panel no-print"><div className="ans148-body"><strong>Servicio activo · CAM-156</strong><div className="ans148-filters"><label>Servicio <select value={activeService156.id} onChange={e=>{if(window.confirm("Cambiar servicio recarga la aplicación. Guarda los borradores antes de continuar."))switchService156(e.target.value);}}>{services156.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><details><summary>Crear servicio</summary><label>Nombre <input value={name} maxLength={80} onChange={e=>setName(e.target.value)}/></label><button type="button" onClick={()=>{if(window.confirm("Crear un servicio vacío y cambiar a él. Guarda antes los borradores."))create();}}>Crear y abrir</button><p role="status">{error}</p></details></div><p className="panel-note">Datos locales separados por servicio. Los nuevos servicios reutilizan el catálogo académico y los ejercicios 2027–2028; no heredan las mediciones ni los expedientes de ejemplo.</p></div></section>;
+}
+const BREACH_STORAGE_KEY = scope156("CMIS-PROD:service-desk-incumplimientos-v1");
+const ACTION_STORAGE_KEY = scope156("CMIS-PROD:cmis-acciones-contractuales-v1");
+const MEASUREMENT_STORAGE_KEY = scope156("CMIS-PROD:cmis-mediciones-v2");
 const initialContractActions: CorrectiveAction[] = [
   {
     id: "AC-2027-001",
@@ -235,9 +267,9 @@ function isCorrectiveAction(value: unknown): value is CorrectiveAction {
 function loadLocalBreaches(): BreachRecord[] {
   try {
     const stored = window.localStorage.getItem(BREACH_STORAGE_KEY);
-    if (!stored) return initialBreaches;
+    if (!stored) return isDefault156 ? initialBreaches : [];
     const parsed: unknown = JSON.parse(stored);
-    if (!Array.isArray(parsed) || !parsed.every(isBreachRecord)) return initialBreaches;
+    if (!Array.isArray(parsed) || !parsed.every(isBreachRecord)) return isDefault156 ? initialBreaches : [];
     const links: Record<string, Pick<BreachRecord, "indicatorId" | "actionId">> = {
       "EXP-2027-003": { indicatorId: "ANS-N1", actionId: "AC-2027-001" },
       "EXP-2027-004": { indicatorId: "ANS-INC-P1-S", actionId: "AC-2027-002" },
@@ -245,7 +277,7 @@ function loadLocalBreaches(): BreachRecord[] {
     };
     return parsed.map((record) => ({ ...record, ...links[record.id] }));
   } catch {
-    return initialBreaches;
+    return isDefault156 ? initialBreaches : [];
   }
 }
 function loadLocalMeasurements(): DataRow[] {
@@ -253,7 +285,7 @@ function loadLocalMeasurements(): DataRow[] {
     const parsed: unknown = JSON.parse(
       window.localStorage.getItem(MEASUREMENT_STORAGE_KEY) ?? "null",
     );
-    if (!Array.isArray(parsed) || !parsed.length) return initialData;
+    if (!Array.isArray(parsed) || !parsed.length) return isDefault156 ? initialData : [];
     const headers = INITIAL_CSV.split("\n")[0].split(";");
     const valid = parsed.every(
       (row) =>
@@ -264,21 +296,21 @@ function loadLocalMeasurements(): DataRow[] {
         (row as DataRow).month >= 1 &&
         (row as DataRow).month <= 12,
     );
-    return valid ? (parsed as DataRow[]) : initialData;
+    return valid ? (parsed as DataRow[]) : (isDefault156 ? initialData : []);
   } catch {
-    return initialData;
+    return isDefault156 ? initialData : [];
   }
 }
 function loadLocalActions(): CorrectiveAction[] {
   try {
     const stored = window.localStorage.getItem(ACTION_STORAGE_KEY);
-    if (!stored) return initialContractActions;
+    if (!stored) return isDefault156 ? initialContractActions : [];
     const parsed: unknown = JSON.parse(stored);
     return Array.isArray(parsed) && parsed.every(isCorrectiveAction)
       ? parsed
-      : initialContractActions;
+      : (isDefault156 ? initialContractActions : []);
   } catch {
-    return initialContractActions;
+    return isDefault156 ? initialContractActions : [];
   }
 }
 
@@ -1142,12 +1174,153 @@ function EcosystemPanel({ onClose }: { onClose: () => void }) {
   );
 }
 
+const uiKey146="CMIS-PROD:ui-preferences-v1";
+const views146=[["resumen","Vista resumen"],["detalle","Detalle de indicadores"],["incumplimientos","Incumplimientos y penalizaciones"],["informe","Informe de seguimiento"]] as const;
+type Ui146={density:"normal"|"compact"|"comfortable";tables:boolean;icons:boolean;collapsed:boolean;remember:boolean;last:View;favorites:View[]};
+const defaults146:Ui146={density:"normal",tables:false,icons:true,collapsed:false,remember:false,last:"resumen",favorites:[]};
+function load146():Ui146{try{const p=JSON.parse(localStorage.getItem(uiKey146)||"null");if(!p||typeof p!=="object")return defaults146;const valid=(v:unknown):v is View=>views146.some(x=>x[0]===v);return {density:["normal","compact","comfortable"].includes(p.density)?p.density:"normal",tables:p.tables===true,icons:p.icons!==false,collapsed:p.collapsed===true,remember:p.remember===true,last:valid(p.last)?p.last:"resumen",favorites:Array.isArray(p.favorites)?[...new Set<View>(p.favorites.filter(valid))]:[]}}catch{return defaults146}}
+const measurementLogKey151=scope156("CMIS-PROD:measurement-log-v1");
+const fields151=INITIAL_CSV.split("\n")[0].split(";").filter(k=>k!=="year"&&k!=="month");
+const pairExempt151=new Set(["resolvehours","imachours","productivity","regtime","rot"]);
+type Log151={at:string;period:string;reason:string;changes:{field:string;before:number|null;after:number}[]};
+function loadLog151():Log151[]{try{const x=JSON.parse(localStorage.getItem(measurementLogKey151)||"[]");return Array.isArray(x)?x.filter(v=>v&&typeof v.at==="string"&&typeof v.period==="string"&&typeof v.reason==="string"&&Array.isArray(v.changes)):[]}catch{return []}}
+function validate151(row:DataRow){
+ const errors:string[]=[],warnings:string[]=[];
+ for(const k of fields151){if(!Number.isFinite(row[k])||row[k]<0)errors.push(k+": valor ausente o no válido");}
+ for(const k of fields151.filter(k=>k.endsWith("_n"))){const base=k.slice(0,-2),d=row[base+"_d"],n=row[k];if(!pairExempt151.has(base)&&n>d)errors.push(base+": numerador superior al denominador");if(d===0&&n>0)errors.push(base+": numerador sin muestra");}
+ if(row.opened!==row.incidents+row.requests)warnings.push("Entradas distintas de incidencias + peticiones.");
+ if(row.opened!==row.web+row.email+row.phone+row.onsite)warnings.push("Entradas distintas de la suma por canales.");
+ if(fields151.some(k=>k.endsWith("_d")&&row[k]===0))warnings.push("Hay muestras de tamaño cero; sus resultados pueden no ser evaluables.");
+ return {errors,warnings};
+}
+function Measurements151({data,onSave}:{data:DataRow[];onSave:(row:DataRow,reason:string)=>string}){
+ const [y,setY]=useState(2027),[m,setM]=useState(4);
+ const [draft,setDraft]=useState<Record<string,string>|null>(null);
+ const [reason,setReason]=useState(""),[query,setQuery]=useState(""),[review,setReview]=useState(false),[message,setMessage]=useState("");
+ const current=data.find(r=>r.year===y&&r.month===m);
+ const changePeriod=(year:number,month:number)=>{if(draft&&!window.confirm("Descartar los cambios sin guardar?"))return;setY(year);setM(month);setDraft(null);setReview(false);setReason("");setMessage("");};
+ const row:DataRow={year:y,month:m,...Object.fromEntries(fields151.map(k=>[k,draft&&draft[k]?.trim()!==""&&draft[k]!=null?Number(draft[k]):NaN]))};
+ const validation=validate151(row);
+ const changed=fields151.filter(k=>!current||current[k]!==row[k]);
+ const start=()=>{setDraft(Object.fromEntries(fields151.map(k=>[k,current&&Number.isFinite(current[k])?String(current[k]):""])));setReview(false);setReason("");setMessage("");};
+ const logs=loadLog151();
+ const labels=Object.fromEntries([...ans,...ola].map(i=>[i.id,i.label]));
+ const label=(k:string)=>{const b=k.replace(/_[nd]$/,"");return (labels[b]||b)+(k.endsWith("_n")?" · Numerador":k.endsWith("_d")?" · Denominador":"");};
+ return <section className="panel measurements151"><header className="panel-header"><span>CAM-151 · FUENTE DE MEDICIONES</span><h2>Registro mensual y control de cambios</h2></header><div className="ans148-body">
+ <div className="ans148-filters"><label>Ejercicio <select value={y} onChange={e=>changePeriod(Number(e.target.value),m)}><option>2027</option><option>2028</option></select></label><label>Mes <select value={m} onChange={e=>changePeriod(y,Number(e.target.value))}>{MONTHS.map((v,i)=><option key={i} value={i+1}>{v}</option>)}</select></label><span>{current?"Periodo registrado":"Periodo sin datos"}</span><button type="button" onClick={start} disabled={!!draft}>{current?"Editar mediciones":"Registrar periodo"}</button></div>
+ {draft&&<><label>Buscar campo <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Código o denominación"/></label><div className="measure-fields151">{fields151.filter(k=>(k+" "+label(k)).toLowerCase().includes(query.toLowerCase())).map(k=><label key={k}>{label(k)} <small>{k}</small><input type="number" min="0" step="any" value={draft[k]??""} onChange={e=>{setDraft(p=>({...p,[k]:e.target.value}));setReview(false)}}/></label>)}</div><label>Motivo del cambio <input value={reason} maxLength={240} onChange={e=>{setReason(e.target.value);setReview(false)}}/></label><div className="ans148-filters"><button type="button" onClick={()=>setReview(true)}>Validar y revisar</button><button type="button" onClick={()=>{setDraft(null);setReview(false)}}>Cancelar edición</button></div>
+ {review&&<><p>{changed.length} campos modificados · {validation.errors.length} errores · {validation.warnings.length} avisos</p>{validation.errors.map(x=><p key={x} className="measure-error151">{x}</p>)}{validation.warnings.map(x=><p key={x} className="panel-note">{x}</p>)}<div className="table-wrap measure-review151"><table><thead><tr><th>Campo</th><th>Anterior</th><th>Nuevo</th></tr></thead><tbody>{changed.map(k=><tr key={k}><th>{k}</th><td>{current?.[k]??"N/E"}</td><td>{Number.isFinite(row[k])?row[k]:"N/E"}</td></tr>)}</tbody></table></div><button type="button" disabled={!!validation.errors.length||!changed.length||!reason.trim()} onClick={()=>{const result=onSave(row,reason.trim());setMessage(result);if(result.startsWith("Guardado")){setDraft(null);setReview(false);setReason("")}}}>Confirmar y guardar</button></>}</>}
+ <p role="status">{message}</p><details><summary>Historial local de cambios ({logs.length})</summary>{logs.slice().reverse().map((entry,i)=><details key={entry.at+i}><summary>{entry.period} · {entry.at} · {entry.reason} · {entry.changes.length} campos</summary><div className="table-wrap"><table><thead><tr><th>Campo</th><th>Anterior</th><th>Nuevo</th></tr></thead><tbody>{entry.changes.map((c,j)=><tr key={j}><td>{c.field}</td><td>{c.before??"N/E"}</td><td>{c.after}</td></tr>)}</tbody></table></div></details>)}</details><p className="panel-note">Datos simulados. Registro local, no auditable de forma centralizada. Los campos vacíos no se convierten en cero. Los avisos no bloqueantes requieren revisión. No modifica fórmulas ni objetivos.</p></div></section>;
+}
+const importHeaders154=["year","month",...fields151];
+type ImportFile154={name:string;headers:string[];records:string[][]};
+function parseTable154(raw:string):ImportFile154["records"]{
+ const source=raw.replace(/^\uFEFF/,"");const first=source.split(/\r?\n/,1)[0];const sep=first.includes(";")?";":",";
+ const rows:string[][]=[];let row:string[]=[],field="",quoted=false,closed=false;
+ for(let i=0;i<source.length;i++){const c=source[i];if(quoted){if(c==='"'){if(source[i+1]==='"'){field+='"';i++;}else{quoted=false;closed=true;}}else field+=c;continue;}
+ if(closed&&c!==sep&&c!=="\n"&&c!=="\r")throw Error("Contenido tras cierre de comillas.");
+ if(c==='"'){if(field.length||closed)throw Error("Comillas CSV no válidas.");quoted=true;}
+ else if(c===sep){row.push(field);field="";closed=false;}
+ else if(c==="\n"||c==="\r"){if(c==="\r"&&source[i+1]==="\n")i++;row.push(field);if(row.some(v=>v.trim()!==""))rows.push(row);row=[];field="";closed=false;}
+ else field+=c;}
+ if(quoted)throw Error("Comillas sin cerrar.");
+ row.push(field);if(row.some(v=>v.trim()!==""))rows.push(row);
+ return rows;
+}
+function Import154({file,data,onApply,onClose}:{file:ImportFile154;data:DataRow[];onApply:(rows:DataRow[],reason:string)=>string;onClose:()=>void}){
+ const [mapping,setMapping]=useState<Record<string,string>>(()=>Object.fromEntries(importHeaders154.map(k=>[k,file.headers.find(h=>h.toLowerCase()===k.toLowerCase())??""])));
+ const [selection,setSelection]=useState<number[]>([]);
+ const [reason,setReason]=useState(""),[ack,setAck]=useState(false),[message,setMessage]=useState("");
+ const missing=importHeaders154.filter(k=>!mapping[k]);
+ const mapped=importHeaders154.map(k=>mapping[k]).filter(Boolean);
+ const reused=new Set(mapped).size!==mapped.length;
+ const parseNumber=(v:string|undefined)=>v==null||!v.trim()?NaN:Number(v.trim().replace(",","."));
+ const candidates=file.records.map((cells,index)=>{
+ const row:DataRow=Object.fromEntries(importHeaders154.map(k=>[k,parseNumber(cells[file.headers.indexOf(mapping[k])])]));
+ const check=validate151(row);
+ if(![2027,2028].includes(row.year)||!Number.isInteger(row.month)||row.month<1||row.month>12)check.errors.push("Ejercicio o mes no válido.");
+ if(cells.length!==file.headers.length)check.errors.push("Número de columnas incorrecto.");
+ const key=row.year+"-"+String(row.month).padStart(2,"0");
+ const old=data.find(r=>r.year===row.year&&r.month===row.month);
+ const changed=fields151.filter(k=>!old||old[k]!==row[k]).length;
+ return {index,row,key,old,changed,...check};});
+ const counts=new Map<string,number>();candidates.forEach(x=>counts.set(x.key,(counts.get(x.key)??0)+1));
+ candidates.forEach(x=>{if((counts.get(x.key)??0)>1)x.errors.push("Periodo duplicado en el fichero.");});
+ const valid=candidates.filter(x=>!missing.length&&!reused&&!x.errors.length&&x.changed>0);
+ const selected=valid.filter(x=>selection.includes(x.index));
+ const hasWarnings=selected.some(x=>x.warnings.length>0);
+ const changeMap=(key:string,value:string)=>{setMapping(p=>({...p,[key]:value}));setSelection([]);setAck(false);setMessage("");};
+ return <section className="panel import154"><header className="panel-header"><span>CAM-154 · INTERCAMBIO DE MEDICIONES</span><h2>Asistente de importación CSV</h2></header><div className="ans148-body">
+ <p><b>{file.name}</b> · {file.records.length} registros · {file.headers.length} columnas</p>
+ <p className="panel-note">Formato de mediciones mensuales agregadas, no exportación bruta de tickets de GLPI. Todos los campos de destino son obligatorios; los vacíos no equivalen a cero.</p>
+ <details open={missing.length>0||reused}><summary>Correspondencia de campos ({importHeaders154.length-missing.length}/{importHeaders154.length})</summary><div className="map154">{importHeaders154.map(k=><label key={k}>{k}<select value={mapping[k]??""} onChange={e=>changeMap(k,e.target.value)}><option value="">Sin asignar</option>{file.headers.map(h=><option key={h} value={h}>{h}</option>)}</select></label>)}</div></details>
+ {missing.length>0&&<p className="measure-error151">Faltan {missing.length} correspondencias.</p>}{reused&&<p className="measure-error151">Una columna de origen no puede asignarse a varios campos.</p>}
+ <div className="ans148-filters"><button type="button" onClick={()=>{setSelection(valid.filter(x=>!x.old).map(x=>x.index));setAck(false)}}>Seleccionar nuevos</button><button type="button" onClick={()=>{setSelection(valid.map(x=>x.index));setAck(false)}}>Seleccionar todos los válidos</button><button type="button" onClick={()=>{setSelection([]);setAck(false)}}>Deseleccionar</button><button type="button" onClick={onClose}>Cerrar asistente</button></div>
+ <div className="table-wrap"><table><thead><tr><th>Seleccionar</th><th>Periodo</th><th>Operación</th><th>Cambios</th><th>Validación</th></tr></thead><tbody>{candidates.map(x=><tr key={x.index}><td><input type="checkbox" aria-label={"Seleccionar fila "+(x.index+2)} checked={selected.some(v=>v.index===x.index)} disabled={!valid.some(v=>v.index===x.index)} onChange={e=>{setSelection(p=>e.target.checked?[...p,x.index]:p.filter(i=>i!==x.index));setAck(false)}}/></td><th>{x.key}</th><td>{x.old?x.changed?"Actualizar":"Sin cambios":"Añadir"}</td><td>{x.changed}</td><td>{x.errors.length?<details><summary>{x.errors.length} errores</summary>{x.errors.map((e,j)=><p key={j}>{e}</p>)}</details>:x.warnings.length?<details><summary>{x.warnings.length} avisos</summary>{x.warnings.map(e=><p key={e}>{e}</p>)}</details>:"Válido"}</td></tr>)}</tbody></table></div>
+ <details><summary>Vista previa de modificaciones seleccionadas ({selected.length} periodos)</summary><div className="table-wrap measure-review151"><table><thead><tr><th>Periodo</th><th>Campo</th><th>Anterior</th><th>Nuevo</th></tr></thead><tbody>{selected.flatMap(x=>fields151.filter(k=>!x.old||x.old[k]!==x.row[k]).map(k=><tr key={x.index+"-"+k}><td>{x.key}</td><td>{k}</td><td>{x.old?.[k]??"N/E"}</td><td>{x.row[k]}</td></tr>))}</tbody></table></div></details>
+ <label>Motivo / procedencia <input value={reason} maxLength={240} onChange={e=>setReason(e.target.value)}/></label>
+ <label><input type="checkbox" checked={ack} onChange={e=>setAck(e.target.checked)}/> Confirmo la revisión de los periodos seleccionados, las actualizaciones y los avisos.</label>
+ <p>{selected.length} periodos seleccionados · {selected.filter(x=>!!x.old).length} actualizaciones · {selected.filter(x=>!x.old).length} nuevos{hasWarnings?" · con avisos":""}</p>
+ <button type="button" disabled={!selected.length||!ack||!reason.trim()} onClick={()=>{const result=onApply(selected.map(x=>x.row),"Importación CSV: "+file.name+" · "+reason.trim());setMessage(result);if(result.startsWith("Guardado")){setSelection([]);setAck(false)}}}>Confirmar importación</button><p role="status">{message}</p>
+ <details><summary>Historial local de importaciones</summary>{loadLog151().filter(x=>x.reason.startsWith("Importación CSV:")).slice().reverse().map((x,i)=><p key={i}>{x.at} · {x.period} · {x.reason} · {x.changes.length} campos</p>)}</details>
+ <p className="panel-note">No elimina otros periodos. No existe conexión a la API de GLPI. El historial es local y no constituye una auditoría centralizada.</p></div></section>;
+}
+function Exchange157({rows,year,month,frequency}:{rows:DataRow[];year:number;month:number;frequency:Frequency}){
+ const [common,setCommon]=useState("CESUS-2026-001");
+ const [target,setTarget]=useState("CESUS");
+ const [notice,setNotice]=useState("");
+ const period=year+"-"+String(month).padStart(2,"0");
+ const download=()=>{
+   if(!isDefault156||frequency!==1||rows.length!==1||! /^[A-Z0-9][A-Z0-9-]{2,39}$/.test(common)||target!=="CESUS"){setNotice("Selecciona Service Desk, un mes con mediciones y una correspondencia CESUS válida.");return;}
+   const payload={type:"etp-cmis-input",schema:1,environment:"beta",projectId:common,targetScspId:target,period,generated:new Date().toISOString(),catalog:"CESUS",project:{id:target,mode:"cesus"},serviceId:activeService156.id,rows:CMIS_CATALOG.map(i=>{const m=catalogResult(rows,i);return {id:i.id,title:i.name,family:i.family,unit:i.unit,result:m.numeric,display:m.result,status:m.status,evidence:"CMIS · medición académica simulada · "+period};}),notice:"Resultados consolidados para revisión, sin validación contractual ni penalización automática."};
+   const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
+   const link=document.createElement("a");link.href=url;link.download="CMIS_"+common+"_"+period+".json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setNotice("Resumen exportado. Revisa la correspondencia en ETP antes de utilizarlo en SCSP.");
+ };
+ return <details className="panel no-print"><summary>Intercambio ETP / SCSP · CAM-157</summary><div className="ans148-body"><p>Exportación mensual consolidada de los 57 indicadores del catálogo CESUS. No modifica registros de SCSP.</p><div className="ans148-filters"><label>ID común ETP <input value={common} onChange={e=>setCommon(e.target.value.toUpperCase())}/></label><label>Proyecto SCSP <input value={target} onChange={e=>setTarget(e.target.value)}/></label><button type="button" onClick={download} disabled={!isDefault156||frequency!==1||rows.length!==1}>Exportar resumen JSON</button></div><p role="status">{notice}</p><p><a href="../ETP/">Comprobar correspondencias en ETP</a> · <a href="../SCSP/">Consultar SCSP</a></p></div></details>;
+}
 function App() {
   const [data, setData] = useState<DataRow[]>(loadLocalMeasurements);
+  const [importFile154,setImportFile154]=useState<ImportFile154|null>(null);
+  const applyImport154=(incoming:DataRow[],reason:string)=>{
+    const seen=new Set<string>();if(!incoming.length||!reason.trim())return "No guardado: selección vacía.";
+    for(const row of incoming){const key=row.year+"-"+row.month;if(seen.has(key)||![2027,2028].includes(row.year)||!Number.isInteger(row.month)||row.month<1||row.month>12||validate151(row).errors.length)return "No guardado: validación incorrecta.";seen.add(key);}
+    const next=[...data.filter(r=>!seen.has(r.year+"-"+r.month)),...incoming].sort((a,b)=>a.year-b.year||a.month-b.month);
+    const entries:Log151[]=incoming.map(row=>{const old=data.find(r=>r.year===row.year&&r.month===row.month);return {at:new Date().toISOString(),period:row.year+"-"+String(row.month).padStart(2,"0"),reason,changes:fields151.filter(k=>!old||old[k]!==row[k]).map(k=>({field:k,before:old?.[k]??null,after:row[k]}))}}).filter(x=>x.changes.length>0);
+    if(!entries.length)return "Sin cambios.";
+    let priorData:string|null=null;let wrote=false;
+    try{priorData=localStorage.getItem(MEASUREMENT_STORAGE_KEY);localStorage.setItem(MEASUREMENT_STORAGE_KEY,JSON.stringify(next));wrote=true;localStorage.setItem(measurementLogKey151,JSON.stringify([...loadLog151(),...entries]));}
+    catch{if(wrote)try{if(priorData===null)localStorage.removeItem(MEASUREMENT_STORAGE_KEY);else localStorage.setItem(MEASUREMENT_STORAGE_KEY,priorData)}catch{}return "No guardado: almacenamiento local no disponible.";}
+    setData(next);return "Guardado correctamente: "+entries.length+" periodos.";
+  };
+  const template154=()=>{const url=URL.createObjectURL(new Blob(["\uFEFF"+importHeaders154.join(";")+"\n"],{type:"text/csv;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="cmis_plantilla_mediciones.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  const [showMeasurements151,setShowMeasurements151]=useState(false);
+  const saveMeasurement151=(row:DataRow,reason:string)=>{
+    const v=validate151(row);if(v.errors.length||!reason.trim())return "No guardado: validación incorrecta.";
+    const old=data.find(r=>r.year===row.year&&r.month===row.month);
+    const changes=fields151.filter(k=>!old||old[k]!==row[k]).map(k=>({field:k,before:old?.[k]??null,after:row[k]}));
+    if(!changes.length)return "Sin cambios.";
+    const next=[...data.filter(r=>r.year!==row.year||r.month!==row.month),row].sort((a,b)=>a.year-b.year||a.month-b.month);
+    const entry:Log151={at:new Date().toISOString(),period:row.year+"-"+String(row.month).padStart(2,"0"),reason,changes};
+    const log=[...loadLog151(),entry];
+    const priorData=localStorage.getItem(MEASUREMENT_STORAGE_KEY);
+    try{localStorage.setItem(MEASUREMENT_STORAGE_KEY,JSON.stringify(next));localStorage.setItem(measurementLogKey151,JSON.stringify(log));}
+    catch{try{if(priorData===null)localStorage.removeItem(MEASUREMENT_STORAGE_KEY);else localStorage.setItem(MEASUREMENT_STORAGE_KEY,priorData)}catch{}return "No guardado: almacenamiento local no disponible.";}
+    setData(next);return "Guardado correctamente.";
+  };
   const [year, setYear] = useState(2027);
   const [frequency, setFrequency] = useState<Frequency>(1);
   const [periodIndex, setPeriodIndex] = useState(3);
-  const [view, setView] = useState<View>("resumen");
+  const [ui146,setUi146]=useState<Ui146>(load146);
+  const [view,setView]=useState<View>(()=>ui146.remember?ui146.last:"resumen");
+  const [sidebarCollapsed,setSidebarCollapsed]=useState(ui146.collapsed);
+  const [focus146,setFocus146]=useState(false);
+  const [notice146,setNotice146]=useState("");
+  useEffect(()=>{try{localStorage.setItem(uiKey146,JSON.stringify(ui146));setNotice146("")}catch{setNotice146("No se pudieron guardar las preferencias.")}},[ui146]);
+  useEffect(()=>{if(ui146.remember&&ui146.last!==view)setUi146(p=>({...p,last:view}))},[view,ui146.remember,ui146.last]);
+  const toggle146=(v:View)=>setUi146(p=>({...p,favorites:p.favorites.includes(v)?p.favorites.filter(x=>x!==v):[...p.favorites,v]}));
+  const move146=(v:View,delta:number)=>setUi146(p=>{const f=[...p.favorites],i=f.indexOf(v),j=i+delta;if(i<0||j<0||j>=f.length)return p;[f[i],f[j]]=[f[j],f[i]];return {...p,favorites:f}});
+
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [detailFamily, setDetailFamily] = useState<"ANS" | "OLA" | "KPI">("ANS");
   const [notice, setNotice] = useState("");
   const [showEcosystem, setShowEcosystem] = useState(false);
@@ -1303,10 +1476,11 @@ function App() {
     try {
       const file = event.target.files?.[0];
       if (!file) return;
-      const imported = parseCsv(await file.text());
-      if (!imported.length) throw new Error("El fichero no contiene mediciones.");
-      setData(imported);
-      setNotice(`${imported.length} periodos cargados correctamente.`);
+      if(file.size>2*1024*1024)throw Error("El fichero supera el límite de 2 MB.");
+      const parsed=parseTable154(await file.text());const headers=(parsed.shift()??[]).map(h=>h.trim());
+      if(!headers.length||headers.some(h=>!h)||new Set(headers.map(h=>h.toLowerCase())).size!==headers.length)throw Error("Cabecera vacía o columnas duplicadas.");
+      if(!parsed.length||parsed.length>100)throw Error("El fichero debe contener entre 1 y 100 filas.");
+      setImportFile154({name:file.name,headers,records:parsed});setShowMeasurements151(false);setNotice("Fichero preparado para revisión. No se han modificado los datos.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "No se ha podido importar el fichero.");
     } finally {
@@ -1321,19 +1495,20 @@ function App() {
   };
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell cmis-shell145 density146-${ui146.density} ${ui146.tables?"tables146":""} ${!ui146.icons?"noicons146":""} ${focus146?"focus146":""} ${sidebarCollapsed ? "cmis-collapsed145" : ""} ${mobileMenuOpen ? "cmis-mobile-open145" : ""}`}>
       <header className="topbar">
         <div className="brand">
+          <button type="button" className="cmis-menu145 no-print" aria-label="Mostrar u ocultar navegación" aria-controls="cmis-sidebar145" aria-expanded={typeof window !== "undefined" && window.innerWidth <= 760 ? mobileMenuOpen : !sidebarCollapsed} onClick={() => { if (window.matchMedia("(max-width: 760px)").matches) setMobileMenuOpen(v => !v); else setSidebarCollapsed(v => !v); }}><span aria-hidden="true">☰</span></button>
           <div className="brand-mark">SD</div>
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS</h1>
-            <span>Cuadro de Mando Integral del Servicio</span>
+            <span>Cuadro de Mando Integral del Servicio · Producción · 1.1</span>
           </div>
         </div>
         <div className="topbar-tools">
           <div className="top-meta">
-            <span>FASE DE PRESTACIÓN · 2027–2028</span>
+            <span>{activeService156.name} · 2027–2028</span>
             <strong>{periodTitle.toUpperCase()}</strong>
             <small>Tabla 27 · Anexo 06 · Datos simulados con finalidad académica</small>
           </div>
@@ -1351,40 +1526,60 @@ function App() {
         </div>
       </header>
 
-      <nav className="view-nav" aria-label="Módulos del CMIS">
-        <div className="view-tabs">
-          {(
-            [
-              ["resumen", "grid", "Vista resumen"],
-              ["detalle", "table", "Detalle de indicadores"],
-              ["incumplimientos", "shield", "Incumplimientos y penalizaciones"],
-              ["informe", "file", "Informe de seguimiento"],
-            ] as const
-          ).map(([id, icon, label]) => (
-            <button key={id} className={view === id ? "active" : ""} onClick={() => setView(id)}>
-              <Icon name={icon} />
-              {label}
-            </button>
-          ))}
-        </div>
-        <div className="nav-actions">
+      <div className="cmis-layout145">
+      <aside className="cmis-sidebar145 no-print" id="cmis-sidebar145">
+        <nav className="view-nav" aria-label="Módulos del CMIS">
+          <div className="view-tabs">
+            {ui146.favorites.length>0&&<div className="cmis-group145"><p className="cmis-group-title145">Favoritos</p>{ui146.favorites.map(id=><button type="button" key={id} title={views146.find(x=>x[0]===id)?.[1]} aria-label={"Favorito: "+views146.find(x=>x[0]===id)?.[1]} className={view===id?"active":""} onClick={()=>{setView(id);setMobileMenuOpen(false)}}><span aria-hidden="true">★</span><span className="cmis-label145">{views146.find(x=>x[0]===id)?.[1]}</span></button>)}</div>}
+            {([
+              ["Visión general", [["resumen", "grid", "Vista resumen"]]],
+              ["Medición y seguimiento", [["detalle", "table", "Detalle de indicadores"], ["incumplimientos", "shield", "Incumplimientos y penalizaciones"]]],
+              ["Documentación", [["informe", "file", "Informe de seguimiento"]]],
+            ] as const).map(([group, items]) => (
+              <div className="cmis-group145" key={group}>
+                <p className="cmis-group-title145">{group}</p>
+                {items.map(([id, icon, label]) => (
+                  <button type="button" key={id} title={label} aria-label={label} aria-current={view === id ? "page" : undefined} className={view === id ? "active" : ""} onClick={() => {setView(id);setMobileMenuOpen(false);}}>
+                    <Icon name={icon} /><span className="cmis-label145">{label}</span>
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div className="cmis-side-footer145">
+            <a href="../ETP/" title="Volver a ETP" aria-label="Volver a ETP"><span aria-hidden="true">↗</span><span className="cmis-label145">Volver a ETP</span></a>
+          </div>
+        </nav>
+      </aside>
+      <div className="cmis-content145">
+        <div className="cmis-context145 no-print">
+          <strong>{{resumen:"Vista resumen",detalle:"Detalle de indicadores",incumplimientos:"Incumplimientos y penalizaciones",informe:"Informe de seguimiento"}[view]}</strong>
+          <div className="tools146">
+          <button type="button" aria-pressed={ui146.favorites.includes(view)} onClick={()=>toggle146(view)}>{ui146.favorites.includes(view)?"★":"☆"} Favorito</button>
+          <button type="button" aria-pressed={focus146} onClick={()=>setFocus146(v=>!v)}>{focus146?"Salir de concentración":"Concentración"}</button>
+          <details className="prefs146"><summary>Preferencias</summary><div className="prefs-body146">
+          <label>Densidad <select value={ui146.density} onChange={e=>setUi146(p=>({...p,density:e.target.value as Ui146["density"]}))}><option value="normal">Normal</option><option value="compact">Compacta</option><option value="comfortable">Cómoda</option></select></label>
+          {([["tables","Tablas compactas"],["icons","Mostrar iconos del menú"],["collapsed","Iniciar con menú plegado"],["remember","Recordar última sección"]] as const).map(([key,label])=><label key={key}><input type="checkbox" checked={ui146[key]} onChange={e=>setUi146(p=>({...p,[key]:e.target.checked}))}/>{label}</label>)}
+          <strong>Favoritos</strong>{views146.map(([id,label])=><div key={id} className="favrow146"><label><input type="checkbox" checked={ui146.favorites.includes(id)} onChange={()=>toggle146(id)}/>{label}</label>{ui146.favorites.includes(id)&&<><button type="button" aria-label={"Subir "+label} disabled={ui146.favorites.indexOf(id)===0} onClick={()=>move146(id,-1)}>↑</button><button type="button" aria-label={"Bajar "+label} disabled={ui146.favorites.indexOf(id)===ui146.favorites.length-1} onClick={()=>move146(id,1)}>↓</button></>}</div>)}
+          <button type="button" onClick={()=>{setUi146({...defaults146});setSidebarCollapsed(false);setFocus146(false)}}>Restablecer preferencias</button><p role="status">{notice146||"Preferencias locales de CMIS."}</p></div></details>
+          <details className="cmis-actions145">
+            <summary>Acciones de datos y documentos</summary>
+            <div className="nav-actions">
+              <button type="button" onClick={()=>setShowMeasurements151(v=>!v)}><Icon name="table"/> {showMeasurements151?"Ocultar":"Gestionar"} mediciones</button>
+              <button onClick={() => fileRef.current?.click()}><Icon name="upload" /> Importar CSV</button>
+              <button type="button" onClick={template154}><Icon name="download"/> Plantilla CSV</button>
+              <button onClick={exportCsv}><Icon name="download" /> Exportar</button>
+              <button className="print-button" onClick={() => window.print()}><Icon name="print" /> Imprimir / PDF</button>
+            </div>
+          </details></div>
           <input ref={fileRef} type="file" accept=".csv,text/csv" onChange={importCsv} hidden />
-          <button onClick={() => fileRef.current?.click()}>
-            <Icon name="upload" />
-            Importar CSV
-          </button>
-          <button onClick={exportCsv}>
-            <Icon name="download" />
-            Exportar
-          </button>
-          <button className="print-button" onClick={() => window.print()}>
-            <Icon name="print" />
-            Imprimir
-          </button>
         </div>
-      </nav>
 
       <main>
+        <ServiceSelector156/>
+        <details className="panel no-print"><summary>Intercambio ETP / SCSP</summary><p>El intercambio consolidado permanece en preproducción hasta promover los receptores compatibles. No se exportan datos de producción al entorno BETA.</p></details>
+        {importFile154&&<Import154 key={importFile154.name+importFile154.records.length} file={importFile154} data={data} onApply={applyImport154} onClose={()=>setImportFile154(null)}/>}
+        {showMeasurements151&&<Measurements151 data={data} onSave={saveMeasurement151}/>}
         <section className="filter-bar" aria-label="Filtros">
           <div className="frequency">
             <label>Periodicidad</label>
@@ -1526,6 +1721,7 @@ function App() {
                 actions={generatedActions}
                 breaches={breaches}
                 initialFamily={detailFamily}
+                expectedMonths={frequency}
               />
             )}
             {view === "incumplimientos" && (
@@ -1610,6 +1806,8 @@ function App() {
           <button onClick={() => setShowEcosystem(true)}>Ecosistema tecnológico</button>
         </footer>
       </main>
+      </div>
+      </div>
       {showEcosystem && <EcosystemPanel onClose={closeEcosystem} />}
     </div>
   );
@@ -1691,6 +1889,64 @@ function ServiceAccumulatedComparison({ data }: { data: DataRow[] }) {
   );
 }
 
+type Alert153={id:string;family:"ANS"|"OLA"|"KPI"|"DATA";kind:string;level:"Prioritaria"|"Seguimiento"|"Calidad del dato";title:string;result:string;detail:string;reference:string};
+function Alerts153({rows,previous,expected,onNavigate}:{rows:DataRow[];previous:DataRow[];expected:number;onNavigate:(view:View,family?:"ANS"|"OLA"|"KPI")=>void}){
+ const [family,setFamily]=useState("all"),[level,setLevel]=useState("all"),[query,setQuery]=useState("");
+ const complete=rows.length===expected&&new Set(rows.map(r=>r.month)).size===expected;
+ const comparable=complete&&previous.length===expected&&new Set(previous.map(r=>r.month)).size===expected;
+ const alerts:Alert153[]=[];
+ if(!complete)alerts.push({id:"DATA-PERIOD",family:"DATA",kind:"Periodo incompleto",level:"Calidad del dato",title:"Cobertura temporal insuficiente",result:rows.length+"/"+expected+" meses",detail:"Revisar el registro de mediciones antes de validar resultados.",reference:"Fuente común de mediciones"});
+ for(const i of ans){
+  const c=catalogById.get(i.catalogId),v=value(rows,i),s=state(v,i),prior=comparable?state(value(previous,i),i):"na";
+  if(s==="bad"||s==="risk"){
+   const recurrent=s==="bad"&&prior==="bad";
+   alerts.push({id:i.catalogId,family:"ANS",kind:s==="risk"?"Alerta preventiva":recurrent?"Incumplimiento recurrente":"Incumplimiento ANS",level:s==="bad"?"Prioritaria":"Seguimiento",title:c?.name??i.label,result:formatPct(v),detail:objective(i)+(recurrent?" · También incumple en el periodo anterior completo.":"")+(complete?"":" · Resultado provisional: periodo incompleto."),reference:c?.reference??""});
+  }else if(s==="na"&&!(i.annual&&expected!==12))alerts.push({id:i.catalogId,family:"ANS",kind:"Sin medición",level:"Calidad del dato",title:c?.name??i.label,result:"N/E",detail:"Sin resultado evaluable; revisar muestra y periodicidad.",reference:c?.reference??""});
+ }
+ for(const i of ola){
+  const c=catalogById.get(i.catalogId),[n,d]=pair(rows,i.id);
+  if(!Number.isFinite(n)||!Number.isFinite(d)||d<=0||n<0||n>d)alerts.push({id:i.catalogId,family:"OLA",kind:"Sin muestra válida",level:"Calidad del dato",title:c?.name??i.label,result:"N/E",detail:"Revisar numerador y denominador.",reference:c?.reference??""});
+  else if(d>n)alerts.push({id:i.catalogId,family:"OLA",kind:"Actuaciones fuera de plazo",level:"Seguimiento",title:c?.name??i.label,result:formatNumber(d-n)+" / "+formatNumber(d),detail:"Objetivo operativo "+i.time+" · No constituye incumplimiento contractual.",reference:c?.reference??""});
+ }
+ for(const i of CMIS_CATALOG.filter(i=>i.family==="KPI")){
+  const result=catalogResult(rows,i);
+  if(result.numeric==null||!Number.isFinite(result.numeric))alerts.push({id:i.id,family:"KPI",kind:"Sin medición",level:"Calidad del dato",title:i.name,result:"N/E",detail:"Revisar disponibilidad y correspondencia de la fuente; sin umbral contractual.",reference:i.reference});
+ }
+ const order={"Prioritaria":0,"Seguimiento":1,"Calidad del dato":2};
+ const filtered=alerts.filter(x=>(family==="all"||x.family===family)&&(level==="all"||x.level===level)&&(!query.trim()||[x.id,x.title,x.kind,x.reference].join(" ").toLocaleLowerCase("es").includes(query.trim().toLocaleLowerCase("es")))).sort((a,b)=>order[a.level]-order[b.level]||a.id.localeCompare(b.id,"es"));
+ const download=()=>{const q=(v:unknown)=>'"'+String(v??"").replaceAll('"','""')+'"';const lines=[["ID","Familia","Clasificación","Prioridad de revisión","Indicador","Resultado","Observación","Referencia"],...filtered.map(x=>[x.id,x.family,x.kind,x.level,x.title,x.result,x.detail,x.reference])];const url=URL.createObjectURL(new Blob(["\uFEFF"+lines.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="cmis_alertas_periodo.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ return <section className="panel alerts153"><header className="panel-header"><span>CAM-153 · SUPERVISIÓN OPERATIVA</span><h2>Centro de desviaciones y alertas</h2></header><div className="ans148-body">
+ <div className="alerts153-stats">{(["Prioritaria","Seguimiento","Calidad del dato"] as const).map(s=><button type="button" key={s} aria-pressed={level===s} onClick={()=>setLevel(level===s?"all":s)}><strong>{alerts.filter(x=>x.level===s).length}</strong><span>{s}</span></button>)}</div>
+ <div className="ans148-filters"><label>Familia <select value={family} onChange={e=>setFamily(e.target.value)}><option value="all">Todas</option><option>ANS</option><option>OLA</option><option>KPI</option><option value="DATA">Mediciones</option></select></label><label>Prioridad de revisión <select value={level} onChange={e=>setLevel(e.target.value)}><option value="all">Todas</option><option>Prioritaria</option><option>Seguimiento</option><option>Calidad del dato</option></select></label><label>Buscar <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ID, indicador o alerta"/></label><button type="button" onClick={()=>{setFamily("all");setLevel("all");setQuery("")}}>Limpiar</button><button type="button" onClick={download} disabled={!filtered.length}>Exportar selección</button></div>
+ <p className="panel-note">{filtered.length} de {alerts.length} alertas · {comparable?"Recurrencia evaluada contra el periodo anterior completo":"Recurrencia no evaluable: comparación incompleta"}. Clasificación de revisión, no prioridad contractual del ticket.</p>
+ <div className="table-wrap"><table><thead><tr><th>Indicador / referencia</th><th>Clasificación</th><th>Prioridad de revisión</th><th>Resultado</th><th>Observación</th></tr></thead><tbody>{filtered.map(x=><tr key={x.id}><th>{x.family==="DATA"?x.title:<button className="ans148-link" type="button" onClick={()=>onNavigate("detalle",x.family as "ANS"|"OLA"|"KPI")}>{x.id} · {x.title}</button>}<small>{x.reference}</small></th><td>{x.kind}</td><td>{x.level}</td><td>{x.result}</td><td>{x.detail}</td></tr>)}</tbody></table></div>
+ {!filtered.length&&<p>No hay alertas para la selección. La ausencia de alertas no certifica el cumplimiento.</p>}
+ <p className="panel-note">Alertas calculadas a partir de las mediciones del periodo. No crean expedientes ni penalidades automáticamente. La valoración contractual y las decisiones de seguimiento corresponden a SCSP; el intercambio se desarrollará en CAM-157. Datos simulados.</p></div></section>;
+}
+function Executive147({rows,previous,expected,onNavigate}:{rows:DataRow[];previous:DataRow[];expected:number;onNavigate:(view:View,family?:"ANS"|"OLA"|"KPI")=>void}){
+  const families=["ANS","OLA","KPI"] as const;
+  const records=CMIS_CATALOG.map(indicator=>({indicator,current:catalogResult(rows,indicator),prior:catalogResult(previous,indicator)}));
+  const measured=records.filter(x=>x.current.numeric!=null).length;
+  const failed=records.filter(x=>x.indicator.family==="ANS"&&x.current.status==="Incumple");
+  const preventive=records.filter(x=>x.indicator.family==="ANS"&&x.current.status==="Alerta preventiva");
+  const comparable=rows.length===expected&&previous.length===expected;
+  const newFailures=comparable?failed.filter(x=>["Cumple","Alerta preventiva"].includes(x.prior.status)):[];
+  const recovered=comparable?records.filter(x=>x.indicator.family==="ANS"&&x.prior.status==="Incumple"&&["Cumple","Alerta preventiva"].includes(x.current.status)):[];
+  const [filter,setFilter]=useState<"all"|"failed"|"preventive">("all");
+  const shown=filter==="failed"?failed:filter==="preventive"?preventive:[...failed,...preventive];
+  return <section className="panel exec147" aria-label="Lectura ejecutiva del periodo">
+    <header className="panel-header"><span>LECTURA EJECUTIVA · CAM-147</span><h2>Cobertura de medición y prioridades de seguimiento</h2></header>
+    <div className="exec147-body">
+      <div className="exec147-meta"><strong>{measured} / {records.length} indicadores con resultado</strong><span>{rows.length} / {expected} meses disponibles · {comparable?"Periodos completos comparables":"Comparación limitada: faltan meses en uno o ambos periodos"}</span></div>
+      <div className="exec147-grid">{families.map(f=>{const r=records.filter(x=>x.indicator.family===f),m=r.filter(x=>x.current.numeric!=null).length,p=r.filter(x=>x.prior.numeric!=null).length;return <button key={f} type="button" className="exec147-family" onClick={()=>onNavigate("detalle",f)}><span>{f==="ANS"?"ANS/SLA":f}</span><strong>{m}/{r.length}</strong><div className="exec147-track" aria-hidden="true"><i style={{width:100*m/r.length+"%"}}/></div><small>{r.length-m} sin resultado · {comparable?"Anterior: "+p+"/"+r.length:"Sin comparación completa"}</small></button>})}</div>
+      <div className="exec147-flags"><button type="button" onClick={()=>setFilter("failed")} aria-pressed={filter==="failed"}><b>{failed.length}</b> ANS incumplidos</button><button type="button" onClick={()=>setFilter("preventive")} aria-pressed={filter==="preventive"}><b>{preventive.length}</b> alertas preventivas</button><span><b>{comparable?newFailures.length:"N/E"}</b> nuevos incumplimientos</span><span><b>{comparable?recovered.length:"N/E"}</b> recuperados</span></div>
+      <div className="exec147-heading"><strong>Prioridades de revisión · ANS/SLA</strong><button type="button" onClick={()=>setFilter("all")}>Ver todas</button></div>
+      {shown.length?<div className="table-wrap"><table><thead><tr><th>Indicador</th><th>Resultado</th><th>Objetivo</th><th>Estado</th><th>Anterior</th></tr></thead><tbody>{shown.map(x=><tr key={x.indicator.id}><th>{x.indicator.id} · {x.indicator.name}</th><td>{x.current.result}</td><td>{x.indicator.objective}</td><td>{x.current.status}</td><td>{comparable?x.prior.result:"N/E"}</td></tr>)}</tbody></table></div>:<p className="panel-note">No hay indicadores en esta selección. La ausencia de resultados no acredita cumplimiento.</p>}
+      <p className="panel-note">Cobertura de medición no equivale a cumplimiento. OLA y KPI no reciben nuevos umbrales. Los cambios de estado solo se comparan entre periodos completos; resultados simulados.</p>
+      <button className="drilldown" type="button" onClick={()=>onNavigate("detalle","ANS")}>Consultar detalle ANS/SLA <Icon name="chevron" size={13}/></button>
+    </div>
+  </section>;
+}
 function Dashboard(props: {
   rows: DataRow[];
   data: DataRow[];
@@ -1840,6 +2096,8 @@ function Dashboard(props: {
         />
       </section>
 
+      <Executive147 rows={rows} previous={props.previous} expected={periodLength} onNavigate={props.onNavigate}/>
+      <Alerts153 rows={rows} previous={props.previous} expected={periodLength} onNavigate={props.onNavigate}/>
       <div className="two-col">
         <Panel
           eyebrow="01 · CUMPLIMIENTO CONTRACTUAL"
@@ -2316,6 +2574,141 @@ function IndicatorHistoryChart({
   );
 }
 
+function AnsReview148({rows,previous,expected,onSelect}:{rows:DataRow[];previous:DataRow[];expected:number;onSelect:(id:string)=>void}){
+  const [kind,setKind]=useState("all");
+  const [scope,setScope]=useState("all");
+  const [sort,setSort]=useState("margin");
+  const complete=rows.length===expected&&previous.length===expected;
+  const items=ans.map(i=>{
+    const catalog=catalogById.get(i.catalogId);
+    const current=value(rows,i),prior=complete?value(previous,i):null;
+    const valid=current!=null&&Number.isFinite(current);
+    const margin=valid?(i.op==="<"?i.target-current:current-i.target):null;
+    const status=state(current,i);
+    return {i,catalog,current,prior,margin,status,sample:pair(rows,i.id)};
+  });
+  const selected=items.filter(x=>(kind==="all"||x.status===kind)&&(scope==="all"||(scope==="annual"?!!x.i.annual:scope==="general"?!x.i.priority:x.i.priority===Number(scope)))).sort((a,b)=>sort==="margin"?(a.margin??Infinity)-(b.margin??Infinity):a.i.catalogId.localeCompare(b.i.catalogId,"es"));
+  const counts=(s:Status)=>items.filter(x=>x.status===s).length;
+  const fmt=(n:number|null)=>n==null||!Number.isFinite(n)?"N/E":formatPct(n);
+  const pp=(n:number|null)=>n==null||!Number.isFinite(n)?"N/E":(n>0?"+":"")+formatNumber(n,2)+" pp";
+  const download=()=>{
+    const quote=(v:unknown)=>'"'+String(v??"").replaceAll('"','""')+'"';
+    const headers=["ID","Indicador","Objetivo","Resultado","Estado","Margen favorable (pp)","Anterior","Variación (pp)","Numerador","Denominador original","Referencia"];
+    const lines=selected.map(x=>[x.i.catalogId,x.catalog?.name??x.i.label,objective(x.i),fmt(x.current),stateLabel[x.status],pp(x.margin),fmt(x.prior),pp(x.current!=null&&x.prior!=null?x.current-x.prior:null),x.sample[0],x.sample[1],x.catalog?.reference??""]);
+    const url=URL.createObjectURL(new Blob(["\uFEFF"+[headers,...lines].map(row=>row.map(quote).join(";")).join("\n")],{type:"text/csv;charset=utf-8"}));
+    const link=document.createElement("a");link.href=url;link.download="cmis_ans_revision.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  return <section className="panel ans148"><header className="panel-header"><span>CAM-148 · REVISIÓN CONTRACTUAL</span><h2>Análisis de ANS/SLA y margen respecto al objetivo</h2></header>
+    <div className="ans148-body"><div className="ans148-stats">{(["good","risk","bad","na"] as Status[]).map(s=><button type="button" key={s} onClick={()=>setKind(kind===s?"all":s)} aria-pressed={kind===s}><strong>{counts(s)}</strong><span>{stateLabel[s]}</span></button>)}</div>
+    <div className="ans148-filters"><label>Estado <select value={kind} onChange={e=>setKind(e.target.value)}><option value="all">Todos</option>{(["good","risk","bad","na"] as Status[]).map(s=><option key={s} value={s}>{stateLabel[s]}</option>)}</select></label><label>Ámbito <select value={scope} onChange={e=>setScope(e.target.value)}><option value="all">Todos</option><option value="1">P1</option><option value="2">P2</option><option value="3">P3</option><option value="general">Generales</option><option value="annual">Anual</option></select></label><label>Orden <select value={sort} onChange={e=>setSort(e.target.value)}><option value="margin">Menor margen primero</option><option value="id">Identificador</option></select></label><button type="button" onClick={()=>{setKind("all");setScope("all");setSort("margin")}}>Limpiar</button><button type="button" onClick={download} disabled={!selected.length}>Exportar selección</button></div>
+    <p className="panel-note">{selected.length} de {items.length} ANS · {complete?"Comparación entre periodos completos":"Comparación anterior no disponible: periodos incompletos"}. Margen positivo favorable; en objetivos estrictos, cero no acredita cumplimiento.</p>
+    <div className="table-wrap"><table><thead><tr><th>Indicador / referencia</th><th>Objetivo</th><th>Resultado</th><th>Estado</th><th>Margen</th><th>Anterior</th><th>Variación</th><th>Muestra n/d</th></tr></thead><tbody>{selected.map(x=><tr key={x.i.catalogId}><th><button className="ans148-link" type="button" onClick={()=>onSelect(x.i.catalogId)}>{x.i.catalogId} · {x.catalog?.name??x.i.label}</button><small>{x.catalog?.reference}</small></th><td>{objective(x.i)}</td><td>{fmt(x.current)}</td><td>{stateLabel[x.status]}</td><td>{pp(x.margin)}</td><td>{fmt(x.prior)}</td><td>{pp(x.current!=null&&x.prior!=null?x.current-x.prior:null)}</td><td>{x.i.annual?"Anual · ":""}{formatNumber(x.sample[0])} / {formatNumber(x.sample[1])}</td></tr>)}</tbody></table></div>
+    {!selected.length&&<p>No hay indicadores para los filtros seleccionados.</p>}
+    <p className="panel-note">La muestra refleja los acumulados originales de numerador y denominador, no una nueva fórmula. La rotación conserva su cálculo anual. Las alertas preventivas mantienen el margen existente de 2 pp. Datos simulados, sin certificación ni penalización automática.</p></div></section>;
+}
+function OlaReview149({rows,previous,expected,onSelect}:{rows:DataRow[];previous:DataRow[];expected:number;onSelect:(id:string)=>void}){
+  const [priority,setPriority]=useState("all");
+  const [phase,setPhase]=useState("all");
+  const [availability,setAvailability]=useState("all");
+  const complete=rows.length===expected&&previous.length===expected;
+  const items=ola.map(i=>{
+    const [n,d]=pair(rows,i.id),[pn,pd]=pair(previous,i.id);
+    const valid=d>0&&n>=0&&n<=d&&Number.isFinite(n)&&Number.isFinite(d);
+    const priorValid=complete&&pd>0&&pn>=0&&pn<=pd&&Number.isFinite(pn)&&Number.isFinite(pd);
+    return {i,catalog:catalogById.get(i.catalogId),n,d,valid,rate:valid?n/d*100:null,prior:priorValid?pn/pd*100:null,out:valid?d-n:null,p:i.catalogId.slice(4,6),phase:i.catalogId.endsWith("DER")?"DER":"ACE"};
+  });
+  const selected=items.filter(x=>(priority==="all"||x.p===priority)&&(phase==="all"||x.phase===phase)&&(availability==="all"||(availability==="outside"?x.out!=null&&x.out>0:availability==="measured"?x.valid:!x.valid)));
+  const aggregate=(list:typeof items)=>{const v=list.filter(x=>x.valid),n=v.reduce((s,x)=>s+x.n,0),d=v.reduce((s,x)=>s+x.d,0);return {n,d,out:d-n,rate:d?n/d*100:null,coverage:v.length,total:list.length};};
+  const all=aggregate(items);
+  const pp=(n:number|null)=>n==null?"N/E":(n>0?"+":"")+formatNumber(n,2)+" pp";
+  const download=()=>{const q=(v:unknown)=>'"'+String(v??"").replaceAll('"','""')+'"';const lines=[["ID","Objetivo temporal","En plazo","Total evaluado","Fuera de plazo","Resultado","Anterior","Variación","Referencia"],...selected.map(x=>[x.i.catalogId,x.i.time,x.valid?x.n:"N/E",x.valid?x.d:"N/E",x.out??"N/E",formatPct(x.rate),formatPct(x.prior),pp(x.rate!=null&&x.prior!=null?x.rate-x.prior:null),x.catalog?.reference??""])];const url=URL.createObjectURL(new Blob(["\uFEFF"+lines.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="cmis_ola_revision.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  return <section className="panel ola149"><header className="panel-header"><span>CAM-149 · COORDINACIÓN OPERATIVA</span><h2>Derivación y aceptación · análisis de los seis OLA</h2></header><div className="ans148-body">
+    <div className="ans148-stats"><div><strong>{all.coverage}/{all.total}</strong><span>Objetivos con medición</span></div><div><strong>{formatNumber(all.n)}</strong><span>Actuaciones en plazo</span></div><div><strong>{all.coverage?formatNumber(all.out):"N/E"}</strong><span>Fuera de plazo</span></div><div><strong>{formatPct(all.rate)}</strong><span>Resultado ponderado</span></div></div>
+    <div className="ola149-grid">{["P1","P2","P3"].map(p=><button type="button" key={p} aria-pressed={priority===p} onClick={()=>setPriority(priority===p?"all":p)}><b>{p}</b>{["DER","ACE"].map(f=>{const x=items.find(i=>i.p===p&&i.phase===f);return <span key={f}>{f==="DER"?"Derivación":"Aceptación"} · {formatPct(x?.rate??null)} <small>{x?.i.time}</small></span>})}</button>)}</div>
+    <div className="ans148-filters"><label>Prioridad <select value={priority} onChange={e=>setPriority(e.target.value)}><option value="all">Todas</option><option>P1</option><option>P2</option><option>P3</option></select></label><label>Proceso <select value={phase} onChange={e=>setPhase(e.target.value)}><option value="all">Todos</option><option value="DER">Derivación</option><option value="ACE">Aceptación</option></select></label><label>Medición <select value={availability} onChange={e=>setAvailability(e.target.value)}><option value="all">Todas</option><option value="outside">Con actuaciones fuera de plazo</option><option value="measured">Medidos</option><option value="missing">Sin muestra válida</option></select></label><button type="button" onClick={()=>{setPriority("all");setPhase("all");setAvailability("all")}}>Limpiar</button><button type="button" onClick={download} disabled={!selected.length}>Exportar selección</button></div>
+    <p className="panel-note">{selected.length} de 6 objetivos · {complete?"Comparación entre periodos completos":"Comparación anterior no disponible: periodos incompletos"}.</p>
+    <div className="table-wrap"><table><thead><tr><th>Objetivo / referencia</th><th>Plazo</th><th>En plazo / total</th><th>Fuera de plazo</th><th>Resultado</th><th>Anterior</th><th>Variación</th></tr></thead><tbody>{selected.map(x=><tr key={x.i.catalogId}><th><button className="ans148-link" type="button" onClick={()=>onSelect(x.i.catalogId)}>{x.i.catalogId} · {x.catalog?.name??x.i.label}</button><small>{x.catalog?.reference}</small></th><td>{x.i.time}</td><td>{x.valid?formatNumber(x.n)+" / "+formatNumber(x.d):"N/E"}</td><td>{formatNumber(x.out)}</td><td>{formatPct(x.rate)}</td><td>{formatPct(x.prior)}</td><td>{pp(x.rate!=null&&x.prior!=null?x.rate-x.prior:null)}</td></tr>)}</tbody></table></div>
+    {!selected.length&&<p>No hay objetivos para los filtros seleccionados.</p>}
+    <p className="panel-note">El agregado suma actuaciones en plazo y muestras válidas, sin promediar porcentajes. Una misma solicitud puede generar varias actuaciones. Los plazos OLA son objetivos operativos propuestos pendientes de validación; no se añade umbral porcentual ni se califican como incumplimientos contractuales. Datos simulados.</p>
+  </div></section>;
+}
+function KpiReview150({rows,previous,expected,onSelect}:{rows:DataRow[];previous:DataRow[];expected:number;onSelect:(id:string)=>void}){
+  const [perspective,setPerspective]=useState("all");
+  const [coverage,setCoverage]=useState("all");
+  const [query,setQuery]=useState("");
+  const [movement,setMovement]=useState("all");
+  const [order,setOrder]=useState("id");
+  const complete=rows.length===expected&&previous.length===expected;
+  const groups=[["activity","Actividad y carga"],["quality","Calidad y experiencia"],["efficiency","Eficiencia y resolución"],["knowledge","Conocimiento y evolución"]] as const;
+  const classify=(c:string)=>["Actividad","Incidencias","Peticiones"].includes(c)?"activity":["Calidad","Telefonía","Experiencia"].includes(c)?"quality":["Resolución","Eficiencia"].includes(c)?"efficiency":"knowledge";
+  const valid=(n:number|null)=>n!=null&&Number.isFinite(n);
+  const items=CMIS_CATALOG.filter(i=>i.family==="KPI").map(i=>{
+    const current=catalogResult(rows,i),prior=catalogResult(previous,i);
+    const measured=valid(current.numeric),comparable=complete&&measured&&valid(prior.numeric);
+    const delta=comparable?current.numeric!-prior.numeric!:null;
+    return {i,current,prior,measured,comparable,delta,p:classify(i.category)};
+  });
+  const selected=items.filter(x=>(perspective==="all"||x.p===perspective)&&(coverage==="all"||(coverage==="measured"?x.measured:!x.measured))&&(!query.trim()||[x.i.id,x.i.name,x.i.category,x.i.source].join(" ").toLocaleLowerCase("es").includes(query.trim().toLocaleLowerCase("es")))&&(movement==="all"||(movement==="up"?x.delta!=null&&x.delta>0:movement==="down"?x.delta!=null&&x.delta<0:movement==="equal"?x.delta===0:!x.comparable))).sort((a,b)=>order==="name"?a.i.name.localeCompare(b.i.name,"es"):order==="coverage"?Number(a.measured)-Number(b.measured)||a.i.id.localeCompare(b.i.id):a.i.id.localeCompare(b.i.id));
+  const measured=items.filter(x=>x.measured).length;
+  const change=(x:typeof items[number])=>x.delta==null?"N/E":(x.delta>0?"+":"")+formatNumber(x.delta,2)+" "+(x.i.unit==="%"?"pp":x.i.unit);
+  const download=()=>{const q=(v:unknown)=>'"'+String(v??"").replaceAll('"','""')+'"';const lines=[["ID","Indicador","Perspectiva","Categoría","Unidad","Resultado","Anterior","Variación","Cobertura","Fuente","Referencia"],...selected.map(x=>[x.i.id,x.i.name,groups.find(g=>g[0]===x.p)?.[1],x.i.category,x.i.unit,x.measured?x.current.result:"N/E",complete&&valid(x.prior.numeric)?x.prior.result:"N/E",change(x),x.measured?"Medido":"Sin medición",x.i.source,x.i.reference])];const url=URL.createObjectURL(new Blob(["\uFEFF"+lines.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="cmis_kpi_revision.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  return <section className="panel kpi150"><header className="panel-header"><span>CAM-150 · MÉTRICAS DE GESTIÓN</span><h2>Cobertura, perspectivas y evolución de los 31 KPI</h2></header><div className="ans148-body">
+    <div className="ans148-stats"><button type="button" aria-pressed={coverage==="measured"} onClick={()=>setCoverage(coverage==="measured"?"all":"measured")}><strong>{measured}/{items.length}</strong><span>Indicadores medidos</span></button><button type="button" aria-pressed={coverage==="missing"} onClick={()=>setCoverage(coverage==="missing"?"all":"missing")}><strong>{items.length-measured}</strong><span>Sin medición</span></button><div><strong>{items.filter(x=>x.comparable).length}</strong><span>Comparables</span></div><div><strong>{formatPct(measured/items.length*100)}</strong><span>Cobertura del catálogo</span></div></div>
+    <div className="kpi150-grid">{groups.map(([id,label])=>{const g=items.filter(x=>x.p===id),n=g.filter(x=>x.measured).length;return <button type="button" key={id} aria-pressed={perspective===id} onClick={()=>setPerspective(perspective===id?"all":id)}><b>{label}</b><strong>{n}/{g.length}</strong><div className="exec147-track" aria-hidden="true"><i style={{width:100*n/g.length+"%"}}/></div><small>{g.length-n} sin medición</small></button>})}</div>
+    <div className="ans148-filters"><label>Buscar <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ID, nombre, categoría o fuente"/></label><label>Perspectiva <select value={perspective} onChange={e=>setPerspective(e.target.value)}><option value="all">Todas</option>{groups.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label>Cobertura <select value={coverage} onChange={e=>setCoverage(e.target.value)}><option value="all">Todos</option><option value="measured">Medidos</option><option value="missing">Sin medición</option></select></label><label>Variación <select value={movement} onChange={e=>setMovement(e.target.value)}><option value="all">Todas</option><option value="up">Aumento</option><option value="down">Descenso</option><option value="equal">Sin cambio</option><option value="na">No comparable</option></select></label><label>Orden <select value={order} onChange={e=>setOrder(e.target.value)}><option value="id">Identificador</option><option value="name">Denominación</option><option value="coverage">Sin medición primero</option></select></label><button type="button" onClick={()=>{setPerspective("all");setCoverage("all");setQuery("");setMovement("all");setOrder("id")}}>Limpiar</button><button type="button" onClick={download} disabled={!selected.length}>Exportar selección</button></div>
+    <p className="panel-note">{selected.length} de {items.length} KPI · {complete?"Comparación entre periodos completos":"Comparación anterior no disponible: periodos incompletos"}.</p>
+    <div className="table-wrap"><table><thead><tr><th>Indicador / referencia</th><th>Categoría</th><th>Unidad</th><th>Resultado</th><th>Anterior</th><th>Variación</th><th>Medición</th></tr></thead><tbody>{selected.map(x=><tr key={x.i.id}><th><button className="ans148-link" type="button" onClick={()=>onSelect(x.i.id)}>{x.i.id} · {x.i.name}</button><small>{x.i.reference}</small></th><td>{x.i.category}</td><td>{x.i.unit}</td><td>{x.measured?x.current.result:"N/E"}</td><td>{complete&&valid(x.prior.numeric)?x.prior.result:"N/E"}</td><td>{change(x)}</td><td>{x.measured?"Medido":"Sin medición"}</td></tr>)}</tbody></table></div>
+    {!selected.length&&<p>No hay KPI para los filtros seleccionados.</p>}
+    <p className="panel-note">Las perspectivas son agrupaciones de presentación y no sustituyen las categorías del catálogo. La variación es descriptiva, no una valoración de cumplimiento. Se conservan las unidades y fórmulas originales. Sin nuevos objetivos numéricos; datos simulados.</p>
+  </div></section>;
+}
+function History152({data,family,onSelect}:{data:DataRow[];family:"ANS"|"OLA"|"KPI";onSelect:(id:string)=>void}){
+ const options=CMIS_CATALOG.filter(i=>i.family===family);
+ const [id,setId]=useState(options[0].id);
+ const [frequency,setFrequency]=useState(1);
+ const [exercise,setExercise]=useState("both");
+ const indicator=options.find(i=>i.id===id)??options[0];
+ const annual=!!ans.find(i=>i.catalogId===indicator.id)?.annual;
+ const step=annual?12:frequency;
+ const years=exercise==="both"?[2027,2028]:[Number(exercise)];
+ const slots=Array.from({length:12/step},(_,i)=>({start:i*step+1,end:(i+1)*step,label:step===1?MONTHS_SHORT[i]:step===3?"T"+(i+1):step===6?"S"+(i+1):"Anual"}));
+ const series=years.map(year=>({year,points:slots.map(slot=>{
+   const r=data.filter(x=>x.year===year&&x.month>=slot.start&&x.month<=slot.end).sort((a,b)=>a.month-b.month);
+   const full=new Set(r.map(x=>x.month)).size===step&&r.length===step;
+   const result=catalogResult(r,indicator);
+   const valid=full&&result.numeric!=null&&Number.isFinite(result.numeric);
+   return {...slot,months:r.length,value:valid?result.numeric:null,result:valid?result.result:"N/E",status:!full?"Periodo incompleto":result.status};
+ })}));
+ const points=series.flatMap(s=>s.points),valid=points.filter(p=>p.value!=null);
+ const operational=ans.find(i=>i.catalogId===indicator.id);
+ const target=operational?.target;
+ const values=valid.map(p=>p.value!);
+ if(target!=null)values.push(target);
+ const low=values.length?Math.min(...values):0,high=values.length?Math.max(...values):1;
+ const pad=Math.max((high-low)*.12,Math.abs(high)*.015,.1);
+ const min=low-pad,max=high+pad;
+ const x=(i:number)=>slots.length===1?345:60+i*570/(slots.length-1);
+ const y=(v:number)=>180-(v-min)/(max-min)*145;
+ const colors=["#276b9a","#087b78"];
+ const deltas=slots.map((s,i)=>{const a=series.find(s=>s.year===2027)?.points[i].value,b=series.find(s=>s.year===2028)?.points[i].value;return a!=null&&b!=null?b-a:null;});
+ const unit=indicator.unit==="%"?"pp":indicator.unit;
+ const deltaText=(v:number|null)=>v==null?"N/E":(v>0?"+":"")+formatNumber(v,2)+" "+unit;
+ const failures=points.filter(p=>p.status==="Incumple"&&p.value!=null).length;
+ const download=()=>{const q=(v:unknown)=>'"'+String(v??"").replaceAll('"','""')+'"';const lines=[["Indicador","Ejercicio","Periodo","Meses disponibles","Meses esperados","Resultado","Estado"],...series.flatMap(s=>s.points.map(p=>[indicator.id,s.year,p.label,p.months,step,p.result,p.status]))];const url=URL.createObjectURL(new Blob(["\uFEFF"+lines.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="cmis_historico_"+indicator.id+".csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ return <section className="panel history152"><header className="panel-header"><span>CAM-152 · HISTÓRICO Y TENDENCIAS</span><h2>Evolución temporal y comparación de ejercicios</h2></header><div className="ans148-body">
+ <div className="ans148-filters"><label>Indicador <select value={indicator.id} onChange={e=>setId(e.target.value)}>{options.map(i=><option key={i.id} value={i.id}>{i.id} · {i.name}</option>)}</select></label><label>Periodicidad <select value={step} disabled={annual} onChange={e=>setFrequency(Number(e.target.value))}><option value={1}>Mensual</option><option value={3}>Trimestral</option><option value={6}>Semestral</option><option value={12}>Anual</option></select></label><label>Ejercicio <select value={exercise} onChange={e=>setExercise(e.target.value)}><option value="both">2027 y 2028</option><option>2027</option><option>2028</option></select></label><button type="button" onClick={()=>onSelect(indicator.id)}>Ficha del indicador</button><button type="button" onClick={download}>Exportar histórico</button></div>
+ <div className="history152-stats"><span><b>{valid.length}/{points.length}</b> periodos medidos</span><span><b>{points.length-valid.length}</b> sin resultado comparable</span>{family==="ANS"&&<span><b>{failures}</b> periodos con incumplimiento</span>}<span><b>{deltas.filter(x=>x!=null).length}</b> comparaciones interanuales</span></div>
+ {annual&&<p className="panel-note">Indicador anual: no se calcula ni representa como mensual.</p>}
+ <div className="history152-chart" role="img" aria-label={"Evolución de "+indicator.name+" por ejercicio; valores detallados en la tabla siguiente"}><svg viewBox="0 0 680 225" width="100%" aria-hidden="true">
+ {Array.from({length:5},(_,i)=>{const v=min+(max-min)*i/4;return <g key={i}><line x1="60" x2="630" y1={y(v)} y2={y(v)} stroke="#dbe4ed"/><text x="54" y={y(v)+4} textAnchor="end" fontSize="10" fill="#53677a">{formatNumber(v,1)}</text></g>})}
+ {target!=null&&<g><line x1="60" x2="630" y1={y(target)} y2={y(target)} stroke="#a16b20" strokeDasharray="5 4"/><text x="635" y={y(target)+4} fontSize="10" fill="#a16b20">Meta</text></g>}
+ {series.map((s,si)=><g key={s.year}>{s.points.map((p,i)=>{const next=s.points[i+1];return p.value!=null?<g key={i}>{next?.value!=null&&<line x1={x(i)} x2={x(i+1)} y1={y(p.value)} y2={y(next.value)} stroke={colors[si]} strokeWidth="2.5"/>}<circle cx={x(i)} cy={y(p.value)} r="3.5" fill={colors[si]}><title>{s.year+" "+p.label+": "+p.result}</title></circle></g>:null})}</g>)}
+ {slots.map((s,i)=><text key={i} x={x(i)} y="202" textAnchor="middle" fontSize="10" fill="#53677a">{s.label}</text>)}</svg></div>
+ <div className="history152-legend">{series.map((s,i)=><span key={s.year}><i style={{background:colors[i]}}/>{s.year}</span>)}{target!=null&&<span>Objetivo ANS: {objective(operational!)}</span>}</div>
+ {!valid.length&&<p>No existen mediciones comparables para la selección.</p>}
+ <div className="table-wrap"><table><thead><tr><th>Periodo</th>{series.map(s=><th key={s.year}>{s.year} · Resultado y estado</th>)}{years.length===2&&<th>Variación 2028 − 2027</th>}</tr></thead><tbody>{slots.map((s,i)=><tr key={s.label}><th>{s.label}</th>{series.map(z=>{const p=z.points[i];return <td key={z.year}><b>{p.result}</b><small>{p.status} · {p.months}/{step} meses</small></td>})}{years.length===2&&<td>{deltaText(deltas[i])}</td>}</tr>)}</tbody></table></div>
+ <p className="panel-note">Se utilizan las fórmulas originales sobre cada periodo completo; no se promedian porcentajes. Los huecos no se representan como cero ni se unen con líneas. Comparaciones descriptivas sin nuevos umbrales OLA/KPI. Datos simulados.</p></div></section>;
+}
 function Detail({
   rows,
   previous,
@@ -2325,6 +2718,7 @@ function Detail({
   actions,
   breaches,
   initialFamily,
+  expectedMonths,
 }: {
   rows: DataRow[];
   previous: DataRow[];
@@ -2336,6 +2730,7 @@ function Detail({
   actions: ActionItem[];
   breaches: BreachRecord[];
   initialFamily: "ANS" | "OLA" | "KPI";
+  expectedMonths: number;
 }) {
   const [family, setFamily] = useState<"ANS" | "OLA" | "KPI">(initialFamily);
   const [search, setSearch] = useState("");
@@ -2554,6 +2949,10 @@ function Detail({
         ))}
       </nav>
 
+      {family==="ANS"&&<AnsReview148 rows={rows} previous={previous} expected={expectedMonths} onSelect={id=>{resetFilters();setSelectedId(id);}}/>}
+      {family==="OLA"&&<OlaReview149 rows={rows} previous={previous} expected={expectedMonths} onSelect={id=>{resetFilters();setSelectedId(id);}}/>}
+      {family==="KPI"&&<KpiReview150 rows={rows} previous={previous} expected={expectedMonths} onSelect={id=>{resetFilters();setSelectedId(id);}}/>}
+      <History152 key={family} data={data} family={family} onSelect={id=>{resetFilters();setSelectedId(id);}}/>
       <section className="group-cards">
         {familyGroups.map(([label, value, count], index) => (
           <button
@@ -5096,7 +5495,7 @@ type SavedReport = {
   conclusions: string;
   recommendations: string;
 };
-const REPORT_STORAGE_KEY = "CMIS-PROD:cmis-informes-v1";
+const REPORT_STORAGE_KEY = scope156("CMIS-PROD:cmis-informes-v1");
 const loadSavedReports = (): SavedReport[] => {
   try {
     const parsed: unknown = JSON.parse(window.localStorage.getItem(REPORT_STORAGE_KEY) ?? "[]");
@@ -5174,7 +5573,7 @@ function Report({
         : frequency === 6
           ? "Semestral"
           : "Anual";
-  const baseIdentifier = `CMIS-INF-${year}-${String(periodEnd).padStart(2, "0")}`;
+  const baseIdentifier = `CMIS-INF-${isDefault156?"":activeService156.id+"-"}${year}-${String(periodEnd).padStart(2, "0")}`;
   const [identifier, setIdentifier] = useState(baseIdentifier);
   const [version, setVersion] = useState(1);
   const [reportStatus, setReportStatus] = useState<ReportStatus>("Borrador");
@@ -5327,6 +5726,34 @@ function Report({
     URL.revokeObjectURL(link.href);
   };
 
+  const reportPresets: Record<string, number[]> = {
+    "Integral": [1,2,3,4,5,6,7,8],
+    "Ejecutivo": [1,5,6,7],
+    "ANS/SLA y OLA": [3,5,8],
+    "Calidad y KPI": [2,4,7,8],
+    "Desviaciones y acciones": [5,6,7],
+    "Calidad de mediciones": [8],
+  };
+  const exportHtml155 = () => {
+    if (!previewRef.current || !includedBlocks.length) return;
+    const css = Array.from(document.styleSheets).map(sheet => {
+      try { return Array.from(sheet.cssRules).map(rule => rule.cssText).join("\n"); }
+      catch { return ""; }
+    }).join("\n");
+    const doc = document.implementation.createHTMLDocument("CMIS · " + identifier);
+    doc.documentElement.lang = "es";
+    const meta = doc.createElement("meta"); meta.setAttribute("charset","utf-8"); doc.head.prepend(meta);
+    const style = doc.createElement("style");
+    style.textContent = css + "\nbody{margin:0;padding:24px;background:#fff;color:#172033}.report{max-width:1100px;margin:auto}.no-print{display:none!important}@media print{body{padding:0}}";
+    doc.head.append(style);
+    const copy = previewRef.current.cloneNode(true) as HTMLElement;
+    copy.querySelectorAll("button,input,select,textarea,script,.no-print").forEach(el=>el.remove());
+    doc.body.append(doc.importNode(copy,true));
+    const url = URL.createObjectURL(new Blob(["<!doctype html>\n"+doc.documentElement.outerHTML],{type:"text/html;charset=utf-8"}));
+    const link=document.createElement("a"); link.href=url; link.download=identifier.replace(/[^a-zA-Z0-9_-]/g,"_")+"_v"+version+".html"; link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    setReportNotice("Informe HTML exportado con los bloques seleccionados.");
+  };
   const blockTitles = [
     "Resumen ejecutivo",
     "Actividad del servicio",
@@ -5335,6 +5762,7 @@ function Report({
     "Incumplimientos, penalizaciones y penalidades",
     "Acciones correctivas, acuerdos y seguimiento",
     "Conclusiones y mejora continua",
+    "Calidad y cobertura de mediciones",
   ];
 
   return (
@@ -5378,6 +5806,11 @@ function Report({
           </label>
         </div>
         <div className="block-selector">
+          <b>Plantillas de informe · CAM-155</b>
+          <div className="report-control-fields"><select aria-label="Plantilla de informe" value={Object.keys(reportPresets).find(k=>reportPresets[k].length===includedBlocks.length&&reportPresets[k].every(b=>includedBlocks.includes(b)))??"Personalizado"} onChange={e=>{if(reportPresets[e.target.value])setIncludedBlocks([...reportPresets[e.target.value]]);}}>
+            <option disabled>Personalizado</option>
+            {Object.keys(reportPresets).map(k=><option key={k}>{k}</option>)}
+          </select></div>
           <b>Bloques incluidos</b>
           {blockTitles.map((title, index) => (
             <label key={title}>
@@ -5442,6 +5875,7 @@ function Report({
             <Icon name="file" />
             Exportar PDF
           </button>
+          <button onClick={exportHtml155} disabled={!includedBlocks.length}><Icon name="download" /> Exportar HTML</button>
           <button onClick={exportIndicators}>
             <Icon name="download" />
             Exportar CSV
@@ -5474,7 +5908,7 @@ function Report({
             <span>CMIS</span>
             <div>
               <b>Cuadro de Mando Integral del Servicio</b>
-              <small>Informe de seguimiento del Service Desk</small>
+              <small>Informe de seguimiento · {activeService156.name}</small>
             </div>
           </div>
           <div className="report-header-period">
@@ -5521,6 +5955,16 @@ function Report({
           </span>
         </div>
 
+        {includedBlocks.includes(8) && (
+          <section className="report-block">
+            <div className="report-block-title"><span>08</span><div><small>BLOQUE 8</small><h2>Calidad y cobertura de mediciones</h2></div></div>
+            <p>Meses disponibles: {new Set(rows.map(r=>r.month)).size} de {frequency}. {rows.length<frequency?"Periodo incompleto; interpretar resultados con cautela.":"Consultar la validez de cada indicador."}</p>
+            <div className="table-wrap"><table><thead><tr><th>Familia</th><th>Indicadores con resultado</th><th>Sin resultado numérico</th></tr></thead><tbody>
+              {(["ANS","OLA","KPI"] as const).map(f=>{const entries=CMIS_CATALOG.filter(i=>i.family===f);const measured=entries.filter(i=>{const n=catalogResult(rows,i).numeric;return n!==null&&Number.isFinite(n);}).length;return <tr key={f}><th>{f}</th><td>{measured} / {entries.length}</td><td>{entries.length-measured}</td></tr>;})}
+            </tbody></table></div>
+            <p>La cobertura no acredita cumplimiento. Los indicadores anuales pueden no ser aplicables a periodos parciales. Datos simulados.</p>
+          </section>
+        )}
         {includedBlocks.includes(1) && (
           <section className="report-block">
             <div className="report-block-title">
