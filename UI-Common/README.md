@@ -16,3 +16,6 @@ Presentación común de los controles de preferencias existentes en SCSP, EVA, G
 
 ## CAM-185 · tables.css
 Estilos de pantalla para tablas de consulta, filtros y buscadores de las cinco aplicaciones BETA. Cabeceras suaves según identidad cromática, filas alternas y foco visible; se excluyen deliberadamente cuadrantes GTC y celdas con clases o estilos propios para conservar los estados funcionales. No cambia ordenación, lógica, exportación ni persistencia. Pendiente de comprobación visual y regresión.
+
+## CAM-186 · indicators.css
+Geometría, espaciado, tipografía numérica y dimensiones de iconos existentes en tarjetas de indicadores de las cinco aplicaciones BETA. Conserva los colores semánticos, los semáforos, las métricas y sus acciones. No crea iconos nuevos ni modifica cálculos. Pendiente de comprobación visual en navegador.
