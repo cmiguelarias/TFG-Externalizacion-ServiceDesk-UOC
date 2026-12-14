@@ -1,0 +1,9 @@
+/* CAM-194 · identificación explícita de entorno y versión. No altera cabeceras ni navegación. */
+@media screen {
+header .ui-env194{display:inline-flex;align-items:center;gap:7px;box-sizing:border-box;max-width:100%;width:fit-content;padding:6px 9px;border:1px solid rgba(255,255,255,.55);border-radius:7px;background:rgba(255,255,255,.10);color:#fff;font-family:inherit;font-size:12px;font-weight:600;line-height:1.4;letter-spacing:normal;text-transform:none;white-space:normal;overflow-wrap:anywhere}
+header .ui-env194::before{content:"";display:inline-block;width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#ffcf70}
+header .ui-env194[data-env194="production"]::before{background:#92efb4}
+header .ui-env194[data-env194="lab"]::before{background:#a5d8ff}
+header .ui-env194[data-env194="lab"]{background:#173650;color:#fff;border-color:#7893aa}
+}
+@media screen and (max-width:600px){header .ui-env194{font-size:11px;padding:5px 8px}}
