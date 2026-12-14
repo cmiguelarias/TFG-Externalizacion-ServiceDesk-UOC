@@ -29,3 +29,6 @@ Nuevo módulo de ausencias por periodos de días completos: vacaciones, permisos
 
 ### CAM-79 — GTC 2.1-dev.6
 Cartera local de hasta 20 servicios independientes, iniciados con plantilla académica de 13 recursos. Migración de estado beta previo válido al primer servicio; clave nueva GTC-BETA-PORTFOLIO-v1 y conservación de la clave anterior. Copias de servicio y cartera, informes semanales CSV sin generar semanas de otros servicios. Exportación manual de semana nativa para SCSP 6.0, con IDs en vez de nombres y sin observaciones, restringida a plantilla original y reglas de referencia, conforme a inspección de su importador. Compatibilidad funcional extremo a extremo pendiente. Sin persistencia SharePoint, sin modificación de SCSP ni producción GTC. Límite 20 decidido para el prototipo. RC1 deberá comprobar recuperación y aislamiento.
+
+### CAM-80 — GTC 2.1-RC1
+Refuerzo de validación de importaciones, solapamientos, objetivos enteros, formato compatible SCSP y bloqueo de guardado de cartera inválida. Inspección estática sin IDs duplicados y núcleo idéntico a dev.6. Valoración general favorable del usuario sobre dev.6, no ejecución individual de pruebas. Plan de pruebas y acta parcial separados; pruebas P08-P16 pendientes. Producción original intacta.
