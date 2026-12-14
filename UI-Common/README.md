@@ -22,3 +22,6 @@ Geometría, espaciado, tipografía numérica y dimensiones de iconos existentes 
 
 ## CAM-187 · dialogs.css
 Presentación compartida de diálogos, campos, foco, avisos existentes y adaptación móvil de formularios. Conserva eventos, mensajes, estados semánticos, validación y almacenamiento. Los diálogos nativos alert/confirm siguen gestionados por el navegador; no se sustituyen. Pendiente de comprobación visual y funcional.
+
+## CAM-188 · data-actions.css
+Presentación compartida de accesos existentes de importación, exportación, copias e impresión en BETA. Se normalizan etiquetas de EVA y GTC y se corrige el enlace de retorno de EVA hacia ETP-BETA. No añade formatos, no modifica eventos, validaciones, almacenamiento ni esquemas de intercambio. Pendiente de comprobación visual y funcional.
