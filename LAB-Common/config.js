@@ -1,0 +1,1 @@
+export const config=Object.freeze({environment:"lab",version:"0.1-dev.1",connected:false,apps:["ETP","SCSP","EVA","GTC","CMIS"],project:"LAB-DEMO-001"});

@@ -1,0 +1,1 @@
+export function authStatus(){return {authenticated:false,mode:"local",message:"Entra ID no configurado"}}

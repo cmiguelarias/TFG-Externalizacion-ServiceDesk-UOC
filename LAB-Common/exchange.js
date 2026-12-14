@@ -1,0 +1,1 @@
+export function validateEnvelope(d){return !!d&&d.schema===1&&d.environment==="lab"&&["ETP","SCSP","EVA","GTC","CMIS"].includes(d.app)&&Array.isArray(d.records)}

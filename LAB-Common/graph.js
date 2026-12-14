@@ -1,0 +1,1 @@
+export function graphStatus(){return {connected:false,message:"Microsoft Graph no configurado"}}
