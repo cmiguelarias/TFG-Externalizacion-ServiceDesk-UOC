@@ -85,4 +85,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'CAM-178.2: compilar CMIS para GitHub Pages'
+          git pull --rebase origin cam-178-prod-navigation
           git push origin HEAD:refs/heads/cam-178-prod-navigation
