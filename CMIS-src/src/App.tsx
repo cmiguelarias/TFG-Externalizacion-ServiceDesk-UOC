@@ -1503,7 +1503,7 @@ function App() {
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS</h1>
-            <span>Cuadro de Mando Integral del Servicio · Producción · 1.1</span>
+            <span>Cuadro de Mando Integral del Servicio</span><br/><span className="ui-env194" data-env194="production">Producción académica · 1.1</span>
           </div>
         </div>
         <div className="topbar-tools">
