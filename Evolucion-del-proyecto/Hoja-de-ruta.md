@@ -31,3 +31,5 @@ CAM-74: entorno independiente; próximos incrementos propuestos de diseño, equi
 CAM-75: calendario mensual implementado en GTC-BETA. Validar navegación, filtros, totales y conservación de semanas. Siguiente propuesta: equipos, perfiles y jornadas configurables, previo contraste de fuentes.
 
 CAM-76: gestión de refuerzos implementada en beta; validar altas, retirada, persistencia, importación de copias anteriores y exportación. Configuración de perfiles arbitrarios y plantilla base alternativa pendientes. Siguiente propuesta: reglas parametrizables, previo contraste documental.
+
+CAM-77: parametrización de validación y guardias en GTC-BETA; pendientes pruebas funcionales y plantillas ordinarias personalizadas. Siguiente propuesta CAM-78: ausencias, sustituciones y ampliación mensual.
