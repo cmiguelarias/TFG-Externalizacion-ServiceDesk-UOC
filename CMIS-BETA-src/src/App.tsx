@@ -1180,8 +1180,74 @@ function Measurements151({data,onSave}:{data:DataRow[];onSave:(row:DataRow,reaso
  {review&&<><p>{changed.length} campos modificados · {validation.errors.length} errores · {validation.warnings.length} avisos</p>{validation.errors.map(x=><p key={x} className="measure-error151">{x}</p>)}{validation.warnings.map(x=><p key={x} className="panel-note">{x}</p>)}<div className="table-wrap measure-review151"><table><thead><tr><th>Campo</th><th>Anterior</th><th>Nuevo</th></tr></thead><tbody>{changed.map(k=><tr key={k}><th>{k}</th><td>{current?.[k]??"N/E"}</td><td>{Number.isFinite(row[k])?row[k]:"N/E"}</td></tr>)}</tbody></table></div><button type="button" disabled={!!validation.errors.length||!changed.length||!reason.trim()} onClick={()=>{const result=onSave(row,reason.trim());setMessage(result);if(result.startsWith("Guardado")){setDraft(null);setReview(false);setReason("")}}}>Confirmar y guardar</button></>}</>}
  <p role="status">{message}</p><details><summary>Historial local de cambios ({logs.length})</summary>{logs.slice().reverse().map((entry,i)=><details key={entry.at+i}><summary>{entry.period} · {entry.at} · {entry.reason} · {entry.changes.length} campos</summary><div className="table-wrap"><table><thead><tr><th>Campo</th><th>Anterior</th><th>Nuevo</th></tr></thead><tbody>{entry.changes.map((c,j)=><tr key={j}><td>{c.field}</td><td>{c.before??"N/E"}</td><td>{c.after}</td></tr>)}</tbody></table></div></details>)}</details><p className="panel-note">Datos simulados. Registro local, no auditable de forma centralizada. Los campos vacíos no se convierten en cero. Los avisos no bloqueantes requieren revisión. No modifica fórmulas ni objetivos.</p></div></section>;
 }
+const importHeaders154=["year","month",...fields151];
+type ImportFile154={name:string;headers:string[];records:string[][]};
+function parseTable154(raw:string):ImportFile154["records"]{
+ const source=raw.replace(/^\uFEFF/,"");const first=source.split(/\r?\n/,1)[0];const sep=first.includes(";")?";":",";
+ const rows:string[][]=[];let row:string[]=[],field="",quoted=false,closed=false;
+ for(let i=0;i<source.length;i++){const c=source[i];if(quoted){if(c==='"'){if(source[i+1]==='"'){field+='"';i++;}else{quoted=false;closed=true;}}else field+=c;continue;}
+ if(closed&&c!==sep&&c!=="\n"&&c!=="\r")throw Error("Contenido tras cierre de comillas.");
+ if(c==='"'){if(field.length||closed)throw Error("Comillas CSV no válidas.");quoted=true;}
+ else if(c===sep){row.push(field);field="";closed=false;}
+ else if(c==="\n"||c==="\r"){if(c==="\r"&&source[i+1]==="\n")i++;row.push(field);if(row.some(v=>v.trim()!==""))rows.push(row);row=[];field="";closed=false;}
+ else field+=c;}
+ if(quoted)throw Error("Comillas sin cerrar.");
+ row.push(field);if(row.some(v=>v.trim()!==""))rows.push(row);
+ return rows;
+}
+function Import154({file,data,onApply,onClose}:{file:ImportFile154;data:DataRow[];onApply:(rows:DataRow[],reason:string)=>string;onClose:()=>void}){
+ const [mapping,setMapping]=useState<Record<string,string>>(()=>Object.fromEntries(importHeaders154.map(k=>[k,file.headers.find(h=>h.toLowerCase()===k.toLowerCase())??""])));
+ const [selection,setSelection]=useState<number[]>([]);
+ const [reason,setReason]=useState(""),[ack,setAck]=useState(false),[message,setMessage]=useState("");
+ const missing=importHeaders154.filter(k=>!mapping[k]);
+ const mapped=importHeaders154.map(k=>mapping[k]).filter(Boolean);
+ const reused=new Set(mapped).size!==mapped.length;
+ const parseNumber=(v:string|undefined)=>v==null||!v.trim()?NaN:Number(v.trim().replace(",","."));
+ const candidates=file.records.map((cells,index)=>{
+ const row:DataRow=Object.fromEntries(importHeaders154.map(k=>[k,parseNumber(cells[file.headers.indexOf(mapping[k])])]));
+ const check=validate151(row);
+ if(![2027,2028].includes(row.year)||!Number.isInteger(row.month)||row.month<1||row.month>12)check.errors.push("Ejercicio o mes no válido.");
+ if(cells.length!==file.headers.length)check.errors.push("Número de columnas incorrecto.");
+ const key=row.year+"-"+String(row.month).padStart(2,"0");
+ const old=data.find(r=>r.year===row.year&&r.month===row.month);
+ const changed=fields151.filter(k=>!old||old[k]!==row[k]).length;
+ return {index,row,key,old,changed,...check};});
+ const counts=new Map<string,number>();candidates.forEach(x=>counts.set(x.key,(counts.get(x.key)??0)+1));
+ candidates.forEach(x=>{if((counts.get(x.key)??0)>1)x.errors.push("Periodo duplicado en el fichero.");});
+ const valid=candidates.filter(x=>!missing.length&&!reused&&!x.errors.length&&x.changed>0);
+ const selected=valid.filter(x=>selection.includes(x.index));
+ const hasWarnings=selected.some(x=>x.warnings.length>0);
+ const changeMap=(key:string,value:string)=>{setMapping(p=>({...p,[key]:value}));setSelection([]);setAck(false);setMessage("");};
+ return <section className="panel import154"><header className="panel-header"><span>CAM-154 · INTERCAMBIO DE MEDICIONES</span><h2>Asistente de importación CSV</h2></header><div className="ans148-body">
+ <p><b>{file.name}</b> · {file.records.length} registros · {file.headers.length} columnas</p>
+ <p className="panel-note">Formato de mediciones mensuales agregadas, no exportación bruta de tickets de GLPI. Todos los campos de destino son obligatorios; los vacíos no equivalen a cero.</p>
+ <details open={missing.length>0||reused}><summary>Correspondencia de campos ({importHeaders154.length-missing.length}/{importHeaders154.length})</summary><div className="map154">{importHeaders154.map(k=><label key={k}>{k}<select value={mapping[k]??""} onChange={e=>changeMap(k,e.target.value)}><option value="">Sin asignar</option>{file.headers.map(h=><option key={h} value={h}>{h}</option>)}</select></label>)}</div></details>
+ {missing.length>0&&<p className="measure-error151">Faltan {missing.length} correspondencias.</p>}{reused&&<p className="measure-error151">Una columna de origen no puede asignarse a varios campos.</p>}
+ <div className="ans148-filters"><button type="button" onClick={()=>{setSelection(valid.filter(x=>!x.old).map(x=>x.index));setAck(false)}}>Seleccionar nuevos</button><button type="button" onClick={()=>{setSelection(valid.map(x=>x.index));setAck(false)}}>Seleccionar todos los válidos</button><button type="button" onClick={()=>{setSelection([]);setAck(false)}}>Deseleccionar</button><button type="button" onClick={onClose}>Cerrar asistente</button></div>
+ <div className="table-wrap"><table><thead><tr><th>Seleccionar</th><th>Periodo</th><th>Operación</th><th>Cambios</th><th>Validación</th></tr></thead><tbody>{candidates.map(x=><tr key={x.index}><td><input type="checkbox" aria-label={"Seleccionar fila "+(x.index+2)} checked={selected.some(v=>v.index===x.index)} disabled={!valid.some(v=>v.index===x.index)} onChange={e=>{setSelection(p=>e.target.checked?[...p,x.index]:p.filter(i=>i!==x.index));setAck(false)}}/></td><th>{x.key}</th><td>{x.old?x.changed?"Actualizar":"Sin cambios":"Añadir"}</td><td>{x.changed}</td><td>{x.errors.length?<details><summary>{x.errors.length} errores</summary>{x.errors.map((e,j)=><p key={j}>{e}</p>)}</details>:x.warnings.length?<details><summary>{x.warnings.length} avisos</summary>{x.warnings.map(e=><p key={e}>{e}</p>)}</details>:"Válido"}</td></tr>)}</tbody></table></div>
+ <details><summary>Vista previa de modificaciones seleccionadas ({selected.length} periodos)</summary><div className="table-wrap measure-review151"><table><thead><tr><th>Periodo</th><th>Campo</th><th>Anterior</th><th>Nuevo</th></tr></thead><tbody>{selected.flatMap(x=>fields151.filter(k=>!x.old||x.old[k]!==x.row[k]).map(k=><tr key={x.index+"-"+k}><td>{x.key}</td><td>{k}</td><td>{x.old?.[k]??"N/E"}</td><td>{x.row[k]}</td></tr>))}</tbody></table></div></details>
+ <label>Motivo / procedencia <input value={reason} maxLength={240} onChange={e=>setReason(e.target.value)}/></label>
+ <label><input type="checkbox" checked={ack} onChange={e=>setAck(e.target.checked)}/> Confirmo la revisión de los periodos seleccionados, las actualizaciones y los avisos.</label>
+ <p>{selected.length} periodos seleccionados · {selected.filter(x=>!!x.old).length} actualizaciones · {selected.filter(x=>!x.old).length} nuevos{hasWarnings?" · con avisos":""}</p>
+ <button type="button" disabled={!selected.length||!ack||!reason.trim()} onClick={()=>{const result=onApply(selected.map(x=>x.row),"Importación CSV: "+file.name+" · "+reason.trim());setMessage(result);if(result.startsWith("Guardado")){setSelection([]);setAck(false)}}}>Confirmar importación</button><p role="status">{message}</p>
+ <details><summary>Historial local de importaciones</summary>{loadLog151().filter(x=>x.reason.startsWith("Importación CSV:")).slice().reverse().map((x,i)=><p key={i}>{x.at} · {x.period} · {x.reason} · {x.changes.length} campos</p>)}</details>
+ <p className="panel-note">No elimina otros periodos. No existe conexión a la API de GLPI. El historial es local y no constituye una auditoría centralizada.</p></div></section>;
+}
 function App() {
   const [data, setData] = useState<DataRow[]>(loadLocalMeasurements);
+  const [importFile154,setImportFile154]=useState<ImportFile154|null>(null);
+  const applyImport154=(incoming:DataRow[],reason:string)=>{
+    const seen=new Set<string>();if(!incoming.length||!reason.trim())return "No guardado: selección vacía.";
+    for(const row of incoming){const key=row.year+"-"+row.month;if(seen.has(key)||![2027,2028].includes(row.year)||!Number.isInteger(row.month)||row.month<1||row.month>12||validate151(row).errors.length)return "No guardado: validación incorrecta.";seen.add(key);}
+    const next=[...data.filter(r=>!seen.has(r.year+"-"+r.month)),...incoming].sort((a,b)=>a.year-b.year||a.month-b.month);
+    const entries:Log151[]=incoming.map(row=>{const old=data.find(r=>r.year===row.year&&r.month===row.month);return {at:new Date().toISOString(),period:row.year+"-"+String(row.month).padStart(2,"0"),reason,changes:fields151.filter(k=>!old||old[k]!==row[k]).map(k=>({field:k,before:old?.[k]??null,after:row[k]}))}}).filter(x=>x.changes.length>0);
+    if(!entries.length)return "Sin cambios.";
+    let priorData:string|null=null;let wrote=false;
+    try{priorData=localStorage.getItem(MEASUREMENT_STORAGE_KEY);localStorage.setItem(MEASUREMENT_STORAGE_KEY,JSON.stringify(next));wrote=true;localStorage.setItem(measurementLogKey151,JSON.stringify([...loadLog151(),...entries]));}
+    catch{if(wrote)try{if(priorData===null)localStorage.removeItem(MEASUREMENT_STORAGE_KEY);else localStorage.setItem(MEASUREMENT_STORAGE_KEY,priorData)}catch{}return "No guardado: almacenamiento local no disponible.";}
+    setData(next);return "Guardado correctamente: "+entries.length+" periodos.";
+  };
+  const template154=()=>{const url=URL.createObjectURL(new Blob(["\uFEFF"+importHeaders154.join(";")+"\n"],{type:"text/csv;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="cmis_plantilla_mediciones.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   const [showMeasurements151,setShowMeasurements151]=useState(false);
   const saveMeasurement151=(row:DataRow,reason:string)=>{
     const v=validate151(row);if(v.errors.length||!reason.trim())return "No guardado: validación incorrecta.";
@@ -1365,10 +1431,11 @@ function App() {
     try {
       const file = event.target.files?.[0];
       if (!file) return;
-      const imported = parseCsv(await file.text());
-      if (!imported.length) throw new Error("El fichero no contiene mediciones.");
-      setData(imported);
-      setNotice(`${imported.length} periodos cargados correctamente.`);
+      if(file.size>2*1024*1024)throw Error("El fichero supera el límite de 2 MB.");
+      const parsed=parseTable154(await file.text());const headers=(parsed.shift()??[]).map(h=>h.trim());
+      if(!headers.length||headers.some(h=>!h)||new Set(headers.map(h=>h.toLowerCase())).size!==headers.length)throw Error("Cabecera vacía o columnas duplicadas.");
+      if(!parsed.length||parsed.length>100)throw Error("El fichero debe contener entre 1 y 100 filas.");
+      setImportFile154({name:file.name,headers,records:parsed});setShowMeasurements151(false);setNotice("Fichero preparado para revisión. No se han modificado los datos.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "No se ha podido importar el fichero.");
     } finally {
@@ -1391,7 +1458,7 @@ function App() {
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS-BETA</h1>
-            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.9</span>
+            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.10</span>
           </div>
         </div>
         <div className="topbar-tools">
@@ -1455,6 +1522,7 @@ function App() {
             <div className="nav-actions">
               <button type="button" onClick={()=>setShowMeasurements151(v=>!v)}><Icon name="table"/> {showMeasurements151?"Ocultar":"Gestionar"} mediciones</button>
               <button onClick={() => fileRef.current?.click()}><Icon name="upload" /> Importar CSV</button>
+              <button type="button" onClick={template154}><Icon name="download"/> Plantilla CSV</button>
               <button onClick={exportCsv}><Icon name="download" /> Exportar</button>
               <button className="print-button" onClick={() => window.print()}><Icon name="print" /> Imprimir / PDF</button>
             </div>
@@ -1463,6 +1531,7 @@ function App() {
         </div>
 
       <main>
+        {importFile154&&<Import154 key={importFile154.name+importFile154.records.length} file={importFile154} data={data} onApply={applyImport154} onClose={()=>setImportFile154(null)}/>}
         {showMeasurements151&&<Measurements151 data={data} onSave={saveMeasurement151}/>}
         <section className="filter-bar" aria-label="Filtros">
           <div className="frequency">
