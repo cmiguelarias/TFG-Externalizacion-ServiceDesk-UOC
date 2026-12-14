@@ -97,3 +97,17 @@ Prioridad 1: aislamiento de almacenamiento beta/producción (CAM-63) y prueba de
 - Anexos 01, 04, 05, 06, 08 y 09; referencias de modelo de gestión en el TFG. Los documentos contractuales prevalecen para las obligaciones aplicables.
 - [Código 6.0 publicado](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/b72d280e725babb2b1990bef0d4efd170aad93b6/SCSP/index.html), [código beta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/6ddafd306fe151480ada102c378f82279e325f5e/SCSP/index.html) y [despliegue de producción](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49260841492).
 - Registro maestro de evolución, CHANGELOG, adendas y plan de validación de esta carpeta.
+
+## 15. Segunda evolución SCSP 7.0 (CAM-99 a CAM-108)
+- CAM-99 · 7.0-dev.1: Aislamiento de claves sin migración automática. [Código](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/4db60115d3d35fd7db8c50a1a0267c78871363ee).
+- CAM-100 · 7.0-dev.2: Panel ejecutivo multiproyecto. [Código](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/d1ed8bd3691adf28cd88fafac3a9f06278f74b9e).
+- CAM-101 · 7.0-dev.3: Gestión económica mensual y anual. [Código](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/31097b71abc2a7e091427da78d89e9e74f8d31e7).
+- CAM-102 · 7.0-dev.4: Gestión de cambios y transiciones. [Código](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/26f3b00b2f0d4fb2995db0dc9be93305645b10eb).
+- CAM-103 · 7.0-dev.5: Dependencias y seguimiento temporal. [Código](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/5b0f4a117a7a88ce12a290aecdcd83d17e65f7ba).
+- CAM-104 · 7.0-dev.6: Alertas y agenda local. [Código](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/a1e54e33ba71dae7f50ed17c53d8a21781b37144).
+- CAM-105 · 7.0-dev.7: Registro de evidencias y asociaciones. [Código](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/144ccfc78c616b595bb92cda989f393f8df40326).
+- CAM-106 · 7.0-dev.8: Índice de intercambios y metadatos CMIS. [Código](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/7360abc76b2418eb330883a5c532df31ee73f9f8).
+- CAM-107 · 7.0-dev.9: Nueve informes HTML imprimibles. [Código](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/0fffd037a9331c369b01a6bbeb7addbd6ac0f12d).
+- CAM-108 · 7.0-RC1: Estabilización y comprobaciones aisladas. [Código](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/a81d9de7f2742a111daba8b63a3fc134d6786917).
+
+El espacio beta usa prefijo scsp-beta-v7 y no migra automáticamente datos antiguos. Las nuevas extensiones económicas, cambios, seguimiento y evidencias se guardan en el bloque contractual de la copia integral. Los informes son fotografías actuales. No hay sincronización automática ni conexión SharePoint; CMIS nativo pendiente. Los nuevos campos no certifican obligaciones. Pruebas aisladas: 10 correctas, 1 pendiente por ausencia de API URL. Pruebas funcionales y despliegue pendientes. La memoria y anexos originales no se modifican. Consultar plan de validación RC1.
