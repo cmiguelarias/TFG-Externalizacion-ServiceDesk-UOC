@@ -81,3 +81,6 @@ Promoción autorizada de RC1 a producción; archivo GTC-2.0 idéntico al origina
 
 ## EVA 2.1-dev.1 — CAM-82 · 14/12/2026
 Entorno EVA-BETA y persistencia automática local independiente, recuperación y bloqueo de copia previa inválida. Cálculo original conservado. Validación real pendiente.
+
+## EVA 2.1-dev.2 — CAM-83 · 14/12/2026
+Panel ejecutivo con diferencia entre primeras posiciones, menor importe puntuable, mayor técnica, margen sobre umbral, distancia al líder, estados académicos y accesos de navegación. Motor original y almacenamiento beta conservados. Pruebas reales pendientes.
