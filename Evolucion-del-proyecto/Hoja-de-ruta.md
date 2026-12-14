@@ -20,3 +20,5 @@ CAM-69: biblioteca avanzada implementada en ETP-BETA; validar búsqueda, filtros
 CAM-70: mapa del ecosistema incorporado en ETP-BETA; validar selección, navegación, referencias, teclado y adaptación móvil. Siguiente propuesta: dev.5, versiones y evolución documental.
 
 CAM-71: centro de evolución implementado en beta. Próximo paso: pruebas integrales de los cinco incrementos, incluyendo lectura CSV, respaldo, filtros, revisión local, enlaces, accesibilidad y móvil; candidato RC1 solo tras validación y autorización.
+
+CAM-72: RC1 desplegada en beta para validación; completar P08–P16 del plan de pruebas ETP antes de autorizar producción 3.0 BETA.
