@@ -28,3 +28,6 @@ Propuesta de actualización de los anexos 10 y 12 y revisión de referencias de 
 
 ## 8. Evolución 2.1-dev.3 — CAM-69
 Biblioteca avanzada en preproducción: 70 recursos originales más dos borradores (Anexos 13 y 14), categoría Evolución, filtros por fase orientativa, apartado y estado, ordenación, lista/tarjetas y fichas. Acciones de copia de visor, descarga y texto Word; favoritos locales y exportación CSV filtrada; comprobación individual HTTP HEAD del archivo, no del visor. Historial por documento pendiente. Producción 2.1 BETA intacta. Pruebas reales y aceptación pendientes; no se acredita cumplimiento contractual.
+
+## 9. Evolución 2.1-dev.4 — CAM-70
+Mapa interactivo en preproducción con perspectivas de aplicaciones, ciclo de vida y relaciones. ETP centraliza accesos; EVA apoya contratación; GTC recursos y cobertura; CMIS indicadores; SCSP control transversal. Cada selección enlaza referencias y entregables asociados. Se distingue navegación común de importación de copias GTC y adaptación nativa CMIS pendiente. Las fases y referencias complementarias son orientativas, no sustituyen cronograma ni memoria. Producción y anexos originales intactos; validación en navegador pendiente.
