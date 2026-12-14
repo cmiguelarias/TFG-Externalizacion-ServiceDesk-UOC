@@ -1,0 +1,6235 @@
+import { ChangeEvent, ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { CMIS_CATALOG, CatalogIndicator } from "./catalog";
+import { INITIAL_CSV, DataRow, initialData, parseCsv } from "./data";
+
+const MONTHS = [
+  "Enero",
+  "Febrero",
+  "Marzo",
+  "Abril",
+  "Mayo",
+  "Junio",
+  "Julio",
+  "Agosto",
+  "Septiembre",
+  "Octubre",
+  "Noviembre",
+  "Diciembre",
+];
+const MONTHS_SHORT = [
+  "Ene",
+  "Feb",
+  "Mar",
+  "Abr",
+  "May",
+  "Jun",
+  "Jul",
+  "Ago",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dic",
+];
+type Frequency = 1 | 3 | 6 | 12;
+type Status = "good" | "risk" | "bad" | "na";
+type View = "resumen" | "detalle" | "incumplimientos" | "informe";
+type Indicator = {
+  id: string;
+  catalogId: string;
+  label: string;
+  op: ">" | ">=" | "<";
+  target: number;
+  time?: string;
+  annual?: boolean;
+  group?: string;
+  priority?: number;
+  type?: "respuesta" | "resolución";
+};
+type ActionItem = {
+  id: string;
+  deviation: string;
+  action: string;
+  owner: string;
+  due: string;
+  status: string;
+};
+type BreachRecord = {
+  id: string;
+  indicatorId?: string;
+  cause?: string;
+  owner?: string;
+  actionId?: string;
+  contractualReference?: string;
+  applicationCondition?: string;
+  economicBase?: number;
+  proposedAmount?: number;
+  approvedAmount?: number;
+  reviewStep?: string;
+  period: string;
+  title: string;
+  regime: "PPT" | "PCAP";
+  basis: string;
+  stage: "Detectado" | "Evaluación pendiente" | "Propuesta" | "Resuelto";
+  imputability: "Pendiente" | "No imputable" | "Imputable";
+  observed: string;
+  assigned: string;
+  evidence: string;
+  correction: number;
+  allegation: string;
+  proposal: number;
+  decision: string;
+  resolved: number;
+};
+type CorrectiveAction = {
+  id: string;
+  sourceId: string;
+  description: string;
+  owner: string;
+  opened: string;
+  due: string;
+  status: "Pendiente" | "En curso" | "En validación" | "Cerrada";
+  evidence: string;
+  effectiveness: string;
+  closed: string;
+};
+
+const initialBreaches: BreachRecord[] = [
+  {
+    id: "EXP-2027-003",
+    indicatorId: "ANS-N1",
+    actionId: "AC-2027-001",
+    period: "Marzo 2027",
+    title: "Incumplimiento de indicador de N1",
+    regime: "PPT",
+    basis: "Ajuste del 1 % por incumplimiento de indicadores de N1",
+    stage: "Resuelto",
+    imputability: "Imputable",
+    observed: "Indicador N1 por debajo del objetivo en la muestra validada.",
+    assigned: "Resultado observado conservado; indicador medible.",
+    evidence: "Informe mensual simulado y acta de validación académica.",
+    correction: 1,
+    allegation: "Alegaciones revisadas en plazo.",
+    proposal: 1,
+    decision: "Ajuste validado por el órgano competente (simulado).",
+    resolved: 1,
+  },
+  {
+    id: "EXP-2027-004",
+    indicatorId: "ANS-INC-P1-S",
+    actionId: "AC-2027-002",
+    period: "Abril 2027",
+    title: "Incidencia P1 no resuelta por N2",
+    regime: "PPT",
+    basis: "Ajuste del 1 % por cada incidencia P1 no resuelta por N2",
+    stage: "Evaluación pendiente",
+    imputability: "Pendiente",
+    observed: "Un caso identificado para análisis individual.",
+    assigned: "No procede asignación sustitutiva.",
+    evidence: "Trazabilidad técnica pendiente de revisión.",
+    correction: 1,
+    allegation: "Pendiente de apertura del trámite.",
+    proposal: 0,
+    decision: "Sin decisión.",
+    resolved: 0,
+  },
+  {
+    id: "EXP-2027-005",
+    indicatorId: "ANS-INC-P3-S",
+    actionId: "AC-2027-003",
+    period: "Abril 2027",
+    title: "Cumplimiento defectuoso de tiempos de resolución P3",
+    regime: "PCAP",
+    basis: "Hasta el 10 % del precio del contrato",
+    stage: "Detectado",
+    imputability: "Pendiente",
+    observed: "Desviación detectada; no acredita por sí sola el supuesto del 25 %.",
+    assigned: "Resultado observado diferenciado del valor contractual.",
+    evidence: "Registro mensual CMIS; requiere expediente contradictorio.",
+    correction: 1,
+    allegation: "No iniciadas.",
+    proposal: 0,
+    decision: "Sin propuesta del responsable del contrato.",
+    resolved: 0,
+  },
+];
+const BREACH_STORAGE_KEY = "CMIS-PROD:service-desk-incumplimientos-v1";
+const ACTION_STORAGE_KEY = "CMIS-PROD:cmis-acciones-contractuales-v1";
+const MEASUREMENT_STORAGE_KEY = "CMIS-PROD:cmis-mediciones-v2";
+const initialContractActions: CorrectiveAction[] = [
+  {
+    id: "AC-2027-001",
+    sourceId: "EXP-2027-003",
+    description: "Revisar la resolución en N1 y actualizar las pautas de diagnóstico.",
+    owner: "CGP / GIS",
+    opened: "2027-03-31",
+    due: "2027-04-20",
+    status: "Cerrada",
+    evidence: "Acta de revisión y guía operativa simuladas.",
+    effectiveness: "Eficacia pendiente de contraste trimestral.",
+    closed: "2027-04-18",
+  },
+  {
+    id: "AC-2027-002",
+    sourceId: "EXP-2027-004",
+    description: "Analizar la trazabilidad del caso P1 y la intervención de N2.",
+    owner: "CGP",
+    opened: "2027-04-05",
+    due: "2027-05-15",
+    status: "En curso",
+    evidence: "Trazas técnicas simuladas en recopilación.",
+    effectiveness: "No evaluada.",
+    closed: "",
+  },
+  {
+    id: "AC-2027-003",
+    sourceId: "EXP-2027-005",
+    description: "Verificar la muestra de tiempos de respuesta antes de formular propuesta.",
+    owner: "PMO",
+    opened: "2027-04-08",
+    due: "2027-05-20",
+    status: "Pendiente",
+    evidence: "Pendiente.",
+    effectiveness: "No evaluada.",
+    closed: "",
+  },
+];
+
+function isBreachRecord(value: unknown): value is BreachRecord {
+  if (!value || typeof value !== "object") return false;
+  const item = value as Partial<BreachRecord>;
+  return (
+    typeof item.id === "string" &&
+    (item.indicatorId === undefined || typeof item.indicatorId === "string") &&
+    typeof item.period === "string" &&
+    typeof item.title === "string" &&
+    (item.regime === "PPT" || item.regime === "PCAP") &&
+    ["Detectado", "Evaluación pendiente", "Propuesta", "Resuelto"].includes(item.stage ?? "") &&
+    ["Pendiente", "No imputable", "Imputable"].includes(item.imputability ?? "") &&
+    typeof item.observed === "string" &&
+    typeof item.assigned === "string" &&
+    typeof item.evidence === "string" &&
+    typeof item.correction === "number" &&
+    typeof item.allegation === "string" &&
+    typeof item.proposal === "number" &&
+    typeof item.decision === "string" &&
+    typeof item.resolved === "number"
+  );
+}
+function isCorrectiveAction(value: unknown): value is CorrectiveAction {
+  if (!value || typeof value !== "object") return false;
+  const item = value as Partial<CorrectiveAction>;
+  return (
+    typeof item.id === "string" &&
+    typeof item.sourceId === "string" &&
+    typeof item.description === "string" &&
+    typeof item.owner === "string" &&
+    typeof item.opened === "string" &&
+    typeof item.due === "string" &&
+    ["Pendiente", "En curso", "En validación", "Cerrada"].includes(item.status ?? "") &&
+    typeof item.evidence === "string" &&
+    typeof item.effectiveness === "string" &&
+    typeof item.closed === "string"
+  );
+}
+
+function loadLocalBreaches(): BreachRecord[] {
+  try {
+    const stored = window.localStorage.getItem(BREACH_STORAGE_KEY);
+    if (!stored) return initialBreaches;
+    const parsed: unknown = JSON.parse(stored);
+    if (!Array.isArray(parsed) || !parsed.every(isBreachRecord)) return initialBreaches;
+    const links: Record<string, Pick<BreachRecord, "indicatorId" | "actionId">> = {
+      "EXP-2027-003": { indicatorId: "ANS-N1", actionId: "AC-2027-001" },
+      "EXP-2027-004": { indicatorId: "ANS-INC-P1-S", actionId: "AC-2027-002" },
+      "EXP-2027-005": { indicatorId: "ANS-INC-P3-S", actionId: "AC-2027-003" },
+    };
+    return parsed.map((record) => ({ ...record, ...links[record.id] }));
+  } catch {
+    return initialBreaches;
+  }
+}
+function loadLocalMeasurements(): DataRow[] {
+  try {
+    const parsed: unknown = JSON.parse(
+      window.localStorage.getItem(MEASUREMENT_STORAGE_KEY) ?? "null",
+    );
+    if (!Array.isArray(parsed) || !parsed.length) return initialData;
+    const headers = INITIAL_CSV.split("\n")[0].split(";");
+    const valid = parsed.every(
+      (row) =>
+        row &&
+        typeof row === "object" &&
+        headers.every((key) => Number.isFinite((row as DataRow)[key])) &&
+        [2027, 2028].includes((row as DataRow).year) &&
+        (row as DataRow).month >= 1 &&
+        (row as DataRow).month <= 12,
+    );
+    return valid ? (parsed as DataRow[]) : initialData;
+  } catch {
+    return initialData;
+  }
+}
+function loadLocalActions(): CorrectiveAction[] {
+  try {
+    const stored = window.localStorage.getItem(ACTION_STORAGE_KEY);
+    if (!stored) return initialContractActions;
+    const parsed: unknown = JSON.parse(stored);
+    return Array.isArray(parsed) && parsed.every(isCorrectiveAction)
+      ? parsed
+      : initialContractActions;
+  } catch {
+    return initialContractActions;
+  }
+}
+
+const priorities: Indicator[] = [];
+for (const group of ["Incidencias", "Peticiones"]) {
+  for (let priority = 1; priority <= 3; priority++) {
+    for (const type of ["respuesta", "resolución"] as const) {
+      priorities.push({
+        id: `${group === "Incidencias" ? "i" : "p"}${priority}${type === "respuesta" ? "r" : "s"}`,
+        catalogId: `ANS-${group === "Incidencias" ? "INC" : "PET"}-P${priority}-${type === "respuesta" ? "R" : "S"}`,
+        label: `${group} P${priority} · ${type === "respuesta" ? "Respuesta" : "Resolución"}`,
+        op: group === "Peticiones" && priority === 3 ? ">=" : ">",
+        target: priority === 1 ? 95 : 90,
+        time: (type === "respuesta" ? ["<15 min", "<1 h", "<90 min"] : ["<4 h", "<12 h", "<24 h"])[
+          priority - 1
+        ],
+        group,
+        priority,
+        type,
+      });
+    }
+  }
+}
+
+const general: Indicator[] = [
+  {
+    id: "tel",
+    catalogId: "ANS-TEL",
+    label: "Atención telefónica",
+    op: ">",
+    target: 95,
+    time: "<45 s",
+  },
+  { id: "esc", catalogId: "ANS-ESC", label: "Escalado P1", op: ">", target: 99, time: "<5 min" },
+  { id: "unatt", catalogId: "ANS-NA", label: "Demandas no atendidas", op: "<", target: 3 },
+  {
+    id: "reg",
+    catalogId: "ANS-REG",
+    label: "Registro de peticiones no web",
+    op: ">",
+    target: 95,
+    time: "<15 min",
+  },
+  { id: "n1", catalogId: "ANS-N1", label: "Incidencias resueltas por N1", op: ">", target: 15 },
+  { id: "sat", catalogId: "ANS-SAT", label: "Satisfacción de usuarios", op: ">", target: 80 },
+  {
+    id: "rot",
+    catalogId: "ANS-ROT",
+    label: "Rotación del personal",
+    op: "<",
+    target: 30,
+    annual: true,
+  },
+  {
+    id: "incorp",
+    catalogId: "ANS-ALT",
+    label: "Incorporación por rotación",
+    op: ">",
+    target: 90,
+    time: "<10 días lab.",
+  },
+];
+const ans = [...priorities, ...general];
+const ola = [1, 2, 3].flatMap((priority) => [
+  {
+    id: `o${priority}d`,
+    catalogId: `OLA-P${priority}-DER`,
+    label: `P${priority} · Derivación`,
+    time: ["<5 min", "<15 min", "<30 min"][priority - 1],
+  },
+  {
+    id: `o${priority}a`,
+    catalogId: `OLA-P${priority}-ACE`,
+    label: `P${priority} · Aceptación`,
+    time: ["<10 min", "<30 min", "<60 min"][priority - 1],
+  },
+]);
+const catalogById = new Map(CMIS_CATALOG.map((indicator) => [indicator.id, indicator]));
+const catalogName = (id: string) => catalogById.get(id)?.name ?? id;
+
+const formatNumber = (value: number | null, digits = 0) =>
+  value == null
+    ? "N/E"
+    : value.toLocaleString("es-ES", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      });
+const formatPct = (value: number | null, digits = 1) =>
+  value == null ? "N/E" : `${formatNumber(value, digits)} %`;
+const sum = (rows: DataRow[], key: string) =>
+  rows.reduce((total, row) => total + (row[key] ?? 0), 0);
+const pair = (rows: DataRow[], id: string) => [sum(rows, `${id}_n`), sum(rows, `${id}_d`)] as const;
+const ratio = (rows: DataRow[], id: string) => {
+  const [numerator, denominator] = pair(rows, id);
+  return denominator ? (numerator / denominator) * 100 : null;
+};
+const value = (rows: DataRow[], indicator: Indicator) => {
+  if (indicator.annual) {
+    return rows.length === 12 && pair(rows, indicator.id)[1] > 0
+      ? (pair(rows, indicator.id)[0] / (pair(rows, indicator.id)[1] / 12)) * 100
+      : null;
+  }
+  return ratio(rows, indicator.id);
+};
+const state = (result: number | null, indicator: Indicator): Status => {
+  if (result == null || !Number.isFinite(result)) return "na";
+  const passes =
+    indicator.op === "<"
+      ? result < indicator.target
+      : indicator.op === ">="
+        ? result >= indicator.target
+        : result > indicator.target;
+  if (!passes) return "bad";
+  return Math.abs(result - indicator.target) <= 2.000001 ? "risk" : "good";
+};
+const stateLabel: Record<Status, string> = {
+  good: "Cumple",
+  risk: "Alerta preventiva",
+  bad: "Incumple",
+  na: "No evaluable",
+};
+const objective = (indicator: Indicator) =>
+  `${indicator.op === ">=" ? "≥" : indicator.op}${indicator.target} %${indicator.time ? ` en ${indicator.time}` : ""}${indicator.annual ? " anual" : ""}`;
+const KPI_RESULT_KEYS: Record<
+  string,
+  { key: string; kind: "ratio" | "sum" | "balance" | "minutes" | "average" }
+> = {
+  "KPI-01": { key: "incidents", kind: "sum" },
+  "KPI-04": { key: "requests", kind: "sum" },
+  "KPI-07": { key: "n2", kind: "ratio" },
+  "KPI-08": { key: "other", kind: "ratio" },
+  "KPI-09": { key: "external", kind: "ratio" },
+  "KPI-10": { key: "externalref", kind: "ratio" },
+  "KPI-11": { key: "onecall", kind: "ratio" },
+  "KPI-12": { key: "fcr", kind: "ratio" },
+  "KPI-14": { key: "abandon", kind: "ratio" },
+  "KPI-15": { key: "p1count", kind: "sum" },
+  "KPI-16": { key: "misclass", kind: "ratio" },
+  "KPI-17": { key: "misesc", kind: "ratio" },
+  "KPI-18": { key: "reopen", kind: "ratio" },
+  "KPI-19": { key: "imac", kind: "sum" },
+  "KPI-20": { key: "imachours", kind: "minutes" },
+  "KPI-21": { key: "imacok", kind: "ratio" },
+  "KPI-22": { key: "imaccoord", kind: "ratio" },
+  "KPI-23": { key: "knowledge", kind: "ratio" },
+  "KPI-25": { key: "quality", kind: "ratio" },
+  "KPI-26": { key: "complaints", kind: "sum" },
+  "KPI-27": { key: "productivity", kind: "average" },
+  "KPI-28": { key: "occup", kind: "ratio" },
+  "KPI-29": { key: "backlog", kind: "balance" },
+  "KPI-30": { key: "resolvehours", kind: "minutes" },
+};
+const catalogResult = (rows: DataRow[], indicator: CatalogIndicator) => {
+  if (!rows.length) return { result: "N/E", status: "Pendiente", numeric: null as number | null };
+  if (indicator.family === "ANS") {
+    const operational = ans.find((item) => item.catalogId === indicator.id);
+    if (!operational) return { result: "N/E", status: "Pendiente", numeric: null };
+    const result = value(rows, operational);
+    const currentState = state(result, operational);
+    return {
+      result: formatPct(result, result != null && Number.isInteger(result) ? 0 : 1),
+      status:
+        currentState === "risk"
+          ? "Alerta preventiva"
+          : currentState === "na"
+            ? operational.annual && rows.length < 12
+              ? "No aplicable al periodo"
+              : "Sin medición"
+            : stateLabel[currentState],
+      numeric: result,
+    };
+  }
+  if (indicator.family === "OLA") {
+    const operational = ola.find((item) => item.catalogId === indicator.id);
+    const result = operational ? ratio(rows, operational.id) : null;
+    return {
+      result: formatPct(result),
+      status: result == null ? "Pendiente" : "Pendiente de validación",
+      numeric: result,
+    };
+  }
+  if (indicator.id === "KPI-31") {
+    const denominator = sum(rows, "incidents");
+    const result = denominator ? (sum(rows, "recurring") / denominator) * 100 : null;
+    return {
+      result: formatPct(result),
+      status: result == null ? "Pendiente" : "Medido · sin umbral",
+      numeric: result,
+    };
+  }
+  const mapping = KPI_RESULT_KEYS[indicator.id];
+  if (!mapping) return { result: "N/E", status: "Sin medición", numeric: null };
+  if (mapping.kind === "ratio") {
+    const result = ratio(rows, mapping.key);
+    return {
+      result: formatPct(result),
+      status: result == null ? "Pendiente" : "Medido · sin umbral",
+      numeric: result,
+    };
+  }
+  if (mapping.kind === "sum") {
+    const result = sum(rows, mapping.key);
+    return { result: formatNumber(result), status: "Medido · sin umbral", numeric: result };
+  }
+  if (mapping.kind === "balance") {
+    const result = rows.at(-1)?.[mapping.key] ?? null;
+    return {
+      result: formatNumber(result),
+      status: result == null ? "Pendiente" : "Medido · sin umbral",
+      numeric: result,
+    };
+  }
+  const [numerator, denominator] = pair(rows, mapping.key);
+  const result = denominator
+    ? mapping.kind === "minutes"
+      ? (numerator / denominator) * 60
+      : numerator / denominator
+    : null;
+  return {
+    result:
+      result == null
+        ? "N/E"
+        : mapping.kind === "minutes"
+          ? `${formatNumber(result, 1)} min`
+          : `${formatNumber(result, 1)} casos/h`,
+    status: result == null ? "Pendiente" : "Medido · sin umbral",
+    numeric: result,
+  };
+};
+
+function Icon({ name, size = 18 }: { name: string; size?: number }) {
+  const paths: Record<string, ReactNode> = {
+    grid: (
+      <>
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
+      </>
+    ),
+    table: (
+      <>
+        <path d="M4 5h16v14H4z" />
+        <path d="M4 10h16M9 5v14" />
+      </>
+    ),
+    file: (
+      <>
+        <path d="M6 2h8l4 4v16H6z" />
+        <path d="M14 2v5h5M9 12h6M9 16h6" />
+      </>
+    ),
+    upload: (
+      <>
+        <path d="M12 16V4M7 9l5-5 5 5" />
+        <path d="M4 15v5h16v-5" />
+      </>
+    ),
+    download: (
+      <>
+        <path d="M12 4v12M7 11l5 5 5-5" />
+        <path d="M4 20h16" />
+      </>
+    ),
+    print: (
+      <>
+        <path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z" />
+        <circle cx="17" cy="12" r=".5" fill="currentColor" />
+      </>
+    ),
+    info: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v6M12 7h.01" />
+      </>
+    ),
+    chevron: <path d="m9 18 6-6-6-6" />,
+    shield: (
+      <>
+        <path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z" />
+        <path d="M9 12h6M12 9v6" />
+      </>
+    ),
+    plus: <path d="M12 5v14M5 12h14" />,
+    alert: (
+      <>
+        <path d="M12 3 2.8 20h18.4z" />
+        <path d="M12 9v5M12 17h.01" />
+      </>
+    ),
+    ecosystem: (
+      <>
+        <rect x="3" y="4" width="6" height="6" rx="1" />
+        <rect x="15" y="4" width="6" height="6" rx="1" />
+        <rect x="3" y="15" width="6" height="6" rx="1" />
+        <rect x="15" y="15" width="6" height="6" rx="1" />
+        <path d="M9 7h6M6 10v5M18 10v5M9 18h6" />
+      </>
+    ),
+    scale: (
+      <>
+        <path d="M12 3v18M6 6h12M4 20h16" />
+        <path d="m6 6-3 7h6L6 6Zm12 0-3 7h6l-3-7Z" />
+      </>
+    ),
+    calendar: (
+      <>
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M8 3v4M16 3v4M3 10h18M7 14h3M14 14h3M7 18h3" />
+      </>
+    ),
+    monitor: (
+      <>
+        <rect x="3" y="3" width="18" height="14" rx="2" />
+        <path d="M8 21h8M12 17v4M7 12l3-3 3 2 4-5" />
+      </>
+    ),
+    roadmap: (
+      <>
+        <circle cx="6" cy="6" r="3" />
+        <circle cx="18" cy="18" r="3" />
+        <path d="M9 6h4a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3h-2a3 3 0 0 0-3 3v0" />
+      </>
+    ),
+    external: (
+      <>
+        <path d="M14 4h6v6M20 4l-9 9" />
+        <path d="M18 13v6H5V6h6" />
+      </>
+    ),
+    close: <path d="M5 5l14 14M19 5 5 19" />,
+  };
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {paths[name]}
+    </svg>
+  );
+}
+
+function StatusValue({
+  result,
+  indicator,
+  compact = false,
+}: {
+  result: number | null;
+  indicator: Indicator;
+  compact?: boolean;
+}) {
+  const status = state(result, indicator);
+  return (
+    <span className={`status status-${status}`} title={stateLabel[status]}>
+      <i />
+      {compact ? (
+        formatPct(result, Number.isInteger(result) ? 0 : 1)
+      ) : (
+        <>
+          <b>{formatPct(result, Number.isInteger(result) ? 0 : 1)}</b>
+          <small>{stateLabel[status]}</small>
+        </>
+      )}
+    </span>
+  );
+}
+
+function Panel({
+  title,
+  eyebrow,
+  children,
+  className = "",
+}: {
+  title: string;
+  eyebrow?: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section className={`panel ${className}`}>
+      <header className="panel-header">
+        {eyebrow && <span>{eyebrow}</span>}
+        <h2>{title}</h2>
+      </header>
+      {children}
+    </section>
+  );
+}
+
+function KpiCard({
+  label,
+  value,
+  note,
+  tone = "blue",
+  index,
+  accent = "ans",
+  comparison,
+  onClick,
+}: {
+  label: string;
+  value: string;
+  note: string;
+  tone?: string;
+  index: string;
+  accent?: "ans" | "ola" | "kpi" | "activity";
+  comparison?: { text: string; assessment: "good" | "bad" | "neutral" | "na" };
+  onClick?: () => void;
+}) {
+  return (
+    <button
+      className={`kpi-card tone-${tone} accent-${accent}`}
+      onClick={onClick}
+      aria-label={`${label}: ${value}. Consultar detalle`}
+    >
+      <div className="kpi-top">
+        <span className="kpi-index">{index}</span>
+        <span className="kpi-label">{label}</span>
+      </div>
+      <strong>{value}</strong>
+      <p>{note}</p>
+      {comparison && (
+        <span className={`kpi-comparison comparison-${comparison.assessment}`}>
+          {comparison.text}
+        </span>
+      )}
+      <span className="card-link">
+        Consultar detalle <Icon name="chevron" size={13} />
+      </span>
+    </button>
+  );
+}
+
+function EvolutionChart({ data, activeMonth }: { data: DataRow[]; activeMonth: number }) {
+  const [hovered, setHovered] = useState<number | null>(null);
+  const points = data
+    .filter((row) => row.month <= activeMonth)
+    .map((row) => {
+      const monthRows = [row];
+      const evaluable = ans.filter(
+        (indicator) => state(value(monthRows, indicator), indicator) !== "na",
+      );
+      const compliant = evaluable.filter((indicator) =>
+        ["good", "risk"].includes(state(value(monthRows, indicator), indicator)),
+      );
+      return {
+        month: row.month,
+        satisfaction: ratio(monthRows, "sat") ?? 0,
+        ans: evaluable.length ? (compliant.length / evaluable.length) * 100 : 0,
+      };
+    });
+  const x = (month: number) => 48 + (month - 1) * (500 / Math.max(1, activeMonth - 1));
+  const y = (v: number) => 142 - ((v - 60) / 40) * 106;
+  const selected =
+    hovered == null ? points.at(-1) : points.find((point) => point.month === hovered);
+  return (
+    <div className="chart-wrap">
+      <div className="chart-caption">
+        <span>Evolución del ejercicio</span>
+        <b>
+          {selected
+            ? `${MONTHS[selected.month - 1]} · ANS ${formatPct(selected.ans, 1)} · Satisfacción ${formatPct(selected.satisfaction, 0)}`
+            : "Sin datos"}
+        </b>
+      </div>
+      <svg
+        className="chart"
+        viewBox="0 0 590 190"
+        role="img"
+        aria-label="Evolución histórica de satisfacción"
+      >
+        {[60, 80, 100].map((tick) => (
+          <g key={tick}>
+            <line
+              x1="48"
+              x2="558"
+              y1={y(tick)}
+              y2={y(tick)}
+              className={tick === 80 ? "target-line" : "grid-line"}
+            />
+            <text x="8" y={y(tick) + 4}>
+              {tick} %
+            </text>
+          </g>
+        ))}
+        <polyline
+          className="chart-line chart-line-ans"
+          points={points.map((point) => `${x(point.month)},${y(point.ans)}`).join(" ")}
+        />
+        <polyline
+          className="chart-line chart-line-sat"
+          points={points.map((point) => `${x(point.month)},${y(point.satisfaction)}`).join(" ")}
+        />
+        {points.map((point) => (
+          <g
+            key={point.month}
+            onMouseEnter={() => setHovered(point.month)}
+            onMouseLeave={() => setHovered(null)}
+            className="chart-point"
+          >
+            <circle
+              className="point-ans"
+              cx={x(point.month)}
+              cy={y(point.ans)}
+              r={hovered === point.month ? 6 : 4}
+            />
+            <circle
+              className="point-sat"
+              cx={x(point.month)}
+              cy={y(point.satisfaction)}
+              r={hovered === point.month ? 6 : 4}
+            />
+            <text
+              className="point-value"
+              x={x(point.month)}
+              y={Math.min(y(point.ans), y(point.satisfaction)) - 10}
+              textAnchor="middle"
+            >
+              {formatNumber(point.ans, 0)}%
+            </text>
+            <text x={x(point.month)} y="174" textAnchor="middle">
+              {MONTHS_SHORT[point.month - 1]}
+            </text>
+          </g>
+        ))}
+      </svg>
+      <div className="chart-legend">
+        <span>
+          <i className="line-sample ans-sample" />
+          Cumplimiento ANS/SLA
+        </span>
+        <span>
+          <i className="line-sample sat-sample" />
+          Satisfacción de usuarios
+        </span>
+        <span>
+          <i className="target-sample" />
+          Objetivo satisfacción &gt;80 %
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function PriorityCompliance({ rows }: { rows: DataRow[] }) {
+  return (
+    <div className="priority-bars">
+      {[1, 2, 3].map((priority) => {
+        const indicators = priorities.filter((indicator) => indicator.priority === priority);
+        const response = indicators.filter((indicator) => indicator.type === "respuesta");
+        const resolution = indicators.filter((indicator) => indicator.type === "resolución");
+        const aggregate = (items: Indicator[]) => {
+          const numerator = items.reduce((total, item) => total + pair(rows, item.id)[0], 0);
+          const denominator = items.reduce((total, item) => total + pair(rows, item.id)[1], 0);
+          return denominator ? (numerator / denominator) * 100 : null;
+        };
+        const states = indicators.map((indicator) => state(value(rows, indicator), indicator));
+        const visualState = states.includes("bad")
+          ? "bad"
+          : states.every((item) => item === "na")
+            ? "na"
+            : states.includes("risk")
+              ? "risk"
+              : "good";
+        const responseValue = aggregate(response);
+        const resolutionValue = aggregate(resolution);
+        return (
+          <div className={`priority-row priority-${visualState}`} key={priority}>
+            <div className="priority-label">
+              <b>P{priority}</b>
+              <span className={`status-text status-${visualState}`}>{stateLabel[visualState]}</span>
+            </div>
+            <div className="priority-measure">
+              <span>Respuesta</span>
+              <div>
+                <i style={{ width: `${responseValue ?? 0}%` }} />
+              </div>
+              <b>{formatPct(responseValue, 1)}</b>
+            </div>
+            <div className="priority-measure">
+              <span>Resolución</span>
+              <div>
+                <i style={{ width: `${resolutionValue ?? 0}%` }} />
+              </div>
+              <b>{formatPct(resolutionValue, 1)}</b>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function ActivityDistribution({
+  incidents,
+  requests,
+  onClick,
+}: {
+  incidents: number;
+  requests: number;
+  onClick: () => void;
+}) {
+  const total = incidents + requests;
+  const incidentShare = total ? (incidents / total) * 100 : 0;
+  return (
+    <button className="activity-distribution" onClick={onClick}>
+      <div
+        className="donut"
+        style={{
+          background: `conic-gradient(var(--ans-color) 0 ${incidentShare}%, var(--kpi-color) ${incidentShare}% 100%)`,
+        }}
+      >
+        <span>
+          <b>{formatNumber(total)}</b>total
+        </span>
+      </div>
+      <div className="distribution-legend">
+        <div>
+          <i className="incident-dot" />
+          <span>Incidencias</span>
+          <b>{formatNumber(incidents)}</b>
+          <small>{formatPct(incidentShare, 0)}</small>
+        </div>
+        <div>
+          <i className="request-dot" />
+          <span>Peticiones</span>
+          <b>{formatNumber(requests)}</b>
+          <small>{formatPct(100 - incidentShare, 0)}</small>
+        </div>
+      </div>
+      <span className="distribution-link">
+        Consultar detalle <Icon name="chevron" size={13} />
+      </span>
+    </button>
+  );
+}
+
+const ECOSYSTEM_APPS = [
+  {
+    id: "eva",
+    acronym: "EVA",
+    name: "Evaluación y Valoración de Ofertas",
+    icon: "scale",
+    url: "https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/EVA/",
+    purpose: "Contratación, valoración y adjudicación",
+    features: [
+      "Evaluación de las ofertas presentadas",
+      "Valoración técnica y económica",
+      "Apoyo al proceso de adjudicación",
+    ],
+  },
+  {
+    id: "gtc",
+    acronym: "GTC",
+    name: "Gestión de Turnos y Cobertura",
+    icon: "calendar",
+    url: "https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/GTC/",
+    purpose: "Recursos, transición y prestación",
+    features: [
+      "Planificación de turnos",
+      "Organización de los recursos",
+      "Seguimiento de la cobertura del servicio",
+    ],
+  },
+  {
+    id: "cmis",
+    acronym: "CMIS",
+    name: "Cuadro de Mando Integral del Servicio",
+    icon: "monitor",
+    url: "https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/CMIS/",
+    purpose: "Medición, seguimiento y mejora continua",
+    features: [
+      "Monitorización de los 57 elementos de control",
+      "Seguimiento de ANS/SLA, OLA y KPI",
+      "Control de incumplimientos y penalizaciones",
+      "Generación de informes de seguimiento",
+    ],
+    current: true,
+  },
+  {
+    id: "scsp",
+    acronym: "SCSP",
+    name: "Sistema de Control y Seguimiento del Proyecto",
+    icon: "roadmap",
+    url: "https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/SCSP/",
+    purpose: "Supervisión transversal del proyecto",
+    features: [
+      "Planificación y seguimiento de fases e hitos",
+      "Control de entregables y actuaciones",
+      "Seguimiento de reuniones, acuerdos y mecanismos de control",
+      "Supervisión global del proyecto",
+    ],
+  },
+] as const;
+
+function EcosystemPanel({ onClose }: { onClose: () => void }) {
+  return (
+    <div
+      className="ecosystem-overlay no-print"
+      role="presentation"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <section
+        className="ecosystem-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ecosystem-title"
+      >
+        <header className="ecosystem-header">
+          <div>
+            <span>TFG · EXTERNALIZACIÓN DEL SERVICE DESK</span>
+            <h2 id="ecosystem-title">Ecosistema tecnológico del proyecto</h2>
+            <p>
+              Cuatro desarrollos complementarios para apoyar la planificación, gestión, seguimiento
+              y control durante el ciclo de vida del proyecto.
+            </p>
+          </div>
+          <button autoFocus onClick={onClose} aria-label="Cerrar ecosistema tecnológico">
+            <Icon name="close" />
+          </button>
+        </header>
+
+        <div className="ecosystem-content">
+          <section className="ecosystem-apps" aria-label="Aplicaciones del ecosistema">
+            {ECOSYSTEM_APPS.map((application) => (
+              <article
+                key={application.id}
+                className={`ecosystem-card ecosystem-${application.id}${application.current ? " current" : ""}`}
+              >
+                <div className="ecosystem-card-head">
+                  <span className="ecosystem-icon">
+                    <Icon name={application.icon} size={23} />
+                  </span>
+                  <div>
+                    <span>{application.acronym}</span>
+                    <h3>{application.name}</h3>
+                  </div>
+                  {application.current && <b className="current-badge">Aplicación actual</b>}
+                </div>
+                <p>{application.purpose}</p>
+                <ul>
+                  {application.features.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+                <a href={application.url} target="_blank" rel="noreferrer">
+                  Acceder a {application.acronym}
+                  <Icon name="external" size={14} />
+                </a>
+                <small>
+                  <i />
+                  Acceso público comprobado
+                </small>
+              </article>
+            ))}
+          </section>
+
+          <section className="ecosystem-lifecycle" aria-labelledby="lifecycle-title">
+            <div className="ecosystem-section-title">
+              <span>CONTRIBUCIÓN FUNCIONAL</span>
+              <h3 id="lifecycle-title">Relación con el ciclo de vida del proyecto</h3>
+            </div>
+            <div className="lifecycle-flow">
+              <div className="lifecycle-stage stage-eva">
+                <b>01 · EVA</b>
+                <span>Contratación</span>
+                <small>Valoración y adjudicación</small>
+              </div>
+              <i />
+              <div className="lifecycle-stage stage-gtc">
+                <b>02 · GTC</b>
+                <span>Transición</span>
+                <small>Recursos y cobertura</small>
+              </div>
+              <i />
+              <div className="lifecycle-stage stage-cmis">
+                <b>03 · CMIS</b>
+                <span>Prestación</span>
+                <small>Medición, seguimiento y mejora</small>
+              </div>
+            </div>
+            <div className="lifecycle-transverse">
+              <Icon name="roadmap" size={17} />
+              <b>SCSP · Control transversal</b>
+              <span>Fases, hitos, entregables, actuaciones, reuniones y acuerdos</span>
+            </div>
+          </section>
+
+          <section className="ecosystem-resources" aria-labelledby="resources-title">
+            <div className="ecosystem-section-title">
+              <span>TRAZABILIDAD DOCUMENTAL</span>
+              <h3 id="resources-title">Recursos de referencia</h3>
+            </div>
+            <div>
+              <article>
+                <span>01</span>
+                <div>
+                  <b>Tabla 27</b>
+                  <p>
+                    Matriz integrada de ANS/SLA, OLA y KPI incluida en la documentación del TFG.
+                  </p>
+                  <a
+                    href="https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Consultar repositorio <Icon name="external" size={12} />
+                  </a>
+                </div>
+              </article>
+              <article>
+                <span>02</span>
+                <div>
+                  <b>Anexo 06</b>
+                  <p>Matriz fuente de los 20 ANS/SLA, 6 OLA y 31 KPI utilizados por CMIS.</p>
+                  <a
+                    href="https://raw.githubusercontent.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/main/Anexos/Anexo-06-Matriz-integrada-ANS-SLA-OLA-KPI.xlsx"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Descargar matriz XLSX <Icon name="external" size={12} />
+                  </a>
+                </div>
+              </article>
+              <article>
+                <span>03</span>
+                <div>
+                  <b>Repositorio documental</b>
+                  <p>Documentación, anexos y desarrollos complementarios del proyecto académico.</p>
+                  <a
+                    href="https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Abrir repositorio <Icon name="external" size={12} />
+                  </a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <aside className="ecosystem-scope">
+            <Icon name="info" />
+            <p>
+              <b>Alcance del prototipo.</b> Las cuatro aplicaciones son desarrollos complementarios
+              del TFG. Sus enlaces facilitan la navegación y consulta, pero no implican integración
+              automática, sincronización de datos ni conexiones mediante API.
+            </p>
+          </aside>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function App() {
+  const [data, setData] = useState<DataRow[]>(loadLocalMeasurements);
+  const [year, setYear] = useState(2027);
+  const [frequency, setFrequency] = useState<Frequency>(1);
+  const [periodIndex, setPeriodIndex] = useState(3);
+  const [view, setView] = useState<View>("resumen");
+  const [detailFamily, setDetailFamily] = useState<"ANS" | "OLA" | "KPI">("ANS");
+  const [notice, setNotice] = useState("");
+  const [showEcosystem, setShowEcosystem] = useState(false);
+  const [actions, setActions] = useState<Record<string, Partial<ActionItem>>>({});
+  const [breaches, setBreaches] = useState<BreachRecord[]>(loadLocalBreaches);
+  const [contractActions, setContractActions] = useState<CorrectiveAction[]>(loadLocalActions);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const ecosystemButtonRef = useRef<HTMLButtonElement>(null);
+  const closeEcosystem = () => {
+    setShowEcosystem(false);
+    window.setTimeout(() => ecosystemButtonRef.current?.focus(), 0);
+  };
+
+  useEffect(() => {
+    window.localStorage.setItem(BREACH_STORAGE_KEY, JSON.stringify(breaches));
+  }, [breaches]);
+  useEffect(() => {
+    window.localStorage.setItem(ACTION_STORAGE_KEY, JSON.stringify(contractActions));
+  }, [contractActions]);
+  useEffect(() => {
+    window.localStorage.setItem(MEASUREMENT_STORAGE_KEY, JSON.stringify(data));
+  }, [data]);
+  useEffect(() => {
+    if (!showEcosystem) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeEcosystem();
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [showEcosystem]);
+
+  const periods = useMemo(
+    () =>
+      Array.from({ length: 12 / frequency }, (_, index) => {
+        const start = index * frequency + 1;
+        const end = start + frequency - 1;
+        const label =
+          frequency === 1
+            ? MONTHS[start - 1]
+            : frequency === 3
+              ? `${index + 1}.º trimestre`
+              : frequency === 6
+                ? `${index + 1}.º semestre`
+                : "Ejercicio completo";
+        return { start, end, label };
+      }),
+    [frequency],
+  );
+  const period = periods[Math.min(periodIndex, periods.length - 1)] ?? periods[0];
+  const rows = data
+    .filter((row) => row.year === year && row.month >= period.start && row.month <= period.end)
+    .sort((a, b) => a.month - b.month);
+  const previousStart =
+    period.start - frequency < 1 ? period.start - frequency + 12 : period.start - frequency;
+  const previousYear = period.start - frequency < 1 ? year - 1 : year;
+  const previous = data.filter(
+    (row) =>
+      row.year === previousYear &&
+      row.month >= previousStart &&
+      row.month < previousStart + frequency,
+  );
+  const periodTitle = `${period.label} ${year}`;
+  const previousLabel =
+    frequency === 1
+      ? `${MONTHS[previousStart - 1]} ${previousYear}`
+      : `${frequency === 3 ? `${Math.ceil(previousStart / 3)}.º trimestre` : frequency === 6 ? `${Math.ceil(previousStart / 6)}.º semestre` : "Ejercicio"} ${previousYear}`;
+
+  const evaluable = ans.filter((indicator) => state(value(rows, indicator), indicator) !== "na");
+  const compliant = evaluable.filter((indicator) =>
+    ["good", "risk"].includes(state(value(rows, indicator), indicator)),
+  );
+  const olaNumerator = ola.reduce((total, indicator) => total + pair(rows, indicator.id)[0], 0);
+  const olaDenominator = ola.reduce((total, indicator) => total + pair(rows, indicator.id)[1], 0);
+  const satisfaction = ratio(rows, "sat");
+  const last = rows.at(-1);
+  const first = rows[0];
+  const opened = sum(rows, "opened");
+  const closed = sum(rows, "closed");
+  const openingBacklog = first ? first.backlog - first.opened + first.closed : 0;
+
+  const generatedActions: ActionItem[] = useMemo(() => {
+    const failed = ans.filter((indicator) => state(value(rows, indicator), indicator) === "bad");
+    const unique = new Set<string>();
+    const dueMonth = period.end === 12 ? 1 : period.end + 1;
+    const dueYear = period.end === 12 ? year + 1 : year;
+    const dueDate = (day: number) =>
+      `${dueYear}-${String(dueMonth).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    return failed.flatMap((indicator) => {
+      const id =
+        indicator.priority === 3 && indicator.type === "resolución" ? "p3res" : indicator.id;
+      if (unique.has(id)) return [];
+      unique.add(id);
+      const base: ActionItem =
+        id === "tel"
+          ? {
+              id,
+              deviation: "Atención telefónica",
+              action: "Ajustar cobertura en horas de mayor demanda.",
+              owner: "CGP",
+              due: dueDate(10),
+              status: "Abierta",
+            }
+          : id === "reg"
+            ? {
+                id,
+                deviation: "Registro no web",
+                action: "Revisar el circuito de entrada y registro.",
+                owner: "CGP",
+                due: dueDate(12),
+                status: "Abierta",
+              }
+            : id === "p3res"
+              ? {
+                  id,
+                  deviation: "Resolución P3",
+                  action: "Analizar causas y priorizar solicitudes pendientes.",
+                  owner: "CGP / GIS",
+                  due: dueDate(15),
+                  status: "Abierta",
+                }
+              : {
+                  id,
+                  deviation: indicator.label,
+                  action: "Analizar la causa raíz y definir medidas.",
+                  owner: "CGP",
+                  due: dueDate(20),
+                  status: "Abierta",
+                };
+      return [{ ...base, ...actions[`${periodTitle}-${id}`] }];
+    });
+  }, [rows, actions, periodTitle, year, period.end]);
+
+  const changeFrequency = (next: Frequency) => {
+    const referenceMonth = period.end;
+    setFrequency(next);
+    setPeriodIndex(Math.floor((referenceMonth - 1) / next));
+  };
+  const exportCsv = () => {
+    const headers = INITIAL_CSV.split("\n")[0].split(";");
+    const content = [
+      headers.join(";"),
+      ...rows.map((row) => headers.map((key) => row[key] ?? "").join(";")),
+    ].join("\n");
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(
+      new Blob([`\uFEFF${content}`], { type: "text/csv;charset=utf-8" }),
+    );
+    link.download = `cmis_mediciones_${periodTitle.toLowerCase().replaceAll(" ", "_")}.csv`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
+  const importCsv = async (event: ChangeEvent<HTMLInputElement>) => {
+    try {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const imported = parseCsv(await file.text());
+      if (!imported.length) throw new Error("El fichero no contiene mediciones.");
+      setData(imported);
+      setNotice(`${imported.length} periodos cargados correctamente.`);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "No se ha podido importar el fichero.");
+    } finally {
+      event.target.value = "";
+    }
+  };
+  const updateAction = (id: string, field: keyof ActionItem, value: string) => {
+    setActions((current) => ({
+      ...current,
+      [`${periodTitle}-${id}`]: { ...current[`${periodTitle}-${id}`], [field]: value },
+    }));
+  };
+
+  return (
+    <div className="app-shell">
+      <header className="topbar">
+        <div className="brand">
+          <div className="brand-mark">SD</div>
+          <div>
+            <p>Gobierno y control del servicio</p>
+            <h1>CMIS</h1>
+            <span>Cuadro de Mando Integral del Servicio</span>
+          </div>
+        </div>
+        <div className="topbar-tools">
+          <div className="top-meta">
+            <span>FASE DE PRESTACIÓN · 2027–2028</span>
+            <strong>{periodTitle.toUpperCase()}</strong>
+            <small>Tabla 27 · Anexo 06 · Datos simulados con finalidad académica</small>
+          </div>
+          <button
+            ref={ecosystemButtonRef}
+            className="ecosystem-open"
+            onClick={() => setShowEcosystem(true)}
+          >
+            <Icon name="ecosystem" size={17} />
+            <span>
+              Ecosistema
+              <small>4 aplicaciones</small>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <nav className="view-nav" aria-label="Módulos del CMIS">
+        <div className="view-tabs">
+          {(
+            [
+              ["resumen", "grid", "Vista resumen"],
+              ["detalle", "table", "Detalle de indicadores"],
+              ["incumplimientos", "shield", "Incumplimientos y penalizaciones"],
+              ["informe", "file", "Informe de seguimiento"],
+            ] as const
+          ).map(([id, icon, label]) => (
+            <button key={id} className={view === id ? "active" : ""} onClick={() => setView(id)}>
+              <Icon name={icon} />
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="nav-actions">
+          <input ref={fileRef} type="file" accept=".csv,text/csv" onChange={importCsv} hidden />
+          <button onClick={() => fileRef.current?.click()}>
+            <Icon name="upload" />
+            Importar CSV
+          </button>
+          <button onClick={exportCsv}>
+            <Icon name="download" />
+            Exportar
+          </button>
+          <button className="print-button" onClick={() => window.print()}>
+            <Icon name="print" />
+            Imprimir
+          </button>
+        </div>
+      </nav>
+
+      <main>
+        <section className="filter-bar" aria-label="Filtros">
+          <div className="frequency">
+            <label>Periodicidad</label>
+            <div>
+              {(
+                [
+                  ["Mensual", 1],
+                  ["Trimestral", 3],
+                  ["Semestral", 6],
+                  ["Anual", 12],
+                ] as const
+              ).map(([label, value]) => (
+                <button
+                  key={value}
+                  className={frequency === value ? "active" : ""}
+                  onClick={() => changeFrequency(value)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="select-filter">
+            <label htmlFor="year">Ejercicio</label>
+            <select
+              id="year"
+              value={year}
+              onChange={(event) => setYear(Number(event.target.value))}
+            >
+              <option>2027</option>
+              <option>2028</option>
+            </select>
+          </div>
+          <div className="select-filter wide">
+            <label htmlFor="period">Periodo</label>
+            <select
+              id="period"
+              value={Math.min(periodIndex, periods.length - 1)}
+              onChange={(event) => setPeriodIndex(Number(event.target.value))}
+            >
+              {periods.map((item, index) => (
+                <option key={item.label} value={index}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="comparison">
+            <span>Comparación</span>
+            <strong>{previousLabel}</strong>
+            <small>
+              {previous.length
+                ? `Periodo disponible · fuente común ${data.length} meses`
+                : "Sin datos comparables"}
+            </small>
+          </div>
+        </section>
+        <aside className="academic-banner">
+          <div>
+            <Icon name="info" />
+            <p>
+              <b>CMIS · Prototipo funcional académico.</b> Todos los datos son simulados y no
+              constituyen certificación contractual.
+            </p>
+          </div>
+          <div className="coverage-summary" aria-label="Cobertura de medición del CMIS">
+            <span>
+              <b>{CMIS_CATALOG.length}</b> elementos
+            </span>
+            <span>
+              <b>{CMIS_CATALOG.filter((item) => item.family === "ANS").length}</b> ANS/SLA
+            </span>
+            <span>
+              <b>{CMIS_CATALOG.filter((item) => item.family === "OLA").length}</b> objetivos OLA
+            </span>
+            <span>
+              <b>{CMIS_CATALOG.filter((item) => item.family === "KPI").length}</b> KPI y métricas
+            </span>
+          </div>
+        </aside>
+        {notice && (
+          <div className="toast" role="status">
+            <Icon name="info" />
+            {notice}
+            <button onClick={() => setNotice("")}>Cerrar</button>
+          </div>
+        )}
+
+        {!rows.length && view !== "incumplimientos" ? (
+          <section className="empty-state">
+            <div className="empty-icon">
+              <Icon name="table" size={28} />
+            </div>
+            <h2>No hay mediciones para {periodTitle}</h2>
+            <p>
+              La fuente común no contiene mediciones para este intervalo. Puedes cargar datos
+              simulados mediante el importador CSV sin alterar el catálogo de referencia.
+            </p>
+            <button onClick={() => fileRef.current?.click()}>
+              <Icon name="upload" />
+              Importar mediciones
+            </button>
+          </section>
+        ) : (
+          <>
+            {view === "resumen" && (
+              <Dashboard
+                rows={rows}
+                data={data}
+                year={year}
+                period={period}
+                previous={previous}
+                evaluable={evaluable.length}
+                compliant={compliant.length}
+                olaNumerator={olaNumerator}
+                olaDenominator={olaDenominator}
+                satisfaction={satisfaction}
+                backlog={last?.backlog ?? 0}
+                openingBacklog={openingBacklog}
+                opened={opened}
+                closed={closed}
+                actions={generatedActions}
+                onActionChange={updateAction}
+                onNavigate={(nextView, nextFamily) => {
+                  if (nextFamily) setDetailFamily(nextFamily);
+                  setView(nextView);
+                }}
+              />
+            )}
+            {view === "detalle" && (
+              <Detail
+                rows={rows}
+                previous={previous}
+                year={year}
+                periodEnd={period.end}
+                data={data}
+                opened={opened}
+                closed={closed}
+                actions={generatedActions}
+                breaches={breaches}
+                initialFamily={detailFamily}
+              />
+            )}
+            {view === "incumplimientos" && (
+              <ContractualManagement
+                periodTitle={periodTitle}
+                periodStart={period.start}
+                periodEnd={period.end}
+                records={breaches}
+                onRecordsChange={setBreaches}
+                actions={contractActions}
+                onActionsChange={setContractActions}
+                rows={rows}
+                data={data}
+                year={year}
+                onOpenIndicator={(indicatorId) => {
+                  const target = catalogById.get(indicatorId);
+                  if (target) setDetailFamily(target.family);
+                  setView("detalle");
+                }}
+              />
+            )}
+            {view === "informe" && (
+              <Report
+                periodTitle={periodTitle}
+                rows={rows}
+                previousLabel={previousLabel}
+                compliant={compliant.length}
+                evaluable={evaluable.length}
+                olaNumerator={olaNumerator}
+                olaDenominator={olaDenominator}
+                satisfaction={satisfaction}
+                opened={opened}
+                closed={closed}
+                actions={generatedActions}
+                contractActions={contractActions}
+                breaches={breaches}
+                data={data}
+                year={year}
+                periodEnd={period.end}
+                frequency={frequency}
+                previous={previous}
+              />
+            )}
+          </>
+        )}
+
+        <details className="method">
+          <summary>
+            <span>
+              <Icon name="info" />
+              Criterios de cálculo y alcance
+            </span>
+            <Icon name="chevron" />
+          </summary>
+          <div>
+            <p>
+              <b>Agregación.</b> Los porcentajes acumulados se calculan sumando numeradores y
+              denominadores; nunca mediante medias simples de porcentajes. La carga pendiente es el
+              saldo del último mes disponible.
+            </p>
+            <p>
+              <b>Fuente común.</b> Los cuatro módulos consumen los mismos 24 cortes mensuales
+              simulados de 2027–2028. El escenario 2028 se deriva de forma determinista para
+              permitir comparaciones reproducibles; no se generan valores aleatorios al cambiar de
+              pantalla.
+            </p>
+            <p>
+              <b>Semaforización.</b> Rojo si no alcanza el objetivo; amarillo únicamente si lo
+              cumple con margen igual o inferior a 2 puntos porcentuales; verde para el resto de
+              cumplimientos y gris cuando no es evaluable.
+            </p>
+            <p>
+              <b>Alcance.</b> Datos simulados con fines académicos. Sin conexión a GLPI, datos
+              personales, cálculo de penalidades ni certificación contractual. Los OLA se miden por
+              plazo, sin añadir un porcentaje mínimo no acordado.
+            </p>
+          </div>
+        </details>
+        <footer>
+          CMIS · Cuadro de Mando Integral del Servicio{" "}
+          <span>Referencia funcional alineada con la tabla 27 y el Anexo 06 · Datos simulados</span>
+          <button onClick={() => setShowEcosystem(true)}>Ecosistema tecnológico</button>
+        </footer>
+      </main>
+      {showEcosystem && <EcosystemPanel onClose={closeEcosystem} />}
+    </div>
+  );
+}
+
+const metricComparison = (
+  current: number | null,
+  prior: number | null,
+  unit: "pp" | "n",
+  polarity: "higher" | "lower" | "neutral",
+) => {
+  if (current == null || prior == null)
+    return { text: "Sin periodo comparable", assessment: "na" as const };
+  const delta = current - prior;
+  const assessment =
+    delta === 0 || polarity === "neutral"
+      ? ("neutral" as const)
+      : (polarity === "higher" && delta > 0) || (polarity === "lower" && delta < 0)
+        ? ("good" as const)
+        : ("bad" as const);
+  const meaning =
+    polarity === "neutral"
+      ? "variación operativa"
+      : delta === 0
+        ? "sin cambio"
+        : assessment === "good"
+          ? "mejora"
+          : "empeoramiento";
+  const absolute = `${delta > 0 ? "+" : ""}${formatNumber(delta, unit === "pp" ? 1 : 0)}${unit === "pp" ? " pp" : ""}`;
+  const relative =
+    unit === "n" && prior
+      ? ` (${delta > 0 ? "+" : ""}${formatNumber((delta / prior) * 100, 1)} %)`
+      : "";
+  return { text: `${absolute}${relative} · ${meaning}`, assessment };
+};
+
+function ServiceAccumulatedComparison({ data }: { data: DataRow[] }) {
+  const years = [2027, 2028].map((year) => {
+    const yearRows = data.filter((row) => row.year === year).sort((a, b) => a.month - b.month);
+    const evaluable = ans.filter(
+      (indicator) => state(value(yearRows, indicator), indicator) !== "na",
+    );
+    const compliant = evaluable.filter((indicator) =>
+      ["good", "risk"].includes(state(value(yearRows, indicator), indicator)),
+    );
+    return {
+      year,
+      months: yearRows.length,
+      activity: sum(yearRows, "opened"),
+      satisfaction: ratio(yearRows, "sat"),
+      compliance: evaluable.length ? (compliant.length / evaluable.length) * 100 : null,
+    };
+  });
+  const delta = metricComparison(years[1].compliance, years[0].compliance, "pp", "higher");
+  return (
+    <div className="service-comparison">
+      <div>
+        <span>Acumulado 2027</span>
+        <b>{formatPct(years[0].compliance)}</b>
+        <small>
+          {formatNumber(years[0].activity)} solicitudes · satisfacción{" "}
+          {formatPct(years[0].satisfaction, 0)}
+        </small>
+      </div>
+      <div>
+        <span>Acumulado 2028</span>
+        <b>{formatPct(years[1].compliance)}</b>
+        <small>
+          {formatNumber(years[1].activity)} solicitudes · satisfacción{" "}
+          {formatPct(years[1].satisfaction, 0)}
+        </small>
+      </div>
+      <div className={`service-delta comparison-${delta.assessment}`}>
+        <span>2028 frente a 2027</span>
+        <b>{delta.text}</b>
+        <small>Evolución acumulada · {years[0].months + years[1].months} meses simulados</small>
+      </div>
+    </div>
+  );
+}
+
+function Dashboard(props: {
+  rows: DataRow[];
+  data: DataRow[];
+  year: number;
+  period: { start: number; end: number };
+  previous: DataRow[];
+  evaluable: number;
+  compliant: number;
+  olaNumerator: number;
+  olaDenominator: number;
+  satisfaction: number | null;
+  backlog: number;
+  openingBacklog: number;
+  opened: number;
+  closed: number;
+  actions: ActionItem[];
+  onActionChange: (id: string, field: keyof ActionItem, value: string) => void;
+  onNavigate: (view: View, family?: "ANS" | "OLA" | "KPI") => void;
+}) {
+  const { rows, data, year, period } = props;
+  const measuredKpis = CMIS_CATALOG.filter(
+    (indicator) => indicator.family === "KPI" && catalogResult(rows, indicator).numeric != null,
+  ).length;
+  const ansCompliance = props.evaluable ? (props.compliant / props.evaluable) * 100 : null;
+  const olaCompliance = props.olaDenominator
+    ? (props.olaNumerator / props.olaDenominator) * 100
+    : null;
+  const previousEvaluable = ans.filter(
+    (indicator) => state(value(props.previous, indicator), indicator) !== "na",
+  );
+  const previousCompliant = previousEvaluable.filter((indicator) =>
+    ["good", "risk"].includes(state(value(props.previous, indicator), indicator)),
+  );
+  const previousAns = previousEvaluable.length
+    ? (previousCompliant.length / previousEvaluable.length) * 100
+    : null;
+  const previousOlaDenominator = ola.reduce(
+    (total, indicator) => total + pair(props.previous, indicator.id)[1],
+    0,
+  );
+  const previousOlaNumerator = ola.reduce(
+    (total, indicator) => total + pair(props.previous, indicator.id)[0],
+    0,
+  );
+  const previousOla = previousOlaDenominator
+    ? (previousOlaNumerator / previousOlaDenominator) * 100
+    : null;
+  const previousOpened = props.previous.length ? sum(props.previous, "opened") : null;
+  const previousBacklog = props.previous.at(-1)?.backlog ?? null;
+  const periodLength = period.end - period.start + 1;
+  const dashboardPeriodLabel =
+    periodLength === 1
+      ? MONTHS[period.end - 1]
+      : periodLength === 3
+        ? `${Math.ceil(period.end / 3)}.º trimestre`
+        : periodLength === 6
+          ? `${Math.ceil(period.end / 6)}.º semestre`
+          : "Ejercicio completo";
+  return (
+    <div className="dashboard">
+      <section className="summary-hero">
+        <div>
+          <span>
+            VISTA EJECUTIVA · {dashboardPeriodLabel.toUpperCase()} {year}
+          </span>
+          <h2>Estado general del servicio</h2>
+          <p>
+            Lectura consolidada de resultados, tendencias, actividad y principales desviaciones.
+          </p>
+        </div>
+        <div className="scope-counters">
+          <span>
+            <b>{CMIS_CATALOG.length}</b>Elementos de control
+          </span>
+          <span className="scope-ans">
+            <b>20</b>ANS/SLA
+          </span>
+          <span className="scope-ola">
+            <b>6</b>OLA
+          </span>
+          <span className="scope-kpi">
+            <b>31</b>KPI y métricas
+          </span>
+        </div>
+      </section>
+      <section className="kpi-grid">
+        <KpiCard
+          index="01"
+          label="Cumplimiento de ANS/SLA"
+          value={formatPct(ansCompliance)}
+          note={`${props.compliant} de ${props.evaluable} mediciones evaluables`}
+          tone={ansCompliance == null ? "na" : ansCompliance < 100 ? "bad" : "good"}
+          accent="ans"
+          comparison={metricComparison(ansCompliance, previousAns, "pp", "higher")}
+          onClick={() => props.onNavigate("detalle", "ANS")}
+        />
+        <KpiCard
+          index="02"
+          label="Objetivos OLA en plazo"
+          value={formatPct(olaCompliance)}
+          note={`${formatNumber(props.olaNumerator)} de ${formatNumber(props.olaDenominator)} · sin umbral agregado`}
+          accent="ola"
+          comparison={metricComparison(olaCompliance, previousOla, "pp", "higher")}
+          onClick={() => props.onNavigate("detalle", "OLA")}
+        />
+        <KpiCard
+          index="03"
+          label="Satisfacción de usuarios"
+          value={formatPct(props.satisfaction, 0)}
+          note={`Objetivo >80 % · ${stateLabel[state(props.satisfaction, general[5])]}`}
+          tone={state(props.satisfaction, general[5])}
+          accent="ans"
+          comparison={metricComparison(
+            props.satisfaction,
+            ratio(props.previous, "sat"),
+            "pp",
+            "higher",
+          )}
+          onClick={() => props.onNavigate("detalle", "ANS")}
+        />
+        <KpiCard
+          index="04"
+          label="Volumen de actividad"
+          value={formatNumber(props.opened)}
+          note={`${formatNumber(sum(rows, "incidents"))} incidencias · ${formatNumber(sum(rows, "requests"))} peticiones`}
+          accent="activity"
+          comparison={metricComparison(props.opened, previousOpened, "n", "neutral")}
+          onClick={() => props.onNavigate("detalle", "KPI")}
+        />
+        <KpiCard
+          index="05"
+          label="Pendientes al cierre"
+          value={formatNumber(props.backlog)}
+          note={`Backlog de incidencias · Peticiones pendientes: N/E`}
+          tone={props.backlog ? "risk" : "good"}
+          accent="activity"
+          comparison={metricComparison(props.backlog, previousBacklog, "n", "lower")}
+          onClick={() => props.onNavigate("detalle", "KPI")}
+        />
+        <KpiCard
+          index="06"
+          label="Eficiencia y calidad"
+          value={`${measuredKpis}/31`}
+          note="KPI con datos simulados compatibles · resto sin medición"
+          accent="kpi"
+          onClick={() => props.onNavigate("detalle", "KPI")}
+        />
+      </section>
+
+      <div className="two-col">
+        <Panel
+          eyebrow="01 · CUMPLIMIENTO CONTRACTUAL"
+          title="Incidencias y peticiones por prioridad"
+        >
+          <PriorityCompliance rows={rows} />
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Componente / prioridad</th>
+                  <th>Objetivo</th>
+                  <th>Respuesta en plazo</th>
+                  <th>Resolución en plazo</th>
+                </tr>
+              </thead>
+              <tbody>
+                {priorities
+                  .filter((_, index) => index % 2 === 0)
+                  .map((response, index) => {
+                    const resolution = priorities[priorities.indexOf(response) + 1];
+                    return (
+                      <tr key={response.id}>
+                        <th>
+                          {response.group} <b>P{response.priority}</b>
+                        </th>
+                        <td>
+                          {response.op === ">=" ? "≥" : response.op}
+                          {response.target} %
+                        </td>
+                        <td>
+                          <StatusValue
+                            result={value(rows, response)}
+                            indicator={response}
+                            compact
+                          />
+                        </td>
+                        <td>
+                          <StatusValue
+                            result={value(rows, resolution)}
+                            indicator={resolution}
+                            compact
+                          />
+                        </td>
+                      </tr>
+                    );
+                  })}
+              </tbody>
+            </table>
+          </div>
+          <p className="panel-note">
+            Objetivos por prioridad; respuesta y resolución se evalúan por separado.
+          </p>
+          <button className="drilldown" onClick={() => props.onNavigate("detalle", "ANS")}>
+            Ver los 12 controles por prioridad <Icon name="chevron" size={13} />
+          </button>
+        </Panel>
+        <Panel eyebrow="01 · CUMPLIMIENTO CONTRACTUAL" title="Ocho ANS generales">
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Indicador</th>
+                  <th>Objetivo</th>
+                  <th>Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                {general.map((indicator) => (
+                  <tr key={indicator.id}>
+                    <th>{indicator.label}</th>
+                    <td>{objective(indicator)}</td>
+                    <td>
+                      <StatusValue result={value(rows, indicator)} indicator={indicator} compact />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <button className="drilldown" onClick={() => props.onNavigate("detalle", "ANS")}>
+            Consultar ANS generales y contexto <Icon name="chevron" size={13} />
+          </button>
+        </Panel>
+      </div>
+
+      <div className="three-col">
+        <Panel eyebrow="02" title="Calidad y experiencia de usuario">
+          <MetricList
+            items={[
+              [catalogName("KPI-12"), formatPct(ratio(rows, "fcr"), 0)],
+              [catalogName("KPI-18"), formatPct(ratio(rows, "reopen"))],
+              [catalogName("KPI-14"), formatPct(ratio(rows, "abandon"))],
+              [catalogName("KPI-26"), formatNumber(sum(rows, "complaints"))],
+              [catalogName("KPI-23"), formatPct(ratio(rows, "knowledge"), 0)],
+            ]}
+          />
+          <p className="panel-note">KPI sin umbral contractual adicional.</p>
+          <button className="drilldown" onClick={() => props.onNavigate("detalle", "KPI")}>
+            Abrir catálogo KPI <Icon name="chevron" size={13} />
+          </button>
+        </Panel>
+        <Panel eyebrow="03" title="Eficiencia operativa">
+          <MetricList
+            items={[
+              [catalogName("KPI-01"), formatNumber(sum(rows, "incidents"))],
+              [catalogName("KPI-04"), formatNumber(sum(rows, "requests"))],
+              [
+                catalogName("KPI-30"),
+                `${formatNumber((pair(rows, "resolvehours")[0] / pair(rows, "resolvehours")[1]) * 60, 1)} min`,
+              ],
+              [catalogName("KPI-28"), formatPct(ratio(rows, "occup"), 0)],
+              [catalogName("KPI-29"), formatNumber(rows.at(-1)?.backlog ?? null)],
+              [
+                catalogName("KPI-31"),
+                formatPct(
+                  sum(rows, "incidents")
+                    ? (sum(rows, "recurring") / sum(rows, "incidents")) * 100
+                    : null,
+                ),
+              ],
+            ]}
+          />
+          <button className="drilldown" onClick={() => props.onNavigate("detalle", "KPI")}>
+            Ver cálculo y procedencia <Icon name="chevron" size={13} />
+          </button>
+        </Panel>
+        <Panel eyebrow="04" title="Coordinación operativa · OLA">
+          <div className="table-wrap compact-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Prioridad</th>
+                  <th>Derivación</th>
+                  <th>Aceptación</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[1, 2, 3].map((priority) => {
+                  const derivation = ola[(priority - 1) * 2],
+                    acceptance = ola[(priority - 1) * 2 + 1];
+                  return (
+                    <tr key={priority}>
+                      <th>P{priority}</th>
+                      <td>
+                        {formatPct(ratio(rows, derivation.id), 0)} · {derivation.time}
+                      </td>
+                      <td>
+                        {formatPct(ratio(rows, acceptance.id), 0)} · {acceptance.time}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div className="ola-summary">
+            <b>Resultado global</b>
+            <strong>
+              {formatNumber(props.olaNumerator)} / {formatNumber(props.olaDenominator)}
+            </strong>
+            <span>actuaciones en plazo · sin umbral porcentual adicional</span>
+          </div>
+          <button className="drilldown ola-link" onClick={() => props.onNavigate("detalle", "OLA")}>
+            Consultar los 6 objetivos OLA <Icon name="chevron" size={13} />
+          </button>
+        </Panel>
+      </div>
+
+      <div className="executive-bottom-grid">
+        <Panel eyebrow="05" title="Evolución histórica · ANS y satisfacción">
+          <button className="chart-button" onClick={() => props.onNavigate("detalle", "ANS")}>
+            <EvolutionChart
+              data={data.filter((row) => row.year === year)}
+              activeMonth={period.end}
+            />
+          </button>
+          <ServiceAccumulatedComparison data={data} />
+        </Panel>
+        <Panel eyebrow="06" title="Distribución de la actividad">
+          <ActivityDistribution
+            incidents={sum(rows, "incidents")}
+            requests={sum(rows, "requests")}
+            onClick={() => props.onNavigate("detalle", "KPI")}
+          />
+        </Panel>
+        <Panel
+          eyebrow="07"
+          title="Desviaciones y plan de acciones correctivas"
+          className="actions-panel"
+        >
+          <ActionsTable items={props.actions} editable onChange={props.onActionChange} />
+        </Panel>
+      </div>
+      <div className="legend">
+        {(["good", "risk", "bad", "na"] as Status[]).map((status) => (
+          <span key={status} className={`legend-${status}`}>
+            <i />
+            {stateLabel[status]}
+            {status === "risk" && <small>Cumple · margen ≤2 pp</small>}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MetricList({ items }: { items: [string, string][] }) {
+  return (
+    <div className="metric-list">
+      {items.map(([label, value]) => (
+        <div key={label}>
+          <span>{label}</span>
+          <strong>{value}</strong>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ActionsTable({
+  items,
+  editable = false,
+  onChange,
+}: {
+  items: ActionItem[];
+  editable?: boolean;
+  onChange?: (id: string, field: keyof ActionItem, value: string) => void;
+}) {
+  if (!items.length)
+    return (
+      <div className="no-deviations">
+        <span>✓</span>
+        <div>
+          <b>Sin incumplimientos detectados</b>
+          <p>No se requieren nuevas acciones correctivas para este periodo.</p>
+        </div>
+      </div>
+    );
+  return (
+    <div className="table-wrap">
+      <table className="action-table">
+        <thead>
+          <tr>
+            <th>Desviación</th>
+            <th>Acción correctiva</th>
+            <th>Responsable</th>
+            <th>Fecha objetivo</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((item) => (
+            <tr key={item.id}>
+              <th>{item.deviation}</th>
+              <td>{item.action}</td>
+              <td>
+                {editable ? (
+                  <input
+                    aria-label={`Responsable de ${item.deviation}`}
+                    value={item.owner}
+                    onChange={(event) => onChange?.(item.id, "owner", event.target.value)}
+                  />
+                ) : (
+                  item.owner
+                )}
+              </td>
+              <td>
+                {editable ? (
+                  <input
+                    aria-label={`Fecha de ${item.deviation}`}
+                    type="date"
+                    value={item.due}
+                    onChange={(event) => onChange?.(item.id, "due", event.target.value)}
+                  />
+                ) : (
+                  new Date(`${item.due}T00:00:00`).toLocaleDateString("es-ES")
+                )}
+              </td>
+              <td>
+                {editable ? (
+                  <select
+                    aria-label={`Estado de ${item.deviation}`}
+                    value={item.status}
+                    onChange={(event) => onChange?.(item.id, "status", event.target.value)}
+                  >
+                    <option>Abierta</option>
+                    <option>En curso</option>
+                    <option>Cerrada</option>
+                  </select>
+                ) : (
+                  <span className="action-state">{item.status}</span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="panel-note">
+        Seguimiento en el Comité de Seguimiento. Evaluación de imputabilidad y penalidades por
+        separado.
+      </p>
+    </div>
+  );
+}
+
+type CatalogStateGroup = "Cumple" | "Riesgo" | "Incumple" | "Pendiente" | "Medido";
+type CatalogSortKey = "id" | "name" | "category" | "result" | "status";
+
+const catalogStateGroup = (status: string): CatalogStateGroup => {
+  if (status.includes("riesgo") || status.includes("Alerta")) return "Riesgo";
+  if (status === "Cumple") return "Cumple";
+  if (status === "Incumple") return "Incumple";
+  if (status.startsWith("Medido")) return "Medido";
+  return "Pendiente";
+};
+const catalogPolarity = (indicator: CatalogIndicator): "higher" | "lower" | "neutral" => {
+  if (indicator.family === "ANS") {
+    const operational = ans.find((item) => item.catalogId === indicator.id);
+    return operational?.op === "<" ? "lower" : "higher";
+  }
+  if (indicator.family === "OLA") return "higher";
+  if (
+    [
+      "KPI-13",
+      "KPI-14",
+      "KPI-16",
+      "KPI-17",
+      "KPI-18",
+      "KPI-20",
+      "KPI-26",
+      "KPI-29",
+      "KPI-30",
+      "KPI-31",
+    ].includes(indicator.id)
+  )
+    return "lower";
+  if (["KPI-11", "KPI-12", "KPI-21", "KPI-23", "KPI-24", "KPI-25", "KPI-27"].includes(indicator.id))
+    return "higher";
+  return "neutral";
+};
+const catalogPriority = (indicator: CatalogIndicator) => {
+  const match = `${indicator.id} ${indicator.name}`.match(/\bP([123])\b/);
+  return match ? `P${match[1]}` : "General";
+};
+const catalogDeviation = (rows: DataRow[], indicator: CatalogIndicator) => {
+  if (indicator.family !== "ANS") return "No definida";
+  const operational = ans.find((item) => item.catalogId === indicator.id);
+  const measurement = catalogResult(rows, indicator);
+  if (!operational || measurement.numeric == null) return "N/E";
+  const deviation = measurement.numeric - operational.target;
+  return `${deviation >= 0 ? "+" : ""}${formatNumber(deviation, 1)} pp`;
+};
+const catalogTrend = (rows: DataRow[], previous: DataRow[], indicator: CatalogIndicator) => {
+  const current = catalogResult(rows, indicator).numeric;
+  const prior = catalogResult(previous, indicator).numeric;
+  if (current == null || prior == null) return { text: "Sin histórico", direction: "none" };
+  const delta = current - prior;
+  const polarity = catalogPolarity(indicator);
+  const assessment =
+    delta === 0 || polarity === "neutral"
+      ? polarity === "neutral"
+        ? "variación operativa"
+        : "sin cambio"
+      : (polarity === "higher" && delta > 0) || (polarity === "lower" && delta < 0)
+        ? "mejora"
+        : "empeoramiento";
+  const suffix =
+    indicator.unit === "%" || indicator.family === "OLA"
+      ? " pp"
+      : indicator.unit === "n"
+        ? ""
+        : ` ${indicator.unit.split(" ")[0]}`;
+  return {
+    text: `${delta > 0 ? "↑ +" : delta < 0 ? "↓ " : "→ "}${formatNumber(delta, 1)}${suffix} · ${assessment}`,
+    direction: delta > 0 ? "up" : delta < 0 ? "down" : "flat",
+  };
+};
+const groupMatches = (indicator: CatalogIndicator, group: string) => {
+  if (!group) return true;
+  if (group === "Incidencias" && indicator.family === "ANS")
+    return indicator.id.startsWith("ANS-INC-");
+  if (group === "Peticiones" && indicator.family === "ANS")
+    return indicator.id.startsWith("ANS-PET-");
+  if (group === "ANS-GENERAL")
+    return (
+      indicator.family === "ANS" && !["Incidencias", "Peticiones"].includes(indicator.category)
+    );
+  if (group === "OLA-DER") return indicator.family === "OLA" && indicator.id.endsWith("-DER");
+  if (group === "OLA-ACE") return indicator.family === "OLA" && indicator.id.endsWith("-ACE");
+  if (group === "OLA-ALL") return indicator.family === "OLA";
+  return indicator.category === group;
+};
+const catalogScope = (indicator: CatalogIndicator) =>
+  indicator.category === "Incidencias" || indicator.name.includes("Incidencias")
+    ? "Incidencias"
+    : indicator.category === "Peticiones" || indicator.name.includes("Peticiones")
+      ? "Peticiones"
+      : "";
+const catalogSupportLevel = (indicator: CatalogIndicator) => {
+  if (/\bN1\b/.test(indicator.name)) return "N1";
+  if (/\bN2\b/.test(indicator.name)) return "N2";
+  if (indicator.name.includes("otros niveles")) return "Otros niveles";
+  if (/proveedor/i.test(indicator.name)) return "Proveedor externo";
+  return "";
+};
+const catalogChannel = (indicator: CatalogIndicator) => {
+  if (indicator.category === "Telefonía" || /llamada|telefón/i.test(indicator.name))
+    return "Teléfono";
+  if (indicator.name === "Satisfacción por canal") return "Multicanal";
+  return "";
+};
+
+function IndicatorHistoryChart({
+  indicator,
+  data,
+  year,
+}: {
+  indicator: CatalogIndicator;
+  data: DataRow[];
+  year: number;
+}) {
+  const points = data
+    .filter((row) => row.year === year)
+    .sort((a, b) => a.month - b.month)
+    .map((row) => ({ month: row.month, value: catalogResult([row], indicator).numeric }))
+    .filter((point): point is { month: number; value: number } => point.value != null);
+  if (!points.length)
+    return (
+      <div className="history-empty">
+        <Icon name="info" />
+        <span>Sin mediciones simuladas compatibles para representar la evolución.</span>
+      </div>
+    );
+  const values = points.map((point) => point.value);
+  const operational = ans.find((item) => item.catalogId === indicator.id);
+  const target = operational?.target;
+  const min = Math.min(...values, target ?? Infinity);
+  const max = Math.max(...values, target ?? -Infinity);
+  const padding = Math.max((max - min) * 0.2, max === min ? Math.max(max * 0.1, 1) : 1);
+  const low = Math.max(0, min - padding);
+  const high = max + padding;
+  const x = (month: number) => 34 + ((month - 1) / 11) * 476;
+  const y = (result: number) => 118 - ((result - low) / Math.max(1, high - low)) * 88;
+  return (
+    <svg
+      className="indicator-history-chart"
+      viewBox="0 0 540 150"
+      role="img"
+      aria-label={`Evolución de ${indicator.name}`}
+    >
+      {[low, (low + high) / 2, high].map((tick, index) => (
+        <g key={index}>
+          <line x1="34" x2="518" y1={y(tick)} y2={y(tick)} />
+          <text x="2" y={y(tick) + 3}>
+            {formatNumber(tick, 0)}
+          </text>
+        </g>
+      ))}
+      {target != null && (
+        <line className="history-target" x1="34" x2="518" y1={y(target)} y2={y(target)} />
+      )}
+      <polyline points={points.map((point) => `${x(point.month)},${y(point.value)}`).join(" ")} />
+      {points.map((point) => (
+        <g className="history-point" key={point.month}>
+          <circle cx={x(point.month)} cy={y(point.value)} r="4" />
+          <text x={x(point.month)} y="140" textAnchor="middle">
+            {MONTHS_SHORT[point.month - 1]}
+          </text>
+          <title>{`${MONTHS[point.month - 1]}: ${formatNumber(point.value, 1)} ${indicator.unit}`}</title>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function Detail({
+  rows,
+  previous,
+  year,
+  periodEnd,
+  data,
+  actions,
+  breaches,
+  initialFamily,
+}: {
+  rows: DataRow[];
+  previous: DataRow[];
+  year: number;
+  periodEnd: number;
+  data: DataRow[];
+  opened: number;
+  closed: number;
+  actions: ActionItem[];
+  breaches: BreachRecord[];
+  initialFamily: "ANS" | "OLA" | "KPI";
+}) {
+  const [family, setFamily] = useState<"ANS" | "OLA" | "KPI">(initialFamily);
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("");
+  const [priority, setPriority] = useState("");
+  const [origin, setOrigin] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
+  const [scope, setScope] = useState("");
+  const [supportLevel, setSupportLevel] = useState("");
+  const [channel, setChannel] = useState("");
+  const [group, setGroup] = useState("");
+  const [sortKey, setSortKey] = useState<CatalogSortKey>("id");
+  const [sortAscending, setSortAscending] = useState(true);
+  const [selectedId, setSelectedId] = useState(
+    CMIS_CATALOG.find((indicator) => indicator.family === initialFamily)?.id ?? "ANS-INC-P1-R",
+  );
+
+  const familyCatalog = CMIS_CATALOG.filter((indicator) => indicator.family === family);
+  const categories = [...new Set(familyCatalog.map((indicator) => indicator.category))].sort(
+    (a, b) => a.localeCompare(b, "es"),
+  );
+  const normalizedSearch = search.trim().toLocaleLowerCase("es");
+  const filtered = familyCatalog
+    .filter(
+      (indicator) =>
+        (!normalizedSearch ||
+          `${indicator.id} ${indicator.name} ${indicator.category} ${indicator.provenance}`
+            .toLocaleLowerCase("es")
+            .includes(normalizedSearch)) &&
+        (!category || indicator.category === category) &&
+        (!priority || catalogPriority(indicator) === priority) &&
+        (!origin || indicator.origin === origin) &&
+        (!statusFilter ||
+          catalogStateGroup(catalogResult(rows, indicator).status) === statusFilter) &&
+        (!scope || catalogScope(indicator) === scope) &&
+        (!supportLevel || catalogSupportLevel(indicator) === supportLevel) &&
+        (!channel || catalogChannel(indicator) === channel) &&
+        groupMatches(indicator, group),
+    )
+    .sort((a, b) => {
+      const aMeasurement = catalogResult(rows, a);
+      const bMeasurement = catalogResult(rows, b);
+      const values: Record<CatalogSortKey, [string | number, string | number]> = {
+        id: [a.id, b.id],
+        name: [a.name, b.name],
+        category: [a.category, b.category],
+        result: [
+          aMeasurement.numeric ?? Number.POSITIVE_INFINITY,
+          bMeasurement.numeric ?? Number.POSITIVE_INFINITY,
+        ],
+        status: [aMeasurement.status, bMeasurement.status],
+      };
+      const [first, second] = values[sortKey];
+      const comparison =
+        typeof first === "number" && typeof second === "number"
+          ? first - second
+          : String(first).localeCompare(String(second), "es");
+      return sortAscending ? comparison : -comparison;
+    });
+  const selected = catalogById.get(selectedId) ?? familyCatalog[0];
+  const selectedMeasurement = selected ? catalogResult(rows, selected) : null;
+  const selectedTrend = selected ? catalogTrend(rows, previous, selected) : null;
+  const selectedActionIds =
+    selected?.id === "ANS-TEL"
+      ? ["tel"]
+      : selected?.id === "ANS-REG"
+        ? ["reg"]
+        : selected?.id.endsWith("P3-S")
+          ? ["p3res"]
+          : [];
+  const selectedActions = actions.filter((action) => selectedActionIds.includes(action.id));
+  const selectedBreaches = breaches.filter((breach) => breach.indicatorId === selected?.id);
+  const familyGroups =
+    family === "ANS"
+      ? [
+          ["Incidencias", "Incidencias", 6],
+          ["Peticiones", "Peticiones", 6],
+          ["Controles generales", "ANS-GENERAL", 8],
+        ]
+      : family === "OLA"
+        ? [
+            ["Derivación", "OLA-DER", 3],
+            ["Aceptación", "OLA-ACE", 3],
+            ["Pendientes de validación", "OLA-ALL", 6],
+          ]
+        : [
+            ["Actividad", "Actividad", 6],
+            ["Resolución", "Resolución", 5],
+            ["Incidencias", "Incidencias", 4],
+            ["Peticiones", "Peticiones", 4],
+            ["Eficiencia", "Eficiencia", 3],
+            ["Telefonía", "Telefonía", 2],
+            ["Calidad", "Calidad", 2],
+            ["Experiencia de usuario", "Experiencia", 2],
+            ["Evolución del servicio", "Evolución", 2],
+            ["Gestión del conocimiento", "Conocimiento", 1],
+          ];
+  const setFamilyTab = (next: "ANS" | "OLA" | "KPI") => {
+    setFamily(next);
+    setCategory("");
+    setPriority("");
+    setOrigin("");
+    setStatusFilter("");
+    setScope("");
+    setSupportLevel("");
+    setChannel("");
+    setGroup("");
+    setSelectedId(CMIS_CATALOG.find((indicator) => indicator.family === next)?.id ?? "");
+  };
+  const resetFilters = () => {
+    setSearch("");
+    setCategory("");
+    setPriority("");
+    setOrigin("");
+    setStatusFilter("");
+    setScope("");
+    setSupportLevel("");
+    setChannel("");
+    setGroup("");
+    setSortKey("id");
+    setSortAscending(true);
+  };
+  const changeSort = (key: CatalogSortKey) => {
+    if (sortKey === key) setSortAscending((current) => !current);
+    else {
+      setSortKey(key);
+      setSortAscending(true);
+    }
+  };
+  const exportFiltered = () => {
+    const escape = (value: string | number) => `"${String(value).replaceAll('"', '""')}"`;
+    const headers = [
+      "Identificador",
+      "Denominación",
+      "Categoría",
+      "Objetivo",
+      "Resultado",
+      "Desviación",
+      "Tendencia",
+      "Estado",
+      "Procedencia",
+      "Unidad",
+      "Cálculo",
+      "Fuente",
+      "Periodicidad",
+      "Responsable",
+    ];
+    const lines = filtered.map((indicator) => {
+      const measurement = catalogResult(rows, indicator);
+      return [
+        indicator.id,
+        indicator.name,
+        indicator.category,
+        indicator.objective,
+        measurement.result,
+        catalogDeviation(rows, indicator),
+        catalogTrend(rows, previous, indicator).text,
+        measurement.status,
+        indicator.provenance,
+        indicator.unit,
+        indicator.calculation,
+        indicator.source,
+        indicator.periodicity,
+        indicator.responsible,
+      ]
+        .map(escape)
+        .join(";");
+    });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(
+      new Blob([`\uFEFF${headers.map(escape).join(";")}\n${lines.join("\n")}`], {
+        type: "text/csv;charset=utf-8",
+      }),
+    );
+    link.download = `cmis_catalogo_${family.toLowerCase()}_${year}_${periodEnd}.csv`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
+
+  return (
+    <div className={`detail-view detail-family-${family.toLowerCase()}`}>
+      <div className="section-intro detail-intro">
+        <div>
+          <span>CMIS · ANEXO 06</span>
+          <h2>Detalle de indicadores</h2>
+          <p>Catálogo interactivo, resultados simulados y trazabilidad de los 57 elementos.</p>
+        </div>
+        <div className="measurement-counts">
+          <span>
+            <b>20</b>ANS/SLA
+          </span>
+          <span>
+            <b>6</b>OLA
+          </span>
+          <span>
+            <b>31</b>KPI y métricas
+          </span>
+        </div>
+      </div>
+
+      <nav className="indicator-tabs" aria-label="Familias de indicadores">
+        {[
+          ["ANS", "ANS/SLA contractuales", 20],
+          ["OLA", "OLA operativos", 6],
+          ["KPI", "KPI y métricas adicionales", 31],
+        ].map(([id, label, count]) => (
+          <button
+            key={id}
+            className={family === id ? "active" : ""}
+            onClick={() => setFamilyTab(id as "ANS" | "OLA" | "KPI")}
+          >
+            <span>{id}</span>
+            <b>{label}</b>
+            <small>{count} elementos</small>
+          </button>
+        ))}
+      </nav>
+
+      <section className="group-cards">
+        {familyGroups.map(([label, value, count], index) => (
+          <button
+            key={`${label}-${index}`}
+            className={group === value && value ? "active" : ""}
+            onClick={() => setGroup(group === value ? "" : String(value))}
+          >
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <b>{label}</b>
+            <strong>{count}</strong>
+          </button>
+        ))}
+      </section>
+
+      {family !== "ANS" && (
+        <div className="validation-banner">
+          <Icon name="info" />
+          <span>
+            {family === "OLA"
+              ? "Los seis OLA son objetivos operativos propuestos y pendientes de validación durante la transición. Su desviación no constituye incumplimiento contractual."
+              : "Los KPI se miden para análisis y tendencia. El Anexo 06 no asigna metas numéricas sin respaldo; un resultado medido no implica cumplimiento contractual."}
+          </span>
+        </div>
+      )}
+
+      <Panel
+        eyebrow={`${family} · ${filtered.length} ELEMENTOS VISIBLES`}
+        title="Listado de indicadores"
+      >
+        <div className="indicator-filterbar">
+          <input
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Buscar por ID, denominación, categoría o procedencia…"
+            aria-label="Buscar indicadores"
+          />
+          <select
+            value={category}
+            onChange={(event) => setCategory(event.target.value)}
+            aria-label="Filtrar por categoría"
+          >
+            <option value="">Todas las categorías</option>
+            {categories.map((item) => (
+              <option key={item}>{item}</option>
+            ))}
+          </select>
+          <select
+            value={priority}
+            onChange={(event) => setPriority(event.target.value)}
+            aria-label="Filtrar por prioridad"
+          >
+            <option value="">Todas las prioridades</option>
+            <option>P1</option>
+            <option>P2</option>
+            <option>P3</option>
+            <option>General</option>
+          </select>
+          <select
+            value={origin}
+            onChange={(event) => setOrigin(event.target.value)}
+            aria-label="Filtrar por procedencia"
+          >
+            <option value="">Todas las procedencias</option>
+            <option value="PPT">PPT</option>
+            <option value="Adjudicatario">Adjudicatario</option>
+            <option value="Transición">Modelo TO-BE</option>
+            <option value="Mixta">Procedencia mixta</option>
+          </select>
+          <select
+            value={statusFilter}
+            onChange={(event) => setStatusFilter(event.target.value)}
+            aria-label="Filtrar por estado"
+          >
+            <option value="">Todos los estados</option>
+            <option>Cumple</option>
+            <option value="Riesgo">Alerta preventiva</option>
+            <option>Incumple</option>
+            <option value="Pendiente">Pendiente / sin medición</option>
+            <option>Medido</option>
+          </select>
+          <select
+            value={scope}
+            onChange={(event) => setScope(event.target.value)}
+            aria-label="Filtrar por tipo de solicitud"
+            disabled={family === "OLA"}
+          >
+            <option value="">
+              {family === "OLA" ? "Tipo de solicitud no aplicable" : "Incidencias y peticiones"}
+            </option>
+            <option>Incidencias</option>
+            <option>Peticiones</option>
+          </select>
+          <select
+            value={supportLevel}
+            onChange={(event) => setSupportLevel(event.target.value)}
+            aria-label="Filtrar por nivel de soporte"
+            disabled={family === "OLA"}
+          >
+            <option value="">
+              {family === "OLA" ? "Nivel de soporte no aplicable" : "Todos los niveles"}
+            </option>
+            <option>N1</option>
+            <option>N2</option>
+            <option>Otros niveles</option>
+            <option>Proveedor externo</option>
+          </select>
+          <select
+            value={channel}
+            onChange={(event) => setChannel(event.target.value)}
+            aria-label="Filtrar por canal"
+            disabled={family === "OLA"}
+          >
+            <option value="">
+              {family === "OLA" ? "Canal no aplicable" : "Todos los canales aplicables"}
+            </option>
+            <option>Teléfono</option>
+            <option>Multicanal</option>
+          </select>
+          <button onClick={resetFilters}>Restablecer</button>
+          <button className="export-filtered" onClick={exportFiltered}>
+            <Icon name="download" />
+            Exportar CSV
+          </button>
+        </div>
+        <div className="measurement-state-legend" aria-label="Tratamiento de estados de medición">
+          <span className="legend-good">
+            <i />
+            Objetivo cumplido
+          </span>
+          <span className="legend-bad">
+            <i />
+            Objetivo incumplido
+          </span>
+          <span className="legend-risk">
+            <i />
+            Alerta preventiva
+          </span>
+          <span className="legend-na">
+            <i />
+            Sin medición
+          </span>
+          <span className="legend-na">
+            <i />
+            No aplicable
+          </span>
+          <span className="legend-pending">
+            <i />
+            Pendiente de validación
+          </span>
+          <span className="legend-na">
+            <i />
+            Muestra insuficiente solo si existe criterio
+          </span>
+        </div>
+        <div className="table-wrap indicator-list-wrap">
+          <table className="indicator-list">
+            <thead>
+              <tr>
+                {[
+                  ["id", "Identificador"],
+                  ["name", "Denominación"],
+                  ["category", "Categoría"],
+                ].map(([key, label]) => (
+                  <th key={key}>
+                    <button onClick={() => changeSort(key as CatalogSortKey)}>
+                      {label}
+                      {sortKey === key ? (sortAscending ? " ↑" : " ↓") : ""}
+                    </button>
+                  </th>
+                ))}
+                <th>Objetivo</th>
+                <th>
+                  <button onClick={() => changeSort("result")}>
+                    Resultado{sortKey === "result" ? (sortAscending ? " ↑" : " ↓") : ""}
+                  </button>
+                </th>
+                <th>Desviación</th>
+                <th>Tendencia</th>
+                <th>
+                  <button onClick={() => changeSort("status")}>
+                    Estado{sortKey === "status" ? (sortAscending ? " ↑" : " ↓") : ""}
+                  </button>
+                </th>
+                <th>Detalle</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((indicator) => {
+                const measurement = catalogResult(rows, indicator);
+                const stateGroup = catalogStateGroup(measurement.status);
+                const trend = catalogTrend(rows, previous, indicator);
+                return (
+                  <tr key={indicator.id} className={selectedId === indicator.id ? "selected" : ""}>
+                    <td>
+                      <code>{indicator.id}</code>
+                    </td>
+                    <th>{indicator.name}</th>
+                    <td>{indicator.category}</td>
+                    <td>{indicator.objective}</td>
+                    <td>
+                      <b className="metric-result">{measurement.result}</b>
+                    </td>
+                    <td>{catalogDeviation(rows, indicator)}</td>
+                    <td>
+                      <span className={`trend trend-${trend.direction}`}>{trend.text}</span>
+                    </td>
+                    <td>
+                      <span className={`detail-state state-${stateGroup.toLowerCase()}`}>
+                        <i />
+                        {measurement.status}
+                      </span>
+                    </td>
+                    <td>
+                      <button
+                        className="open-indicator"
+                        onClick={() => setSelectedId(indicator.id)}
+                      >
+                        Abrir <Icon name="chevron" size={12} />
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+              {!filtered.length && (
+                <tr>
+                  <td colSpan={9} className="filter-empty">
+                    No hay indicadores que coincidan con los filtros seleccionados.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+        <p className="panel-note">
+          Mostrando {filtered.length} de {familyCatalog.length} elementos de la familia {family}. La
+          tendencia compara el resultado con el periodo anterior y no implica por sí sola
+          conformidad contractual.
+        </p>
+      </Panel>
+
+      {selected && selectedMeasurement && (
+        <section className="indicator-sheet">
+          <header>
+            <div>
+              <span className={`family-badge family-${selected.family.toLowerCase()}`}>
+                {selected.family}
+              </span>
+              <code>{selected.id}</code>
+              <h2>{selected.name}</h2>
+              <p>{selected.notes || "Sin descripción adicional configurada."}</p>
+            </div>
+            <div className="sheet-result">
+              <span>Resultado del periodo</span>
+              <strong>{selectedMeasurement.result}</strong>
+              <b
+                className={`detail-state state-${catalogStateGroup(selectedMeasurement.status).toLowerCase()}`}
+              >
+                <i />
+                {selectedMeasurement.status}
+              </b>
+            </div>
+          </header>
+          <div className="sheet-metadata">
+            <div>
+              <span>Procedencia</span>
+              <b>{selected.provenance}</b>
+            </div>
+            <div>
+              <span>Objetivo</span>
+              <b>{selected.objective}</b>
+            </div>
+            <div>
+              <span>Unidad</span>
+              <b>{selected.unit}</b>
+            </div>
+            <div>
+              <span>Periodicidad</span>
+              <b>{selected.periodicity}</b>
+            </div>
+            <div>
+              <span>Fuente</span>
+              <b>{selected.source}</b>
+            </div>
+            <div>
+              <span>Responsable</span>
+              <b>{selected.responsible}</b>
+            </div>
+            <div className="wide">
+              <span>Fórmula de cálculo</span>
+              <b>{selected.calculation}</b>
+            </div>
+            <div>
+              <span>Desviación</span>
+              <b>{catalogDeviation(rows, selected)}</b>
+            </div>
+            <div>
+              <span>Tendencia</span>
+              <b>{selectedTrend?.text}</b>
+            </div>
+          </div>
+          <div className="sheet-lower">
+            <div className="history-card">
+              <h3>Evolución histórica · {year}</h3>
+              <IndicatorHistoryChart indicator={selected} data={data} year={year} />
+              <p>
+                Resultados calculados con la misma fuente simulada utilizada en la Vista resumen.
+              </p>
+            </div>
+            <div className="deviation-card">
+              <h3>Desviaciones y acciones asociadas</h3>
+              {selected.family === "ANS" && selectedMeasurement.status === "Incumple" ? (
+                <div className="deviation-alert bad">
+                  <Icon name="alert" />
+                  <span>
+                    Resultado por debajo del objetivo contractual. Requiere análisis de causa e
+                    imputabilidad.
+                  </span>
+                </div>
+              ) : selectedMeasurement.numeric == null ? (
+                <div className="deviation-alert na">
+                  <Icon name="info" />
+                  <span>
+                    Sin medición disponible o configuración pendiente. No se clasifica como
+                    incumplimiento.
+                  </span>
+                </div>
+              ) : selected.family !== "ANS" ? (
+                <div className="deviation-alert na">
+                  <Icon name="info" />
+                  <span>
+                    Indicador medido sin umbral contractual aprobado. La desviación no se clasifica
+                    automáticamente como incumplimiento.
+                  </span>
+                </div>
+              ) : (
+                <div className="deviation-alert good">
+                  <span>✓</span>
+                  <span>Sin incumplimiento contractual detectado en el periodo.</span>
+                </div>
+              )}
+              <h4>Acciones correctivas</h4>
+              {selectedActions.length ? (
+                selectedActions.map((action) => (
+                  <div className="linked-action" key={action.id}>
+                    <b>{action.action}</b>
+                    <span>
+                      {action.owner} · {action.due} · {action.status}
+                    </span>
+                  </div>
+                ))
+              ) : (
+                <p className="no-linked">No hay acciones correctivas asociadas a este indicador.</p>
+              )}
+              {selectedBreaches.length > 0 && (
+                <>
+                  <h4>Expedientes vinculados</h4>
+                  {selectedBreaches.map((breach) => (
+                    <div className="linked-action" key={breach.id}>
+                      <b>
+                        {breach.id} · {breach.title}
+                      </b>
+                      <span>
+                        {breach.stage} · {breach.imputability}
+                      </span>
+                    </div>
+                  ))}
+                </>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
+
+function LegacyDetail({
+  rows,
+  previous,
+  year,
+  periodEnd,
+  data,
+  opened,
+  closed,
+}: {
+  rows: DataRow[];
+  previous: DataRow[];
+  year: number;
+  periodEnd: number;
+  data: DataRow[];
+  opened: number;
+  closed: number;
+}) {
+  const yearRows = data.filter((row) => row.year === year && row.month <= periodEnd);
+  const [catalogFamily, setCatalogFamily] = useState<"Todos" | "ANS" | "OLA" | "KPI">("Todos");
+  const [catalogSearch, setCatalogSearch] = useState("");
+  const normalizedSearch = catalogSearch.trim().toLocaleLowerCase("es");
+  const filteredCatalog = CMIS_CATALOG.filter(
+    (indicator) =>
+      (catalogFamily === "Todos" || indicator.family === catalogFamily) &&
+      (!normalizedSearch ||
+        `${indicator.id} ${indicator.name} ${indicator.category} ${indicator.provenance}`
+          .toLocaleLowerCase("es")
+          .includes(normalizedSearch)),
+  );
+  return (
+    <div className="detail-view">
+      <div className="section-intro">
+        <div>
+          <span>CMIS · ANÁLISIS PORMENORIZADO</span>
+          <h2>Detalle de indicadores</h2>
+          <p>57 elementos de medición y control conforme a la tabla 27 y el Anexo 06.</p>
+        </div>
+        <div className="measurement-counts">
+          <span>
+            <b>{CMIS_CATALOG.filter((item) => item.family === "ANS").length}</b>ANS/SLA
+          </span>
+          <span>
+            <b>{CMIS_CATALOG.filter((item) => item.family === "OLA").length}</b>OLA
+          </span>
+          <span>
+            <b>{CMIS_CATALOG.filter((item) => item.family === "KPI").length}</b>KPI y métricas
+          </span>
+        </div>
+      </div>
+      <Panel eyebrow="20 CONTROLES ANS/SLA" title="ANS contractuales">
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Indicador</th>
+                <th>Objetivo</th>
+                <th>Base n / d</th>
+                <th>Resultado</th>
+                <th>Estado</th>
+                <th>Var. anterior</th>
+                <th>Acumulado</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ans.map((indicator) => {
+                const current = value(rows, indicator),
+                  prior = value(previous, indicator);
+                const [n, d] = pair(rows, indicator.id);
+                return (
+                  <tr key={indicator.id}>
+                    <td>
+                      <code>{indicator.catalogId}</code>
+                    </td>
+                    <th>{indicator.label}</th>
+                    <td>
+                      {catalogById.get(indicator.catalogId)?.objective ?? objective(indicator)}
+                    </td>
+                    <td>
+                      {indicator.annual
+                        ? "Evaluación anual"
+                        : `${formatNumber(n)} / ${formatNumber(d)}`}
+                    </td>
+                    <td>
+                      <StatusValue result={current} indicator={indicator} compact />
+                    </td>
+                    <td>{stateLabel[state(current, indicator)]}</td>
+                    <td>
+                      {current != null && prior != null
+                        ? `${current - prior >= 0 ? "+" : ""}${formatNumber(current - prior, 1)} pp`
+                        : "—"}
+                    </td>
+                    <td>{formatPct(value(yearRows, indicator))}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </Panel>
+      <div className="detail-split">
+        <Panel eyebrow="6 OBJETIVOS OLA" title="Coordinación operativa · OLA">
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Indicador</th>
+                  <th>Tiempo objetivo</th>
+                  <th>En plazo / total</th>
+                  <th>Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ola.map((indicator) => {
+                  const [n, d] = pair(rows, indicator.id);
+                  return (
+                    <tr key={indicator.id}>
+                      <td>
+                        <code>{indicator.catalogId}</code>
+                      </td>
+                      <th>{indicator.label}</th>
+                      <td>{indicator.time}</td>
+                      <td>
+                        {formatNumber(n)} / {formatNumber(d)}
+                      </td>
+                      <td>{formatPct(ratio(rows, indicator.id))}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </Panel>
+        <Panel title="Distribución de la actividad">
+          <div className="distribution">
+            <MetricList
+              items={[
+                ["Incidencias", formatNumber(sum(rows, "incidents"))],
+                ["Peticiones", formatNumber(sum(rows, "requests"))],
+              ]}
+            />
+            {[
+              ["Portal web", "web"],
+              ["Correo", "email"],
+              ["Teléfono", "phone"],
+              ["Presencial", "onsite"],
+            ].map(([label, key]) => (
+              <div className="bar-row" key={key}>
+                <span>{label}</span>
+                <div>
+                  <i style={{ width: `${opened ? (sum(rows, key) / opened) * 100 : 0}%` }} />
+                </div>
+                <b>{formatNumber(sum(rows, key))}</b>
+              </div>
+            ))}
+          </div>
+        </Panel>
+      </div>
+      <Panel eyebrow="ANEXO 06 · 57 ELEMENTOS" title="Catálogo integrado de medición y control">
+        <div className="catalog-toolbar">
+          <div className="catalog-family-tabs">
+            {(["Todos", "ANS", "OLA", "KPI"] as const).map((family) => (
+              <button
+                key={family}
+                className={catalogFamily === family ? "active" : ""}
+                onClick={() => setCatalogFamily(family)}
+              >
+                {family}
+                <small>
+                  {family === "Todos"
+                    ? CMIS_CATALOG.length
+                    : CMIS_CATALOG.filter((item) => item.family === family).length}
+                </small>
+              </button>
+            ))}
+          </div>
+          <input
+            aria-label="Buscar en el catálogo"
+            value={catalogSearch}
+            onChange={(event) => setCatalogSearch(event.target.value)}
+            placeholder="Buscar por ID, indicador, categoría o procedencia…"
+          />
+          <span>{filteredCatalog.length} elementos</span>
+        </div>
+        <div className="table-wrap catalog-table-wrap">
+          <table className="catalog-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Denominación</th>
+                <th>Familia / categoría</th>
+                <th>Procedencia</th>
+                <th>Objetivo</th>
+                <th>Unidad</th>
+                <th>Criterio de cálculo</th>
+                <th>Fuente de información</th>
+                <th>Periodicidad</th>
+                <th>Responsable</th>
+                <th>Resultado</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredCatalog.map((indicator) => {
+                const measurement = catalogResult(rows, indicator);
+                return (
+                  <tr key={indicator.id}>
+                    <td>
+                      <code>{indicator.id}</code>
+                    </td>
+                    <th>{indicator.name}</th>
+                    <td>
+                      <b className={`family-badge family-${indicator.family.toLowerCase()}`}>
+                        {indicator.family}
+                      </b>
+                      <span>{indicator.category}</span>
+                    </td>
+                    <td>
+                      <span className={`origin-badge origin-${indicator.origin.toLowerCase()}`}>
+                        {indicator.origin}
+                      </span>
+                      <small>{indicator.provenance}</small>
+                    </td>
+                    <td>{indicator.objective}</td>
+                    <td>{indicator.unit}</td>
+                    <td>{indicator.calculation}</td>
+                    <td>
+                      {indicator.source}
+                      <small>{indicator.reference}</small>
+                    </td>
+                    <td>{indicator.periodicity}</td>
+                    <td>{indicator.responsible}</td>
+                    <td>
+                      <b className="metric-result">{measurement.result}</b>
+                    </td>
+                    <td>
+                      <span
+                        className={`catalog-state ${measurement.status.startsWith("Cumple") ? "is-good" : measurement.status === "Incumple" ? "is-bad" : measurement.status === "Medido" ? "is-measured" : "is-pending"}`}
+                      >
+                        {measurement.status}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="panel-note">
+          Fuente común: Anexo 06. Los ANS son requisitos contractuales del PPT; los OLA son
+          desarrollos operativos sujetos a validación durante la transición; los KPI no incorporan
+          metas numéricas sin respaldo. N/E indica que los datos simulados actuales no permiten
+          aplicar fielmente la fórmula del Anexo.
+        </p>
+      </Panel>
+    </div>
+  );
+}
+
+type ContractTab = "resumen" | "ppt" | "pcap" | "acciones" | "historico";
+const REVIEW_STEPS = [
+  "Detección",
+  "Revisión de evidencias",
+  "Comunicación",
+  "Alegaciones",
+  "Validación",
+  "Resolución",
+  "Aplicación económica",
+  "Cierre",
+];
+const recordIndicator = (record: BreachRecord) =>
+  record.indicatorId ? catalogById.get(record.indicatorId) : undefined;
+const recordClassification = (record: BreachRecord) => {
+  const family = recordIndicator(record)?.family;
+  if (family === "ANS") return "Incumplimiento contractual ANS/SLA";
+  if (family === "OLA") return "Desviación operativa OLA";
+  if (family === "KPI") return "Desviación KPI / métrica";
+  return "Hecho contractual en evaluación";
+};
+
+function ContractHistoryChart({
+  records,
+  actions,
+  metric,
+  year,
+}: {
+  records: BreachRecord[];
+  actions: CorrectiveAction[];
+  metric: string;
+  year: number;
+}) {
+  const values = MONTHS.map((_, index) => {
+    const month = index + 1;
+    const monthName = MONTHS[index];
+    const monthlyRecords = records.filter((record) => record.period === `${monthName} ${year}`);
+    if (metric === "contractuales")
+      return monthlyRecords.filter((record) => recordIndicator(record)?.family === "ANS").length;
+    if (metric === "operativas")
+      return monthlyRecords.filter((record) =>
+        ["OLA", "KPI"].includes(recordIndicator(record)?.family ?? ""),
+      ).length;
+    if (metric === "propuestas")
+      return monthlyRecords.reduce((total, record) => total + (record.proposedAmount ?? 0), 0);
+    if (metric === "aprobadas")
+      return monthlyRecords.reduce((total, record) => total + (record.approvedAmount ?? 0), 0);
+    if (metric === "acciones")
+      return actions.filter((action) => {
+        const date = new Date(`${action.opened}T00:00:00`);
+        return date.getFullYear() === year && date.getMonth() + 1 === month;
+      }).length;
+    const titles = monthlyRecords.map((record) => record.title);
+    return titles.filter((title, position) => titles.indexOf(title) !== position).length;
+  });
+  const max = Math.max(1, ...values);
+  return (
+    <div className="contract-history-chart">
+      {values.map((value, index) => (
+        <div key={MONTHS[index]}>
+          <span>
+            {value
+              ? formatNumber(value, metric === "propuestas" || metric === "aprobadas" ? 0 : 0)
+              : "0"}
+          </span>
+          <i style={{ height: `${Math.max(value ? (value / max) * 100 : 2, 2)}%` }} />
+          <small>{MONTHS_SHORT[index]}</small>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ContractualManagement({
+  periodTitle,
+  periodStart,
+  periodEnd,
+  records,
+  onRecordsChange,
+  actions,
+  onActionsChange,
+  rows,
+  data,
+  year,
+  onOpenIndicator,
+}: {
+  periodTitle: string;
+  periodStart: number;
+  periodEnd: number;
+  records: BreachRecord[];
+  onRecordsChange: (records: BreachRecord[]) => void;
+  actions: CorrectiveAction[];
+  onActionsChange: (actions: CorrectiveAction[]) => void;
+  rows: DataRow[];
+  data: DataRow[];
+  year: number;
+  onOpenIndicator: (indicatorId: string) => void;
+}) {
+  const [tab, setTab] = useState<ContractTab>("resumen");
+  const [selectedId, setSelectedId] = useState(
+    records.find((record) => record.period === periodTitle)?.id ?? records[0]?.id,
+  );
+  const [selectedActionId, setSelectedActionId] = useState(actions[0]?.id);
+  const [showForm, setShowForm] = useState(false);
+  const [search, setSearch] = useState("");
+  const [regimeFilter, setRegimeFilter] = useState("");
+  const [stageFilter, setStageFilter] = useState("");
+  const [sortAscending, setSortAscending] = useState(true);
+  const [contractAmount, setContractAmount] = useState(1200000);
+  const [historyMetric, setHistoryMetric] = useState("contractuales");
+  const [notice, setNotice] = useState("");
+  const importRef = useRef<HTMLInputElement>(null);
+  const [draft, setDraft] = useState({
+    title: "",
+    indicatorId: "",
+    regime: "PPT" as "PPT" | "PCAP",
+    observed: "",
+  });
+  const periodRecords = records.filter((record) => {
+    const [monthName, recordYear] = record.period.split(" ");
+    const recordMonth = MONTHS.indexOf(monthName) + 1;
+    return Number(recordYear) === year && recordMonth >= periodStart && recordMonth <= periodEnd;
+  });
+  const periodRecordIds = new Set(periodRecords.map((record) => record.id));
+  const periodActions = actions.filter((action) => periodRecordIds.has(action.sourceId));
+  useEffect(() => {
+    setSelectedId(periodRecords[0]?.id);
+    setSelectedActionId(periodActions[0]?.id);
+  }, [periodTitle]);
+  const selected = records.find((record) => record.id === selectedId);
+  const selectedAction = actions.find((action) => action.id === selectedActionId);
+  const filteredRecords = periodRecords
+    .filter(
+      (record) =>
+        (!search ||
+          `${record.id} ${record.title} ${record.indicatorId ?? ""} ${record.cause ?? ""}`
+            .toLocaleLowerCase("es")
+            .includes(search.toLocaleLowerCase("es"))) &&
+        (!regimeFilter || record.regime === regimeFilter) &&
+        (!stageFilter || record.stage === stageFilter),
+    )
+    .sort((a, b) =>
+      sortAscending ? a.id.localeCompare(b.id, "es") : b.id.localeCompare(a.id, "es"),
+    );
+  const contractualCount = periodRecords.filter(
+    (record) => recordIndicator(record)?.family === "ANS",
+  ).length;
+  const olaDeviationCount = periodRecords.filter(
+    (record) => recordIndicator(record)?.family === "OLA",
+  ).length;
+  const kpiDeviationCount = periodRecords.filter(
+    (record) => recordIndicator(record)?.family === "KPI",
+  ).length;
+  const pendingProposals = periodRecords.filter(
+    (record) =>
+      (record.proposal > 0 || (record.proposedAmount ?? 0) > 0) && record.stage !== "Resuelto",
+  ).length;
+  const approvedAmount = periodRecords.reduce(
+    (total, record) => total + (record.approvedAmount ?? 0),
+    0,
+  );
+  const recordsToDate = records.filter((record) => {
+    const [monthName, recordYear] = record.period.split(" ");
+    const recordMonth = MONTHS.indexOf(monthName) + 1;
+    return Number(recordYear) < year || (Number(recordYear) === year && recordMonth <= periodEnd);
+  });
+  const pptRecords = periodRecords.filter((record) => record.regime === "PPT");
+  const pcapRecords = periodRecords.filter((record) => record.regime === "PCAP");
+  const pptApproved = pptRecords.reduce((total, record) => total + (record.approvedAmount ?? 0), 0);
+  const pcapApproved = pcapRecords.reduce(
+    (total, record) => total + (record.approvedAmount ?? 0),
+    0,
+  );
+  const pcapApprovedAccumulated = recordsToDate
+    .filter((record) => record.regime === "PCAP")
+    .reduce((total, record) => total + (record.approvedAmount ?? 0), 0);
+  const updateRecord = (id: string, patch: Partial<BreachRecord>) =>
+    onRecordsChange(records.map((record) => (record.id === id ? { ...record, ...patch } : record)));
+  const updateAction = (id: string, patch: Partial<CorrectiveAction>) =>
+    onActionsChange(actions.map((action) => (action.id === id ? { ...action, ...patch } : action)));
+  const addRecord = () => {
+    if (!draft.title.trim()) return;
+    const id = `EXP-${year}-${String(records.length + 1).padStart(3, "0")}`;
+    const created: BreachRecord = {
+      id,
+      indicatorId: draft.indicatorId || undefined,
+      period: `${MONTHS[periodEnd - 1]} ${year}`,
+      title: draft.title,
+      regime: draft.regime,
+      basis: "Pendiente de clasificación documental.",
+      contractualReference: "Pendiente de configuración documental.",
+      applicationCondition: "Pendiente de revisión y validación.",
+      stage: "Detectado",
+      reviewStep: REVIEW_STEPS[0],
+      imputability: "Pendiente",
+      observed: draft.observed || "Pendiente de documentar.",
+      assigned: "No evaluado.",
+      cause: "Pendiente de análisis.",
+      owner: "CGP",
+      evidence: "Pendiente de registro.",
+      correction: 1,
+      allegation: "No iniciadas.",
+      proposal: 0,
+      proposedAmount: 0,
+      approvedAmount: 0,
+      economicBase: 0,
+      decision: "Sin decisión.",
+      resolved: 0,
+    };
+    onRecordsChange([...records, created]);
+    setSelectedId(id);
+    setDraft({ title: "", indicatorId: "", regime: "PPT", observed: "" });
+    setShowForm(false);
+    setNotice("Expediente simulado creado y guardado localmente.");
+  };
+  const deleteRecord = (id: string) => {
+    if (!window.confirm(`¿Eliminar el expediente ${id} del almacenamiento local?`)) return;
+    const remaining = records.filter((record) => record.id !== id);
+    onRecordsChange(remaining);
+    setSelectedId(remaining[0]?.id);
+  };
+  const addAction = () => {
+    const id = `AC-${year}-${String(actions.length + 1).padStart(3, "0")}`;
+    const action: CorrectiveAction = {
+      id,
+      sourceId: selected?.id ?? "",
+      description: "Nueva acción preventiva o correctiva.",
+      owner: "CGP",
+      opened: `${year}-${String(periodEnd).padStart(2, "0")}-01`,
+      due: "",
+      status: "Pendiente",
+      evidence: "Pendiente.",
+      effectiveness: "No evaluada.",
+      closed: "",
+    };
+    onActionsChange([...actions, action]);
+    setSelectedActionId(id);
+    setTab("acciones");
+  };
+  const exportJson = () => {
+    const content = JSON.stringify(
+      { tipo: "seguimiento-contractual-cmis", version: 2, records, actions },
+      null,
+      2,
+    );
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([content], { type: "application/json" }));
+    link.download = `cmis_seguimiento_contractual_${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
+  const importJson = async (event: ChangeEvent<HTMLInputElement>) => {
+    try {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const parsed = JSON.parse(await file.text()) as {
+        records?: unknown;
+        registros?: unknown;
+        actions?: unknown;
+      };
+      const importedRecords = parsed.records ?? parsed.registros;
+      if (!Array.isArray(importedRecords) || !importedRecords.every(isBreachRecord))
+        throw new Error("El fichero no contiene expedientes válidos.");
+      onRecordsChange(importedRecords);
+      if (Array.isArray(parsed.actions) && parsed.actions.every(isCorrectiveAction))
+        onActionsChange(parsed.actions);
+      setSelectedId(importedRecords[0]?.id);
+      setNotice("Registros importados y guardados en este navegador.");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "No se pudo importar el fichero.");
+    } finally {
+      event.target.value = "";
+    }
+  };
+  const exportCsv = () => {
+    const escape = (value: string | number | undefined) =>
+      `"${String(value ?? "").replaceAll('"', '""')}"`;
+    const header = [
+      "ID",
+      "Periodo",
+      "Indicador",
+      "Tipo",
+      "Objetivo",
+      "Resultado",
+      "Desviación",
+      "Causa",
+      "Evidencias",
+      "Responsable",
+      "Estado",
+      "Acción",
+    ];
+    const lines = filteredRecords.map((record) => {
+      const indicator = recordIndicator(record);
+      const measurement = indicator ? catalogResult(rows, indicator) : null;
+      return [
+        record.id,
+        record.period,
+        record.indicatorId,
+        recordClassification(record),
+        indicator?.objective ?? "Pendiente de configuración",
+        measurement?.result ?? record.observed,
+        indicator ? catalogDeviation(rows, indicator) : "Pendiente",
+        record.cause ?? "Pendiente de análisis",
+        record.evidence,
+        record.owner ?? "CGP",
+        record.stage,
+        actions.find((action) => action.sourceId === record.id)?.id ?? "",
+      ]
+        .map(escape)
+        .join(";");
+    });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(
+      new Blob([`\uFEFF${header.map(escape).join(";")}\n${lines.join("\n")}`], {
+        type: "text/csv;charset=utf-8",
+      }),
+    );
+    link.download = `cmis_incumplimientos_${periodTitle.toLowerCase().replaceAll(" ", "_")}.csv`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
+
+  const renderEconomicTable = (regime: "PPT" | "PCAP") => {
+    const regimeRecords = periodRecords.filter((record) => record.regime === regime);
+    return (
+      <div className="table-wrap economic-records">
+        <table>
+          <thead>
+            <tr>
+              <th>Referencia contractual</th>
+              <th>Condición de aplicación</th>
+              <th>Incumplimiento detectado</th>
+              <th>Base económica</th>
+              <th>Porcentaje / criterio</th>
+              <th>Importe propuesto</th>
+              <th>Alegaciones</th>
+              <th>Importe aprobado</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            {regimeRecords.map((record) => {
+              const exceedsIndividualPcapLimit =
+                regime === "PCAP" &&
+                contractAmount > 0 &&
+                (record.approvedAmount ?? 0) > contractAmount * 0.1;
+              return (
+                <tr key={record.id} className={exceedsIndividualPcapLimit ? "limit-warning" : ""}>
+                  <td>
+                    <input
+                      value={record.contractualReference ?? record.basis}
+                      onChange={(event) =>
+                        updateRecord(record.id, { contractualReference: event.target.value })
+                      }
+                    />
+                  </td>
+                  <td>
+                    <textarea
+                      value={record.applicationCondition ?? "Pendiente de validación."}
+                      onChange={(event) =>
+                        updateRecord(record.id, { applicationCondition: event.target.value })
+                      }
+                    />
+                  </td>
+                  <th>
+                    {record.id} · {record.title}
+                  </th>
+                  <td>
+                    <input
+                      type="number"
+                      min="0"
+                      value={record.economicBase ?? 0}
+                      onChange={(event) =>
+                        updateRecord(record.id, { economicBase: Number(event.target.value) })
+                      }
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="number"
+                      min="0"
+                      max={regime === "PCAP" ? 10 : 100}
+                      step=".1"
+                      value={record.proposal}
+                      onChange={(event) =>
+                        updateRecord(record.id, { proposal: Number(event.target.value) })
+                      }
+                    />
+                    <small>% o criterio validado</small>
+                  </td>
+                  <td>
+                    <input
+                      type="number"
+                      min="0"
+                      value={record.proposedAmount ?? 0}
+                      onChange={(event) =>
+                        updateRecord(record.id, { proposedAmount: Number(event.target.value) })
+                      }
+                    />
+                  </td>
+                  <td>
+                    <textarea
+                      value={record.allegation}
+                      onChange={(event) =>
+                        updateRecord(record.id, { allegation: event.target.value })
+                      }
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="number"
+                      min="0"
+                      max={regime === "PCAP" ? contractAmount * 0.1 : undefined}
+                      aria-invalid={exceedsIndividualPcapLimit}
+                      value={record.approvedAmount ?? 0}
+                      onChange={(event) =>
+                        updateRecord(record.id, { approvedAmount: Number(event.target.value) })
+                      }
+                    />
+                    {exceedsIndividualPcapLimit && (
+                      <small>Supera el límite individual del 10 %.</small>
+                    )}
+                  </td>
+                  <td>
+                    <select
+                      value={record.stage}
+                      onChange={(event) =>
+                        updateRecord(record.id, {
+                          stage: event.target.value as BreachRecord["stage"],
+                        })
+                      }
+                    >
+                      <option>Detectado</option>
+                      <option>Evaluación pendiente</option>
+                      <option>Propuesta</option>
+                      <option>Resuelto</option>
+                    </select>
+                  </td>
+                </tr>
+              );
+            })}
+            {!regimeRecords.length && (
+              <tr>
+                <td colSpan={9} className="filter-empty">
+                  Sin expedientes de este régimen.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    );
+  };
+
+  return (
+    <div className="contract-view contract-v2">
+      <div className="section-intro contract-intro">
+        <div>
+          <span>CMIS · CONTROL CONTRACTUAL Y OPERATIVO</span>
+          <h2>Incumplimientos y penalizaciones</h2>
+          <p>Herramienta académica de apoyo; no sustituye la decisión del órgano competente.</p>
+        </div>
+        <div className="contract-actions">
+          <input
+            ref={importRef}
+            type="file"
+            accept=".json,application/json"
+            onChange={importJson}
+            hidden
+          />
+          <button onClick={() => importRef.current?.click()}>
+            <Icon name="upload" />
+            Importar
+          </button>
+          <button onClick={exportJson}>
+            <Icon name="download" />
+            Exportar JSON
+          </button>
+          <button className="primary-action" onClick={() => setShowForm((value) => !value)}>
+            <Icon name="plus" />
+            Nuevo registro
+          </button>
+        </div>
+      </div>
+      <div className="simulation-notice">
+        <Icon name="info" />
+        <span>
+          <b>Datos simulados con finalidad académica.</b> Las desviaciones OLA y KPI no generan
+          penalizaciones automáticas. PPT y PCAP se tramitan por separado.
+        </span>
+      </div>
+      {notice && (
+        <div className="toast local-toast">
+          <Icon name="info" />
+          {notice}
+          <button onClick={() => setNotice("")}>Cerrar</button>
+        </div>
+      )}
+      <nav className="contract-tabs">
+        {[
+          ["resumen", "Resumen", "Incumplimientos y desviaciones"],
+          ["ppt", "PPT", "Penalizaciones económicas"],
+          ["pcap", "PCAP", "Penalidades contractuales"],
+          ["acciones", "Acciones", "Preventivas y correctivas"],
+          ["historico", "Histórico", "Evolución y seguimiento"],
+        ].map(([id, label, description], index) => (
+          <button
+            key={id}
+            className={tab === id ? "active" : ""}
+            onClick={() => setTab(id as ContractTab)}
+          >
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <b>{label}</b>
+            <small>{description}</small>
+          </button>
+        ))}
+      </nav>
+
+      {showForm && (
+        <section className="breach-form contract-new-form">
+          <div>
+            <label>Hecho detectado</label>
+            <input
+              value={draft.title}
+              onChange={(event) => setDraft({ ...draft, title: event.target.value })}
+            />
+          </div>
+          <div>
+            <label>Régimen a evaluar</label>
+            <select
+              value={draft.regime}
+              onChange={(event) =>
+                setDraft({ ...draft, regime: event.target.value as "PPT" | "PCAP" })
+              }
+            >
+              <option>PPT</option>
+              <option>PCAP</option>
+            </select>
+          </div>
+          <div className="wide-field">
+            <label>Indicador CMIS asociado</label>
+            <select
+              value={draft.indicatorId}
+              onChange={(event) => setDraft({ ...draft, indicatorId: event.target.value })}
+            >
+              <option value="">Sin indicador concreto</option>
+              {CMIS_CATALOG.map((indicator) => (
+                <option key={indicator.id} value={indicator.id}>
+                  {indicator.id} · {indicator.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="wide-field">
+            <label>Resultado o hecho observado</label>
+            <input
+              value={draft.observed}
+              onChange={(event) => setDraft({ ...draft, observed: event.target.value })}
+            />
+          </div>
+          <div className="form-actions">
+            <button onClick={() => setShowForm(false)}>Cancelar</button>
+            <button className="save" onClick={addRecord}>
+              Crear expediente
+            </button>
+          </div>
+        </section>
+      )}
+
+      {tab === "resumen" && (
+        <>
+          <section className="breach-summary-cards">
+            <article className="contractual">
+              <span>Incumplimientos ANS/SLA</span>
+              <strong>{contractualCount}</strong>
+              <small>Requisitos contractuales</small>
+            </article>
+            <article className="operational">
+              <span>Desviaciones OLA</span>
+              <strong>{olaDeviationCount}</strong>
+              <small>No penalizables por sí solas</small>
+            </article>
+            <article className="operational kpi">
+              <span>Desviaciones KPI</span>
+              <strong>{kpiDeviationCount}</strong>
+              <small>Seguimiento operativo</small>
+            </article>
+            <article>
+              <span>Propuestas pendientes</span>
+              <strong>{pendingProposals}</strong>
+              <small>Pendientes de revisión</small>
+            </article>
+            <article className="approved">
+              <span>Importe aprobado</span>
+              <strong>{formatNumber(approvedAmount, 0)} €</strong>
+              <small>Resoluciones registradas</small>
+            </article>
+            <article className="actions">
+              <span>Acciones abiertas / cerradas</span>
+              <strong>
+                {periodActions.filter((action) => action.status !== "Cerrada").length} /{" "}
+                {periodActions.filter((action) => action.status === "Cerrada").length}
+              </strong>
+              <small>Registro local</small>
+            </article>
+          </section>
+          <Panel
+            eyebrow={`${filteredRecords.length} REGISTROS SIMULADOS`}
+            title="Incumplimientos y desviaciones"
+          >
+            <div className="breach-table-filters">
+              <input
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Buscar expediente, indicador o causa…"
+              />
+              <select
+                value={regimeFilter}
+                onChange={(event) => setRegimeFilter(event.target.value)}
+              >
+                <option value="">PPT y PCAP</option>
+                <option>PPT</option>
+                <option>PCAP</option>
+              </select>
+              <select value={stageFilter} onChange={(event) => setStageFilter(event.target.value)}>
+                <option value="">Todos los estados</option>
+                <option>Detectado</option>
+                <option>Evaluación pendiente</option>
+                <option>Propuesta</option>
+                <option>Resuelto</option>
+              </select>
+              <button onClick={() => setSortAscending((value) => !value)}>
+                Orden {sortAscending ? "↑" : "↓"}
+              </button>
+              <button className="export-filtered" onClick={exportCsv}>
+                <Icon name="download" />
+                Exportar CSV
+              </button>
+            </div>
+            <div className="table-wrap breach-register-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Periodo</th>
+                    <th>Indicador</th>
+                    <th>Tipo</th>
+                    <th>Objetivo</th>
+                    <th>Resultado</th>
+                    <th>Desviación</th>
+                    <th>Causa</th>
+                    <th>Evidencias</th>
+                    <th>Responsable</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                    <th>Detalle</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredRecords.map((record) => {
+                    const indicator = recordIndicator(record);
+                    const measurement = indicator ? catalogResult(rows, indicator) : null;
+                    const linkedAction = actions.find((action) => action.sourceId === record.id);
+                    return (
+                      <tr key={record.id} className={selectedId === record.id ? "selected" : ""}>
+                        <td>
+                          <code>{record.id}</code>
+                        </td>
+                        <td>{record.period}</td>
+                        <td>
+                          {indicator ? (
+                            <button
+                              className="indicator-reference"
+                              onClick={() => onOpenIndicator(indicator.id)}
+                            >
+                              <code>{indicator.id}</code>
+                              <span>{indicator.name}</span>
+                            </button>
+                          ) : (
+                            "Sin indicador"
+                          )}
+                        </td>
+                        <td>
+                          <span
+                            className={`record-type ${indicator?.family === "ANS" ? "contractual" : "operational"}`}
+                          >
+                            {recordClassification(record)}
+                          </span>
+                        </td>
+                        <td>{indicator?.objective ?? "Pendiente"}</td>
+                        <td>{measurement?.result ?? record.observed}</td>
+                        <td>{indicator ? catalogDeviation(rows, indicator) : "Pendiente"}</td>
+                        <td>{record.cause ?? "Pendiente de análisis"}</td>
+                        <td>{record.evidence}</td>
+                        <td>{record.owner ?? "CGP"}</td>
+                        <td>
+                          <span
+                            className={`stage stage-${record.stage.toLowerCase().replaceAll(" ", "-")}`}
+                          >
+                            {record.stage}
+                          </span>
+                        </td>
+                        <td>{linkedAction?.id ?? "Sin acción"}</td>
+                        <td>
+                          <button
+                            className="open-indicator"
+                            onClick={() => setSelectedId(record.id)}
+                          >
+                            Abrir <Icon name="chevron" size={12} />
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </Panel>
+          {selected && (
+            <section className="breach-detail-sheet">
+              <header>
+                <div>
+                  <span className={`regime-tag ${selected.regime.toLowerCase()}`}>
+                    {selected.regime}
+                  </span>
+                  <code>{selected.id}</code>
+                  <h3>{selected.title}</h3>
+                </div>
+                <button onClick={() => deleteRecord(selected.id)}>Eliminar registro</button>
+              </header>
+              <div className="review-flow">
+                {REVIEW_STEPS.map((step, index) => {
+                  const current = Math.max(
+                    0,
+                    REVIEW_STEPS.indexOf(selected.reviewStep ?? REVIEW_STEPS[0]),
+                  );
+                  return (
+                    <button
+                      key={step}
+                      className={index <= current ? "done" : ""}
+                      onClick={() => updateRecord(selected.id, { reviewStep: step })}
+                    >
+                      <i>{index + 1}</i>
+                      <span>{step}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="breach-detail-fields">
+                <label>
+                  Indicador
+                  <select
+                    value={selected.indicatorId ?? ""}
+                    onChange={(event) =>
+                      updateRecord(selected.id, { indicatorId: event.target.value || undefined })
+                    }
+                  >
+                    <option value="">Sin indicador</option>
+                    {CMIS_CATALOG.map((indicator) => (
+                      <option key={indicator.id} value={indicator.id}>
+                        {indicator.id} · {indicator.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Responsable
+                  <input
+                    value={selected.owner ?? "CGP"}
+                    onChange={(event) => updateRecord(selected.id, { owner: event.target.value })}
+                  />
+                </label>
+                <label>
+                  Imputabilidad
+                  <select
+                    value={selected.imputability}
+                    onChange={(event) =>
+                      updateRecord(selected.id, {
+                        imputability: event.target.value as BreachRecord["imputability"],
+                      })
+                    }
+                  >
+                    <option>Pendiente</option>
+                    <option>No imputable</option>
+                    <option>Imputable</option>
+                  </select>
+                </label>
+                <label>
+                  Estado
+                  <select
+                    value={selected.stage}
+                    onChange={(event) =>
+                      updateRecord(selected.id, {
+                        stage: event.target.value as BreachRecord["stage"],
+                      })
+                    }
+                  >
+                    <option>Detectado</option>
+                    <option>Evaluación pendiente</option>
+                    <option>Propuesta</option>
+                    <option>Resuelto</option>
+                  </select>
+                </label>
+                <label className="wide">
+                  Causa identificada
+                  <textarea
+                    value={selected.cause ?? "Pendiente de análisis."}
+                    onChange={(event) => updateRecord(selected.id, { cause: event.target.value })}
+                  />
+                </label>
+                <label className="wide">
+                  Evidencias
+                  <textarea
+                    value={selected.evidence}
+                    onChange={(event) =>
+                      updateRecord(selected.id, { evidence: event.target.value })
+                    }
+                  />
+                </label>
+                <label className="wide">
+                  Alegaciones
+                  <textarea
+                    value={selected.allegation}
+                    onChange={(event) =>
+                      updateRecord(selected.id, { allegation: event.target.value })
+                    }
+                  />
+                </label>
+                <label className="wide">
+                  Decisión del órgano competente
+                  <textarea
+                    value={selected.decision}
+                    onChange={(event) =>
+                      updateRecord(selected.id, { decision: event.target.value })
+                    }
+                  />
+                </label>
+              </div>
+              <div className="validation-note">
+                <Icon name="alert" />
+                <span>
+                  El registro apoya la tramitación. Ningún cambio de estado aplica automáticamente
+                  una penalización ni sustituye la resolución competente.
+                </span>
+                <button onClick={addAction}>
+                  <Icon name="plus" />
+                  Crear acción asociada
+                </button>
+              </div>
+            </section>
+          )}
+        </>
+      )}
+
+      {tab === "ppt" && (
+        <>
+          <div className="regime-hero ppt">
+            <span>PPT · PRESTACIÓN DEL SERVICIO</span>
+            <h2>Penalizaciones económicas del PPT</h2>
+            <p>
+              Ajustes vinculados a disponibilidad y calidad, sujetos a causa imputable, evidencias,
+              alegaciones y validación.
+            </p>
+          </div>
+          <Panel eyebrow="REGLAS DOCUMENTADAS" title="Condiciones y porcentajes del PPT">
+            <div className="rule-list economic-rules">
+              <div>
+                <b>2,5 %</b>
+                <span>
+                  por cada día sin prestación de alguno de los servicios contratados por causas
+                  imputables al adjudicatario.
+                </span>
+              </div>
+              <div>
+                <b>1 %</b>
+                <span>
+                  por cada incidencia transmitida como P1 no resuelta por N2 por causas imputables
+                  al adjudicatario.
+                </span>
+              </div>
+              <div>
+                <b>2 %</b>
+                <span>
+                  por baja calidad: 25 % de solicitudes e incidencias mensuales sin atender por
+                  causas imputables.
+                </span>
+              </div>
+              <div>
+                <b>1 %</b>
+                <span>por incumplimiento de los indicadores de N1.</span>
+              </div>
+            </div>
+            <p className="panel-note">
+              Provisión = 100 % − p. Los importes propuestos y aprobados se registran manualmente
+              tras la revisión; no se calculan al detectar una desviación.
+            </p>
+          </Panel>
+          <section className="economic-overview">
+            <article>
+              <span>Expedientes PPT</span>
+              <b>{pptRecords.length}</b>
+            </article>
+            <article>
+              <span>Propuesto</span>
+              <b>
+                {formatNumber(
+                  pptRecords.reduce((total, record) => total + (record.proposedAmount ?? 0), 0),
+                  2,
+                )}{" "}
+                €
+              </b>
+            </article>
+            <article>
+              <span>Aprobado</span>
+              <b>{formatNumber(pptApproved, 2)} €</b>
+            </article>
+            <article>
+              <span>Provisión del periodo</span>
+              <b>
+                {formatPct(
+                  Math.max(
+                    0,
+                    100 - pptRecords.reduce((total, record) => total + record.resolved, 0),
+                  ),
+                  1,
+                )}
+              </b>
+            </article>
+          </section>
+          <Panel title="Registro económico PPT">{renderEconomicTable("PPT")}</Panel>
+        </>
+      )}
+
+      {tab === "pcap" && (
+        <>
+          <div className="regime-hero pcap">
+            <span>PCAP · RÉGIMEN ADMINISTRATIVO</span>
+            <h2>Penalidades contractuales del PCAP</h2>
+            <p>
+              Régimen independiente de los ajustes del PPT. La propuesta y la resolución
+              corresponden a los órganos competentes.
+            </p>
+          </div>
+          <Panel eyebrow="REGLAS DOCUMENTADAS" title="Condiciones y límites del PCAP">
+            <div className="rule-list economic-rules pcap">
+              <div>
+                <b>Hasta 10 %</b>
+                <span>
+                  por cumplimiento defectuoso cuando el 25 % de peticiones e incidencias mensuales
+                  no se atienda en los tiempos del PPT por causa imputable.
+                </span>
+              </div>
+              <div>
+                <b>1 %</b>
+                <span>
+                  por retirada, sustitución o reducción de medios personales comprometidos sin
+                  autorización previa.
+                </span>
+              </div>
+              <div>
+                <b>10 %</b>
+                <span>límite individual sobre el precio del contrato, IVA excluido.</span>
+              </div>
+              <div>
+                <b>50 %</b>
+                <span>límite acumulado de penalidades.</span>
+              </div>
+            </div>
+            <p className="panel-note">
+              Solo se contabilizan importes aprobados registrados tras resolución. No se acumulan
+              automáticamente con ajustes PPT por el mismo hecho.
+            </p>
+          </Panel>
+          <section className="economic-overview">
+            <article>
+              <span>Expedientes PCAP</span>
+              <b>{pcapRecords.length}</b>
+            </article>
+            <article>
+              <span>Aprobado acumulado</span>
+              <b>{formatNumber(pcapApprovedAccumulated, 2)} €</b>
+              <small>Periodo: {formatNumber(pcapApproved, 2)} €</small>
+            </article>
+            <article>
+              <span>% sobre adjudicación</span>
+              <b>
+                {formatPct(
+                  contractAmount ? (pcapApprovedAccumulated / contractAmount) * 100 : null,
+                  2,
+                )}
+              </b>
+            </article>
+            <article
+              className={
+                contractAmount > 0 && pcapApprovedAccumulated > contractAmount * 0.5
+                  ? "limit-warning"
+                  : ""
+              }
+            >
+              <span>Límite acumulado</span>
+              <b>50 %</b>
+              {contractAmount > 0 && pcapApprovedAccumulated > contractAmount * 0.5 && (
+                <small>Revisión obligatoria: el registro supera el límite.</small>
+              )}
+            </article>
+          </section>
+          <div className="economic-settings contract-amount">
+            <label>
+              Importe de adjudicación simulado, IVA excluido
+              <input
+                type="number"
+                min="0"
+                value={contractAmount}
+                onChange={(event) => setContractAmount(Number(event.target.value))}
+              />
+            </label>
+            <span>Base académica para seguimiento; no constituye liquidación.</span>
+          </div>
+          <Panel title="Registro económico PCAP">{renderEconomicTable("PCAP")}</Panel>
+        </>
+      )}
+
+      {tab === "acciones" && (
+        <>
+          <div className="action-module-head">
+            <div>
+              <span>MEJORA CONTINUA</span>
+              <h2>Acciones preventivas y correctivas</h2>
+              <p>Registro local de ejecución, evidencia y evaluación de eficacia.</p>
+            </div>
+            <button onClick={addAction}>
+              <Icon name="plus" />
+              Nueva acción
+            </button>
+          </div>
+          <div className="kanban">
+            {(
+              ["Pendiente", "En curso", "En validación", "Cerrada"] as CorrectiveAction["status"][]
+            ).map((status) => (
+              <section
+                key={status}
+                className={`kanban-column kanban-${status.toLowerCase().replaceAll(" ", "-")}`}
+              >
+                <header>
+                  <b>{status}</b>
+                  <span>{periodActions.filter((action) => action.status === status).length}</span>
+                </header>
+                <div>
+                  {periodActions
+                    .filter((action) => action.status === status)
+                    .map((action) => (
+                      <button
+                        key={action.id}
+                        className={selectedActionId === action.id ? "active" : ""}
+                        onClick={() => setSelectedActionId(action.id)}
+                      >
+                        <code>{action.id}</code>
+                        <b>{action.description}</b>
+                        <span>{action.owner}</span>
+                        <small>Objetivo: {action.due || "Sin fecha"}</small>
+                      </button>
+                    ))}
+                </div>
+              </section>
+            ))}
+          </div>
+          {selectedAction && (
+            <section className="action-editor">
+              <header>
+                <div>
+                  <span>ACCIÓN LOCAL</span>
+                  <h3>{selectedAction.id}</h3>
+                </div>
+                <button
+                  onClick={() => {
+                    const remaining = actions.filter((action) => action.id !== selectedAction.id);
+                    onActionsChange(remaining);
+                    setSelectedActionId(remaining[0]?.id);
+                  }}
+                >
+                  Eliminar
+                </button>
+              </header>
+              <div>
+                <label>
+                  Incumplimiento o desviación de origen
+                  <select
+                    value={selectedAction.sourceId}
+                    onChange={(event) =>
+                      updateAction(selectedAction.id, { sourceId: event.target.value })
+                    }
+                  >
+                    <option value="">Sin origen asociado</option>
+                    {records.map((record) => (
+                      <option key={record.id} value={record.id}>
+                        {record.id} · {record.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Responsable
+                  <input
+                    value={selectedAction.owner}
+                    onChange={(event) =>
+                      updateAction(selectedAction.id, { owner: event.target.value })
+                    }
+                  />
+                </label>
+                <label>
+                  Fecha de apertura
+                  <input
+                    type="date"
+                    value={selectedAction.opened}
+                    onChange={(event) =>
+                      updateAction(selectedAction.id, { opened: event.target.value })
+                    }
+                  />
+                </label>
+                <label>
+                  Fecha objetivo
+                  <input
+                    type="date"
+                    value={selectedAction.due}
+                    onChange={(event) =>
+                      updateAction(selectedAction.id, { due: event.target.value })
+                    }
+                  />
+                </label>
+                <label>
+                  Estado
+                  <select
+                    value={selectedAction.status}
+                    onChange={(event) =>
+                      updateAction(selectedAction.id, {
+                        status: event.target.value as CorrectiveAction["status"],
+                      })
+                    }
+                  >
+                    <option>Pendiente</option>
+                    <option>En curso</option>
+                    <option>En validación</option>
+                    <option>Cerrada</option>
+                  </select>
+                </label>
+                <label>
+                  Fecha de cierre
+                  <input
+                    type="date"
+                    value={selectedAction.closed}
+                    onChange={(event) =>
+                      updateAction(selectedAction.id, { closed: event.target.value })
+                    }
+                  />
+                </label>
+                <label className="wide">
+                  Descripción
+                  <textarea
+                    value={selectedAction.description}
+                    onChange={(event) =>
+                      updateAction(selectedAction.id, { description: event.target.value })
+                    }
+                  />
+                </label>
+                <label className="wide">
+                  Evidencias de ejecución
+                  <textarea
+                    value={selectedAction.evidence}
+                    onChange={(event) =>
+                      updateAction(selectedAction.id, { evidence: event.target.value })
+                    }
+                  />
+                </label>
+                <label className="wide">
+                  Evaluación de la eficacia
+                  <textarea
+                    value={selectedAction.effectiveness}
+                    onChange={(event) =>
+                      updateAction(selectedAction.id, { effectiveness: event.target.value })
+                    }
+                  />
+                </label>
+              </div>
+            </section>
+          )}
+        </>
+      )}
+
+      {tab === "historico" && (
+        <>
+          <div className="history-module-head">
+            <div>
+              <span>SEGUIMIENTO · {year}</span>
+              <h2>Histórico y evolución</h2>
+              <p>Lectura temporal según los filtros comunes de CMIS.</p>
+            </div>
+            <div>
+              {[
+                ["contractuales", "Incumplimientos"],
+                ["operativas", "Desviaciones"],
+                ["propuestas", "Propuestas €"],
+                ["aprobadas", "Aprobadas €"],
+                ["acciones", "Acciones"],
+                ["reincidencias", "Reincidencias"],
+              ].map(([id, label]) => (
+                <button
+                  key={id}
+                  className={historyMetric === id ? "active" : ""}
+                  onClick={() => setHistoryMetric(id)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <Panel eyebrow="EVOLUCIÓN MENSUAL" title="Serie histórica simulada">
+            <ContractHistoryChart
+              records={records}
+              actions={actions}
+              metric={historyMetric}
+              year={year}
+            />
+            <p className="panel-note">
+              Los importes se representan únicamente cuando han sido registrados manualmente como
+              propuesta o aprobación.
+            </p>
+          </Panel>
+          <div className="contract-bottom">
+            <Panel title="Seguimiento económico acumulado">
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Régimen</th>
+                      <th>Propuesto</th>
+                      <th>Aprobado</th>
+                      <th>% adjudicación</th>
+                      <th>Límite / alerta</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>PPT</th>
+                      <td>
+                        {formatNumber(
+                          pptRecords.reduce((t, r) => t + (r.proposedAmount ?? 0), 0),
+                          2,
+                        )}{" "}
+                        €
+                      </td>
+                      <td>{formatNumber(pptApproved, 2)} €</td>
+                      <td>
+                        {formatPct(contractAmount ? (pptApproved / contractAmount) * 100 : null, 2)}
+                      </td>
+                      <td>Escalado de gobernanza &gt;10 %</td>
+                    </tr>
+                    <tr>
+                      <th>PCAP</th>
+                      <td>
+                        {formatNumber(
+                          pcapRecords.reduce((t, r) => t + (r.proposedAmount ?? 0), 0),
+                          2,
+                        )}{" "}
+                        €
+                      </td>
+                      <td>{formatNumber(pcapApproved, 2)} €</td>
+                      <td>
+                        {formatPct(
+                          contractAmount ? (pcapApproved / contractAmount) * 100 : null,
+                          2,
+                        )}
+                      </td>
+                      <td>10 % individual · 50 % acumulado</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </Panel>
+            <Panel title="Criterios de lectura">
+              <div className="history-guidance">
+                <p>
+                  <b>Contractual:</b> solo ANS/SLA o hechos sujetos a PPT/PCAP con expediente.
+                </p>
+                <p>
+                  <b>Operativo:</b> OLA y KPI se analizan como desviaciones; no generan penalidad
+                  automática.
+                </p>
+                <p>
+                  <b>Reincidencia:</b> requiere identificar hechos repetidos y validar su relación
+                  causal.
+                </p>
+              </div>
+            </Panel>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function LegacyContractualManagement({
+  periodTitle,
+  records,
+  onRecordsChange,
+}: {
+  periodTitle: string;
+  records: BreachRecord[];
+  onRecordsChange: (records: BreachRecord[]) => void;
+}) {
+  const [selectedId, setSelectedId] = useState(
+    records.find((item) => item.period === periodTitle)?.id ?? records[0]?.id,
+  );
+  const [showForm, setShowForm] = useState(false);
+  const [contractAmount, setContractAmount] = useState(1200000);
+  const [recordNotice, setRecordNotice] = useState("");
+  const recordsFileRef = useRef<HTMLInputElement>(null);
+  const [draft, setDraft] = useState({
+    title: "",
+    regime: "PPT" as "PPT" | "PCAP",
+    observed: "",
+    indicatorId: "",
+  });
+  const selected = records.find((item) => item.id === selectedId) ?? records[0];
+  const pptResolved = records
+    .filter((item) => item.regime === "PPT")
+    .reduce((total, item) => total + item.resolved, 0);
+  const pcapResolved = records
+    .filter((item) => item.regime === "PCAP")
+    .reduce((total, item) => total + item.resolved, 0);
+  const periodRecords = records.filter((item) => item.period === periodTitle);
+  const periodPpt = periodRecords
+    .filter((item) => item.regime === "PPT")
+    .reduce((total, item) => total + item.resolved, 0);
+  const periodPcap = periodRecords
+    .filter((item) => item.regime === "PCAP")
+    .reduce((total, item) => total + item.resolved, 0);
+  const provision = Math.max(0, 100 - periodPpt);
+  const update = (id: string, patch: Partial<BreachRecord>) =>
+    onRecordsChange(records.map((item) => (item.id === id ? { ...item, ...patch } : item)));
+  const addRecord = () => {
+    if (!draft.title.trim()) return;
+    const id = `EXP-${periodTitle.slice(-4)}-${String(records.length + 1).padStart(3, "0")}`;
+    const record: BreachRecord = {
+      id,
+      indicatorId: draft.indicatorId || undefined,
+      period: periodTitle,
+      title: draft.title,
+      regime: draft.regime,
+      basis:
+        draft.regime === "PPT"
+          ? "Pendiente de clasificación según PPT"
+          : "Pendiente de clasificación según PCAP",
+      stage: "Detectado",
+      imputability: "Pendiente",
+      observed: draft.observed || "Pendiente de documentar.",
+      assigned: "No evaluado.",
+      evidence: "Pendiente de registro.",
+      correction: 1,
+      allegation: "No iniciadas.",
+      proposal: 0,
+      decision: "Sin decisión.",
+      resolved: 0,
+    };
+    onRecordsChange([...records, record]);
+    setSelectedId(id);
+    setDraft({ title: "", regime: "PPT", observed: "", indicatorId: "" });
+    setShowForm(false);
+    setRecordNotice("Expediente creado y guardado localmente.");
+  };
+  const deleteRecord = () => {
+    if (
+      !selected ||
+      !window.confirm(
+        `¿Eliminar el expediente ${selected.id}? Esta acción solo afecta al almacenamiento local.`,
+      )
+    )
+      return;
+    const remaining = records.filter((item) => item.id !== selected.id);
+    onRecordsChange(remaining);
+    setSelectedId(remaining[0]?.id);
+    setRecordNotice("Expediente eliminado del almacenamiento local.");
+  };
+  const exportRecords = () => {
+    const content = JSON.stringify(
+      {
+        tipo: "incumplimientos-cmis",
+        version: 1,
+        exportado: new Date().toISOString(),
+        registros: records,
+      },
+      null,
+      2,
+    );
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(
+      new Blob([content], { type: "application/json;charset=utf-8" }),
+    );
+    link.download = `cmis_incumplimientos_${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+    setRecordNotice(`${records.length} expedientes exportados.`);
+  };
+  const importRecords = async (event: ChangeEvent<HTMLInputElement>) => {
+    try {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const parsed: unknown = JSON.parse(await file.text());
+      const imported =
+        parsed && typeof parsed === "object" && "registros" in parsed
+          ? (parsed as { registros: unknown }).registros
+          : parsed;
+      if (!Array.isArray(imported) || !imported.every(isBreachRecord)) {
+        throw new Error("El fichero no contiene expedientes válidos.");
+      }
+      onRecordsChange(imported);
+      setSelectedId(imported[0]?.id);
+      setRecordNotice(`${imported.length} expedientes importados y guardados localmente.`);
+    } catch (error) {
+      setRecordNotice(
+        error instanceof Error ? error.message : "No se ha podido importar el fichero.",
+      );
+    } finally {
+      event.target.value = "";
+    }
+  };
+
+  return (
+    <div className="contract-view">
+      <div className="section-intro contract-intro">
+        <div>
+          <span>CONTROL CONTRACTUAL · PROTOTIPO ACADÉMICO</span>
+          <h2>Incumplimientos y penalizaciones</h2>
+          <p>
+            Registro, evaluación contradictoria y seguimiento económico sin aplicación automática.
+          </p>
+        </div>
+        <div className="contract-actions">
+          <input
+            ref={recordsFileRef}
+            type="file"
+            accept=".json,application/json"
+            onChange={importRecords}
+            hidden
+          />
+          <button onClick={() => recordsFileRef.current?.click()}>
+            <Icon name="upload" /> Importar registros
+          </button>
+          <button onClick={exportRecords}>
+            <Icon name="download" /> Exportar registros
+          </button>
+          <button className="primary-action" onClick={() => setShowForm((current) => !current)}>
+            <Icon name="plus" /> Registrar incumplimiento
+          </button>
+        </div>
+      </div>
+
+      {recordNotice && (
+        <div className="toast local-toast" role="status">
+          <Icon name="info" />
+          {recordNotice}
+          <button onClick={() => setRecordNotice("")}>Cerrar</button>
+        </div>
+      )}
+
+      <div className="regime-notice">
+        <Icon name="info" />
+        <p>
+          <b>Regímenes independientes.</b> Un indicador incumplido solo genera una detección. Los
+          ajustes del PPT y las penalidades del PCAP requieren análisis de causa, imputabilidad,
+          evidencias, propuesta y resolución. No se acumulan automáticamente por un mismo hecho.
+        </p>
+      </div>
+
+      {showForm && (
+        <section className="breach-form">
+          <div>
+            <label>Hecho detectado</label>
+            <input
+              value={draft.title}
+              onChange={(event) => setDraft({ ...draft, title: event.target.value })}
+              placeholder="Descripción breve del posible incumplimiento"
+            />
+          </div>
+          <div>
+            <label>Régimen a evaluar</label>
+            <select
+              value={draft.regime}
+              onChange={(event) =>
+                setDraft({ ...draft, regime: event.target.value as "PPT" | "PCAP" })
+              }
+            >
+              <option>PPT</option>
+              <option>PCAP</option>
+            </select>
+          </div>
+          <div className="wide-field">
+            <label>Elemento CMIS asociado (opcional)</label>
+            <select
+              value={draft.indicatorId}
+              onChange={(event) => setDraft({ ...draft, indicatorId: event.target.value })}
+            >
+              <option value="">Hecho no vinculado a un indicador concreto</option>
+              {CMIS_CATALOG.map((indicator) => (
+                <option key={indicator.id} value={indicator.id}>
+                  {indicator.id} · {indicator.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="wide-field">
+            <label>Resultado observado</label>
+            <input
+              value={draft.observed}
+              onChange={(event) => setDraft({ ...draft, observed: event.target.value })}
+              placeholder="Dato o hecho observado, sin prejuzgar su imputabilidad"
+            />
+          </div>
+          <div className="form-actions">
+            <button onClick={() => setShowForm(false)}>Cancelar</button>
+            <button className="save" onClick={addRecord}>
+              Crear expediente
+            </button>
+          </div>
+        </section>
+      )}
+
+      <section className="contract-kpis">
+        <article>
+          <span>Provisión del servicio</span>
+          <strong>{formatPct(provision, 1)}</strong>
+          <small>100 % − p · p resuelta en el periodo: {formatPct(periodPpt, 1)}</small>
+        </article>
+        <article>
+          <span>Ajustes PPT acumulados</span>
+          <strong>{formatPct(pptResolved, 1)}</strong>
+          <small>
+            {formatNumber((pptResolved / 100) * contractAmount, 2)} € · resoluciones validadas
+          </small>
+        </article>
+        <article>
+          <span>Penalidades PCAP acumuladas</span>
+          <strong>{formatPct(pcapResolved, 1)}</strong>
+          <small>
+            {formatNumber((pcapResolved / 100) * contractAmount, 2)} € · límite acumulado 50 %
+          </small>
+        </article>
+        <article className={pptResolved > 10 ? "escalation active" : "escalation"}>
+          <span>Alerta de gobernanza</span>
+          <strong>{pptResolved > 10 ? "Escalar" : "Sin alerta"}</strong>
+          <small>Escalado si ajustes acumulados PPT &gt;10 % del importe</small>
+        </article>
+      </section>
+
+      <div className="contract-grid">
+        <div className="regime-column">
+          <Panel
+            eyebrow="PPT · AJUSTES DE DISPONIBILIDAD Y CALIDAD"
+            title="Ajustes establecidos en el PPT"
+          >
+            <div className="rule-list">
+              <div>
+                <b>2,5 %</b>
+                <span>
+                  por cada día sin prestación de alguno de los servicios contratados por causa
+                  imputable.
+                </span>
+              </div>
+              <div>
+                <b>1 %</b>
+                <span>
+                  por cada incidencia transmitida como P1 no resuelta por N2 por causa imputable.
+                </span>
+              </div>
+              <div>
+                <b>2 %</b>
+                <span>
+                  por baja calidad: 25 % de solicitudes e incidencias mensuales sin atender por
+                  causa imputable.
+                </span>
+              </div>
+              <div>
+                <b>1 %</b>
+                <span>por incumplimiento de los indicadores de N1.</span>
+              </div>
+            </div>
+            <p className="panel-note">
+              Provisión = 100 % − p, siendo p el porcentaje acumulado de ajustes validados en el
+              periodo de facturación.
+            </p>
+          </Panel>
+        </div>
+        <div className="regime-column">
+          <Panel
+            eyebrow="PCAP · PENALIDADES CONTRACTUALES"
+            title="Penalidades establecidas en el PCAP"
+          >
+            <div className="rule-list pcap">
+              <div>
+                <b>Hasta 10 %</b>
+                <span>
+                  por cumplimiento defectuoso cuando concurra el supuesto del 25 % no atendido en
+                  los tiempos previstos.
+                </span>
+              </div>
+              <div>
+                <b>1 %</b>
+                <span>
+                  por retirada, sustitución o reducción de medios personales sin autorización
+                  previa.
+                </span>
+              </div>
+              <div>
+                <b>10 %</b>
+                <span>límite individual sobre el precio del contrato, IVA excluido.</span>
+              </div>
+              <div>
+                <b>50 %</b>
+                <span>límite acumulado de penalidades.</span>
+              </div>
+            </div>
+            <p className="panel-note">
+              La propuesta corresponde al responsable del contrato; la decisión, al órgano de
+              contratación.
+            </p>
+          </Panel>
+        </div>
+      </div>
+
+      <div className="case-layout">
+        <Panel
+          eyebrow="EXPEDIENTES SIMULADOS"
+          title="Registro y estado de tramitación"
+          className="case-list-panel"
+        >
+          <div className="case-list">
+            {records.map((item) => (
+              <button
+                key={item.id}
+                className={selected?.id === item.id ? "active" : ""}
+                onClick={() => setSelectedId(item.id)}
+              >
+                <span className={`regime-tag ${item.regime.toLowerCase()}`}>{item.regime}</span>
+                <div>
+                  <b>{item.title}</b>
+                  <small>
+                    {item.id} · {item.period}
+                    {item.indicatorId ? ` · ${item.indicatorId}` : ""}
+                  </small>
+                </div>
+                <em className={`stage stage-${item.stage.toLowerCase().replace(" ", "-")}`}>
+                  {item.stage}
+                </em>
+                <Icon name="chevron" />
+              </button>
+            ))}
+          </div>
+        </Panel>
+        {selected && (
+          <Panel
+            eyebrow={`${selected.id} · ${selected.regime}`}
+            title={selected.title}
+            className="case-detail"
+          >
+            <div className="case-toolbar">
+              <span>Guardado automático en este navegador</span>
+              <button onClick={deleteRecord}>Eliminar expediente</button>
+            </div>
+            <div className="workflow">
+              {["Detectado", "Evaluación pendiente", "Propuesta", "Resuelto"].map(
+                (stage, index) => {
+                  const current = [
+                    "Detectado",
+                    "Evaluación pendiente",
+                    "Propuesta",
+                    "Resuelto",
+                  ].indexOf(selected.stage);
+                  return (
+                    <span key={stage} className={index <= current ? "done" : ""}>
+                      <i>{index + 1}</i>
+                      {stage}
+                    </span>
+                  );
+                },
+              )}
+            </div>
+            <div className="case-fields">
+              <label className="full">
+                Elemento CMIS asociado
+                <select
+                  value={selected.indicatorId ?? ""}
+                  onChange={(event) =>
+                    update(selected.id, { indicatorId: event.target.value || undefined })
+                  }
+                >
+                  <option value="">Sin indicador asociado</option>
+                  {CMIS_CATALOG.map((indicator) => (
+                    <option key={indicator.id} value={indicator.id}>
+                      {indicator.id} · {indicator.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {selected.indicatorId && catalogById.get(selected.indicatorId) && (
+                <div className="catalog-link-summary full">
+                  <b>{catalogById.get(selected.indicatorId)?.objective}</b>
+                  <span>{catalogById.get(selected.indicatorId)?.provenance}</span>
+                  <small>{catalogById.get(selected.indicatorId)?.calculation}</small>
+                </div>
+              )}
+              <label>
+                Fase
+                <select
+                  value={selected.stage}
+                  onChange={(event) =>
+                    update(selected.id, { stage: event.target.value as BreachRecord["stage"] })
+                  }
+                >
+                  <option>Detectado</option>
+                  <option>Evaluación pendiente</option>
+                  <option>Propuesta</option>
+                  <option>Resuelto</option>
+                </select>
+              </label>
+              <label>
+                Imputabilidad
+                <select
+                  value={selected.imputability}
+                  onChange={(event) =>
+                    update(selected.id, {
+                      imputability: event.target.value as BreachRecord["imputability"],
+                    })
+                  }
+                >
+                  <option>Pendiente</option>
+                  <option>No imputable</option>
+                  <option>Imputable</option>
+                </select>
+              </label>
+              <label>
+                Factor corrector acordado
+                <input
+                  type="number"
+                  min="0"
+                  step=".1"
+                  value={selected.correction}
+                  onChange={(event) =>
+                    update(selected.id, { correction: Number(event.target.value) })
+                  }
+                />
+              </label>
+              <label>
+                Propuesta (%)
+                <input
+                  type="number"
+                  min="0"
+                  max={selected.regime === "PCAP" ? 10 : 100}
+                  step=".1"
+                  value={selected.proposal}
+                  onChange={(event) =>
+                    update(selected.id, { proposal: Number(event.target.value) })
+                  }
+                />
+              </label>
+              <label className="full">
+                Fundamento
+                <input
+                  value={selected.basis}
+                  onChange={(event) => update(selected.id, { basis: event.target.value })}
+                />
+              </label>
+              <label className="full">
+                Resultado observado
+                <textarea
+                  value={selected.observed}
+                  onChange={(event) => update(selected.id, { observed: event.target.value })}
+                />
+              </label>
+              <label className="full">
+                Valor asignado / tratamiento PPT
+                <textarea
+                  value={selected.assigned}
+                  onChange={(event) => update(selected.id, { assigned: event.target.value })}
+                />
+              </label>
+              <label className="full">
+                Evidencias
+                <textarea
+                  value={selected.evidence}
+                  onChange={(event) => update(selected.id, { evidence: event.target.value })}
+                />
+              </label>
+              <label className="full">
+                Alegaciones
+                <textarea
+                  value={selected.allegation}
+                  onChange={(event) => update(selected.id, { allegation: event.target.value })}
+                />
+              </label>
+              <label className="full">
+                Decisión del órgano de contratación
+                <textarea
+                  value={selected.decision}
+                  onChange={(event) => update(selected.id, { decision: event.target.value })}
+                />
+              </label>
+              <label>
+                Porcentaje resuelto (%)
+                <input
+                  type="number"
+                  min="0"
+                  max={selected.regime === "PCAP" ? 10 : 100}
+                  step=".1"
+                  value={selected.resolved}
+                  onChange={(event) =>
+                    update(selected.id, { resolved: Number(event.target.value) })
+                  }
+                />
+              </label>
+            </div>
+            <div className="validation-note">
+              <Icon name="alert" />
+              <span>
+                El porcentaje resuelto solo debe registrarse tras la decisión competente. Cambiar la
+                fase no aplica automáticamente ningún importe.
+              </span>
+            </div>
+          </Panel>
+        )}
+      </div>
+
+      <div className="contract-bottom">
+        <Panel eyebrow="TRATAMIENTO ESPECIAL PPT" title="No medibles, muestras y estabilización">
+          <div className="special-treatment">
+            <div>
+              <span>Indicador no medible o sin muestra significativa</span>
+              <b>Asignar el valor objetivo</b>
+              <p>Se conserva por separado el resultado observado y la causa de no medición.</p>
+            </div>
+            <div>
+              <span>Indicador nuevo o modificado</span>
+              <b>Estabilización: 3 meses</b>
+              <p>Sujeta a acuerdo; no exime compromisos contractuales preexistentes.</p>
+            </div>
+          </div>
+        </Panel>
+        <Panel eyebrow="SEGUIMIENTO ECONÓMICO" title="Periodo de facturación y acumulado">
+          <div className="economic-settings">
+            <label>
+              Importe de adjudicación simulado, IVA excluido
+              <input
+                type="number"
+                min="0"
+                value={contractAmount}
+                onChange={(event) => setContractAmount(Number(event.target.value))}
+              />
+            </label>
+            <span>Los importes no constituyen liquidación contractual.</span>
+          </div>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Concepto</th>
+                  <th>Periodo</th>
+                  <th>Acumulado</th>
+                  <th>Importe acumulado</th>
+                  <th>Límite</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Ajustes PPT</th>
+                  <td>{formatPct(periodPpt, 1)}</td>
+                  <td>{formatPct(pptResolved, 1)}</td>
+                  <td>{formatNumber((pptResolved / 100) * contractAmount, 2)} €</td>
+                  <td>Alerta &gt;10 %</td>
+                </tr>
+                <tr>
+                  <th>Penalidades PCAP</th>
+                  <td>{formatPct(periodPcap, 1)}</td>
+                  <td>{formatPct(pcapResolved, 1)}</td>
+                  <td>{formatNumber((pcapResolved / 100) * contractAmount, 2)} €</td>
+                  <td>10 % individual · 50 % acumulado</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </Panel>
+      </div>
+    </div>
+  );
+}
+
+type ReportStatus = "Borrador" | "En revisión" | "Validado";
+type SavedReport = {
+  key: string;
+  identifier: string;
+  version: number;
+  status: ReportStatus;
+  period: string;
+  generatedAt: string;
+  responsible: string;
+  blocks: number[];
+  observations: string;
+  conclusions: string;
+  recommendations: string;
+};
+const REPORT_STORAGE_KEY = "CMIS-PROD:cmis-informes-v1";
+const loadSavedReports = (): SavedReport[] => {
+  try {
+    const parsed: unknown = JSON.parse(window.localStorage.getItem(REPORT_STORAGE_KEY) ?? "[]");
+    return Array.isArray(parsed) ? (parsed as SavedReport[]) : [];
+  } catch {
+    return [];
+  }
+};
+
+function ReportActivityChart({ data, year }: { data: DataRow[]; year: number }) {
+  const points = data.filter((row) => row.year === year).sort((a, b) => a.month - b.month);
+  const max = Math.max(1, ...points.flatMap((row) => [row.opened, row.closed]));
+  return (
+    <div className="report-activity-chart">
+      {points.map((row) => (
+        <div
+          key={row.month}
+          aria-label={`${MONTHS[row.month - 1]}: registradas ${formatNumber(row.opened)}, cerradas ${formatNumber(row.closed)}`}
+        >
+          <div>
+            <i className="opened" style={{ height: `${(row.opened / max) * 100}%` }} />
+            <i className="closed" style={{ height: `${(row.closed / max) * 100}%` }} />
+          </div>
+          <span>{MONTHS_SHORT[row.month - 1]}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Report({
+  periodTitle,
+  rows,
+  previousLabel,
+  compliant,
+  evaluable,
+  olaNumerator,
+  olaDenominator,
+  satisfaction,
+  opened,
+  closed,
+  actions,
+  contractActions,
+  breaches,
+  data,
+  year,
+  periodEnd,
+  frequency,
+  previous,
+}: {
+  periodTitle: string;
+  rows: DataRow[];
+  previousLabel: string;
+  compliant: number;
+  evaluable: number;
+  olaNumerator: number;
+  olaDenominator: number;
+  satisfaction: number | null;
+  opened: number;
+  closed: number;
+  actions: ActionItem[];
+  contractActions: CorrectiveAction[];
+  breaches: BreachRecord[];
+  data: DataRow[];
+  year: number;
+  periodEnd: number;
+  frequency: Frequency;
+  previous: DataRow[];
+}) {
+  const periodicity =
+    frequency === 1
+      ? "Mensual"
+      : frequency === 3
+        ? "Trimestral"
+        : frequency === 6
+          ? "Semestral"
+          : "Anual";
+  const baseIdentifier = `CMIS-INF-${year}-${String(periodEnd).padStart(2, "0")}`;
+  const [identifier, setIdentifier] = useState(baseIdentifier);
+  const [version, setVersion] = useState(1);
+  const [reportStatus, setReportStatus] = useState<ReportStatus>("Borrador");
+  const [responsible, setResponsible] = useState("CGP, con apoyo de la PMO");
+  const [generatedAt, setGeneratedAt] = useState(new Date().toISOString());
+  const [includedBlocks, setIncludedBlocks] = useState<number[]>([1, 2, 3, 4, 5, 6, 7]);
+  const [observations, setObservations] = useState("");
+  const [manualConclusions, setManualConclusions] = useState("");
+  const [recommendations, setRecommendations] = useState("");
+  const [savedReports, setSavedReports] = useState<SavedReport[]>(loadSavedReports);
+  const [reportNotice, setReportNotice] = useState("");
+  const previewRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    window.localStorage.setItem(REPORT_STORAGE_KEY, JSON.stringify(savedReports));
+  }, [savedReports]);
+  useEffect(() => {
+    setIdentifier(baseIdentifier);
+    setVersion(1);
+    setGeneratedAt(new Date().toISOString());
+  }, [baseIdentifier]);
+
+  const failures = ans.filter((indicator) => state(value(rows, indicator), indicator) === "bad");
+  const risks = ans.filter((indicator) => state(value(rows, indicator), indicator) === "risk");
+  const previousEvaluable = ans.filter(
+    (indicator) => state(value(previous, indicator), indicator) !== "na",
+  );
+  const previousCompliant = previousEvaluable.filter((indicator) =>
+    ["good", "risk"].includes(state(value(previous, indicator), indicator)),
+  );
+  const ansResult = evaluable ? (compliant / evaluable) * 100 : null;
+  const previousAns = previousEvaluable.length
+    ? (previousCompliant.length / previousEvaluable.length) * 100
+    : null;
+  const olaResult = olaDenominator ? (olaNumerator / olaDenominator) * 100 : null;
+  const periodStart = periodEnd - frequency + 1;
+  const relevantBreaches = breaches.filter((record) => {
+    const [recordMonthName, recordYear] = record.period.split(" ");
+    const recordMonth = MONTHS.indexOf(recordMonthName) + 1;
+    return Number(recordYear) === year && recordMonth >= periodStart && recordMonth <= periodEnd;
+  });
+  const pptRecords = relevantBreaches.filter((record) => record.regime === "PPT");
+  const pcapRecords = relevantBreaches.filter((record) => record.regime === "PCAP");
+  const approvedPpt = pptRecords.reduce((total, record) => total + (record.approvedAmount ?? 0), 0);
+  const approvedPcap = pcapRecords.reduce(
+    (total, record) => total + (record.approvedAmount ?? 0),
+    0,
+  );
+  const pendingProposals = relevantBreaches.filter(
+    (record) =>
+      (record.proposal > 0 || (record.proposedAmount ?? 0) > 0) && record.stage !== "Resuelto",
+  );
+  const periodActions = contractActions.filter((action) =>
+    relevantBreaches.some((record) => record.id === action.sourceId),
+  );
+  const generatedDate = new Date(generatedAt).toLocaleString("es-ES", {
+    dateStyle: "long",
+    timeStyle: "short",
+  });
+  const toggleBlock = (block: number) =>
+    setIncludedBlocks((current) =>
+      current.includes(block) ? current.filter((item) => item !== block) : [...current, block],
+    );
+  const generateReport = () => {
+    setGeneratedAt(new Date().toISOString());
+    setReportNotice(`Informe ${identifier} v${version} actualizado con los datos del periodo.`);
+  };
+  const saveDraft = () => {
+    const report: SavedReport = {
+      key: `${identifier}-v${version}`,
+      identifier,
+      version,
+      status: reportStatus,
+      period: periodTitle,
+      generatedAt,
+      responsible,
+      blocks: includedBlocks,
+      observations,
+      conclusions: manualConclusions,
+      recommendations,
+    };
+    setSavedReports((current) => [report, ...current.filter((item) => item.key !== report.key)]);
+    setReportNotice(`${report.key} guardado localmente.`);
+  };
+  const loadDraft = (draft: SavedReport) => {
+    setIdentifier(draft.identifier);
+    setVersion(draft.version);
+    setReportStatus(draft.status);
+    setGeneratedAt(draft.generatedAt);
+    setResponsible(draft.responsible);
+    setIncludedBlocks(draft.blocks);
+    setObservations(draft.observations);
+    setManualConclusions(draft.conclusions);
+    setRecommendations(draft.recommendations);
+    setReportNotice(`${draft.key} cargado para consulta.`);
+  };
+  const newVersion = () => {
+    setVersion((current) => current + 1);
+    setReportStatus("Borrador");
+    setGeneratedAt(new Date().toISOString());
+    setReportNotice("Nueva versión preparada. Guarda el borrador para incorporarla al histórico.");
+  };
+  const printReport = (pdf = false) => {
+    setReportNotice(
+      pdf
+        ? "Selecciona «Guardar como PDF» en el diálogo de impresión del navegador."
+        : "Vista de impresión preparada.",
+    );
+    window.print();
+  };
+  const exportIndicators = () => {
+    const escape = (value: string | number) => `"${String(value).replaceAll('"', '""')}"`;
+    const header = [
+      "ID",
+      "Familia",
+      "Indicador",
+      "Categoría",
+      "Objetivo",
+      "Resultado",
+      "Desviación",
+      "Tendencia",
+      "Estado",
+      "Periodo",
+    ];
+    const lines = CMIS_CATALOG.map((indicator) => {
+      const measurement = catalogResult(rows, indicator);
+      return [
+        indicator.id,
+        indicator.family,
+        indicator.name,
+        indicator.category,
+        indicator.objective,
+        measurement.result,
+        catalogDeviation(rows, indicator),
+        catalogTrend(rows, previous, indicator).text,
+        measurement.status,
+        periodTitle,
+      ]
+        .map(escape)
+        .join(";");
+    });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(
+      new Blob([`\uFEFF${header.map(escape).join(";")}\n${lines.join("\n")}`], {
+        type: "text/csv;charset=utf-8",
+      }),
+    );
+    link.download = `${identifier}_v${version}_indicadores.csv`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
+
+  const blockTitles = [
+    "Resumen ejecutivo",
+    "Actividad del servicio",
+    "Cumplimiento de ANS/SLA y OLA",
+    "Calidad, experiencia de usuario y eficiencia",
+    "Incumplimientos, penalizaciones y penalidades",
+    "Acciones correctivas, acuerdos y seguimiento",
+    "Conclusiones y mejora continua",
+  ];
+
+  return (
+    <div className="report-workspace">
+      <aside className="report-controls no-print">
+        <div className="report-controls-head">
+          <span>GENERADOR CMIS</span>
+          <h2>Configurar informe</h2>
+          <p>
+            {periodicity} · {periodTitle}
+          </p>
+        </div>
+        <div className="report-control-fields">
+          <label>
+            Identificador
+            <input value={identifier} onChange={(event) => setIdentifier(event.target.value)} />
+          </label>
+          <label>
+            Versión
+            <input
+              type="number"
+              min="1"
+              value={version}
+              onChange={(event) => setVersion(Number(event.target.value))}
+            />
+          </label>
+          <label>
+            Estado
+            <select
+              value={reportStatus}
+              onChange={(event) => setReportStatus(event.target.value as ReportStatus)}
+            >
+              <option>Borrador</option>
+              <option>En revisión</option>
+              <option>Validado</option>
+            </select>
+          </label>
+          <label>
+            Responsable
+            <input value={responsible} onChange={(event) => setResponsible(event.target.value)} />
+          </label>
+        </div>
+        <div className="block-selector">
+          <b>Bloques incluidos</b>
+          {blockTitles.map((title, index) => (
+            <label key={title}>
+              <input
+                type="checkbox"
+                checked={includedBlocks.includes(index + 1)}
+                onChange={() => toggleBlock(index + 1)}
+              />
+              <span>{index + 1}</span>
+              {title}
+            </label>
+          ))}
+        </div>
+        <div className="report-manual-fields">
+          <label>
+            Observaciones manuales
+            <textarea
+              value={observations}
+              onChange={(event) => setObservations(event.target.value)}
+              placeholder="Observaciones para el periodo…"
+            />
+          </label>
+          <label>
+            Conclusiones manuales
+            <textarea
+              value={manualConclusions}
+              onChange={(event) => setManualConclusions(event.target.value)}
+              placeholder="Conclusiones validadas…"
+            />
+          </label>
+          <label>
+            Recomendaciones
+            <textarea
+              value={recommendations}
+              onChange={(event) => setRecommendations(event.target.value)}
+              placeholder="Propuestas de mejora y optimización…"
+            />
+          </label>
+        </div>
+        <div className="report-control-actions">
+          <button onClick={generateReport}>
+            <Icon name="file" />
+            Generar informe
+          </button>
+          <button onClick={saveDraft}>
+            <Icon name="download" />
+            Guardar borrador
+          </button>
+          <button onClick={newVersion}>
+            <Icon name="plus" />
+            Nueva versión
+          </button>
+          <button onClick={() => previewRef.current?.scrollIntoView({ behavior: "smooth" })}>
+            <Icon name="grid" />
+            Vista previa
+          </button>
+          <button onClick={() => printReport()}>
+            <Icon name="print" />
+            Imprimir
+          </button>
+          <button onClick={() => printReport(true)}>
+            <Icon name="file" />
+            Exportar PDF
+          </button>
+          <button onClick={exportIndicators}>
+            <Icon name="download" />
+            Exportar CSV
+          </button>
+        </div>
+        {reportNotice && <div className="report-notice">{reportNotice}</div>}
+        <div className="report-history">
+          <b>Histórico local</b>
+          {savedReports
+            .filter((item) => item.period === periodTitle)
+            .map((draft) => (
+              <button key={draft.key} onClick={() => loadDraft(draft)}>
+                <span>
+                  {draft.identifier} · v{draft.version}
+                </span>
+                <small>
+                  {draft.status} · {new Date(draft.generatedAt).toLocaleDateString("es-ES")}
+                </small>
+              </button>
+            ))}
+          {!savedReports.some((item) => item.period === periodTitle) && (
+            <p>Sin borradores guardados para este periodo.</p>
+          )}
+        </div>
+      </aside>
+
+      <article className="report report-v2" ref={previewRef}>
+        <header className="report-institutional-header">
+          <div className="report-brand">
+            <span>CMIS</span>
+            <div>
+              <b>Cuadro de Mando Integral del Servicio</b>
+              <small>Informe de seguimiento del Service Desk</small>
+            </div>
+          </div>
+          <div className="report-header-period">
+            <small>Periodo de referencia</small>
+            <b>{periodTitle}</b>
+            <span>{periodicity}</span>
+          </div>
+        </header>
+        <section className="report-identification">
+          <div>
+            <span>Identificador</span>
+            <b>{identifier}</b>
+          </div>
+          <div>
+            <span>Versión</span>
+            <b>{version}</b>
+          </div>
+          <div>
+            <span>Fecha de generación</span>
+            <b>{generatedDate}</b>
+          </div>
+          <div>
+            <span>Responsable</span>
+            <b>{responsible}</b>
+          </div>
+          <div>
+            <span>Estado</span>
+            <b
+              className={`report-status report-status-${reportStatus.toLowerCase().replace(" ", "-")}`}
+            >
+              {reportStatus}
+            </b>
+          </div>
+          <div>
+            <span>Destinatario principal</span>
+            <b>Comité de Seguimiento</b>
+          </div>
+        </section>
+        <div className="report-academic-note">
+          <Icon name="info" />
+          <span>
+            <b>Prototipo académico.</b> Datos, resultados, expedientes y acuerdos simulados. Este
+            informe no acredita la prestación real ni sustituye decisiones contractuales.
+          </span>
+        </div>
+
+        {includedBlocks.includes(1) && (
+          <section className="report-block">
+            <div className="report-block-title">
+              <span>01</span>
+              <div>
+                <small>BLOQUE 1</small>
+                <h2>Resumen ejecutivo</h2>
+              </div>
+            </div>
+            <div className="report-summary-grid">
+              <article>
+                <span>Cumplimiento ANS/SLA</span>
+                <b>{formatPct(ansResult)}</b>
+                <small>
+                  {compliant}/{evaluable} evaluables
+                </small>
+              </article>
+              <article className="ola">
+                <span>OLA en plazo</span>
+                <b>{formatPct(olaResult)}</b>
+                <small>Sin umbral agregado</small>
+              </article>
+              <article className="kpi">
+                <span>Satisfacción</span>
+                <b>{formatPct(satisfaction, 0)}</b>
+                <small>ANS-SAT · objetivo &gt;80 %</small>
+              </article>
+              <article className="activity">
+                <span>Actividad</span>
+                <b>{formatNumber(opened)}</b>
+                <small>{formatNumber(closed)} cerradas</small>
+              </article>
+              <article className="bad">
+                <span>Incumplimientos</span>
+                <b>{failures.length}</b>
+                <small>{risks.length} en riesgo</small>
+              </article>
+            </div>
+            <div className="executive-narrative">
+              <p>
+                El cumplimiento de ANS/SLA es {formatPct(ansResult)}. Frente a {previousLabel}, la
+                variación es{" "}
+                {ansResult != null && previousAns != null
+                  ? `${ansResult - previousAns >= 0 ? "+" : ""}${formatNumber(ansResult - previousAns, 1)} pp`
+                  : "no evaluable"}
+                . Se han registrado {formatNumber(opened)} solicitudes y quedan{" "}
+                {formatNumber(rows.at(-1)?.backlog ?? null)} incidencias pendientes.
+              </p>
+              <p>
+                <b>Atención requerida:</b>{" "}
+                {failures.length
+                  ? `${failures.length} controles ANS incumplidos requieren análisis de causa.`
+                  : "No se detectan incumplimientos ANS en el periodo."}{" "}
+                Los OLA y KPI sin umbral se analizan como desviaciones operativas.
+              </p>
+              {observations && (
+                <p>
+                  <b>Observaciones:</b> {observations}
+                </p>
+              )}
+            </div>
+          </section>
+        )}
+
+        {includedBlocks.includes(2) && (
+          <section className="report-block">
+            <div className="report-block-title">
+              <span>02</span>
+              <div>
+                <small>BLOQUE 2</small>
+                <h2>Actividad del servicio</h2>
+              </div>
+            </div>
+            <div className="report-two-columns">
+              <div>
+                <h3>Volumen y situación</h3>
+                <table>
+                  <tbody>
+                    <tr>
+                      <th>Incidencias registradas</th>
+                      <td>{formatNumber(sum(rows, "incidents"))}</td>
+                    </tr>
+                    <tr>
+                      <th>Peticiones registradas</th>
+                      <td>{formatNumber(sum(rows, "requests"))}</td>
+                    </tr>
+                    <tr>
+                      <th>Solicitudes cerradas</th>
+                      <td>{formatNumber(closed)}</td>
+                    </tr>
+                    <tr>
+                      <th>Backlog de incidencias</th>
+                      <td>{formatNumber(rows.at(-1)?.backlog ?? null)}</td>
+                    </tr>
+                    <tr>
+                      <th>Incidencias P1</th>
+                      <td>{formatNumber(sum(rows, "p1count"))}</td>
+                    </tr>
+                    <tr>
+                      <th>P2 / P3 por volumen</th>
+                      <td>Pendiente de configuración</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <h3>Canales de entrada</h3>
+                {[
+                  ["Portal web", "web"],
+                  ["Correo", "email"],
+                  ["Teléfono", "phone"],
+                  ["Presencial", "onsite"],
+                ].map(([label, key]) => (
+                  <div className="report-bar" key={key}>
+                    <span>{label}</span>
+                    <div>
+                      <i style={{ width: `${opened ? (sum(rows, key) / opened) * 100 : 0}%` }} />
+                    </div>
+                    <b>{formatNumber(sum(rows, key))}</b>
+                  </div>
+                ))}
+                <h3>Niveles de soporte</h3>
+                <p>
+                  N1: {formatPct(ratio(rows, "n1"))} · N2: {formatPct(ratio(rows, "n2"))} · Otros
+                  niveles: {formatPct(ratio(rows, "other"))} · Proveedor externo:{" "}
+                  {formatPct(ratio(rows, "external"))}.
+                </p>
+              </div>
+            </div>
+            <h3>Evolución de solicitudes registradas y cerradas</h3>
+            <ReportActivityChart data={data} year={year} />
+            <div className="report-chart-legend">
+              <span>
+                <i className="opened" />
+                Registradas
+              </span>
+              <span>
+                <i className="closed" />
+                Cerradas
+              </span>
+            </div>
+          </section>
+        )}
+
+        {includedBlocks.includes(3) && (
+          <section className="report-block">
+            <div className="report-block-title">
+              <span>03</span>
+              <div>
+                <small>BLOQUE 3</small>
+                <h2>Cumplimiento de ANS/SLA y OLA</h2>
+              </div>
+            </div>
+            <div className="report-catalog-summary">
+              <span>
+                <b>20</b> controles ANS/SLA
+              </span>
+              <span className="ola">
+                <b>6</b> objetivos OLA
+              </span>
+              <span>
+                <b>
+                  {
+                    CMIS_CATALOG.filter(
+                      (indicator) =>
+                        ["ANS", "OLA"].includes(indicator.family) &&
+                        catalogResult(rows, indicator).numeric == null,
+                    ).length
+                  }
+                </b>{" "}
+                sin medición
+              </span>
+            </div>
+            <div className="table-wrap">
+              <table className="report-results-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Indicador</th>
+                    <th>Objetivo</th>
+                    <th>Resultado</th>
+                    <th>Desviación</th>
+                    <th>Tendencia</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {CMIS_CATALOG.filter((indicator) =>
+                    ["ANS", "OLA"].includes(indicator.family),
+                  ).map((indicator) => {
+                    const measurement = catalogResult(rows, indicator);
+                    return (
+                      <tr key={indicator.id}>
+                        <td>
+                          <code>{indicator.id}</code>
+                        </td>
+                        <th>{indicator.name}</th>
+                        <td>{indicator.objective}</td>
+                        <td>{measurement.result}</td>
+                        <td>{catalogDeviation(rows, indicator)}</td>
+                        <td>{catalogTrend(rows, previous, indicator).text}</td>
+                        <td>
+                          <span
+                            className={`detail-state state-${catalogStateGroup(measurement.status).toLowerCase()}`}
+                          >
+                            <i />
+                            {measurement.status}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {includedBlocks.includes(4) && (
+          <section className="report-block">
+            <div className="report-block-title">
+              <span>04</span>
+              <div>
+                <small>BLOQUE 4</small>
+                <h2>Calidad, experiencia de usuario y eficiencia</h2>
+              </div>
+            </div>
+            <div className="report-summary-grid compact">
+              <article className="kpi">
+                <span>Satisfacción</span>
+                <b>{formatPct(satisfaction, 0)}</b>
+              </article>
+              <article className="kpi">
+                <span>FCR</span>
+                <b>{catalogResult(rows, catalogById.get("KPI-12")!).result}</b>
+              </article>
+              <article className="kpi">
+                <span>Ocupación</span>
+                <b>{catalogResult(rows, catalogById.get("KPI-28")!).result}</b>
+              </article>
+              <article className="kpi">
+                <span>Conocimiento</span>
+                <b>{catalogResult(rows, catalogById.get("KPI-23")!).result}</b>
+              </article>
+            </div>
+            {[
+              ...new Set(
+                CMIS_CATALOG.filter((indicator) => indicator.family === "KPI").map(
+                  (indicator) => indicator.category,
+                ),
+              ),
+            ].map((category) => (
+              <div className="report-kpi-group" key={category}>
+                <h3>{category}</h3>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Indicador</th>
+                      <th>Resultado</th>
+                      <th>Tendencia</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {CMIS_CATALOG.filter(
+                      (indicator) => indicator.family === "KPI" && indicator.category === category,
+                    ).map((indicator) => {
+                      const measurement = catalogResult(rows, indicator);
+                      return (
+                        <tr key={indicator.id}>
+                          <td>
+                            <code>{indicator.id}</code>
+                          </td>
+                          <th>{indicator.name}</th>
+                          <td>{measurement.result}</td>
+                          <td>{catalogTrend(rows, previous, indicator).text}</td>
+                          <td>{measurement.status}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+            <h3>Evolución de ANS y satisfacción</h3>
+            <EvolutionChart
+              data={data.filter((row) => row.year === year)}
+              activeMonth={periodEnd}
+            />
+          </section>
+        )}
+
+        {includedBlocks.includes(5) && (
+          <section className="report-block">
+            <div className="report-block-title">
+              <span>05</span>
+              <div>
+                <small>BLOQUE 5</small>
+                <h2>Incumplimientos, penalizaciones y penalidades</h2>
+              </div>
+            </div>
+            <div className="report-summary-grid compact">
+              <article className="bad">
+                <span>Expedientes</span>
+                <b>{relevantBreaches.length}</b>
+              </article>
+              <article>
+                <span>PPT</span>
+                <b>{pptRecords.length}</b>
+                <small>Aprobado: {formatNumber(approvedPpt, 2)} €</small>
+              </article>
+              <article>
+                <span>PCAP</span>
+                <b>{pcapRecords.length}</b>
+                <small>Aprobado: {formatNumber(approvedPcap, 2)} €</small>
+              </article>
+              <article className="activity">
+                <span>Propuestas pendientes</span>
+                <b>{pendingProposals.length}</b>
+              </article>
+            </div>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Expediente</th>
+                    <th>Tipo</th>
+                    <th>Indicador</th>
+                    <th>Imputabilidad</th>
+                    <th>Propuesto</th>
+                    <th>Aprobado</th>
+                    <th>Tramitación</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {relevantBreaches.map((record) => (
+                    <tr key={record.id}>
+                      <th>
+                        {record.id} · {record.title}
+                      </th>
+                      <td>{record.regime}</td>
+                      <td>{record.indicatorId ?? "Sin indicador"}</td>
+                      <td>{record.imputability}</td>
+                      <td>{formatNumber(record.proposedAmount ?? 0, 2)} €</td>
+                      <td>{formatNumber(record.approvedAmount ?? 0, 2)} €</td>
+                      <td>{record.reviewStep ?? record.stage}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="report-caution">
+              Las desviaciones OLA y KPI no generan penalizaciones automáticas. Los importes solo
+              reflejan registros simulados introducidos en el módulo contractual.
+            </p>
+          </section>
+        )}
+
+        {includedBlocks.includes(6) && (
+          <section className="report-block">
+            <div className="report-block-title">
+              <span>06</span>
+              <div>
+                <small>BLOQUE 6</small>
+                <h2>Acciones correctivas, acuerdos y seguimiento</h2>
+              </div>
+            </div>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Acción</th>
+                    <th>Origen</th>
+                    <th>Descripción</th>
+                    <th>Responsable</th>
+                    <th>Fecha objetivo</th>
+                    <th>Estado</th>
+                    <th>Eficacia</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {periodActions.map((action) => (
+                    <tr key={action.id}>
+                      <td>
+                        <code>{action.id}</code>
+                      </td>
+                      <td>{action.sourceId}</td>
+                      <th>{action.description}</th>
+                      <td>{action.owner}</td>
+                      <td>{action.due || "Sin fecha"}</td>
+                      <td>{action.status}</td>
+                      <td>{action.effectiveness}</td>
+                    </tr>
+                  ))}
+                  {!periodActions.length && (
+                    <tr>
+                      <td colSpan={7}>Sin acciones contractuales asociadas al periodo.</td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+            <h3>Acciones operativas del cuadro de mando</h3>
+            <ActionsTable items={actions} />
+            <div className="report-governance">
+              <b>Acuerdos y compromisos:</b> consultar las decisiones y evidencias registradas en
+              cada expediente. No se incorporan acuerdos reales; los ejemplos del prototipo son
+              simulados. El Comité de Seguimiento revisa mensualmente resultados y acciones; el
+              Comité Estratégico revisa trimestralmente tendencias e impacto.
+            </div>
+          </section>
+        )}
+
+        {includedBlocks.includes(7) && (
+          <section className="report-block">
+            <div className="report-block-title">
+              <span>07</span>
+              <div>
+                <small>BLOQUE 7</small>
+                <h2>Conclusiones y mejora continua</h2>
+              </div>
+            </div>
+            <div className="conclusion-grid">
+              <div>
+                <h3>Valoración global</h3>
+                <p>
+                  {manualConclusions ||
+                    `El periodo presenta un cumplimiento ANS/SLA de ${formatPct(ansResult)} y ${failures.length} incumplimientos evaluables. La valoración definitiva requiere revisión del CGP y validación en los órganos de gobernanza.`}
+                </p>
+              </div>
+              <div>
+                <h3>Riesgos y oportunidades</h3>
+                <p>
+                  {failures.length
+                    ? "Analizar las causas de los controles incumplidos y verificar su imputabilidad."
+                    : "Mantener la vigilancia de los indicadores en riesgo y de las tendencias operativas."}{" "}
+                  La disponibilidad del catálogo integrado permite reforzar la trazabilidad y la
+                  calidad de la medición.
+                </p>
+              </div>
+              <div>
+                <h3>Recomendaciones y optimización</h3>
+                <p>
+                  {recommendations ||
+                    "Completar las mediciones pendientes, validar los OLA durante la transición y revisar la eficacia de las acciones abiertas sin crear nuevos compromisos contractuales."}
+                </p>
+              </div>
+              <div>
+                <h3>Prioridades del siguiente periodo</h3>
+                <p>
+                  Seguimiento de{" "}
+                  {contractActions.filter((action) => action.status !== "Cerrada").length} acciones
+                  abiertas, revisión de evidencias y actualización del histórico. Las prioridades se
+                  someterán al Comité de Seguimiento.
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
+
+        <footer className="report-print-footer">
+          <span>
+            {identifier} · v{version} · {reportStatus}
+          </span>
+          <span>CMIS · Datos simulados con finalidad académica</span>
+          <span className="page-counter">Página</span>
+        </footer>
+      </article>
+    </div>
+  );
+}
+
+function LegacyReport(props: {
+  periodTitle: string;
+  rows: DataRow[];
+  previousLabel: string;
+  compliant: number;
+  evaluable: number;
+  olaNumerator: number;
+  olaDenominator: number;
+  satisfaction: number | null;
+  opened: number;
+  closed: number;
+  actions: ActionItem[];
+}) {
+  const failures = ans.filter(
+    (indicator) => state(value(props.rows, indicator), indicator) === "bad",
+  );
+  const risks = ans.filter(
+    (indicator) => state(value(props.rows, indicator), indicator) === "risk",
+  );
+  return (
+    <article className="report">
+      <div className="report-cover">
+        <span>BORRADOR AUTOMÁTICO</span>
+        <h2>Informe mensual de seguimiento CMIS</h2>
+        <p>{props.periodTitle}</p>
+        <div>
+          <small>Responsable de elaboración</small>
+          <b>CGP con apoyo de la PMO</b>
+          <small>Destinatario principal</small>
+          <b>Comité de Seguimiento</b>
+        </div>
+      </div>
+      <section>
+        <span className="report-number">01</span>
+        <div>
+          <h3>Resumen ejecutivo</h3>
+          <p>
+            Durante el periodo se han cumplido{" "}
+            <b>
+              {props.compliant} de {props.evaluable} mediciones evaluables
+            </b>
+            , incluyendo los indicadores clasificados en riesgo. Se registraron{" "}
+            {formatNumber(props.opened)} solicitudes y se cerraron {formatNumber(props.closed)}. La
+            comparación de referencia corresponde a {props.previousLabel}.
+          </p>
+          <div className="report-highlights">
+            <span>
+              <b>{failures.length}</b> incumplimientos
+            </span>
+            <span>
+              <b>{risks.length}</b> indicadores en riesgo
+            </span>
+            <span>
+              <b>{formatPct(props.satisfaction, 0)}</b> satisfacción
+            </span>
+          </div>
+        </div>
+      </section>
+      <section>
+        <span className="report-number">02</span>
+        <div>
+          <h3>Cumplimiento de los ANS</h3>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Indicador</th>
+                  <th>Objetivo</th>
+                  <th>Resultado</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ans.map((indicator) => (
+                  <tr key={indicator.id}>
+                    <th>{indicator.label}</th>
+                    <td>{objective(indicator)}</td>
+                    <td>{formatPct(value(props.rows, indicator))}</td>
+                    <td>{stateLabel[state(value(props.rows, indicator), indicator)]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section>
+        <span className="report-number">03</span>
+        <div>
+          <h3>Indicadores adicionales de calidad y eficiencia</h3>
+          <p>
+            La satisfacción de usuarios alcanza el {formatPct(props.satisfaction)}. El cumplimiento
+            operativo de OLA es del{" "}
+            {formatPct(
+              props.olaDenominator ? (props.olaNumerator / props.olaDenominator) * 100 : null,
+            )}
+            , equivalente a {formatNumber(props.olaNumerator)} de{" "}
+            {formatNumber(props.olaDenominator)} actuaciones en plazo.
+          </p>
+          <div className="table-wrap report-data-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Indicador adicional</th>
+                  <th>Resultado</th>
+                  <th>Consideración</th>
+                </tr>
+              </thead>
+              <tbody>
+                {["KPI-12", "KPI-18", "KPI-30", "KPI-28"].map((id) => {
+                  const indicator = catalogById.get(id);
+                  if (!indicator) return null;
+                  const measurement = catalogResult(props.rows, indicator);
+                  return (
+                    <tr key={id}>
+                      <th>
+                        <code>{id}</code> · {indicator.name}
+                      </th>
+                      <td>{measurement.result}</td>
+                      <td>{indicator.objective}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section>
+        <span className="report-number">04</span>
+        <div>
+          <h3>Análisis de volumen y tipologías</h3>
+          <p>
+            Se han registrado {formatNumber(props.opened)} solicitudes:{" "}
+            {formatNumber(sum(props.rows, "incidents"))} incidencias y{" "}
+            {formatNumber(sum(props.rows, "requests"))} peticiones. Durante el periodo se cerraron{" "}
+            {formatNumber(props.closed)} registros.
+          </p>
+          <div className="report-volume">
+            {[
+              ["Portal web", "web"],
+              ["Correo", "email"],
+              ["Teléfono", "phone"],
+              ["Presencial", "onsite"],
+            ].map(([label, key]) => (
+              <div key={key}>
+                <span>{label}</span>
+                <b>{formatNumber(sum(props.rows, key))}</b>
+                <i>
+                  {formatPct(props.opened ? (sum(props.rows, key) / props.opened) * 100 : null, 0)}
+                </i>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section>
+        <span className="report-number">05</span>
+        <div>
+          <h3>Incidencias relevantes y gestión operativa</h3>
+          <p>
+            Se registraron {formatNumber(sum(props.rows, "p1count"))} incidencias P1,{" "}
+            {formatNumber(sum(props.rows, "complaints"))} quejas o reclamaciones y{" "}
+            {formatNumber(sum(props.rows, "recurring"))} incidencias recurrentes. Los casos
+            relevantes deben analizarse individualmente con su trazabilidad operativa, sin inferir
+            automáticamente imputabilidad ni consecuencias contractuales.
+          </p>
+          <div className="report-callout">
+            <Icon name="info" />
+            <span>
+              Las desviaciones detectadas se revisan mensualmente junto con sus causas, evidencias y
+              medidas de contención.
+            </span>
+          </div>
+        </div>
+      </section>
+      <section>
+        <span className="report-number">06</span>
+        <div>
+          <h3>Plan de acción y mejora continua</h3>
+          <ActionsTable items={props.actions} />
+          <p className="report-after-table">
+            El Comité de Seguimiento realiza la revisión mensual de resultados, desviaciones y
+            acciones correctivas, incluyendo responsables, fechas objetivo y estado de ejecución.
+          </p>
+        </div>
+      </section>
+      <section>
+        <span className="report-number">07</span>
+        <div>
+          <h3>Seguimiento de acuerdos anteriores</h3>
+          <div className="table-wrap report-data-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Acuerdo simulado</th>
+                  <th>Responsable</th>
+                  <th>Situación</th>
+                  <th>Próxima revisión</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Ajuste de cobertura en franjas de mayor demanda</th>
+                  <td>CGP</td>
+                  <td>En seguimiento</td>
+                  <td>Comité de Seguimiento</td>
+                </tr>
+                <tr>
+                  <th>Revisión del circuito de registro no web</th>
+                  <td>CGP / PMO</td>
+                  <td>Abierto</td>
+                  <td>Próxima sesión mensual</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="report-governance">
+            <b>Gobernanza:</b> el Comité de Seguimiento revisa mensualmente resultados,
+            desviaciones, acciones correctivas y acuerdos pendientes. El Comité Estratégico revisa
+            trimestralmente las tendencias, el impacto de las mejoras implantadas y las propuestas
+            de optimización del servicio.
+          </p>
+        </div>
+      </section>
+      <div className="report-disclaimer">
+        <Icon name="info" />
+        <p>
+          <b>Documento para revisión.</b> Este borrador no sustituye la validación del informe, la
+          evaluación de imputabilidad ni el tratamiento contractual de penalidades. Todos los datos
+          son simulados. Elaborado por el CGP con apoyo de la PMO para su presentación al Comité de
+          Seguimiento.
+        </p>
+      </div>
+    </article>
+  );
+}
+
+export default App;
