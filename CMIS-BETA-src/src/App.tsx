@@ -1265,6 +1265,19 @@ function Import154({file,data,onApply,onClose}:{file:ImportFile154;data:DataRow[
  <details><summary>Historial local de importaciones</summary>{loadLog151().filter(x=>x.reason.startsWith("Importación CSV:")).slice().reverse().map((x,i)=><p key={i}>{x.at} · {x.period} · {x.reason} · {x.changes.length} campos</p>)}</details>
  <p className="panel-note">No elimina otros periodos. No existe conexión a la API de GLPI. El historial es local y no constituye una auditoría centralizada.</p></div></section>;
 }
+function Exchange157({rows,year,month,frequency}:{rows:DataRow[];year:number;month:number;frequency:Frequency}){
+ const [common,setCommon]=useState("CESUS-2026-001");
+ const [target,setTarget]=useState("CESUS");
+ const [notice,setNotice]=useState("");
+ const period=year+"-"+String(month).padStart(2,"0");
+ const download=()=>{
+   if(!isDefault156||frequency!==1||rows.length!==1||! /^[A-Z0-9][A-Z0-9-]{2,39}$/.test(common)||target!=="CESUS"){setNotice("Selecciona Service Desk, un mes con mediciones y una correspondencia CESUS válida.");return;}
+   const payload={type:"etp-cmis-input",schema:1,environment:"beta",projectId:common,targetScspId:target,period,generated:new Date().toISOString(),catalog:"CESUS",project:{id:target,mode:"cesus"},serviceId:activeService156.id,rows:CMIS_CATALOG.map(i=>{const m=catalogResult(rows,i);return {id:i.id,title:i.name,family:i.family,unit:i.unit,result:m.numeric,display:m.result,status:m.status,evidence:"CMIS-BETA · medición académica simulada · "+period};}),notice:"Resultados consolidados para revisión, sin validación contractual ni penalización automática."};
+   const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
+   const link=document.createElement("a");link.href=url;link.download="CMIS-BETA_"+common+"_"+period+".json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setNotice("Resumen exportado. Revisa la correspondencia en ETP antes de utilizarlo en SCSP.");
+ };
+ return <details className="panel no-print"><summary>Intercambio ETP / SCSP · CAM-157</summary><div className="ans148-body"><p>Exportación mensual consolidada de los 57 indicadores del catálogo CESUS. No modifica registros de SCSP.</p><div className="ans148-filters"><label>ID común ETP <input value={common} onChange={e=>setCommon(e.target.value.toUpperCase())}/></label><label>Proyecto SCSP <input value={target} onChange={e=>setTarget(e.target.value)}/></label><button type="button" onClick={download} disabled={!isDefault156||frequency!==1||rows.length!==1}>Exportar resumen JSON</button></div><p role="status">{notice}</p><p><a href="../ETP-BETA/">Comprobar correspondencias en ETP-BETA</a> · <a href="../SCSP-BETA/">Consultar SCSP-BETA</a></p></div></details>;
+}
 function App() {
   const [data, setData] = useState<DataRow[]>(loadLocalMeasurements);
   const [importFile154,setImportFile154]=useState<ImportFile154|null>(null);
@@ -1490,7 +1503,7 @@ function App() {
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS-BETA</h1>
-            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.12</span>
+            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.13</span>
           </div>
         </div>
         <div className="topbar-tools">
@@ -1564,6 +1577,7 @@ function App() {
 
       <main>
         <ServiceSelector156/>
+        <Exchange157 rows={rows} year={year} month={period.end} frequency={frequency}/>
         {importFile154&&<Import154 key={importFile154.name+importFile154.records.length} file={importFile154} data={data} onApply={applyImport154} onClose={()=>setImportFile154(null)}/>}
         {showMeasurements151&&<Measurements151 data={data} onSave={saveMeasurement151}/>}
         <section className="filter-bar" aria-label="Filtros">
