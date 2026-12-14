@@ -1547,7 +1547,7 @@ function App() {
             ))}
           </div>
           <div className="cmis-side-footer145">
-            <a href="../ETP-BETA/" title="Volver a ETP-BETA" aria-label="Volver a ETP-BETA"><span aria-hidden="true">↗</span><span className="cmis-label145">Volver a ETP-BETA</span></a>
+            <details className="eco-nav178"><summary title="Ecosistema ETP · Preproducción"><span aria-hidden="true">▦</span> <span className="eco-label178">Ecosistema ETP</span></summary><div className="eco-links178" aria-label="Aplicaciones de preproducción"><a href="../ETP-BETA/" title="Portal del ecosistema · BETA" aria-label="ETP-BETA: Portal del ecosistema"><span className="eco-code178">ETP</span><span className="eco-label178">Portal del ecosistema</span><span className="eco-arrow178" aria-hidden="true">↗</span></a><a href="../SCSP-BETA/" title="Control y seguimiento · BETA" aria-label="SCSP-BETA: Control y seguimiento"><span className="eco-code178">SCSP</span><span className="eco-label178">Control y seguimiento</span><span className="eco-arrow178" aria-hidden="true">↗</span></a><a href="../EVA-BETA/" title="Evaluación de ofertas · BETA" aria-label="EVA-BETA: Evaluación de ofertas"><span className="eco-code178">EVA</span><span className="eco-label178">Evaluación de ofertas</span><span className="eco-arrow178" aria-hidden="true">↗</span></a><a href="../GTC-BETA/" title="Turnos y cobertura · BETA" aria-label="GTC-BETA: Turnos y cobertura"><span className="eco-code178">GTC</span><span className="eco-label178">Turnos y cobertura</span><span className="eco-arrow178" aria-hidden="true">↗</span></a></div></details>
           </div>
         </nav>
       </aside>
