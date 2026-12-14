@@ -19,3 +19,6 @@ Estilos de pantalla para tablas de consulta, filtros y buscadores de las cinco a
 
 ## CAM-186 · indicators.css
 Geometría, espaciado, tipografía numérica y dimensiones de iconos existentes en tarjetas de indicadores de las cinco aplicaciones BETA. Conserva los colores semánticos, los semáforos, las métricas y sus acciones. No crea iconos nuevos ni modifica cálculos. Pendiente de comprobación visual en navegador.
+
+## CAM-187 · dialogs.css
+Presentación compartida de diálogos, campos, foco, avisos existentes y adaptación móvil de formularios. Conserva eventos, mensajes, estados semánticos, validación y almacenamiento. Los diálogos nativos alert/confirm siguen gestionados por el navegador; no se sustituyen. Pendiente de comprobación visual y funcional.
