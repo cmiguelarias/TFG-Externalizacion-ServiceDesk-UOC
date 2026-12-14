@@ -32,3 +32,6 @@ Informes HTML completos e individuales, exportación CSV de resultados y justifi
 
 ### CAM-88 — EVA 2.1-RC1
 Refuerzo de recuperación del modelo CESUS, aviso sobre pérdida de justificaciones al cambiar criterios, seis casos de comprobación de cálculo disponibles desde la interfaz. Inspección estática sin identificadores duplicados y motor principal idéntico a dev.6. Valoración general favorable del usuario sobre dev.6, no ejecución formal de todos los casos. Desarrollo 1d7cb7bdf485801b5c4020658b76f8efc7daafcb; publicación beta 6bdd9d85382270125b6960659d708f63f5c0c112. Producción intacta; despliegue y pruebas funcionales RC1 pendientes.
+
+### CAM-89 — EVA 3.0 BETA
+Promoción autorizada por el usuario. Archivo EVA-2.0 idéntico al original (blob 74a282b6f7e02664206b5a588903a36a12727f94). Producción con clave EVA-PROD-PORTFOLIO-v1, separada de beta. La versión 2.0 no guardaba automáticamente; admite recuperación de copias JSON previas compatibles. RC1 permanece disponible. Commit archivo b7916a94e2762f62a48db023e02496db901502ec; promoción 7341c5e8841d0aa81a7585d76867db0d6c3c0d0c. Pruebas funcionales formales y comprobación de despliegue pendientes de confirmación.
