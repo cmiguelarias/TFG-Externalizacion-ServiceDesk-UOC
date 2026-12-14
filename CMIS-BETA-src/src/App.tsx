@@ -1344,7 +1344,7 @@ function App() {
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS-BETA</h1>
-            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.4</span>
+            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.5</span>
           </div>
         </div>
         <div className="topbar-tools">
@@ -2406,6 +2406,32 @@ function AnsReview148({rows,previous,expected,onSelect}:{rows:DataRow[];previous
     {!selected.length&&<p>No hay indicadores para los filtros seleccionados.</p>}
     <p className="panel-note">La muestra refleja los acumulados originales de numerador y denominador, no una nueva fórmula. La rotación conserva su cálculo anual. Las alertas preventivas mantienen el margen existente de 2 pp. Datos simulados, sin certificación ni penalización automática.</p></div></section>;
 }
+function OlaReview149({rows,previous,expected,onSelect}:{rows:DataRow[];previous:DataRow[];expected:number;onSelect:(id:string)=>void}){
+  const [priority,setPriority]=useState("all");
+  const [phase,setPhase]=useState("all");
+  const [availability,setAvailability]=useState("all");
+  const complete=rows.length===expected&&previous.length===expected;
+  const items=ola.map(i=>{
+    const [n,d]=pair(rows,i.id),[pn,pd]=pair(previous,i.id);
+    const valid=d>0&&n>=0&&n<=d&&Number.isFinite(n)&&Number.isFinite(d);
+    const priorValid=complete&&pd>0&&pn>=0&&pn<=pd&&Number.isFinite(pn)&&Number.isFinite(pd);
+    return {i,catalog:catalogById.get(i.catalogId),n,d,valid,rate:valid?n/d*100:null,prior:priorValid?pn/pd*100:null,out:valid?d-n:null,p:i.catalogId.slice(4,6),phase:i.catalogId.endsWith("DER")?"DER":"ACE"};
+  });
+  const selected=items.filter(x=>(priority==="all"||x.p===priority)&&(phase==="all"||x.phase===phase)&&(availability==="all"||(availability==="outside"?x.out!=null&&x.out>0:availability==="measured"?x.valid:!x.valid)));
+  const aggregate=(list:typeof items)=>{const v=list.filter(x=>x.valid),n=v.reduce((s,x)=>s+x.n,0),d=v.reduce((s,x)=>s+x.d,0);return {n,d,out:d-n,rate:d?n/d*100:null,coverage:v.length,total:list.length};};
+  const all=aggregate(items);
+  const pp=(n:number|null)=>n==null?"N/E":(n>0?"+":"")+formatNumber(n,2)+" pp";
+  const download=()=>{const q=(v:unknown)=>'"'+String(v??"").replaceAll('"','""')+'"';const lines=[["ID","Objetivo temporal","En plazo","Total evaluado","Fuera de plazo","Resultado","Anterior","Variación","Referencia"],...selected.map(x=>[x.i.catalogId,x.i.time,x.valid?x.n:"N/E",x.valid?x.d:"N/E",x.out??"N/E",formatPct(x.rate),formatPct(x.prior),pp(x.rate!=null&&x.prior!=null?x.rate-x.prior:null),x.catalog?.reference??""])];const url=URL.createObjectURL(new Blob(["\uFEFF"+lines.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="cmis_ola_revision.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  return <section className="panel ola149"><header className="panel-header"><span>CAM-149 · COORDINACIÓN OPERATIVA</span><h2>Derivación y aceptación · análisis de los seis OLA</h2></header><div className="ans148-body">
+    <div className="ans148-stats"><div><strong>{all.coverage}/{all.total}</strong><span>Objetivos con medición</span></div><div><strong>{formatNumber(all.n)}</strong><span>Actuaciones en plazo</span></div><div><strong>{all.coverage?formatNumber(all.out):"N/E"}</strong><span>Fuera de plazo</span></div><div><strong>{formatPct(all.rate)}</strong><span>Resultado ponderado</span></div></div>
+    <div className="ola149-grid">{["P1","P2","P3"].map(p=><button type="button" key={p} aria-pressed={priority===p} onClick={()=>setPriority(priority===p?"all":p)}><b>{p}</b>{["DER","ACE"].map(f=>{const x=items.find(i=>i.p===p&&i.phase===f);return <span key={f}>{f==="DER"?"Derivación":"Aceptación"} · {formatPct(x?.rate??null)} <small>{x?.i.time}</small></span>})}</button>)}</div>
+    <div className="ans148-filters"><label>Prioridad <select value={priority} onChange={e=>setPriority(e.target.value)}><option value="all">Todas</option><option>P1</option><option>P2</option><option>P3</option></select></label><label>Proceso <select value={phase} onChange={e=>setPhase(e.target.value)}><option value="all">Todos</option><option value="DER">Derivación</option><option value="ACE">Aceptación</option></select></label><label>Medición <select value={availability} onChange={e=>setAvailability(e.target.value)}><option value="all">Todas</option><option value="outside">Con actuaciones fuera de plazo</option><option value="measured">Medidos</option><option value="missing">Sin muestra válida</option></select></label><button type="button" onClick={()=>{setPriority("all");setPhase("all");setAvailability("all")}}>Limpiar</button><button type="button" onClick={download} disabled={!selected.length}>Exportar selección</button></div>
+    <p className="panel-note">{selected.length} de 6 objetivos · {complete?"Comparación entre periodos completos":"Comparación anterior no disponible: periodos incompletos"}.</p>
+    <div className="table-wrap"><table><thead><tr><th>Objetivo / referencia</th><th>Plazo</th><th>En plazo / total</th><th>Fuera de plazo</th><th>Resultado</th><th>Anterior</th><th>Variación</th></tr></thead><tbody>{selected.map(x=><tr key={x.i.catalogId}><th><button className="ans148-link" type="button" onClick={()=>onSelect(x.i.catalogId)}>{x.i.catalogId} · {x.catalog?.name??x.i.label}</button><small>{x.catalog?.reference}</small></th><td>{x.i.time}</td><td>{x.valid?formatNumber(x.n)+" / "+formatNumber(x.d):"N/E"}</td><td>{formatNumber(x.out)}</td><td>{formatPct(x.rate)}</td><td>{formatPct(x.prior)}</td><td>{pp(x.rate!=null&&x.prior!=null?x.rate-x.prior:null)}</td></tr>)}</tbody></table></div>
+    {!selected.length&&<p>No hay objetivos para los filtros seleccionados.</p>}
+    <p className="panel-note">El agregado suma actuaciones en plazo y muestras válidas, sin promediar porcentajes. Una misma solicitud puede generar varias actuaciones. Los plazos OLA son objetivos operativos propuestos pendientes de validación; no se añade umbral porcentual ni se califican como incumplimientos contractuales. Datos simulados.</p>
+  </div></section>;
+}
 function Detail({
   rows,
   previous,
@@ -2647,6 +2673,7 @@ function Detail({
       </nav>
 
       {family==="ANS"&&<AnsReview148 rows={rows} previous={previous} expected={expectedMonths} onSelect={id=>{resetFilters();setSelectedId(id);}}/>}
+      {family==="OLA"&&<OlaReview149 rows={rows} previous={previous} expected={expectedMonths} onSelect={id=>{resetFilters();setSelectedId(id);}}/>}
       <section className="group-cards">
         {familyGroups.map(([label, value, count], index) => (
           <button
