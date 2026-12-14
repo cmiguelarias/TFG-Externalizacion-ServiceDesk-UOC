@@ -37,3 +37,6 @@ Centro de versiones y evolución documental: consulta de solo lectura del regist
 
 ## 11. Estabilización — CAM-72
 RC1 en preproducción, respaldo CAM-71 actualizado y fase AS-IS seleccionable. Revisión estructural favorable (70 recursos, 2 borradores, 5 logotipos, CSV de 25 CAM); usuario comunica funcionamiento favorable de dev.5. Consultar plan de pruebas y acta parcial ETP. Pruebas reales de RC1 y promoción pendientes.
+
+## 12. Publicación de ETP 3.0 BETA — CAM-73
+Promoción autorizada de RC1 a producción académica, con etiquetas de entorno adaptadas y respaldo CAM-72. Versiones 2.0 y 2.1 archivadas; RC1 conservada. Las cinco mejoras funcionales quedan incorporadas en código. La valoración general favorable de dev.5 no sustituye las pruebas individuales P08–P16; pendientes evidencias y verificación de Pages. El anexo permanece en borrador de evolución, sin alterar la entrega original.
