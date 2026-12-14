@@ -1,8 +1,8 @@
-name: CAM-144 - Compilar CMIS producción
+name: CAM-159 - Compilar CMIS producción
 on:
   push:
     branches:
-      - cam-144-cmis-production
+      - cam-159-cmis-release
     paths:
       - CMIS-src/**
       - .github/workflows/cmis-production-build.yml
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/cam-144-cmis-production'
+    if: github.ref == 'refs/heads/cam-159-cmis-release'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -44,6 +44,14 @@ jobs:
           assert.equal(initialData.find(x=>x.year===2027&&x.month===4).opened,1245);
           console.log('Catálogo y datos iniciales verificados.');
           JS
+      - name: Comprobar aislamiento de producción
+        working-directory: CMIS-src
+        run: |
+          grep -q 'CMIS-PROD:cmis-mediciones-v2' src/App.tsx
+          grep -q 'CMIS-PROD:cmis-informes-v1' src/App.tsx
+          grep -q 'CMIS-PROD:service-desk-incumplimientos-v1' src/App.tsx
+          grep -q 'CMIS-PROD:cmis-acciones-contractuales-v1' src/App.tsx
+          if grep -q 'CMIS-BETA:' src/App.tsx; then exit 1; fi
       - name: Compilar
         working-directory: CMIS-src
         run: npx --yes pnpm@10.34.3 build
@@ -65,7 +73,7 @@ jobs:
           if-no-files-found: error
       - name: Incorporar salida compilada a la rama de migración
         run: |
-          test "$GITHUB_REF" = 'refs/heads/cam-144-cmis-production'
+          test "$GITHUB_REF" = 'refs/heads/cam-159-cmis-release'
           rm -rf CMIS
           mkdir CMIS
           cp -a CMIS-src/dist/. CMIS/
@@ -76,5 +84,5 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'CAM-144: compilar CMIS para GitHub Pages'
-          git push origin HEAD:refs/heads/cam-144-cmis-production
+          git commit -m 'CAM-159: compilar CMIS para GitHub Pages'
+          git push origin HEAD:refs/heads/cam-159-cmis-release
