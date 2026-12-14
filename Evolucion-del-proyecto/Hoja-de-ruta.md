@@ -16,3 +16,5 @@ Pendientes adicionales: catálogos genéricos de competencias/ANS y evaluación 
 CAM-68: código 2.1 BETA en main; verificar Pages y navegador. Siguientes incrementos: biblioteca avanzada, mapa del ecosistema y versiones; únicamente con autorización y en preproducción. Anexo 14 en borrador.
 
 CAM-69: biblioteca avanzada implementada en ETP-BETA; validar búsqueda, filtros, fichas, portapapeles, favoritos, exportación, descarga y comprobación HTTP en navegador. Siguiente propuesta: dev.4, mapa del ecosistema.
+
+CAM-70: mapa del ecosistema incorporado en ETP-BETA; validar selección, navegación, referencias, teclado y adaptación móvil. Siguiente propuesta: dev.5, versiones y evolución documental.
