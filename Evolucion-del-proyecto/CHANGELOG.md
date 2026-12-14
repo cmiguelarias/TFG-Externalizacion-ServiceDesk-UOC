@@ -45,3 +45,6 @@ Biblioteca avanzada con filtros combinados, ordenación, fichas, lista/tarjetas,
 
 ## ETP 2.1-dev.4 — 14/12/2026 · CAM-70
 Mapa interactivo con tres perspectivas: aplicaciones, fases y relaciones de intercambio. Navegación a herramientas y entregables; distinción entre acceso común, importación de copias GTC y adaptación CMIS pendiente. Biblioteca dev.3 conservada. [Desarrollo](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/a8155150500b724daa1d4afd992df2d8889f2bf0) · [Beta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/9000a54d78834a0f8d785ead9c2a92da3d71d2ba). Validación real pendiente.
+
+## ETP 2.1-dev.5 — 14/12/2026 · CAM-71
+Centro de evolución con lectura dinámica del registro maestro CAM desde GitHub, respaldo incluido hasta CAM-70, filtros, fichas, exportación CSV y revisión personal local. No modifica registro oficial. [Desarrollo](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/d9754f662aa4c4dc395de8afcbe5dfcd44a97071) · [Beta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/788ac7ed17a089b24503fca8564d27ed27dfea3d). Validación real pendiente.
