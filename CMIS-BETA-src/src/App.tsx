@@ -1344,7 +1344,7 @@ function App() {
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS-BETA</h1>
-            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.3</span>
+            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.4</span>
           </div>
         </div>
         <div className="topbar-tools">
@@ -1556,6 +1556,7 @@ function App() {
                 actions={generatedActions}
                 breaches={breaches}
                 initialFamily={detailFamily}
+                expectedMonths={frequency}
               />
             )}
             {view === "incumplimientos" && (
@@ -2373,6 +2374,38 @@ function IndicatorHistoryChart({
   );
 }
 
+function AnsReview148({rows,previous,expected,onSelect}:{rows:DataRow[];previous:DataRow[];expected:number;onSelect:(id:string)=>void}){
+  const [kind,setKind]=useState("all");
+  const [scope,setScope]=useState("all");
+  const [sort,setSort]=useState("margin");
+  const complete=rows.length===expected&&previous.length===expected;
+  const items=ans.map(i=>{
+    const catalog=catalogById.get(i.catalogId);
+    const current=value(rows,i),prior=complete?value(previous,i):null;
+    const valid=current!=null&&Number.isFinite(current);
+    const margin=valid?(i.op==="<"?i.target-current:current-i.target):null;
+    const status=state(current,i);
+    return {i,catalog,current,prior,margin,status,sample:pair(rows,i.id)};
+  });
+  const selected=items.filter(x=>(kind==="all"||x.status===kind)&&(scope==="all"||(scope==="annual"?!!x.i.annual:scope==="general"?!x.i.priority:x.i.priority===Number(scope)))).sort((a,b)=>sort==="margin"?(a.margin??Infinity)-(b.margin??Infinity):a.i.catalogId.localeCompare(b.i.catalogId,"es"));
+  const counts=(s:Status)=>items.filter(x=>x.status===s).length;
+  const fmt=(n:number|null)=>n==null||!Number.isFinite(n)?"N/E":formatPct(n);
+  const pp=(n:number|null)=>n==null||!Number.isFinite(n)?"N/E":(n>0?"+":"")+formatNumber(n,2)+" pp";
+  const download=()=>{
+    const quote=(v:unknown)=>'"'+String(v??"").replaceAll('"','""')+'"';
+    const headers=["ID","Indicador","Objetivo","Resultado","Estado","Margen favorable (pp)","Anterior","Variación (pp)","Numerador","Denominador original","Referencia"];
+    const lines=selected.map(x=>[x.i.catalogId,x.catalog?.name??x.i.label,objective(x.i),fmt(x.current),stateLabel[x.status],pp(x.margin),fmt(x.prior),pp(x.current!=null&&x.prior!=null?x.current-x.prior:null),x.sample[0],x.sample[1],x.catalog?.reference??""]);
+    const url=URL.createObjectURL(new Blob(["\uFEFF"+[headers,...lines].map(row=>row.map(quote).join(";")).join("\n")],{type:"text/csv;charset=utf-8"}));
+    const link=document.createElement("a");link.href=url;link.download="cmis_ans_revision.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  return <section className="panel ans148"><header className="panel-header"><span>CAM-148 · REVISIÓN CONTRACTUAL</span><h2>Análisis de ANS/SLA y margen respecto al objetivo</h2></header>
+    <div className="ans148-body"><div className="ans148-stats">{(["good","risk","bad","na"] as Status[]).map(s=><button type="button" key={s} onClick={()=>setKind(kind===s?"all":s)} aria-pressed={kind===s}><strong>{counts(s)}</strong><span>{stateLabel[s]}</span></button>)}</div>
+    <div className="ans148-filters"><label>Estado <select value={kind} onChange={e=>setKind(e.target.value)}><option value="all">Todos</option>{(["good","risk","bad","na"] as Status[]).map(s=><option key={s} value={s}>{stateLabel[s]}</option>)}</select></label><label>Ámbito <select value={scope} onChange={e=>setScope(e.target.value)}><option value="all">Todos</option><option value="1">P1</option><option value="2">P2</option><option value="3">P3</option><option value="general">Generales</option><option value="annual">Anual</option></select></label><label>Orden <select value={sort} onChange={e=>setSort(e.target.value)}><option value="margin">Menor margen primero</option><option value="id">Identificador</option></select></label><button type="button" onClick={()=>{setKind("all");setScope("all");setSort("margin")}}>Limpiar</button><button type="button" onClick={download} disabled={!selected.length}>Exportar selección</button></div>
+    <p className="panel-note">{selected.length} de {items.length} ANS · {complete?"Comparación entre periodos completos":"Comparación anterior no disponible: periodos incompletos"}. Margen positivo favorable; en objetivos estrictos, cero no acredita cumplimiento.</p>
+    <div className="table-wrap"><table><thead><tr><th>Indicador / referencia</th><th>Objetivo</th><th>Resultado</th><th>Estado</th><th>Margen</th><th>Anterior</th><th>Variación</th><th>Muestra n/d</th></tr></thead><tbody>{selected.map(x=><tr key={x.i.catalogId}><th><button className="ans148-link" type="button" onClick={()=>onSelect(x.i.catalogId)}>{x.i.catalogId} · {x.catalog?.name??x.i.label}</button><small>{x.catalog?.reference}</small></th><td>{objective(x.i)}</td><td>{fmt(x.current)}</td><td>{stateLabel[x.status]}</td><td>{pp(x.margin)}</td><td>{fmt(x.prior)}</td><td>{pp(x.current!=null&&x.prior!=null?x.current-x.prior:null)}</td><td>{x.i.annual?"Anual · ":""}{formatNumber(x.sample[0])} / {formatNumber(x.sample[1])}</td></tr>)}</tbody></table></div>
+    {!selected.length&&<p>No hay indicadores para los filtros seleccionados.</p>}
+    <p className="panel-note">La muestra refleja los acumulados originales de numerador y denominador, no una nueva fórmula. La rotación conserva su cálculo anual. Las alertas preventivas mantienen el margen existente de 2 pp. Datos simulados, sin certificación ni penalización automática.</p></div></section>;
+}
 function Detail({
   rows,
   previous,
@@ -2382,6 +2415,7 @@ function Detail({
   actions,
   breaches,
   initialFamily,
+  expectedMonths,
 }: {
   rows: DataRow[];
   previous: DataRow[];
@@ -2393,6 +2427,7 @@ function Detail({
   actions: ActionItem[];
   breaches: BreachRecord[];
   initialFamily: "ANS" | "OLA" | "KPI";
+  expectedMonths: number;
 }) {
   const [family, setFamily] = useState<"ANS" | "OLA" | "KPI">(initialFamily);
   const [search, setSearch] = useState("");
@@ -2611,6 +2646,7 @@ function Detail({
         ))}
       </nav>
 
+      {family==="ANS"&&<AnsReview148 rows={rows} previous={previous} expected={expectedMonths} onSelect={id=>{resetFilters();setSelectedId(id);}}/>}
       <section className="group-cards">
         {familyGroups.map(([label, value, count], index) => (
           <button
