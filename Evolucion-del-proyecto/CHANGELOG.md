@@ -33,3 +33,6 @@ El bloque Mermaid de la estructura del proyecto se sustituye por un SVG estátic
 
 ## ETP 2.1-dev.1 — 14/12/2026 · CAM-66
 Entorno ETP-BETA independiente, referencia SCSP 6.0 actualizada, accesos a versiones diferenciados, Anexos 11 y 12, recurso web CAM-65 y acceso a borradores de evolución. ETP 2.0 beta publicado permanece intacto. 70 recursos del catálogo contrastados con el inventario de main; validación en navegador pendiente. [Desarrollo](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/c7fabcdd477c847d3e7bf2fb7294416481b31ba6) · [Publicación beta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/07abed57c23c603b9506b71db40c295e1e5c25ce).
+
+## ETP 2.1-dev.2 — 14/12/2026 · CAM-67
+Rediseño de inicio, navegación, panel dinámico, accesos rápidos y tarjetas; estilos adaptables a móvil y foco visible. Se conservan las cuatro aplicaciones, logotipos, rutas y los 70 recursos (12 anexos). ETP 2.0 publicado intacto. 15 comprobaciones simuladas superadas; validación visual y accesibilidad real pendientes. [Desarrollo](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/4ea027b26e3f600de67cb9eea0ba428cdfe850bf) · [Publicación beta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/5e96c426e37c6021596605c0b8a42e6b1b8a948f).
