@@ -78,3 +78,6 @@ Estabilización de importaciones, objetivos enteros, formato SCSP y bloqueo de e
 
 ## GTC 3.0 BETA — CAM-81 · 14/12/2026
 Promoción autorizada de RC1 a producción; archivo GTC-2.0 idéntico al original. Clave de cartera GTC-PROD-PORTFOLIO-v1 independiente de beta, migración de GTC-TFG-v1 válida y bloqueo si inválida. No se copian datos de pruebas. Despliegue público y pruebas funcionales pendientes de confirmación.
+
+## EVA 2.1-dev.1 — CAM-82 · 14/12/2026
+Entorno EVA-BETA y persistencia automática local independiente, recuperación y bloqueo de copia previa inválida. Cálculo original conservado. Validación real pendiente.
