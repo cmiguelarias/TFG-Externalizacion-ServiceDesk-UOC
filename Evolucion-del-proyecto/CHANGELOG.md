@@ -57,3 +57,6 @@ Promoción autorizada a producción académica; copia 2.1 archivada y RC1 conser
 
 ## GTC 2.1-dev.1 — CAM-74 · 14/12/2026
 Entorno GTC-BETA y almacenamiento local separado; núcleo de referencia conservado. Validación real pendiente.
+
+## GTC 2.1-dev.2 — CAM-75 · 14/12/2026
+Calendario mensual consultivo, selección de recurso, indicadores de modalidad, horas netas y guardias, navegación al cuadrante semanal. No genera semanas por consulta mensual. Núcleo de cálculo y producción intactos. Validación real pendiente.
