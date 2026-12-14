@@ -63,3 +63,6 @@ Calendario mensual consultivo, selección de recurso, indicadores de modalidad, 
 
 ## GTC 2.1-dev.3 — CAM-76 · 14/12/2026
 Altas y retirada controlada de refuerzos, perfiles existentes, jornadas y validación reforzada JSON. Plantilla de 13 protegida, máximo técnico 100. Nuevos recursos libres en semanas guardadas; retirada bloqueada si existen asignaciones o guardias. Núcleo de cálculo intacto. Validación real e intercambio SCSP pendientes.
+
+## GTC 2.1-dev.4 — CAM-77 · 14/12/2026
+Modelos referencia y personalizado con franjas de cobertura y guardias, mínimos general/VIP, objetivo de técnicos externos, recalculo y persistencia JSON. Generación ordinaria mantiene plantillas originales. No modifica contrato ni producción. Validación real pendiente.
