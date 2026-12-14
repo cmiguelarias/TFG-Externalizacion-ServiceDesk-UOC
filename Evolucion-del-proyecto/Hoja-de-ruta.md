@@ -46,3 +46,6 @@ CAM-81: código GTC 3.0 BETA promovido a main con archivo histórico y claves se
 CAM-82: entorno independiente con persistencia local; próximos incrementos propuestos de diseño, cartera y ofertas, criterios configurables, evidencias, comparativa e informes. Anexo 15 borrador. Contrastar PCAP, PPT y oferta antes de alterar reglas de referencia.
 
 CAM-83: panel ejecutivo y navegación implementados en EVA-BETA; validar visualización, casos de empate, ofertas no puntuables y persistencia. Siguiente propuesta CAM-84: cartera y ofertas configurables.
+
+## Replanificación vigente — 14/12/2026
+SCSP 7.0 RC1 en validación; promover solo tras autorización y revisión de pruebas. Después GTC 4.0, EVA 4.0, ETP 4.0, CMIS en Figma al final. ETP-LAB, SharePoint conectado y Entra ID aplazados. Consolidación de anexos y memoria antes de cierre.
