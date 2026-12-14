@@ -37,3 +37,5 @@ CAM-77: parametrización de validación y guardias en GTC-BETA; pendientes prueb
 CAM-78: ausencias por periodos y candidatos a sustitución implementados en beta. Validar solapamientos, retirada, regeneración, festivos, guardias, JSON y calendario mensual. Siguiente propuesta CAM-79: múltiples servicios e intercambio SCSP.
 
 CAM-79: cartera e informes implementados; adaptador SCSP limitado al modelo de referencia. Pendiente comprobar migración, aislamiento, recuperación, exportación e importación efectiva en SCSP; siguiente RC1 de estabilización.
+
+CAM-80: RC1 en preproducción; plan de pruebas y acta parcial. Pendientes P08-P16 y autorización de promoción. Conservar producción y datos originales.
