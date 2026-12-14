@@ -152,9 +152,41 @@ const initialBreaches: BreachRecord[] = [
     resolved: 0,
   },
 ];
-const BREACH_STORAGE_KEY = "CMIS-BETA:service-desk-incumplimientos-v1";
-const ACTION_STORAGE_KEY = "CMIS-BETA:cmis-acciones-contractuales-v1";
-const MEASUREMENT_STORAGE_KEY = "CMIS-BETA:cmis-mediciones-v2";
+type Service156 = {id:string; name:string};
+const serviceRegistry156 = "CMIS-BETA:services-v1";
+const defaultService156:Service156={id:"service-desk",name:"Service Desk"};
+function readServices156():Service156[]{
+  try {
+    const raw:unknown=JSON.parse(localStorage.getItem(serviceRegistry156)??"[]");
+    if(!Array.isArray(raw))return [defaultService156];
+    const seen=new Set([defaultService156.id]);
+    return [defaultService156,...raw.filter((x):x is Service156=>{if(!x||typeof x.id!=="string"||!/^svc-[a-z0-9-]+$/.test(x.id)||typeof x.name!=="string"||!x.name.trim()||seen.has(x.id))return false;seen.add(x.id);return true;})];
+  } catch{return [defaultService156];}
+}
+const services156=readServices156();
+const activeService156=services156.find(s=>s.id===new URLSearchParams(location.search).get("service"))??defaultService156;
+const isDefault156=activeService156.id===defaultService156.id;
+const scope156=(key:string)=>isDefault156?key:key+":service:"+activeService156.id;
+function switchService156(id:string){
+  const url=new URL(location.href);
+  if(id===defaultService156.id)url.searchParams.delete("service");else url.searchParams.set("service",id);
+  location.assign(url.href);
+}
+function ServiceSelector156(){
+  const [name,setName]=useState("");
+  const [error,setError]=useState("");
+  const create=()=>{
+    const clean=name.trim();
+    if(!clean||clean.length>80||services156.some(s=>s.name.toLowerCase()===clean.toLowerCase())){setError("Introduce un nombre único de 1 a 80 caracteres.");return;}
+    const id="svc-"+crypto.randomUUID();
+    try{localStorage.setItem(serviceRegistry156,JSON.stringify([...readServices156(),{id,name:clean}].filter(s=>s.id!==defaultService156.id)));}catch{setError("No se pudo guardar el servicio.");return;}
+    switchService156(id);
+  };
+  return <section className="panel no-print"><div className="ans148-body"><strong>Servicio activo · CAM-156</strong><div className="ans148-filters"><label>Servicio <select value={activeService156.id} onChange={e=>{if(window.confirm("Cambiar servicio recarga la aplicación. Guarda los borradores antes de continuar."))switchService156(e.target.value);}}>{services156.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><details><summary>Crear servicio</summary><label>Nombre <input value={name} maxLength={80} onChange={e=>setName(e.target.value)}/></label><button type="button" onClick={()=>{if(window.confirm("Crear un servicio vacío y cambiar a él. Guarda antes los borradores."))create();}}>Crear y abrir</button><p role="status">{error}</p></details></div><p className="panel-note">Datos locales separados por servicio. Los nuevos servicios reutilizan el catálogo académico y los ejercicios 2027–2028; no heredan las mediciones ni los expedientes de ejemplo.</p></div></section>;
+}
+const BREACH_STORAGE_KEY = scope156("CMIS-BETA:service-desk-incumplimientos-v1");
+const ACTION_STORAGE_KEY = scope156("CMIS-BETA:cmis-acciones-contractuales-v1");
+const MEASUREMENT_STORAGE_KEY = scope156("CMIS-BETA:cmis-mediciones-v2");
 const initialContractActions: CorrectiveAction[] = [
   {
     id: "AC-2027-001",
@@ -235,9 +267,9 @@ function isCorrectiveAction(value: unknown): value is CorrectiveAction {
 function loadLocalBreaches(): BreachRecord[] {
   try {
     const stored = window.localStorage.getItem(BREACH_STORAGE_KEY);
-    if (!stored) return initialBreaches;
+    if (!stored) return isDefault156 ? initialBreaches : [];
     const parsed: unknown = JSON.parse(stored);
-    if (!Array.isArray(parsed) || !parsed.every(isBreachRecord)) return initialBreaches;
+    if (!Array.isArray(parsed) || !parsed.every(isBreachRecord)) return isDefault156 ? initialBreaches : [];
     const links: Record<string, Pick<BreachRecord, "indicatorId" | "actionId">> = {
       "EXP-2027-003": { indicatorId: "ANS-N1", actionId: "AC-2027-001" },
       "EXP-2027-004": { indicatorId: "ANS-INC-P1-S", actionId: "AC-2027-002" },
@@ -245,7 +277,7 @@ function loadLocalBreaches(): BreachRecord[] {
     };
     return parsed.map((record) => ({ ...record, ...links[record.id] }));
   } catch {
-    return initialBreaches;
+    return isDefault156 ? initialBreaches : [];
   }
 }
 function loadLocalMeasurements(): DataRow[] {
@@ -253,7 +285,7 @@ function loadLocalMeasurements(): DataRow[] {
     const parsed: unknown = JSON.parse(
       window.localStorage.getItem(MEASUREMENT_STORAGE_KEY) ?? "null",
     );
-    if (!Array.isArray(parsed) || !parsed.length) return initialData;
+    if (!Array.isArray(parsed) || !parsed.length) return isDefault156 ? initialData : [];
     const headers = INITIAL_CSV.split("\n")[0].split(";");
     const valid = parsed.every(
       (row) =>
@@ -264,21 +296,21 @@ function loadLocalMeasurements(): DataRow[] {
         (row as DataRow).month >= 1 &&
         (row as DataRow).month <= 12,
     );
-    return valid ? (parsed as DataRow[]) : initialData;
+    return valid ? (parsed as DataRow[]) : (isDefault156 ? initialData : []);
   } catch {
-    return initialData;
+    return isDefault156 ? initialData : [];
   }
 }
 function loadLocalActions(): CorrectiveAction[] {
   try {
     const stored = window.localStorage.getItem(ACTION_STORAGE_KEY);
-    if (!stored) return initialContractActions;
+    if (!stored) return isDefault156 ? initialContractActions : [];
     const parsed: unknown = JSON.parse(stored);
     return Array.isArray(parsed) && parsed.every(isCorrectiveAction)
       ? parsed
-      : initialContractActions;
+      : (isDefault156 ? initialContractActions : []);
   } catch {
-    return initialContractActions;
+    return isDefault156 ? initialContractActions : [];
   }
 }
 
@@ -1147,7 +1179,7 @@ const views146=[["resumen","Vista resumen"],["detalle","Detalle de indicadores"]
 type Ui146={density:"normal"|"compact"|"comfortable";tables:boolean;icons:boolean;collapsed:boolean;remember:boolean;last:View;favorites:View[]};
 const defaults146:Ui146={density:"normal",tables:false,icons:true,collapsed:false,remember:false,last:"resumen",favorites:[]};
 function load146():Ui146{try{const p=JSON.parse(localStorage.getItem(uiKey146)||"null");if(!p||typeof p!=="object")return defaults146;const valid=(v:unknown):v is View=>views146.some(x=>x[0]===v);return {density:["normal","compact","comfortable"].includes(p.density)?p.density:"normal",tables:p.tables===true,icons:p.icons!==false,collapsed:p.collapsed===true,remember:p.remember===true,last:valid(p.last)?p.last:"resumen",favorites:Array.isArray(p.favorites)?[...new Set<View>(p.favorites.filter(valid))]:[]}}catch{return defaults146}}
-const measurementLogKey151="CMIS-BETA:measurement-log-v1";
+const measurementLogKey151=scope156("CMIS-BETA:measurement-log-v1");
 const fields151=INITIAL_CSV.split("\n")[0].split(";").filter(k=>k!=="year"&&k!=="month");
 const pairExempt151=new Set(["resolvehours","imachours","productivity","regtime","rot"]);
 type Log151={at:string;period:string;reason:string;changes:{field:string;before:number|null;after:number}[]};
@@ -1458,12 +1490,12 @@ function App() {
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS-BETA</h1>
-            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.11</span>
+            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.12</span>
           </div>
         </div>
         <div className="topbar-tools">
           <div className="top-meta">
-            <span>FASE DE PRESTACIÓN · 2027–2028</span>
+            <span>{activeService156.name} · 2027–2028</span>
             <strong>{periodTitle.toUpperCase()}</strong>
             <small>Tabla 27 · Anexo 06 · Datos simulados con finalidad académica</small>
           </div>
@@ -1531,6 +1563,7 @@ function App() {
         </div>
 
       <main>
+        <ServiceSelector156/>
         {importFile154&&<Import154 key={importFile154.name+importFile154.records.length} file={importFile154} data={data} onApply={applyImport154} onClose={()=>setImportFile154(null)}/>}
         {showMeasurements151&&<Measurements151 data={data} onSave={saveMeasurement151}/>}
         <section className="filter-bar" aria-label="Filtros">
@@ -5448,7 +5481,7 @@ type SavedReport = {
   conclusions: string;
   recommendations: string;
 };
-const REPORT_STORAGE_KEY = "CMIS-BETA:cmis-informes-v1";
+const REPORT_STORAGE_KEY = scope156("CMIS-BETA:cmis-informes-v1");
 const loadSavedReports = (): SavedReport[] => {
   try {
     const parsed: unknown = JSON.parse(window.localStorage.getItem(REPORT_STORAGE_KEY) ?? "[]");
@@ -5526,7 +5559,7 @@ function Report({
         : frequency === 6
           ? "Semestral"
           : "Anual";
-  const baseIdentifier = `CMIS-INF-${year}-${String(periodEnd).padStart(2, "0")}`;
+  const baseIdentifier = `CMIS-INF-${isDefault156?"":activeService156.id+"-"}${year}-${String(periodEnd).padStart(2, "0")}`;
   const [identifier, setIdentifier] = useState(baseIdentifier);
   const [version, setVersion] = useState(1);
   const [reportStatus, setReportStatus] = useState<ReportStatus>("Borrador");
@@ -5861,7 +5894,7 @@ function Report({
             <span>CMIS</span>
             <div>
               <b>Cuadro de Mando Integral del Servicio</b>
-              <small>Informe de seguimiento del Service Desk</small>
+              <small>Informe de seguimiento · {activeService156.name}</small>
             </div>
           </div>
           <div className="report-header-period">
