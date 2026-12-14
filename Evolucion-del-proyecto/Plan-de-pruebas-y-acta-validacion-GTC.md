@@ -26,3 +26,6 @@ Desarrollo: fd47fb761d7f2e01557294e5bf2ea865c1a5049c
 Publicación beta: a8a0c770edbbfab23d0a36e6fb3c52d6263453a9
 
 Resultado: revisión estática favorable, validación funcional formal incompleta. No se acredita cumplimiento contractual. No se autoriza automáticamente el paso a producción. Antes de promover, conservar GTC 2.0 y sus datos; definir migración de claves y comprobar reversión.
+
+### CAM-81 — autorización y promoción
+El usuario autoriza la promoción. Se archiva el código original de GTC 2.0 y se verifica identidad de blob. Se adapta RC1 a producción con clave de cartera separada y migración de datos válidos antiguos. Commit e097002d9b38ca4682dae6679680cd8db5a3b681. P08–P16 permanecen pendientes de ejecución formal; la autorización no equivale a resultados individuales. Despliegue Pages por verificar. La versión histórica comparte la clave antigua, usarla solo para consulta.
