@@ -1,0 +1,63 @@
+name: CAM-192.2 - Validación producción
+on:
+  push:
+    branches: [cam-192-2-production-ui]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar alcance, estilos y sintaxis
+        run: |
+          python - <<'PY'
+          import pathlib,re,subprocess,tempfile
+          base='e753cf16de7ecc9e794ab62cf0478934bbc28312'
+          allowed={'ETP/index.html','SCSP/index.html','EVA/index.html','GTC/index.html','CMIS/index.html','CMIS-src/index.html','CMIS-src/src/App.tsx','CMIS/assets/index-BJ-m-FI4.js','.github/workflows/cam-192-2-production-validation.yml'}
+          changes=set(subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines())
+          assert changes<=allowed,changes-allowed
+          def clean(s):
+              s=re.sub(r'<link rel="stylesheet" href="\.\./UI-Common/(?!environment\.css)[^"]+">','',s)
+              def classes(m):
+                  a=[x for x in m[1].split() if not re.fullmatch(r'ui-(?:head180|brand180|logo180|title180|sign180|sub180|side181|layout181|item181|group181|action182|(?:primary|secondary|neutral|danger)182|scope\w*183)',x)]
+                  return ' class="'+' '.join(a)+'"' if a else ''
+              return re.sub(r'\sclass="([^"]*)"',classes,s)
+          for app in ['ETP','SCSP','EVA','GTC','CMIS']:
+              path=app+'/index.html'
+              s=pathlib.Path(path).read_text()
+              for f in re.findall(r'href="\.\./(UI-Common/[^"]+)"',s):
+                  assert pathlib.Path(f).is_file(),(app,f)
+              if app!='CMIS':
+                  old=subprocess.check_output(['git','show',base+':'+path],text=True)
+                  assert clean(old)==clean(s),app
+                  for script in re.findall(r'<script\b[^>]*>(.*?)</script>',s,re.S|re.I):
+                      with tempfile.NamedTemporaryFile(suffix='.js',mode='w') as f:
+                          f.write(script);f.flush()
+                          subprocess.run(['node','--check',f.name],check=True)
+                  assert 'data-env194="production"' in s
+              print(app,'referencias verificadas')
+          PY
+          node --check CMIS/assets/index-BJ-m-FI4.js
+      - name: Instalar dependencias bloqueadas
+        working-directory: CMIS-src
+        run: npx --yes pnpm@10.34.3 install --frozen-lockfile
+      - name: Compilar CMIS producción
+        working-directory: CMIS-src
+        run: npx --yes pnpm@10.34.3 build
+      - name: Verificar salida
+        run: |
+          test -s CMIS-src/dist/index.html
+          test -s CMIS-src/dist/cmis-logo.svg
+          test -d CMIS-src/dist/assets
+          grep -q 'CMIS' CMIS-src/dist/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CMIS-produccion-validacion
+          path: CMIS-src/dist/
