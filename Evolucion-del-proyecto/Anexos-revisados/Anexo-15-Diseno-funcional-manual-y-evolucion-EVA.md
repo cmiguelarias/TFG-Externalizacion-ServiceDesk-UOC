@@ -17,3 +17,18 @@ Publicación beta: https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDe
 
 ### CAM-83 — EVA 2.1-dev.2
 Panel ejecutivo ampliado con diferencia entre dos primeras ofertas puntuables, menor importe puntuable, mayor valoración técnica, margen por oferta respecto al umbral y diferencia con primera posición. Accesos directos a vistas y copia JSON; indicador de vista activa, foco visible y adaptación de presentación. Cálculo original idéntico por comparación textual, sin IDs estáticos duplicados; clave beta y producción intactas. No se modifican reglas de adjudicación. Pruebas de navegador pendientes.
+
+### CAM-84 — EVA 2.1-dev.3
+Cartera local de hasta 30 procedimientos, con 1–20 ofertas en procedimientos nuevos. Caso CESUS conserva tres ofertas. Migración de la evaluación anterior válida, copias individuales y de cartera, recuperación y comparativa dinámica. Producción sin modificar. Publicación beta: 9b81c55b701ae5709d9e28e44c698a866ab25a0a.
+
+### CAM-85 — EVA 2.1-dev.4
+Modelo personalizado por procedimiento: presupuesto, pesos técnico/económico, umbral, bloques y criterios, fórmula lineal de referencia o proporcional inversa como hipótesis académica. Escala 20–100 % conservada. Cambiar estructura o pesos requiere confirmación y reinicia valoraciones. CESUS conserva sus reglas. PCAP localizado con extracción de texto ilegible; no se atribuyen nuevas reglas al pliego. Publicación beta: f153aafd698055f16b0d211ecc8d34ca71f43006.
+
+### CAM-86 — EVA 2.1-dev.5
+Justificaciones y referencias por oferta y subcriterio, confirmación de revisión y estado documental, sensibilidad de precio y un subcriterio sin alterar datos guardados. No verifica evidencias automáticamente. Publicación beta: 5ddb731ef6ea2b6c53383082cc479baca00d3aff.
+
+### CAM-87 — EVA 2.1-dev.6
+Informes HTML completos e individuales, exportación CSV de resultados y justificaciones, cartera consolidada y hasta diez instantáneas voluntarias por procedimiento, recuperables mediante JSON. Historial local, no auditoría inmutable. Publicación beta: 028ba7d78db9129f47fd1724134970117953f7cd.
+
+### CAM-88 — EVA 2.1-RC1
+Refuerzo de recuperación del modelo CESUS, aviso sobre pérdida de justificaciones al cambiar criterios, seis casos de comprobación de cálculo disponibles desde la interfaz. Inspección estática sin identificadores duplicados y motor principal idéntico a dev.6. Valoración general favorable del usuario sobre dev.6, no ejecución formal de todos los casos. Desarrollo 1d7cb7bdf485801b5c4020658b76f8efc7daafcb; publicación beta 6bdd9d85382270125b6960659d708f63f5c0c112. Producción intacta; despliegue y pruebas funcionales RC1 pendientes.
