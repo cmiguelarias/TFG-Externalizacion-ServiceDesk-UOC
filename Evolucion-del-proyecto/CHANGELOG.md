@@ -66,3 +66,6 @@ Altas y retirada controlada de refuerzos, perfiles existentes, jornadas y valida
 
 ## GTC 2.1-dev.4 — CAM-77 · 14/12/2026
 Modelos referencia y personalizado con franjas de cobertura y guardias, mínimos general/VIP, objetivo de técnicos externos, recalculo y persistencia JSON. Generación ordinaria mantiene plantillas originales. No modifica contrato ni producción. Validación real pendiente.
+
+## GTC 2.1-dev.5 — CAM-78 · 14/12/2026
+Registro de vacaciones, permisos y otras ausencias por días completos (máximo 366 días por periodo), detección de solapamientos, actualización de cuadrantes, conservación al regenerar, candidatos libres del mismo perfil, conflictos de guardia y persistencia JSON. Retirada restaura asignaciones anteriores cuando procede. No asigna sustitutos automáticamente. Pruebas reales pendientes.
