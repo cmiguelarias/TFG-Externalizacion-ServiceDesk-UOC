@@ -30,3 +30,6 @@ CAM-61: documentación para revisión. CAM-62: piloto SharePoint/Entra ID, no de
 
 ## 14/12/2026 — CAM-65 · Corrección de presentación del repositorio
 El bloque Mermaid de la estructura del proyecto se sustituye por un SVG estático compatible con GitHub Pages, conservando los tres bloques, sus textos, colores y relaciones. No cambia el alcance del TFG ni SCSP. [Commit de publicación](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/838be29f2239ace2d0dce86cc8ec853e3c715504). Verificación visual de Pages pendiente.
+
+## ETP 2.1-dev.1 — 14/12/2026 · CAM-66
+Entorno ETP-BETA independiente, referencia SCSP 6.0 actualizada, accesos a versiones diferenciados, Anexos 11 y 12, recurso web CAM-65 y acceso a borradores de evolución. ETP 2.0 beta publicado permanece intacto. 70 recursos del catálogo contrastados con el inventario de main; validación en navegador pendiente. [Desarrollo](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/c7fabcdd477c847d3e7bf2fb7294416481b31ba6) · [Publicación beta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/07abed57c23c603b9506b71db40c295e1e5c25ce).
