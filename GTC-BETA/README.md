@@ -8,7 +8,7 @@
 | dev.3 | Equipos, perfiles y jornadas configurables | Refuerzos implementados; validación y perfiles arbitrarios pendientes |
 | dev.4 | Reglas de cobertura, turnos y guardias parametrizables | Validación y guardias implementadas; plantillas ordinarias y pruebas pendientes |
 | dev.5 | Ausencias, sustituciones y planificación mensual | Registro y candidatos implementados; pruebas pendientes |
-| dev.6 | Múltiples servicios, informes e intercambio SCSP | Propuesto |
+| dev.6 | Múltiples servicios, informes e intercambio SCSP | Cartera y exportación restringida implementadas; validación pendiente |
 | RC1 | Pruebas y recuperación | Pendiente |
 
 Conservar GTC 2.0 y sus datos. Los parámetros contractuales de referencia no se modifican sin contraste documental. No declarar cumplimiento contractual por resultados del prototipo.
