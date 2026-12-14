@@ -1458,7 +1458,7 @@ function App() {
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS-BETA</h1>
-            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.10</span>
+            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.11</span>
           </div>
         </div>
         <div className="topbar-tools">
@@ -5679,6 +5679,34 @@ function Report({
     URL.revokeObjectURL(link.href);
   };
 
+  const reportPresets: Record<string, number[]> = {
+    "Integral": [1,2,3,4,5,6,7,8],
+    "Ejecutivo": [1,5,6,7],
+    "ANS/SLA y OLA": [3,5,8],
+    "Calidad y KPI": [2,4,7,8],
+    "Desviaciones y acciones": [5,6,7],
+    "Calidad de mediciones": [8],
+  };
+  const exportHtml155 = () => {
+    if (!previewRef.current || !includedBlocks.length) return;
+    const css = Array.from(document.styleSheets).map(sheet => {
+      try { return Array.from(sheet.cssRules).map(rule => rule.cssText).join("\n"); }
+      catch { return ""; }
+    }).join("\n");
+    const doc = document.implementation.createHTMLDocument("CMIS · " + identifier);
+    doc.documentElement.lang = "es";
+    const meta = doc.createElement("meta"); meta.setAttribute("charset","utf-8"); doc.head.prepend(meta);
+    const style = doc.createElement("style");
+    style.textContent = css + "\nbody{margin:0;padding:24px;background:#fff;color:#172033}.report{max-width:1100px;margin:auto}.no-print{display:none!important}@media print{body{padding:0}}";
+    doc.head.append(style);
+    const copy = previewRef.current.cloneNode(true) as HTMLElement;
+    copy.querySelectorAll("button,input,select,textarea,script,.no-print").forEach(el=>el.remove());
+    doc.body.append(doc.importNode(copy,true));
+    const url = URL.createObjectURL(new Blob(["<!doctype html>\n"+doc.documentElement.outerHTML],{type:"text/html;charset=utf-8"}));
+    const link=document.createElement("a"); link.href=url; link.download=identifier.replace(/[^a-zA-Z0-9_-]/g,"_")+"_v"+version+".html"; link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    setReportNotice("Informe HTML exportado con los bloques seleccionados.");
+  };
   const blockTitles = [
     "Resumen ejecutivo",
     "Actividad del servicio",
@@ -5687,6 +5715,7 @@ function Report({
     "Incumplimientos, penalizaciones y penalidades",
     "Acciones correctivas, acuerdos y seguimiento",
     "Conclusiones y mejora continua",
+    "Calidad y cobertura de mediciones",
   ];
 
   return (
@@ -5730,6 +5759,11 @@ function Report({
           </label>
         </div>
         <div className="block-selector">
+          <b>Plantillas de informe · CAM-155</b>
+          <div className="report-control-fields"><select aria-label="Plantilla de informe" value={Object.keys(reportPresets).find(k=>reportPresets[k].length===includedBlocks.length&&reportPresets[k].every(b=>includedBlocks.includes(b)))??"Personalizado"} onChange={e=>{if(reportPresets[e.target.value])setIncludedBlocks([...reportPresets[e.target.value]]);}}>
+            <option disabled>Personalizado</option>
+            {Object.keys(reportPresets).map(k=><option key={k}>{k}</option>)}
+          </select></div>
           <b>Bloques incluidos</b>
           {blockTitles.map((title, index) => (
             <label key={title}>
@@ -5794,6 +5828,7 @@ function Report({
             <Icon name="file" />
             Exportar PDF
           </button>
+          <button onClick={exportHtml155} disabled={!includedBlocks.length}><Icon name="download" /> Exportar HTML</button>
           <button onClick={exportIndicators}>
             <Icon name="download" />
             Exportar CSV
@@ -5873,6 +5908,16 @@ function Report({
           </span>
         </div>
 
+        {includedBlocks.includes(8) && (
+          <section className="report-block">
+            <div className="report-block-title"><span>08</span><div><small>BLOQUE 8</small><h2>Calidad y cobertura de mediciones</h2></div></div>
+            <p>Meses disponibles: {new Set(rows.map(r=>r.month)).size} de {frequency}. {rows.length<frequency?"Periodo incompleto; interpretar resultados con cautela.":"Consultar la validez de cada indicador."}</p>
+            <div className="table-wrap"><table><thead><tr><th>Familia</th><th>Indicadores con resultado</th><th>Sin resultado numérico</th></tr></thead><tbody>
+              {(["ANS","OLA","KPI"] as const).map(f=>{const entries=CMIS_CATALOG.filter(i=>i.family===f);const measured=entries.filter(i=>{const n=catalogResult(rows,i).numeric;return n!==null&&Number.isFinite(n);}).length;return <tr key={f}><th>{f}</th><td>{measured} / {entries.length}</td><td>{entries.length-measured}</td></tr>;})}
+            </tbody></table></div>
+            <p>La cobertura no acredita cumplimiento. Los indicadores anuales pueden no ser aplicables a periodos parciales. Datos simulados.</p>
+          </section>
+        )}
         {includedBlocks.includes(1) && (
           <section className="report-block">
             <div className="report-block-title">
