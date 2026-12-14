@@ -1142,13 +1142,26 @@ function EcosystemPanel({ onClose }: { onClose: () => void }) {
   );
 }
 
+const uiKey146="CMIS-BETA:ui-preferences-v1";
+const views146=[["resumen","Vista resumen"],["detalle","Detalle de indicadores"],["incumplimientos","Incumplimientos y penalizaciones"],["informe","Informe de seguimiento"]] as const;
+type Ui146={density:"normal"|"compact"|"comfortable";tables:boolean;icons:boolean;collapsed:boolean;remember:boolean;last:View;favorites:View[]};
+const defaults146:Ui146={density:"normal",tables:false,icons:true,collapsed:false,remember:false,last:"resumen",favorites:[]};
+function load146():Ui146{try{const p=JSON.parse(localStorage.getItem(uiKey146)||"null");if(!p||typeof p!=="object")return defaults146;const valid=(v:unknown):v is View=>views146.some(x=>x[0]===v);return {density:["normal","compact","comfortable"].includes(p.density)?p.density:"normal",tables:p.tables===true,icons:p.icons!==false,collapsed:p.collapsed===true,remember:p.remember===true,last:valid(p.last)?p.last:"resumen",favorites:Array.isArray(p.favorites)?[...new Set<View>(p.favorites.filter(valid))]:[]}}catch{return defaults146}}
 function App() {
   const [data, setData] = useState<DataRow[]>(loadLocalMeasurements);
   const [year, setYear] = useState(2027);
   const [frequency, setFrequency] = useState<Frequency>(1);
   const [periodIndex, setPeriodIndex] = useState(3);
-  const [view, setView] = useState<View>("resumen");
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [ui146,setUi146]=useState<Ui146>(load146);
+  const [view,setView]=useState<View>(()=>ui146.remember?ui146.last:"resumen");
+  const [sidebarCollapsed,setSidebarCollapsed]=useState(ui146.collapsed);
+  const [focus146,setFocus146]=useState(false);
+  const [notice146,setNotice146]=useState("");
+  useEffect(()=>{try{localStorage.setItem(uiKey146,JSON.stringify(ui146));setNotice146("")}catch{setNotice146("No se pudieron guardar las preferencias.")}},[ui146]);
+  useEffect(()=>{if(ui146.remember&&ui146.last!==view)setUi146(p=>({...p,last:view}))},[view,ui146.remember,ui146.last]);
+  const toggle146=(v:View)=>setUi146(p=>({...p,favorites:p.favorites.includes(v)?p.favorites.filter(x=>x!==v):[...p.favorites,v]}));
+  const move146=(v:View,delta:number)=>setUi146(p=>{const f=[...p.favorites],i=f.indexOf(v),j=i+delta;if(i<0||j<0||j>=f.length)return p;[f[i],f[j]]=[f[j],f[i]];return {...p,favorites:f}});
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [detailFamily, setDetailFamily] = useState<"ANS" | "OLA" | "KPI">("ANS");
   const [notice, setNotice] = useState("");
@@ -1323,7 +1336,7 @@ function App() {
   };
 
   return (
-    <div className={`app-shell cmis-shell145 ${sidebarCollapsed ? "cmis-collapsed145" : ""} ${mobileMenuOpen ? "cmis-mobile-open145" : ""}`}>
+    <div className={`app-shell cmis-shell145 density146-${ui146.density} ${ui146.tables?"tables146":""} ${!ui146.icons?"noicons146":""} ${focus146?"focus146":""} ${sidebarCollapsed ? "cmis-collapsed145" : ""} ${mobileMenuOpen ? "cmis-mobile-open145" : ""}`}>
       <header className="topbar">
         <div className="brand">
           <button type="button" className="cmis-menu145 no-print" aria-label="Mostrar u ocultar navegación" aria-controls="cmis-sidebar145" aria-expanded={typeof window !== "undefined" && window.innerWidth <= 760 ? mobileMenuOpen : !sidebarCollapsed} onClick={() => { if (window.matchMedia("(max-width: 760px)").matches) setMobileMenuOpen(v => !v); else setSidebarCollapsed(v => !v); }}><span aria-hidden="true">☰</span></button>
@@ -1331,7 +1344,7 @@ function App() {
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS-BETA</h1>
-            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.1</span>
+            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.2</span>
           </div>
         </div>
         <div className="topbar-tools">
@@ -1358,6 +1371,7 @@ function App() {
       <aside className="cmis-sidebar145 no-print" id="cmis-sidebar145">
         <nav className="view-nav" aria-label="Módulos del CMIS">
           <div className="view-tabs">
+            {ui146.favorites.length>0&&<div className="cmis-group145"><p className="cmis-group-title145">Favoritos</p>{ui146.favorites.map(id=><button type="button" key={id} title={views146.find(x=>x[0]===id)?.[1]} aria-label={"Favorito: "+views146.find(x=>x[0]===id)?.[1]} className={view===id?"active":""} onClick={()=>{setView(id);setMobileMenuOpen(false)}}><span aria-hidden="true">★</span><span className="cmis-label145">{views146.find(x=>x[0]===id)?.[1]}</span></button>)}</div>}
             {([
               ["Visión general", [["resumen", "grid", "Vista resumen"]]],
               ["Medición y seguimiento", [["detalle", "table", "Detalle de indicadores"], ["incumplimientos", "shield", "Incumplimientos y penalizaciones"]]],
@@ -1381,6 +1395,14 @@ function App() {
       <div className="cmis-content145">
         <div className="cmis-context145 no-print">
           <strong>{{resumen:"Vista resumen",detalle:"Detalle de indicadores",incumplimientos:"Incumplimientos y penalizaciones",informe:"Informe de seguimiento"}[view]}</strong>
+          <div className="tools146">
+          <button type="button" aria-pressed={ui146.favorites.includes(view)} onClick={()=>toggle146(view)}>{ui146.favorites.includes(view)?"★":"☆"} Favorito</button>
+          <button type="button" aria-pressed={focus146} onClick={()=>setFocus146(v=>!v)}>{focus146?"Salir de concentración":"Concentración"}</button>
+          <details className="prefs146"><summary>Preferencias</summary><div className="prefs-body146">
+          <label>Densidad <select value={ui146.density} onChange={e=>setUi146(p=>({...p,density:e.target.value as Ui146["density"]}))}><option value="normal">Normal</option><option value="compact">Compacta</option><option value="comfortable">Cómoda</option></select></label>
+          {([["tables","Tablas compactas"],["icons","Mostrar iconos del menú"],["collapsed","Iniciar con menú plegado"],["remember","Recordar última sección"]] as const).map(([key,label])=><label key={key}><input type="checkbox" checked={ui146[key]} onChange={e=>setUi146(p=>({...p,[key]:e.target.checked}))}/>{label}</label>)}
+          <strong>Favoritos</strong>{views146.map(([id,label])=><div key={id} className="favrow146"><label><input type="checkbox" checked={ui146.favorites.includes(id)} onChange={()=>toggle146(id)}/>{label}</label>{ui146.favorites.includes(id)&&<><button type="button" aria-label={"Subir "+label} disabled={ui146.favorites.indexOf(id)===0} onClick={()=>move146(id,-1)}>↑</button><button type="button" aria-label={"Bajar "+label} disabled={ui146.favorites.indexOf(id)===ui146.favorites.length-1} onClick={()=>move146(id,1)}>↓</button></>}</div>)}
+          <button type="button" onClick={()=>{setUi146({...defaults146});setSidebarCollapsed(false);setFocus146(false)}}>Restablecer preferencias</button><p role="status">{notice146||"Preferencias locales de CMIS-BETA."}</p></div></details>
           <details className="cmis-actions145">
             <summary>Acciones de datos y documentos</summary>
             <div className="nav-actions">
@@ -1388,7 +1410,7 @@ function App() {
               <button onClick={exportCsv}><Icon name="download" /> Exportar</button>
               <button className="print-button" onClick={() => window.print()}><Icon name="print" /> Imprimir / PDF</button>
             </div>
-          </details>
+          </details></div>
           <input ref={fileRef} type="file" accept=".csv,text/csv" onChange={importCsv} hidden />
         </div>
 
