@@ -1391,7 +1391,7 @@ function App() {
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS-BETA</h1>
-            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.7</span>
+            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.8</span>
           </div>
         </div>
         <div className="topbar-tools">
@@ -2511,6 +2511,53 @@ function KpiReview150({rows,previous,expected,onSelect}:{rows:DataRow[];previous
     <p className="panel-note">Las perspectivas son agrupaciones de presentación y no sustituyen las categorías del catálogo. La variación es descriptiva, no una valoración de cumplimiento. Se conservan las unidades y fórmulas originales. Sin nuevos objetivos numéricos; datos simulados.</p>
   </div></section>;
 }
+function History152({data,family,onSelect}:{data:DataRow[];family:"ANS"|"OLA"|"KPI";onSelect:(id:string)=>void}){
+ const options=CMIS_CATALOG.filter(i=>i.family===family);
+ const [id,setId]=useState(options[0].id);
+ const [frequency,setFrequency]=useState(1);
+ const [exercise,setExercise]=useState("both");
+ const indicator=options.find(i=>i.id===id)??options[0];
+ const annual=!!ans.find(i=>i.catalogId===indicator.id)?.annual;
+ const step=annual?12:frequency;
+ const years=exercise==="both"?[2027,2028]:[Number(exercise)];
+ const slots=Array.from({length:12/step},(_,i)=>({start:i*step+1,end:(i+1)*step,label:step===1?MONTHS_SHORT[i]:step===3?"T"+(i+1):step===6?"S"+(i+1):"Anual"}));
+ const series=years.map(year=>({year,points:slots.map(slot=>{
+   const r=data.filter(x=>x.year===year&&x.month>=slot.start&&x.month<=slot.end).sort((a,b)=>a.month-b.month);
+   const full=new Set(r.map(x=>x.month)).size===step&&r.length===step;
+   const result=catalogResult(r,indicator);
+   const valid=full&&result.numeric!=null&&Number.isFinite(result.numeric);
+   return {...slot,months:r.length,value:valid?result.numeric:null,result:valid?result.result:"N/E",status:!full?"Periodo incompleto":result.status};
+ })}));
+ const points=series.flatMap(s=>s.points),valid=points.filter(p=>p.value!=null);
+ const operational=ans.find(i=>i.catalogId===indicator.id);
+ const target=operational?.target;
+ const values=valid.map(p=>p.value!);
+ if(target!=null)values.push(target);
+ const low=values.length?Math.min(...values):0,high=values.length?Math.max(...values):1;
+ const pad=Math.max((high-low)*.12,Math.abs(high)*.015,.1);
+ const min=low-pad,max=high+pad;
+ const x=(i:number)=>slots.length===1?345:60+i*570/(slots.length-1);
+ const y=(v:number)=>180-(v-min)/(max-min)*145;
+ const colors=["#276b9a","#087b78"];
+ const deltas=slots.map((s,i)=>{const a=series.find(s=>s.year===2027)?.points[i].value,b=series.find(s=>s.year===2028)?.points[i].value;return a!=null&&b!=null?b-a:null;});
+ const unit=indicator.unit==="%"?"pp":indicator.unit;
+ const deltaText=(v:number|null)=>v==null?"N/E":(v>0?"+":"")+formatNumber(v,2)+" "+unit;
+ const failures=points.filter(p=>p.status==="Incumple"&&p.value!=null).length;
+ const download=()=>{const q=(v:unknown)=>'"'+String(v??"").replaceAll('"','""')+'"';const lines=[["Indicador","Ejercicio","Periodo","Meses disponibles","Meses esperados","Resultado","Estado"],...series.flatMap(s=>s.points.map(p=>[indicator.id,s.year,p.label,p.months,step,p.result,p.status]))];const url=URL.createObjectURL(new Blob(["\uFEFF"+lines.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="cmis_historico_"+indicator.id+".csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ return <section className="panel history152"><header className="panel-header"><span>CAM-152 · HISTÓRICO Y TENDENCIAS</span><h2>Evolución temporal y comparación de ejercicios</h2></header><div className="ans148-body">
+ <div className="ans148-filters"><label>Indicador <select value={indicator.id} onChange={e=>setId(e.target.value)}>{options.map(i=><option key={i.id} value={i.id}>{i.id} · {i.name}</option>)}</select></label><label>Periodicidad <select value={step} disabled={annual} onChange={e=>setFrequency(Number(e.target.value))}><option value={1}>Mensual</option><option value={3}>Trimestral</option><option value={6}>Semestral</option><option value={12}>Anual</option></select></label><label>Ejercicio <select value={exercise} onChange={e=>setExercise(e.target.value)}><option value="both">2027 y 2028</option><option>2027</option><option>2028</option></select></label><button type="button" onClick={()=>onSelect(indicator.id)}>Ficha del indicador</button><button type="button" onClick={download}>Exportar histórico</button></div>
+ <div className="history152-stats"><span><b>{valid.length}/{points.length}</b> periodos medidos</span><span><b>{points.length-valid.length}</b> sin resultado comparable</span>{family==="ANS"&&<span><b>{failures}</b> periodos con incumplimiento</span>}<span><b>{deltas.filter(x=>x!=null).length}</b> comparaciones interanuales</span></div>
+ {annual&&<p className="panel-note">Indicador anual: no se calcula ni representa como mensual.</p>}
+ <div className="history152-chart" role="img" aria-label={"Evolución de "+indicator.name+" por ejercicio; valores detallados en la tabla siguiente"}><svg viewBox="0 0 680 225" width="100%" aria-hidden="true">
+ {Array.from({length:5},(_,i)=>{const v=min+(max-min)*i/4;return <g key={i}><line x1="60" x2="630" y1={y(v)} y2={y(v)} stroke="#dbe4ed"/><text x="54" y={y(v)+4} textAnchor="end" fontSize="10" fill="#53677a">{formatNumber(v,1)}</text></g>})}
+ {target!=null&&<g><line x1="60" x2="630" y1={y(target)} y2={y(target)} stroke="#a16b20" strokeDasharray="5 4"/><text x="635" y={y(target)+4} fontSize="10" fill="#a16b20">Meta</text></g>}
+ {series.map((s,si)=><g key={s.year}>{s.points.map((p,i)=>{const next=s.points[i+1];return p.value!=null?<g key={i}>{next?.value!=null&&<line x1={x(i)} x2={x(i+1)} y1={y(p.value)} y2={y(next.value)} stroke={colors[si]} strokeWidth="2.5"/>}<circle cx={x(i)} cy={y(p.value)} r="3.5" fill={colors[si]}><title>{s.year+" "+p.label+": "+p.result}</title></circle></g>:null})}</g>)}
+ {slots.map((s,i)=><text key={i} x={x(i)} y="202" textAnchor="middle" fontSize="10" fill="#53677a">{s.label}</text>)}</svg></div>
+ <div className="history152-legend">{series.map((s,i)=><span key={s.year}><i style={{background:colors[i]}}/>{s.year}</span>)}{target!=null&&<span>Objetivo ANS: {objective(operational!)}</span>}</div>
+ {!valid.length&&<p>No existen mediciones comparables para la selección.</p>}
+ <div className="table-wrap"><table><thead><tr><th>Periodo</th>{series.map(s=><th key={s.year}>{s.year} · Resultado y estado</th>)}{years.length===2&&<th>Variación 2028 − 2027</th>}</tr></thead><tbody>{slots.map((s,i)=><tr key={s.label}><th>{s.label}</th>{series.map(z=>{const p=z.points[i];return <td key={z.year}><b>{p.result}</b><small>{p.status} · {p.months}/{step} meses</small></td>})}{years.length===2&&<td>{deltaText(deltas[i])}</td>}</tr>)}</tbody></table></div>
+ <p className="panel-note">Se utilizan las fórmulas originales sobre cada periodo completo; no se promedian porcentajes. Los huecos no se representan como cero ni se unen con líneas. Comparaciones descriptivas sin nuevos umbrales OLA/KPI. Datos simulados.</p></div></section>;
+}
 function Detail({
   rows,
   previous,
@@ -2754,6 +2801,7 @@ function Detail({
       {family==="ANS"&&<AnsReview148 rows={rows} previous={previous} expected={expectedMonths} onSelect={id=>{resetFilters();setSelectedId(id);}}/>}
       {family==="OLA"&&<OlaReview149 rows={rows} previous={previous} expected={expectedMonths} onSelect={id=>{resetFilters();setSelectedId(id);}}/>}
       {family==="KPI"&&<KpiReview150 rows={rows} previous={previous} expected={expectedMonths} onSelect={id=>{resetFilters();setSelectedId(id);}}/>}
+      <History152 key={family} data={data} family={family} onSelect={id=>{resetFilters();setSelectedId(id);}}/>
       <section className="group-cards">
         {familyGroups.map(([label, value, count], index) => (
           <button
