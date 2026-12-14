@@ -1,0 +1,21 @@
+/* CAM-189: mejoras de accesibilidad y adaptación, exclusivamente en pantalla */
+@media screen{
+:where(main,.ui-layout181>main,.cmis-content145,.panel,.evo-center){min-width:0}
+:where(.tablewrap,.table-wrap,.scroll,.evo-table-wrap,.gtc-month-scroll){max-width:100%;overscroll-behavior-inline:contain}
+:where(main,aside,dialog) :is(button,a[href],input,select,textarea,summary):focus-visible{outline:2px solid var(--app-primary,#087b78);outline-offset:3px}
+:where(main,aside,dialog) :is(button,a[href],input,select,textarea,summary){scroll-margin-block:16px}
+:where(main,dialog) :is(input,textarea,select){max-width:100%;box-sizing:border-box}
+:where(main,dialog) :is(img,video){max-width:100%;height:auto}
+}
+@media screen and (max-width:600px){
+:where(.ui-layout181>main,.cmis-content145 main,.evo-center){min-width:0;max-width:100%;box-sizing:border-box}
+:where(.ui-scope183,.filters,.eva-tools,.gtc-weekfilters135,.evo-controls){max-width:100%;box-sizing:border-box}
+:where(.filters,.eva-tools,.gtc-weekfilters135,.evo-controls) :is(input[type=search],input[type=text],select){max-width:100%;font-size:16px}
+:where(.ui-side181) :is(button,summary,a[href]){min-height:32px}
+}
+@media screen and (prefers-reduced-motion:reduce){
+:where(.ui-layout181,.ui-side181,.eco-nav178,.ui-action182,.toast,.ui-scope183),:where(.ui-side181,.eco-nav178) *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media screen and (forced-colors:active){
+:where(main,aside,dialog) :is(button,a[href],input,select,textarea,summary):focus-visible{outline:2px solid Highlight;outline-offset:3px}
+}

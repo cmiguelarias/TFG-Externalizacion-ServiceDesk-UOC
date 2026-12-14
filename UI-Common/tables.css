@@ -1,0 +1,14 @@
+/* CAM-185: tablas de consulta y filtros; no altera semáforos, cuadrantes ni ordenación */
+@media screen {
+:where(.scsp-layout110 .tablewrap,.evo-table-wrap,.table-wrap){min-width:0;max-width:100%;overflow-x:auto}
+:where(.scsp-layout110 .tablewrap table,.eva-mini,.gtc-resource,.gtc-matrix,.indicator-list,.catalog-table,.evo-table) > thead > tr > th:not([class]):not([style]){background:var(--app-soft,#eef3f8);color:var(--app-dark,#123451);border-bottom:2px solid var(--app-primary,#123451)}
+:where(.scsp-layout110 .tablewrap table,.eva-mini,.gtc-resource,.gtc-matrix,.indicator-list,.catalog-table,.evo-table) > tbody > tr:nth-child(even):not([class]):not([style]) > td:not([class]):not([style]){background-color:rgba(100,116,139,.045)}
+:where(.scsp-layout110 .tablewrap table,.eva-mini,.gtc-resource,.gtc-matrix,.indicator-list,.catalog-table,.evo-table) > tbody > tr:not([class]):not([style]):hover > td:not([class]):not([style]){box-shadow:inset 0 1px var(--app-soft,#dce4ec),inset 0 -1px var(--app-soft,#dce4ec)}
+:where(.filters,.gtc-weekfilters135,.ans148-filters:not(.ui-scope-row183),.indicator-filterbar,.breach-table-filters){min-width:0;max-width:100%;gap:8px;flex-wrap:wrap}
+:where(.filters,.eva-tools,.gtc-weekfilters135,.ans148-filters,.indicator-filterbar,.breach-table-filters) :is(input[type=search],input[type=text],select){box-sizing:border-box;min-width:0;max-width:100%;border-radius:6px;border-color:#cdd9e2}
+:where(.filters,.eva-tools,.gtc-weekfilters135,.ans148-filters,.indicator-filterbar,.breach-table-filters,.search) :is(input,select,button):focus-visible{outline:2px solid var(--app-primary,#123451);outline-offset:2px}
+}
+@media screen and (max-width:600px){
+:where(.filters,.gtc-weekfilters135,.ans148-filters:not(.ui-scope-row183),.indicator-filterbar,.breach-table-filters) label{min-width:0;max-width:100%}
+:where(.filters,.gtc-weekfilters135,.ans148-filters:not(.ui-scope-row183),.indicator-filterbar,.breach-table-filters) :is(input[type=search],input[type=text],select){max-width:100%;font-size:16px}
+}

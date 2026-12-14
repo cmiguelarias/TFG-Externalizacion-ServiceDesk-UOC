@@ -1,0 +1,14 @@
+/* CAM-188: acceso común a operaciones de datos; no cambia formatos ni eventos */
+@media screen{
+:is(#export111,#evaActions123,#gtcActions132,.cmis-actions145)>summary{border-radius:7px;line-height:1.4;font-weight:600}
+:is(#export111,#evaActions123,#gtcActions132,.cmis-actions145)>summary:focus-visible{outline:2px solid var(--app-primary,#123451);outline-offset:3px}
+:is(#export111,#evaActions123,#gtcActions132,.cmis-actions145)>div{gap:8px;max-width:100%;box-sizing:border-box}
+:is(#export111,#evaActions123,#gtcActions132,.cmis-actions145)>div button,#admin111 button,#intImport,#intExport,#evoExport{min-height:34px;border-radius:6px;line-height:1.4;white-space:normal}
+:is(#export111,#evaActions123,#gtcActions132,.cmis-actions145)>div button:focus-visible,#admin111 button:focus-visible,:is(#intImport,#intExport,#evoExport):focus-visible{outline:2px solid var(--app-primary,#123451);outline-offset:2px}
+#admin111>.inline{gap:8px;flex-wrap:wrap}
+#exchangeFile96{max-width:100%;box-sizing:border-box}
+}
+@media screen and (max-width:600px){
+:is(#evaActions123,#gtcActions132,.cmis-actions145)>div{flex-wrap:wrap}
+:is(#evaActions123,#gtcActions132,.cmis-actions145)>div button,#admin111 button{max-width:100%}
+}

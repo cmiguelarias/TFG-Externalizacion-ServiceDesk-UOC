@@ -1,15 +1,15 @@
-name: CAM-182 - Compilar CMIS-BETA
+name: CAM-190 - Compilar CMIS-BETA
 on:
   push:
     branches:
-      - cam-182-beta-buttons
+      - cam-190-beta-regression
     paths:
       - CMIS-BETA-src/**
       - .github/workflows/cmis-beta-build.yml
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: cmis-shared-build-${{ github.ref }}
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/cam-182-beta-buttons'
+    if: github.ref == 'refs/heads/cam-190-beta-regression'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -72,6 +72,22 @@ jobs:
                   assert ('href="../'+dest+'-BETA/"' in nav)==(dest!=app),(app,dest)
               print(app,'enlaces BETA correctos')
           PY
+      - name: Verificar aislamiento y estilos comunes
+        run: |
+          python - <<'PY'
+          import re, pathlib, subprocess
+          apps=['ETP','SCSP','EVA','GTC','CMIS']
+          allowed= re.compile(r'^(?:ETP-BETA/|SCSP-BETA/|EVA-BETA/|GTC-BETA/|CMIS-BETA/|CMIS-BETA-src/|UI-Common/|\.github/workflows/cmis-beta-build\.yml$)')
+          for app in apps:
+              p=pathlib.Path(app+'-BETA/index.html')
+              s=p.read_text()
+              links=re.findall(r'href="\.\./(UI-Common/[^"]+)"',s)
+              assert len(links)==len(set(links)), app
+              for f in links:
+                  assert pathlib.Path(f).is_file(), (app,f)
+              for f in ['tables.css','indicators.css','dialogs.css','data-actions.css','accessibility.css']:
+                  assert 'UI-Common/'+f in links,(app,f)
+          PY
       - name: Compilar
         working-directory: CMIS-BETA-src
         run: npx --yes pnpm@10.34.3 build
@@ -91,19 +107,3 @@ jobs:
           name: CMIS-BETA
           path: CMIS-BETA-src/dist/
           if-no-files-found: error
-      - name: Incorporar salida compilada a la rama de migración
-        run: |
-          test "$GITHUB_REF" = 'refs/heads/cam-182-beta-buttons'
-          rm -rf CMIS-BETA
-          mkdir CMIS-BETA
-          cp -a CMIS-BETA-src/dist/. CMIS-BETA/
-          git add -f -- CMIS-BETA/
-          if git diff --cached --quiet; then
-            echo "La compilación ya está incorporada"
-            exit 0
-          fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'CAM-182: compilar CMIS-BETA para GitHub Pages'
-          git pull --rebase origin cam-182-beta-buttons
-          git push origin HEAD:refs/heads/cam-182-beta-buttons
