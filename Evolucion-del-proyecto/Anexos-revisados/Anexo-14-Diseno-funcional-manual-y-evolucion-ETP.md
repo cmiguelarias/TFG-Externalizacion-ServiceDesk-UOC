@@ -40,3 +40,18 @@ RC1 en preproducción, respaldo CAM-71 actualizado y fase AS-IS seleccionable. R
 
 ## 12. Publicación de ETP 3.0 BETA — CAM-73
 Promoción autorizada de RC1 a producción académica, con etiquetas de entorno adaptadas y respaldo CAM-72. Versiones 2.0 y 2.1 archivadas; RC1 conservada. Las cinco mejoras funcionales quedan incorporadas en código. La valoración general favorable de dev.5 no sustituye las pruebas individuales P08–P16; pendientes evidencias y verificación de Pages. El anexo permanece en borrador de evolución, sin alterar la entrega original.
+
+## CAM-192.8 — Actualización documental del ecosistema (14/12/2026)
+Borrador complementario; prevalece sobre referencias históricas de versión de este documento, sin sustituir el PDF original. Las versiones corresponden al código contrastado. Se mantienen los entornos académicos diferenciados y sus mecanismos de persistencia propios. Los estilos comunes, logotipos, etiquetas de entorno y navegación no representan cambios en las reglas contractuales ni sincronización automática. La aceptación visual y funcional en navegador sigue pendiente; no se acredita conformidad WCAG. El último despliegue de consolidación ETP estaba en curso al consultar Actions.
+
+ETP: producción 3.1.1, preproducción 3.1-dev.6. En «Versiones y evolución del proyecto» se consultan los diez entornos de cinco aplicaciones, enlaces de acceso, histórico y borradores. El centro documental permite consultar el CSV de GitHub, filtrar y exportar; el respaldo consolidado en CAM-192.7 contiene 143 registros. Las marcas personales de revisión son locales, no aprobaciones. Si falla la consulta remota, la instantánea puede quedar desactualizada. Se conservan las versiones históricas y las funciones diferenciadas de ambos entornos; no se sincronizan los datos de las aplicaciones.
+
+| Aplicación | Producción | Preproducción |
+| --- | --- | --- |
+| ETP | 3.1.1 | 3.1-dev.6 |
+| SCSP | 7.2.1 | 7.2-dev.2 |
+| CMIS | 1.1 | 1.1-dev.13 |
+| EVA | 3.1 | 3.1-dev.9 |
+| GTC | 3.1 | 3.1-dev.12 |
+
+[CAM-194](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/e753cf16de7ecc9e794ab62cf0478934bbc28312) · [CAM-192.2](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/faf9552f88acf1d665fcebbe96a17d66a7584e95) · [CI de producción](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400137892) · [Pages de producción](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400266279) · [ETP-BETA anterior](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400917913) · [Consolidación ETP](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/25268725f64ac377bcaaeaaff0b4e6b42bd96634).
