@@ -27,3 +27,6 @@ SCSP de la memoria entregada: 99 CTL, 74 elementos de planificación, Gantt, cri
 
 ## Evolución pendiente
 CAM-61: documentación para revisión. CAM-62: piloto SharePoint/Entra ID, no desarrollado. CAM-63: aislamiento de datos de preproducción. CAM-64: pruebas reales y estabilización. No se asigna versión definitiva hasta autorización y aceptación. CMIS mantiene adaptación pendiente (CAM-59).
+
+## 14/12/2026 — CAM-65 · Corrección de presentación del repositorio
+El bloque Mermaid de la estructura del proyecto se sustituye por un SVG estático compatible con GitHub Pages, conservando los tres bloques, sus textos, colores y relaciones. No cambia el alcance del TFG ni SCSP. [Commit de publicación](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/838be29f2239ace2d0dce86cc8ec853e3c715504). Verificación visual de Pages pendiente.

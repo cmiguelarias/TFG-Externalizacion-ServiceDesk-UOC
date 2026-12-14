@@ -22,6 +22,7 @@
 | CAM-62 | Piloto SharePoint Online y Entra ID | Pendiente | 07; 10; 12; 13 |
 | CAM-63 | Separar almacenamiento de producción y beta | Pendiente | 10; 12; 13 |
 | CAM-64 | Pruebas funcionales y estabilización | Pendiente | 10; 12; 13 |
+| CAM-65 | Corrección gráfica del README en GitHub Pages | Publicado en rama main | 10; 12 |
 
 ## Matriz de impacto por anexo
 | Anexo | Entregable | CAM vinculados | Actuación propuesta |
@@ -35,9 +36,9 @@
 | 07 | Innovación y automatización | CAM-62 | Añadir propuesta de piloto, no compromiso del contrato. |
 | 08 | Devolución y reversión | CAM-50,56 | Relacionar evidencias, exportación y restauración como apoyo; no modificar aceptación contractual. |
 | 09 | Registro de riesgos | CAM-52 | Describir catálogo y revisiones; no sustituir valoraciones de la línea base. |
-| 10 | Ecosistema tecnológico | CAM-47–64 | Revisar §§5,8,9,10; alcance, versiones, arquitectura, accesos, seguridad y limitaciones. |
+| 10 | Ecosistema tecnológico | CAM-47–65 | Revisar §§5,8,9,10; alcance, versiones, arquitectura, accesos, seguridad y limitaciones. |
 | 11 | Glosario | CAM-57,62,63 | Añadir conceptos cuando se apruebe la revisión: cartera, SPFx, ETag, segregación de entornos. |
-| 12 | Registro consolidado | CAM-47–64 | Continuar 46 registros; no reemplazar ni renumerar el original. |
+| 12 | Registro consolidado | CAM-47–65 | Continuar 46 registros; no reemplazar ni renumerar el original. |
 | 13 | Diseño funcional y manual SCSP | CAM-61 | Nuevo anexo propuesto, revisión 0.1, no pertenece a la entrega original. |
 
 La situación documental de estas adendas es borrador pendiente de revisión; no equivale a anexo incorporado a la memoria.

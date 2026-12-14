@@ -5,7 +5,7 @@
 Esta carpeta vive exclusivamente en la rama `desarrollo-scsp-6.0`; no modifica la publicación principal, los 12 anexos originales ni ETP. El Anexo 12 entregado contiene CAM-01–CAM-46. El nuevo registro continúa desde CAM-47; el manual se propone como Anexo 13.
 
 ## Documentos
-- [Registro maestro (CSV compatible con Excel)](Registro-maestro-de-cambios.csv): 18 registros, CAM-47 a CAM-64; estado, referencias, pruebas, commits y reversión.
+- [Registro maestro (CSV compatible con Excel)](Registro-maestro-de-cambios.csv): 19 registros, CAM-47 a CAM-65; estado, referencias, pruebas, commits y reversión.
 - [CHANGELOG](CHANGELOG.md): historial y versiones con enlaces a commits.
 - [Anexo 13 propuesto](Anexos-revisados/Anexo-13-Diseno-funcional-manual-y-evolucion-SCSP.md).
 - [Adenda propuesta Anexo 10](Anexos-revisados/Adenda-Anexo-10.md).
