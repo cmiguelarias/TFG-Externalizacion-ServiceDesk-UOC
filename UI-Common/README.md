@@ -7,3 +7,6 @@ Menú lateral común de 240/58 px en escritorio (>1000 px), acceso Ecosistema ET
 
 ## CAM-182 · buttons.css
 Clases opt-in ui-action182 con variantes ui-primary182, ui-secondary182, ui-neutral182 y ui-danger182. Aplicadas a acciones identificadas de forma inequívoca; no afectan a tarjetas de indicadores, pestañas, navegación, semáforos ni lógica de eventos. Altura mínima 34 px, foco visible y estados deshabilitados. Los controles dinámicos no clasificados mantienen sus estilos anteriores.
+
+## CAM-183 · forms.css
+Selector de ámbito activo común en EVA, GTC, CMIS y SCSP: borde corporativo, etiqueta visible, selector adaptable y foco accesible. Se mantienen los identificadores, las acciones de cartera, la confirmación de cambio y los mecanismos de persistencia propios. ETP conserva su función de portal. No se conectan ni sincronizan datos.
