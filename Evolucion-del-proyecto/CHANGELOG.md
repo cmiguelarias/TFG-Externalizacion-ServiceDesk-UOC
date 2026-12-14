@@ -36,3 +36,6 @@ Entorno ETP-BETA independiente, referencia SCSP 6.0 actualizada, accesos a versi
 
 ## ETP 2.1-dev.2 — 14/12/2026 · CAM-67
 Rediseño de inicio, navegación, panel dinámico, accesos rápidos y tarjetas; estilos adaptables a móvil y foco visible. Se conservan las cuatro aplicaciones, logotipos, rutas y los 70 recursos (12 anexos). ETP 2.0 publicado intacto. 15 comprobaciones simuladas superadas; validación visual y accesibilidad real pendientes. [Desarrollo](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/4ea027b26e3f600de67cb9eea0ba428cdfe850bf) · [Publicación beta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/5e96c426e37c6021596605c0b8a42e6b1b8a948f).
+
+## ETP 2.1 BETA — 14/12/2026 · CAM-68
+Promoción autorizada de dev.2 a producción académica, etiquetas de entorno adaptadas y línea base 2.0 archivada. [Commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6fcd6a3de707466cfceb3805d228db89be3cc3ab). Anexo 14 propuesto; validación real de Pages pendiente. No se modifican las demás aplicaciones.
