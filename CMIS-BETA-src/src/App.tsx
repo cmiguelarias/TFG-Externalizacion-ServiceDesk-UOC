@@ -1344,7 +1344,7 @@ function App() {
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS-BETA</h1>
-            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.5</span>
+            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.6</span>
           </div>
         </div>
         <div className="topbar-tools">
@@ -2432,6 +2432,36 @@ function OlaReview149({rows,previous,expected,onSelect}:{rows:DataRow[];previous
     <p className="panel-note">El agregado suma actuaciones en plazo y muestras válidas, sin promediar porcentajes. Una misma solicitud puede generar varias actuaciones. Los plazos OLA son objetivos operativos propuestos pendientes de validación; no se añade umbral porcentual ni se califican como incumplimientos contractuales. Datos simulados.</p>
   </div></section>;
 }
+function KpiReview150({rows,previous,expected,onSelect}:{rows:DataRow[];previous:DataRow[];expected:number;onSelect:(id:string)=>void}){
+  const [perspective,setPerspective]=useState("all");
+  const [coverage,setCoverage]=useState("all");
+  const [query,setQuery]=useState("");
+  const [movement,setMovement]=useState("all");
+  const [order,setOrder]=useState("id");
+  const complete=rows.length===expected&&previous.length===expected;
+  const groups=[["activity","Actividad y carga"],["quality","Calidad y experiencia"],["efficiency","Eficiencia y resolución"],["knowledge","Conocimiento y evolución"]] as const;
+  const classify=(c:string)=>["Actividad","Incidencias","Peticiones"].includes(c)?"activity":["Calidad","Telefonía","Experiencia"].includes(c)?"quality":["Resolución","Eficiencia"].includes(c)?"efficiency":"knowledge";
+  const valid=(n:number|null)=>n!=null&&Number.isFinite(n);
+  const items=CMIS_CATALOG.filter(i=>i.family==="KPI").map(i=>{
+    const current=catalogResult(rows,i),prior=catalogResult(previous,i);
+    const measured=valid(current.numeric),comparable=complete&&measured&&valid(prior.numeric);
+    const delta=comparable?current.numeric!-prior.numeric!:null;
+    return {i,current,prior,measured,comparable,delta,p:classify(i.category)};
+  });
+  const selected=items.filter(x=>(perspective==="all"||x.p===perspective)&&(coverage==="all"||(coverage==="measured"?x.measured:!x.measured))&&(!query.trim()||[x.i.id,x.i.name,x.i.category,x.i.source].join(" ").toLocaleLowerCase("es").includes(query.trim().toLocaleLowerCase("es")))&&(movement==="all"||(movement==="up"?x.delta!=null&&x.delta>0:movement==="down"?x.delta!=null&&x.delta<0:movement==="equal"?x.delta===0:!x.comparable))).sort((a,b)=>order==="name"?a.i.name.localeCompare(b.i.name,"es"):order==="coverage"?Number(a.measured)-Number(b.measured)||a.i.id.localeCompare(b.i.id):a.i.id.localeCompare(b.i.id));
+  const measured=items.filter(x=>x.measured).length;
+  const change=(x:typeof items[number])=>x.delta==null?"N/E":(x.delta>0?"+":"")+formatNumber(x.delta,2)+" "+(x.i.unit==="%"?"pp":x.i.unit);
+  const download=()=>{const q=(v:unknown)=>'"'+String(v??"").replaceAll('"','""')+'"';const lines=[["ID","Indicador","Perspectiva","Categoría","Unidad","Resultado","Anterior","Variación","Cobertura","Fuente","Referencia"],...selected.map(x=>[x.i.id,x.i.name,groups.find(g=>g[0]===x.p)?.[1],x.i.category,x.i.unit,x.measured?x.current.result:"N/E",complete&&valid(x.prior.numeric)?x.prior.result:"N/E",change(x),x.measured?"Medido":"Sin medición",x.i.source,x.i.reference])];const url=URL.createObjectURL(new Blob(["\uFEFF"+lines.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="cmis_kpi_revision.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  return <section className="panel kpi150"><header className="panel-header"><span>CAM-150 · MÉTRICAS DE GESTIÓN</span><h2>Cobertura, perspectivas y evolución de los 31 KPI</h2></header><div className="ans148-body">
+    <div className="ans148-stats"><button type="button" aria-pressed={coverage==="measured"} onClick={()=>setCoverage(coverage==="measured"?"all":"measured")}><strong>{measured}/{items.length}</strong><span>Indicadores medidos</span></button><button type="button" aria-pressed={coverage==="missing"} onClick={()=>setCoverage(coverage==="missing"?"all":"missing")}><strong>{items.length-measured}</strong><span>Sin medición</span></button><div><strong>{items.filter(x=>x.comparable).length}</strong><span>Comparables</span></div><div><strong>{formatPct(measured/items.length*100)}</strong><span>Cobertura del catálogo</span></div></div>
+    <div className="kpi150-grid">{groups.map(([id,label])=>{const g=items.filter(x=>x.p===id),n=g.filter(x=>x.measured).length;return <button type="button" key={id} aria-pressed={perspective===id} onClick={()=>setPerspective(perspective===id?"all":id)}><b>{label}</b><strong>{n}/{g.length}</strong><div className="exec147-track" aria-hidden="true"><i style={{width:100*n/g.length+"%"}}/></div><small>{g.length-n} sin medición</small></button>})}</div>
+    <div className="ans148-filters"><label>Buscar <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ID, nombre, categoría o fuente"/></label><label>Perspectiva <select value={perspective} onChange={e=>setPerspective(e.target.value)}><option value="all">Todas</option>{groups.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label>Cobertura <select value={coverage} onChange={e=>setCoverage(e.target.value)}><option value="all">Todos</option><option value="measured">Medidos</option><option value="missing">Sin medición</option></select></label><label>Variación <select value={movement} onChange={e=>setMovement(e.target.value)}><option value="all">Todas</option><option value="up">Aumento</option><option value="down">Descenso</option><option value="equal">Sin cambio</option><option value="na">No comparable</option></select></label><label>Orden <select value={order} onChange={e=>setOrder(e.target.value)}><option value="id">Identificador</option><option value="name">Denominación</option><option value="coverage">Sin medición primero</option></select></label><button type="button" onClick={()=>{setPerspective("all");setCoverage("all");setQuery("");setMovement("all");setOrder("id")}}>Limpiar</button><button type="button" onClick={download} disabled={!selected.length}>Exportar selección</button></div>
+    <p className="panel-note">{selected.length} de {items.length} KPI · {complete?"Comparación entre periodos completos":"Comparación anterior no disponible: periodos incompletos"}.</p>
+    <div className="table-wrap"><table><thead><tr><th>Indicador / referencia</th><th>Categoría</th><th>Unidad</th><th>Resultado</th><th>Anterior</th><th>Variación</th><th>Medición</th></tr></thead><tbody>{selected.map(x=><tr key={x.i.id}><th><button className="ans148-link" type="button" onClick={()=>onSelect(x.i.id)}>{x.i.id} · {x.i.name}</button><small>{x.i.reference}</small></th><td>{x.i.category}</td><td>{x.i.unit}</td><td>{x.measured?x.current.result:"N/E"}</td><td>{complete&&valid(x.prior.numeric)?x.prior.result:"N/E"}</td><td>{change(x)}</td><td>{x.measured?"Medido":"Sin medición"}</td></tr>)}</tbody></table></div>
+    {!selected.length&&<p>No hay KPI para los filtros seleccionados.</p>}
+    <p className="panel-note">Las perspectivas son agrupaciones de presentación y no sustituyen las categorías del catálogo. La variación es descriptiva, no una valoración de cumplimiento. Se conservan las unidades y fórmulas originales. Sin nuevos objetivos numéricos; datos simulados.</p>
+  </div></section>;
+}
 function Detail({
   rows,
   previous,
@@ -2674,6 +2704,7 @@ function Detail({
 
       {family==="ANS"&&<AnsReview148 rows={rows} previous={previous} expected={expectedMonths} onSelect={id=>{resetFilters();setSelectedId(id);}}/>}
       {family==="OLA"&&<OlaReview149 rows={rows} previous={previous} expected={expectedMonths} onSelect={id=>{resetFilters();setSelectedId(id);}}/>}
+      {family==="KPI"&&<KpiReview150 rows={rows} previous={previous} expected={expectedMonths} onSelect={id=>{resetFilters();setSelectedId(id);}}/>}
       <section className="group-cards">
         {familyGroups.map(([label, value, count], index) => (
           <button
