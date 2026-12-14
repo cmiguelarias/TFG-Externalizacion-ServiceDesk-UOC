@@ -1391,7 +1391,7 @@ function App() {
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS-BETA</h1>
-            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.8</span>
+            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.9</span>
           </div>
         </div>
         <div className="topbar-tools">
@@ -1773,6 +1773,40 @@ function ServiceAccumulatedComparison({ data }: { data: DataRow[] }) {
   );
 }
 
+type Alert153={id:string;family:"ANS"|"OLA"|"KPI"|"DATA";kind:string;level:"Prioritaria"|"Seguimiento"|"Calidad del dato";title:string;result:string;detail:string;reference:string};
+function Alerts153({rows,previous,expected,onNavigate}:{rows:DataRow[];previous:DataRow[];expected:number;onNavigate:(view:View,family?:"ANS"|"OLA"|"KPI")=>void}){
+ const [family,setFamily]=useState("all"),[level,setLevel]=useState("all"),[query,setQuery]=useState("");
+ const complete=rows.length===expected&&new Set(rows.map(r=>r.month)).size===expected;
+ const comparable=complete&&previous.length===expected&&new Set(previous.map(r=>r.month)).size===expected;
+ const alerts:Alert153[]=[];
+ if(!complete)alerts.push({id:"DATA-PERIOD",family:"DATA",kind:"Periodo incompleto",level:"Calidad del dato",title:"Cobertura temporal insuficiente",result:rows.length+"/"+expected+" meses",detail:"Revisar el registro de mediciones antes de validar resultados.",reference:"Fuente común de mediciones"});
+ for(const i of ans){
+  const c=catalogById.get(i.catalogId),v=value(rows,i),s=state(v,i),prior=comparable?state(value(previous,i),i):"na";
+  if(s==="bad"||s==="risk"){
+   const recurrent=s==="bad"&&prior==="bad";
+   alerts.push({id:i.catalogId,family:"ANS",kind:s==="risk"?"Alerta preventiva":recurrent?"Incumplimiento recurrente":"Incumplimiento ANS",level:s==="bad"?"Prioritaria":"Seguimiento",title:c?.name??i.label,result:formatPct(v),detail:objective(i)+(recurrent?" · También incumple en el periodo anterior completo.":"")+(complete?"":" · Resultado provisional: periodo incompleto."),reference:c?.reference??""});
+  }else if(s==="na"&&!(i.annual&&expected!==12))alerts.push({id:i.catalogId,family:"ANS",kind:"Sin medición",level:"Calidad del dato",title:c?.name??i.label,result:"N/E",detail:"Sin resultado evaluable; revisar muestra y periodicidad.",reference:c?.reference??""});
+ }
+ for(const i of ola){
+  const c=catalogById.get(i.catalogId),[n,d]=pair(rows,i.id);
+  if(!Number.isFinite(n)||!Number.isFinite(d)||d<=0||n<0||n>d)alerts.push({id:i.catalogId,family:"OLA",kind:"Sin muestra válida",level:"Calidad del dato",title:c?.name??i.label,result:"N/E",detail:"Revisar numerador y denominador.",reference:c?.reference??""});
+  else if(d>n)alerts.push({id:i.catalogId,family:"OLA",kind:"Actuaciones fuera de plazo",level:"Seguimiento",title:c?.name??i.label,result:formatNumber(d-n)+" / "+formatNumber(d),detail:"Objetivo operativo "+i.time+" · No constituye incumplimiento contractual.",reference:c?.reference??""});
+ }
+ for(const i of CMIS_CATALOG.filter(i=>i.family==="KPI")){
+  const result=catalogResult(rows,i);
+  if(result.numeric==null||!Number.isFinite(result.numeric))alerts.push({id:i.id,family:"KPI",kind:"Sin medición",level:"Calidad del dato",title:i.name,result:"N/E",detail:"Revisar disponibilidad y correspondencia de la fuente; sin umbral contractual.",reference:i.reference});
+ }
+ const order={"Prioritaria":0,"Seguimiento":1,"Calidad del dato":2};
+ const filtered=alerts.filter(x=>(family==="all"||x.family===family)&&(level==="all"||x.level===level)&&(!query.trim()||[x.id,x.title,x.kind,x.reference].join(" ").toLocaleLowerCase("es").includes(query.trim().toLocaleLowerCase("es")))).sort((a,b)=>order[a.level]-order[b.level]||a.id.localeCompare(b.id,"es"));
+ const download=()=>{const q=(v:unknown)=>'"'+String(v??"").replaceAll('"','""')+'"';const lines=[["ID","Familia","Clasificación","Prioridad de revisión","Indicador","Resultado","Observación","Referencia"],...filtered.map(x=>[x.id,x.family,x.kind,x.level,x.title,x.result,x.detail,x.reference])];const url=URL.createObjectURL(new Blob(["\uFEFF"+lines.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="cmis_alertas_periodo.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ return <section className="panel alerts153"><header className="panel-header"><span>CAM-153 · SUPERVISIÓN OPERATIVA</span><h2>Centro de desviaciones y alertas</h2></header><div className="ans148-body">
+ <div className="alerts153-stats">{(["Prioritaria","Seguimiento","Calidad del dato"] as const).map(s=><button type="button" key={s} aria-pressed={level===s} onClick={()=>setLevel(level===s?"all":s)}><strong>{alerts.filter(x=>x.level===s).length}</strong><span>{s}</span></button>)}</div>
+ <div className="ans148-filters"><label>Familia <select value={family} onChange={e=>setFamily(e.target.value)}><option value="all">Todas</option><option>ANS</option><option>OLA</option><option>KPI</option><option value="DATA">Mediciones</option></select></label><label>Prioridad de revisión <select value={level} onChange={e=>setLevel(e.target.value)}><option value="all">Todas</option><option>Prioritaria</option><option>Seguimiento</option><option>Calidad del dato</option></select></label><label>Buscar <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ID, indicador o alerta"/></label><button type="button" onClick={()=>{setFamily("all");setLevel("all");setQuery("")}}>Limpiar</button><button type="button" onClick={download} disabled={!filtered.length}>Exportar selección</button></div>
+ <p className="panel-note">{filtered.length} de {alerts.length} alertas · {comparable?"Recurrencia evaluada contra el periodo anterior completo":"Recurrencia no evaluable: comparación incompleta"}. Clasificación de revisión, no prioridad contractual del ticket.</p>
+ <div className="table-wrap"><table><thead><tr><th>Indicador / referencia</th><th>Clasificación</th><th>Prioridad de revisión</th><th>Resultado</th><th>Observación</th></tr></thead><tbody>{filtered.map(x=><tr key={x.id}><th>{x.family==="DATA"?x.title:<button className="ans148-link" type="button" onClick={()=>onNavigate("detalle",x.family as "ANS"|"OLA"|"KPI")}>{x.id} · {x.title}</button>}<small>{x.reference}</small></th><td>{x.kind}</td><td>{x.level}</td><td>{x.result}</td><td>{x.detail}</td></tr>)}</tbody></table></div>
+ {!filtered.length&&<p>No hay alertas para la selección. La ausencia de alertas no certifica el cumplimiento.</p>}
+ <p className="panel-note">Alertas calculadas a partir de las mediciones del periodo. No crean expedientes ni penalidades automáticamente. La valoración contractual y las decisiones de seguimiento corresponden a SCSP; el intercambio se desarrollará en CAM-157. Datos simulados.</p></div></section>;
+}
 function Executive147({rows,previous,expected,onNavigate}:{rows:DataRow[];previous:DataRow[];expected:number;onNavigate:(view:View,family?:"ANS"|"OLA"|"KPI")=>void}){
   const families=["ANS","OLA","KPI"] as const;
   const records=CMIS_CATALOG.map(indicator=>({indicator,current:catalogResult(rows,indicator),prior:catalogResult(previous,indicator)}));
@@ -1947,6 +1981,7 @@ function Dashboard(props: {
       </section>
 
       <Executive147 rows={rows} previous={props.previous} expected={periodLength} onNavigate={props.onNavigate}/>
+      <Alerts153 rows={rows} previous={props.previous} expected={periodLength} onNavigate={props.onNavigate}/>
       <div className="two-col">
         <Panel
           eyebrow="01 · CUMPLIMIENTO CONTRACTUAL"
