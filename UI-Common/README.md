@@ -13,3 +13,6 @@ Selector de ámbito activo común en EVA, GTC, CMIS y SCSP: borde corporativo, e
 
 ## CAM-184 · preferences.css
 Presentación común de los controles de preferencias existentes en SCSP, EVA, GTC y CMIS. Conserva las claves locales, los modos de guardado y las funciones existentes de cada aplicación; no añade funcionalidades de concentración o favoritos donde no existan. ETP conserva sus favoritos documentales. Pendiente de comprobación visual en navegador.
+
+## CAM-185 · tables.css
+Estilos de pantalla para tablas de consulta, filtros y buscadores de las cinco aplicaciones BETA. Cabeceras suaves según identidad cromática, filas alternas y foco visible; se excluyen deliberadamente cuadrantes GTC y celdas con clases o estilos propios para conservar los estados funcionales. No cambia ordenación, lógica, exportación ni persistencia. Pendiente de comprobación visual y regresión.
