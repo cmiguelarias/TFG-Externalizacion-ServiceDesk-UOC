@@ -72,3 +72,6 @@ Registro de vacaciones, permisos y otras ausencias por días completos (máximo 
 
 ## GTC 2.1-dev.6 — CAM-79 · 14/12/2026
 Cartera local de hasta 20 servicios, migración de estado anterior válido, selección y renombrado, copias individuales y de cartera, informes CSV y exportación de semana para SCSP 6.0 restringida a plantilla original y reglas de referencia. Sin sincronización ni modificación de SCSP. Validación real pendiente.
+
+## GTC 2.1-RC1 — CAM-80 · 14/12/2026
+Estabilización de importaciones, objetivos enteros, formato SCSP y bloqueo de escritura si cartera previa inválida. Valoración general favorable de dev.6 por el usuario. Revisión estática RC1 y plan de pruebas parcial. Producción intacta.
