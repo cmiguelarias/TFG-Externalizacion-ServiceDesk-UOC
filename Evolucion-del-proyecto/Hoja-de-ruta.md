@@ -44,3 +44,5 @@ CAM-81: código GTC 3.0 BETA promovido a main con archivo histórico y claves se
 
 ## EVA
 CAM-82: entorno independiente con persistencia local; próximos incrementos propuestos de diseño, cartera y ofertas, criterios configurables, evidencias, comparativa e informes. Anexo 15 borrador. Contrastar PCAP, PPT y oferta antes de alterar reglas de referencia.
+
+CAM-83: panel ejecutivo y navegación implementados en EVA-BETA; validar visualización, casos de empate, ofertas no puntuables y persistencia. Siguiente propuesta CAM-84: cartera y ofertas configurables.
