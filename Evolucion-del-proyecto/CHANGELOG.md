@@ -84,3 +84,22 @@ Entorno EVA-BETA y persistencia automática local independiente, recuperación y
 
 ## EVA 2.1-dev.2 — CAM-83 · 14/12/2026
 Panel ejecutivo con diferencia entre primeras posiciones, menor importe puntuable, mayor técnica, margen sobre umbral, distancia al líder, estados académicos y accesos de navegación. Motor original y almacenamiento beta conservados. Pruebas reales pendientes.
+
+## 2026-12-14 — CAM-92 a CAM-108
+- CAM-92 · ETP 3.1-dev.2: Correspondencias de proyectos ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/495c29f35111e0a61bc182ded844b53f3b1ebfcb)).
+- CAM-93 · EVA / SCSP 3.1-dev.1 / 6.1-dev.1: Intercambio de valoración académica ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/1129b1e302518449e5c134c3da50003b887f5f24)).
+- CAM-94 · GTC / SCSP 6.1-dev.2: Resumen ampliado de cobertura ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/c50c06b838b553754631b7b2278854ea9577e1a2)).
+- CAM-95 · SCSP 6.1-dev.3: Adaptador CMIS identificado; Figma sin cambios ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/bfa5102c58e3598e4473289b6f7d17ba68809772)).
+- CAM-96 · ETP 3.1-dev.3: Estándar JSON y prevalidación ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/cdceec328d0039eecbcadb8760c6002b98ea4a21)).
+- CAM-97 · ETP 3.1-dev.4: Diseño SharePoint y asistente manual; sin conexión ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/3f0ee0209af35753013fd3ba5b78654b0532cd3b)).
+- CAM-98 · ETP-LAB Pendiente: Identidad Entra ID aplazada por decisión del usuario.
+- CAM-99 · SCSP 7.0-dev.1: Aislamiento de claves sin migración automática ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/4db60115d3d35fd7db8c50a1a0267c78871363ee)).
+- CAM-100 · SCSP 7.0-dev.2: Panel ejecutivo multiproyecto ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/d1ed8bd3691adf28cd88fafac3a9f06278f74b9e)).
+- CAM-101 · SCSP 7.0-dev.3: Gestión económica mensual y anual ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/31097b71abc2a7e091427da78d89e9e74f8d31e7)).
+- CAM-102 · SCSP 7.0-dev.4: Gestión de cambios y transiciones ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/26f3b00b2f0d4fb2995db0dc9be93305645b10eb)).
+- CAM-103 · SCSP 7.0-dev.5: Dependencias y seguimiento temporal ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/5b0f4a117a7a88ce12a290aecdcd83d17e65f7ba)).
+- CAM-104 · SCSP 7.0-dev.6: Alertas y agenda local ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/a1e54e33ba71dae7f50ed17c53d8a21781b37144)).
+- CAM-105 · SCSP 7.0-dev.7: Registro de evidencias y asociaciones ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/144ccfc78c616b595bb92cda989f393f8df40326)).
+- CAM-106 · SCSP 7.0-dev.8: Índice de intercambios y metadatos CMIS ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/7360abc76b2418eb330883a5c532df31ee73f9f8)).
+- CAM-107 · SCSP 7.0-dev.9: Nueve informes HTML imprimibles ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/0fffd037a9331c369b01a6bbeb7addbd6ac0f12d)).
+- CAM-108 · SCSP 7.0-RC1: Estabilización y comprobaciones aisladas ([commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/a81d9de7f2742a111daba8b63a3fc134d6786917)).
