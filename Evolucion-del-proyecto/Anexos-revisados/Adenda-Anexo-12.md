@@ -44,3 +44,26 @@
 | 13 | Diseño funcional y manual SCSP | CAM-61 | Nuevo anexo propuesto, revisión 0.1, no pertenece a la entrega original. |
 
 La situación documental de estas adendas es borrador pendiente de revisión; no equivale a anexo incorporado a la memoria.
+
+## CAM-192.8 — Actualización documental del ecosistema (14/12/2026)
+Borrador complementario; prevalece sobre referencias históricas de versión de este documento, sin sustituir el PDF original. Las versiones corresponden al código contrastado. Se mantienen los entornos académicos diferenciados y sus mecanismos de persistencia propios. Los estilos comunes, logotipos, etiquetas de entorno y navegación no representan cambios en las reglas contractuales ni sincronización automática. La aceptación visual y funcional en navegador sigue pendiente; no se acredita conformidad WCAG. El último despliegue de consolidación ETP estaba en curso al consultar Actions.
+
+### Consolidación de actuaciones de interfaz y publicación
+No se renumeran los 46 registros originales. El maestro de evolución posterior a la línea base es la referencia editable; su instantánea en ambos ETP contenía 143 registros tras CAM-192.7 (no equivalen a 143 cambios aceptados ni a 143 registros totales del Anexo 12 original).
+
+| CAM | Actuación | Estado acreditado |
+| --- | --- | --- |
+| 180–190 | Homogeneización visual y regresión | Integración y CI contrastadas parcialmente; aceptación manual pendiente |
+| 191 | Registro e historial | Documentación de evolución |
+| 194 | Identificación de entornos y versiones | Pages correcto |
+| 192.2 | Promoción selectiva de estilos | CI y Pages correctos |
+| 192.3 | Verificación de diez entornos y logo CMIS | Inspección de código |
+| 192.4 | Actualización del maestro | Commit confirmado |
+| 192.5 | Catálogo e instantánea ETP-BETA | Pages correcto |
+| 192.6 | Validación técnica | CI y despliegues anteriores correctos |
+| 192.7 | Consolidación documental ETP | Commits confirmados; último Pages pendiente |
+| 192.8 | Revisión documental | Borrador, no sustitución de anexos |
+
+[CAM-194](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/e753cf16de7ecc9e794ab62cf0478934bbc28312) · [CAM-192.2](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/faf9552f88acf1d665fcebbe96a17d66a7584e95) · [CI de producción](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400137892) · [Pages de producción](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400266279) · [ETP-BETA anterior](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400917913) · [Consolidación ETP](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/25268725f64ac377bcaaeaaff0b4e6b42bd96634).
+
+[Registro maestro editable](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/desarrollo-scsp-6.0/Evolucion-del-proyecto/Registro-maestro-de-cambios.csv).
