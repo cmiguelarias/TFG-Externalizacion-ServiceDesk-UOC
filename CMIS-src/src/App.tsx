@@ -1501,11 +1501,11 @@ function App() {
           <button type="button" className="cmis-menu145 no-print" aria-label="Mostrar u ocultar navegación" aria-controls="cmis-sidebar145" aria-expanded={typeof window !== "undefined" && window.innerWidth <= 760 ? mobileMenuOpen : !sidebarCollapsed} onClick={() => { if (window.matchMedia("(max-width: 760px)").matches) setMobileMenuOpen(v => !v); else setSidebarCollapsed(v => !v); }}><span aria-hidden="true">☰</span></button>
           <img className="brand-mark ui-logo180" src="./cmis-logo.svg" alt="" width={48} height={48}/>
           <div>
-            <p>Gobierno y control del servicio</p>
-            <h1 className="ui-title180">CMIS</h1>
-            <span>Cuadro de Mando Integral del Servicio</span><br/><span className="ui-env194" data-env194="production">Producción académica · 1.1</span>
+            <p className="ui-sign180">TFG · UOC · Gobierno y control del servicio</p>
+            <h1 className="ui-title180">CMIS <span>· Cuadro de Mando Integral del Servicio</span></h1>
           </div>
         </div>
+        <span className="ui-env194 cmis-env195" data-env194="production">Producción académica · 1.1</span>
         <div className="topbar-tools">
           <div className="top-meta">
             <span>{activeService156.name} · 2027–2028</span>
