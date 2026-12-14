@@ -1,0 +1,99 @@
+# Planificación y gestión de la externalización de un Service Desk
+## ANEXO 13 — Diseño funcional, manual de usuario y evolución del SCSP
+
+**Carlos Miguel Arias · Grado en Ingeniería Informática · Itinerario de Sistemas de Información · Área de Gestión de Proyectos · Curso 2026–2027**
+
+**Revisión 0.1 · 14/12/2026 · BORRADOR DE EVOLUCIÓN EN PREPRODUCCIÓN**
+
+Documento complementario propuesto a los apartados 5.9.6 y 5.9.7 y al capítulo 7 de la memoria. No forma parte de la entrega original ni modifica su Anexo 12.
+
+## 1. Objeto y alcance
+El Sistema de Control y Seguimiento del Proyecto (SCSP) relaciona la planificación con la verificación de actividades, obligaciones y evidencias. La evolución posterior a la línea base amplía la supervisión del jefe de proyecto mediante registros de entregables, gobernanza, riesgos, recursos, mediciones, informes y cartera. El diseño mantiene la independencia de los procesos de contratación y de las decisiones formales del responsable del contrato. No es una implantación corporativa ni una aceptación contractual.
+
+## 2. Evolución y control de versiones
+La línea base 5.1 beta permanece accesible en una copia idéntica. La versión 6.0 reúne nueve incrementos de desarrollo, publicados en la ruta principal mediante autorización expresa. La preproducción sigue disponible en SCSP-BETA. El registro CAM-47 a CAM-64 continúa los 46 registros del Anexo 12, sin renumerarlos. Los cambios CAM-62 a CAM-64 constituyen trabajos pendientes, no funcionalidades ejecutadas. El intercambio CMIS (CAM-59) es parcial.
+
+| Entorno | Versión | Acceso |
+| --- | --- | --- |
+| Producción académica | 6.0 | [SCSP](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/SCSP/) |
+| Preproducción | 6.0-dev.9 | [SCSP-BETA](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/SCSP-BETA/) |
+| Línea base archivada | 5.1 beta | [SCSP-5.1](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/SCSP-5.1/) |
+
+## 3. Arquitectura funcional y tecnológica
+Aplicación web autónoma HTML/CSS/JavaScript, publicada mediante GitHub Pages. No dispone de servidor de aplicación, API corporativa, autenticación ni base de datos centralizada. El navegador conserva los registros en localStorage. La cartera identifica el proyecto activo y utiliza siete bloques de datos separados por proyecto; el proyecto CESUS conserva las claves de 6.0 anteriores. La lógica de cálculo, presentación y validación se ejecuta en cliente. La separación por proyecto no equivale a aislamiento de seguridad entre usuarios.
+
+## 4. Módulos funcionales y trazabilidad
+
+| Módulo | Finalidad / utilización | Referencia |
+| --- | --- | --- |
+| Panel ejecutivo | Consultar indicadores de avance, alertas y situación actual por ámbito; acceder a los registros. | 5.9.6 · A10 |
+| Registro maestro | Filtrar CTL, abrir ficha, completar criterios y evidencias, guardar y validar conforme a condiciones. | 5.9.6 · A01 |
+| Cronograma e hitos | Consultar Gantt y dependencias; importar planificación compatible y relacionar controles. | 1.5.2; 5.8 · A01 |
+| Hito de transferencia | Revisar controles vinculados al hito y evidencias de aceptación; no sustituye actas. | 5.8.1 · A01 |
+| Desviaciones y vencimientos | Identificar estados y plazos que requieren atención. | 5.9.6 |
+| Acciones correctivas | Registrar acciones, responsables, plazos y verificación; relacionarlas con CTL. | 5.9.5–5.9.6 |
+| Entregables y aprobaciones | Registrar documentos, revisiones, subsanaciones y aceptación independiente. | 5.8.1; 5.8.4 |
+| Comités y acuerdos | Planificar reuniones, documentar actas y acuerdos y supervisar plazos. | 5.5 · A05 |
+| Riesgos e incumplimientos | Cargar catálogo opcional, evaluar exposición y registrar NC o desviaciones. | 5.9.1–5.9.5 · A09 |
+| Recursos y competencias | Comprobar perfiles, niveles C0–C4, autorización, formación y transferencia. | 5.4.5; 5.7 · A04 |
+| Contrato y ANS | Registrar obligaciones y datos de medición; conservar observado, aplicable y revisión. | 5.6 · A06 |
+| Informes y búsqueda global | Consultar agenda, decisiones, búsquedas, informes HTML y CSV. | 5.9.6 · A10 |
+| Proyectos y contratos | Crear, abrir, duplicar, archivar y exportar proyectos y cartera. | Evolución CAM-57 |
+| Intercambio GTC / CMIS | Importar cobertura semanal y preparar mediciones mensuales por ficheros. | 5.4.3.1; 5.6 · A04/A06 |
+
+La línea base incorpora 99 CTL y 74 elementos de planificación. Los catálogos opcionales de 21 riesgos, nueve entregables y ocho obligaciones no son registros de ejecución ni se consideran cumplidos al cargarlos. La matriz CESUS comprende 27 ámbitos y 12 técnicos, con 261 evaluaciones aplicables y el CGP separado. El catálogo de medición contiene 57 elementos: 20 ANS, 6 OLA y 31 KPI.
+
+## 5. Modelo de datos y almacenamiento
+| Bloque | Contenido |
+| --- | --- |
+| Controles | CTL, criterios, evidencias referenciadas, validaciones, histórico, acciones |
+| Planificación | Tareas, hitos, dependencias, vínculos y origen del cronograma |
+| Entregables | Documentos, versiones, revisión y aprobación |
+| Gobernanza | Comités, reuniones y acuerdos |
+| Riesgos | Riesgos, desviaciones y no conformidades |
+| Recursos | Perfiles, competencias, permisos acreditados, formación y transferencia |
+| Contrato | Obligaciones, mediciones y revisiones GTC/CMIS |
+
+El registro de cartera es adicional a los siete bloques. Las referencias a evidencias no constituyen una biblioteca documental. No se transmiten automáticamente datos a GitHub al guardar. Los JSON incorporan identificadores de proyecto y esquema para verificar compatibilidad.
+
+## 6. Gestión de proyectos y contratos
+El proyecto inicial CESUS conserva el modelo académico, con prestación de referencia del 01/01/2027 al 31/12/2028 y posible prórroga condicionada de doce meses. La transición de diciembre de 2026 permanece en el cronograma; las fechas de ficha no redefinen el plazo contractual. La cifra de 628.000 € sin IVA es referencia de adjudicación, no ejecución presupuestaria. Se pueden crear proyectos genéricos vacíos, reutilizar CTL sin históricos, partir del modelo CESUS o duplicar registros con confirmación. Los catálogos fijos de competencias y ANS no se aplican al genérico. Archivar no borra información; la importación de cartera crea copias nuevas y no sustituye existentes.
+
+## 7. Manual de usuario: ciclo de trabajo
+1. Abrir la aplicación y comprobar el proyecto activo en el selector. Realizar una copia antes de cambios de versión o pruebas.
+2. En Registro maestro, elegir un control, completar criterios, referenciar evidencias y registrar acciones si procede. La validación exige requisitos y evidencias; no deriva de una medición aislada.
+3. En Cronograma e hitos, revisar tareas, dependencias y controles asociados. Para el hito de transferencia, contrastar las actas de las partes y las actuaciones pendientes.
+4. En Entregables y aprobaciones, cargar el catálogo opcional o crear fichas. Registrar la revisión, subsanación y aprobación con referencias. En Comités y acuerdos, documentar decisiones, responsables, plazos y seguimiento.
+5. En Riesgos e incumplimientos, registrar valoración, tratamiento, revisión y evidencia. Diferenciar desviación, no conformidad y eventual incumplimiento contractual; este último exige decisión formal.
+6. En Recursos y competencias, seleccionar persona y ámbito. Distinguir C0 evaluado de ausencia de evaluación. Registrar evidencia, evaluador, fecha y autorización independiente. La sustitución archiva el resultado anterior y reinicia competencias y permisos del sustituto.
+7. En Contrato y ANS, seleccionar mes, registrar numerador y denominador o dato directo, revisar la muestra y aportar evidencia. Conservar resultado observado y, si existe acuerdo documentado, resultado ajustado. Una muestra no medible validada puede asignar el objetivo ANS sin declarar cumplimiento observado. OLA/KPI sin umbral agregado no generan conformidad automática. El P3 de peticiones conserva interpretación provisional ≥90 %; contrastar con el responsable del contrato. No aplicar penalizaciones automáticas.
+8. En Informes y búsqueda global, seleccionar periodo y alcance. Consultar agenda, decisiones y exportar informe HTML imprimible o CSV. Los estados son actuales, no un cierre histórico reconstruido.
+9. Finalizar con una copia JSON de proyecto o cartera. Guardarla fuera del navegador en ubicación autorizada.
+
+## 8. Intercambio GTC y CMIS
+GTC conserva su autonomía. Seleccionar semana, descargar su copia JSON, importar en Intercambio GTC/CMIS y revisar el resumen recalculado con el núcleo GTC. Confirmar para guardar la revisión y utilizar su identificador como referencia. No se conserva el cuadrante individual ni se acredita asistencia efectiva. Para CMIS, descargar plantilla de entrada para el mes, completar numeradores/denominadores y evidencia, revisar la vista previa y confirmar únicamente como borradores pendientes. Los conflictos no sobrescriben resultados. Exportar resultados JSON o CSV desde SCSP. El formato es propuesto; no se dispone del código fuente o exportación nativa verificada de CMIS y no hay integración automática con CMIS ni GLPI.
+
+## 9. Seguridad, persistencia y recuperación
+Usar solo datos académicos o ficticios; no introducir información personal, reservada, credenciales ni datos de producción de la organización. Cerrar el navegador conserva los datos normalmente, pero el borrado del sitio, el cambio de perfil, el modo privado o el cambio de ordenador pueden impedir recuperarlos. La copia JSON es necesaria para trasladar datos.
+Desde Informes y búsqueda global, descargar la copia integral del proyecto. Desde Proyectos y contratos, descargar la copia integral de cartera. Restaurar el proyecto correspondiente tras comprobar el ID y confirmar. La copia de cartera se importa como nuevos proyectos. Conservar una copia anterior y probar recuperación. La validación y reversión ante errores de escritura son mecanismos del cliente, no garantía de respaldo corporativo.
+
+**Advertencia de entorno:** SCSP y SCSP-BETA comparten las claves 6.0 en el mismo origen GitHub Pages. Antes de probar cambios nuevos, ejecutar CAM-63 y verificar el aislamiento; no borrar localStorage ni experimentar con datos de producción. La versión 5.1 conserva su espacio anterior, pero sus datos no se migran automáticamente a 6.0.
+
+## 10. Validación y aceptación
+Los commits y el despliegue de 6.0 se verifican en GitHub. Los recuentos de pruebas simuladas comunicados durante el desarrollo son evidencia declarada, sin acta reproducible adjunta. No se ha acreditado la validación completa en navegador, accesibilidad, concurrencia, seguridad o uso real. El plan de pruebas complementario define casos, resultados esperados y criterios de aceptación; ejecutar con datos ficticios en un entorno aislado. No se considera versión candidata RC1 ni se declara aptitud profesional hasta documentar y aprobar los resultados.
+
+## 11. Gestión de cambios y documentación
+Cada cambio requiere identificación CAM, solicitud, motivación, alcance, autorización, versión, commit, resultado de pruebas, impacto documental y plan de reversión. Actualizar el registro maestro y CHANGELOG durante el desarrollo. Diferenciar publicado, parcial, pendiente y borrador documental. Las revisiones de anexos se proponen en esta rama y solo se consolidan tras aprobación; conservar la memoria original, los doce anexos, ETP y las demás aplicaciones. Consultar las adendas A10/A12 y la hoja de ruta. No transformar resultados académicos en hechos contractuales.
+
+## 12. Propuesta de integración SharePoint (no desarrollada)
+El piloto 6.1 se plantea en un sitio privado autorizado de SharePoint Online, con una aplicación SPFx y autenticación Entra ID. Primer alcance: almacenamiento centralizado de los siete bloques JSON en una biblioteca con versionado, comprobación de permisos, ETags y prueba de acceso desde dos equipos. La migración a listas normalizadas y biblioteca de evidencias es una fase posterior. No se han creado sitio, registro de aplicación, permisos, paquete SPFx ni conexión. Exigir autorización de la organización, evaluación de seguridad, segregación de entornos, recuperación, pruebas y control de concurrencia antes de uso real.
+
+## 13. Hoja de ruta
+Prioridad 1: aislamiento de almacenamiento beta/producción (CAM-63) y prueba de restauración. Prioridad 2: estabilización y pruebas funcionales en navegador (CAM-64). Prioridad 3: piloto privado de SharePoint (CAM-62) tras autorización. Después, configuración genérica de recursos/ANS y eventual adaptación CMIS, sujetas a nueva solicitud. Las fechas y responsables se definirán en la planificación del desarrollo, sin imputarlos al contrato original.
+
+## 14. Fuentes y referencias
+- [Anexo 10 original](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/27344e225f14f034ae7a42344b82ab974bb40ad7/Anexos/Anexo-10-Ecosistema-tecnologico-herramientas-y-control-de-versiones-del-proyecto.pdf), §§5, 8, 9 y 10.
+- [Anexo 12 original](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/27344e225f14f034ae7a42344b82ab974bb40ad7/Anexos/Anexo-12-Registro-de-cambios-consolidado-del-proyecto.pdf), CAM-01–CAM-46.
+- Anexos 01, 04, 05, 06, 08 y 09; referencias de modelo de gestión en el TFG. Los documentos contractuales prevalecen para las obligaciones aplicables.
+- [Código 6.0 publicado](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/b72d280e725babb2b1990bef0d4efd170aad93b6/SCSP/index.html), [código beta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/6ddafd306fe151480ada102c378f82279e325f5e/SCSP/index.html) y [despliegue de producción](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49260841492).
+- Registro maestro de evolución, CHANGELOG, adendas y plan de validación de esta carpeta.

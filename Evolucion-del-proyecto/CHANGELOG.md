@@ -1,0 +1,29 @@
+# Historial de versiones · SCSP
+
+Actualizado: 14/12/2026. Registro posterior a la línea base del TFG. Los cambios se identifican con el registro maestro; el historial Git acredita cambios de código, no la aceptación del servicio.
+
+## 6.0 — 14/12/2026 · producción académica
+- CAM-60. Promoción de 6.0-dev.9 a `SCSP/index.html`; archivo idéntico de 5.1 en `SCSP-5.1/index.html`. Beta intacta.
+- [Commit de publicación](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/b72d280e725babb2b1990bef0d4efd170aad93b6) · [Despliegue de Pages completado](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49260841492).
+- Se conservan las claves locales de 6.0 para recuperar los datos existentes. Producción y beta comparten datos en el mismo origen y navegador; CAM-63 queda pendiente.
+- 18 comprobaciones simuladas comunicadas en la sesión. No equivalen a pruebas en navegador.
+
+## Evolución 6.0-dev.1 a 6.0-dev.9
+
+| Versión | Cambios | Alcance | Desarrollo | Publicación beta |
+| --- | --- | --- | --- | --- |
+| 6.0-dev.1 | CAM-47, CAM-48, CAM-49 | Entorno independiente de preproducción; Controles recurrentes; Catálogo opcional de controles | [240d0a3](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/240d0a3b4b42ddeee5962dec8dfe76310bb39941) | [8761eec](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/8761eec767e2b612d66663d6f45d04f906cbbabb) |
+| 6.0-dev.2 | CAM-50 | Registro de entregables y aprobaciones | [f6bd3b5](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/f6bd3b574255fddb589385a2b097b27b5fde1b89) | [4b41227](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/4b412271b21758deba58c5f86ea70c7f20bb4788) |
+| 6.0-dev.3 | CAM-51 | Comités, reuniones, actas y acuerdos | [b0680f6](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/b0680f6aa59d43dac8473402cc3fd3ac324229b9) | [653bb5f](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/653bb5f9bb887c16f2cad156b44a3e3e1978bbc3) |
+| 6.0-dev.4 | CAM-52 | Registro integrado de riesgos y no conformidades | [63d2500](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/63d25007204dd9013f98e7aa1216509a4343b5a7) | [55152d3](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/55152d34ac10b1a4c3a512d2669f3c85f23a96c9) |
+| 6.0-dev.5 | CAM-53 | Competencias, cobertura y transferencia | [42d4daa](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/42d4daa2fea010c70ba2c005b89e7bf8ef5e59e8) | [a60e6a1](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/a60e6a1dcbac96850a2c5f03e0825072df380efe) |
+| 6.0-dev.6 | CAM-54 | Obligaciones, ANS, OLA y KPI | [abd6da0](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/abd6da0de3585d5566d6a5ba9d25563f79f59f99) | [4fb2b50](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/4fb2b5016095640d1f6ba4321cfe7fa9b4ed6c13) |
+| 6.0-dev.7 | CAM-55, CAM-56 | Panel integrado, agenda, informes y búsqueda; Copia y restauración integral | [bcf4230](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/bcf423039b8b459bb000447c064f473201dc6fce) | [518fc0d](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/518fc0dd277a730eefa04bc1d9a17e48094fbdad) |
+| 6.0-dev.8 | CAM-57 | Gestión de múltiples proyectos y contratos | [573f1d9](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/573f1d957ebb9abfc17b584eff836a54145b2192) | [762a6d5](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/762a6d5720afb1fdd8ef9387d1fc4aafd23af9f1) |
+| 6.0-dev.9 | CAM-58, CAM-59 | Importación nativa JSON de GTC; Formato normalizado SCSP–CMIS | [6ddafd3](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6ddafd306fe151480ada102c378f82279e325f5e) | [1ce6125](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/1ce612520676111bf87a35f2cf60fcf0e06d184f) |
+
+## 5.1 beta — 13/12/2026 · línea base
+SCSP de la memoria entregada: 99 CTL, 74 elementos de planificación, Gantt, criterios, evidencias, validaciones y acciones correctivas. [Commit de línea base](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/27344e225f14f034ae7a42344b82ab974bb40ad7). [Copia pública 5.1](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/SCSP-5.1/).
+
+## Evolución pendiente
+CAM-61: documentación para revisión. CAM-62: piloto SharePoint/Entra ID, no desarrollado. CAM-63: aislamiento de datos de preproducción. CAM-64: pruebas reales y estabilización. No se asigna versión definitiva hasta autorización y aceptación. CMIS mantiene adaptación pendiente (CAM-59).

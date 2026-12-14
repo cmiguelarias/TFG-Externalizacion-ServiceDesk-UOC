@@ -1,0 +1,13 @@
+# Hoja de ruta · evolución posterior al TFG
+
+14/12/2026. No constituye un cronograma contractual ni modifica el Anexo 01.
+
+| Prioridad | CAM | Actuación | Condición de entrada | Criterio de salida |
+| --- | --- | --- | --- | --- |
+| 1 | CAM-61 | Mantener registro y documentación de evolución | Revisión del borrador | Aprobación y trazabilidad con anexos |
+| 2 | CAM-63 | Separar almacenamiento beta/producción | Autorización; copia de cartera | Prueba de aislamiento y reversión; producción intacta |
+| 3 | CAM-64 | Estabilizar 6.0 y pruebas completas | Entorno aislado y datos ficticios | Acta de validación y aprobación de candidato |
+| 4 | CAM-62 | Piloto SharePoint/Entra ID 6.1 | Autorización organizativa; sitio privado | Persistencia desde dos equipos, permisos, versiones y concurrencia comprobados |
+| 5 | CAM-59 | Adaptación nativa CMIS | Acceso a fuente y autorización Figma | Intercambio probado sin sobrescritura |
+
+Pendientes adicionales: catálogos genéricos de competencias/ANS y evaluación de seguridad. Las fechas se fijarán al aprobar el alcance. No iniciar automáticamente nuevos desarrollos.
