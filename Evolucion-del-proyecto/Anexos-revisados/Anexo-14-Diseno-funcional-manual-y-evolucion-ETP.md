@@ -31,3 +31,6 @@ Biblioteca avanzada en preproducción: 70 recursos originales más dos borradore
 
 ## 9. Evolución 2.1-dev.4 — CAM-70
 Mapa interactivo en preproducción con perspectivas de aplicaciones, ciclo de vida y relaciones. ETP centraliza accesos; EVA apoya contratación; GTC recursos y cobertura; CMIS indicadores; SCSP control transversal. Cada selección enlaza referencias y entregables asociados. Se distingue navegación común de importación de copias GTC y adaptación nativa CMIS pendiente. Las fases y referencias complementarias son orientativas, no sustituyen cronograma ni memoria. Producción y anexos originales intactos; validación en navegador pendiente.
+
+## 10. Evolución 2.1-dev.5 — CAM-71
+Centro de versiones y evolución documental: consulta de solo lectura del registro maestro CSV en GitHub con actualización manual y respaldo incorporado hasta CAM-70. Filtros por producto, estado y texto, ficha con impacto en memoria y anexos, referencias a commits, copia de resumen y exportación CSV. Marcas personales de revisión persistentes únicamente en el navegador; no equivalen a aprobación ni escritura en GitHub. Producción y anexos originales intactos. Validación real pendiente antes de RC1.
