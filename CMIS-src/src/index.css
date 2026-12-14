@@ -4563,3 +4563,7 @@ footer button {
 
 /* CAM-178.4 */
 .cmis-sidebar145 .view-tabs button[aria-current=page]{font-weight:700}
+
+/* CAM-179: CMIS identidad ETP, sin modificar semaforización ni familias */
+:root{--app-primary:#69479c;--app-soft:#eee8f6;--app-dark:#49316d}
+@media screen{.cmis-shell145{--navy:var(--app-primary);--navy-deep:var(--app-dark);--blue:var(--app-primary);--blue-soft:#e1d7ef;--blue-pale:var(--app-soft)}.cmis-shell145 .topbar,.cmis-shell145 .summary-hero,.cmis-shell145 .ecosystem-header{background:linear-gradient(112deg,var(--app-dark),var(--app-primary))}.cmis-shell145 .cmis-sidebar145 .view-tabs button.active,.cmis-shell145 .cmis-side-footer145 .eco-nav178 summary,.cmis-shell145 .tools146>button[aria-pressed=true],.cmis-shell145 .eco-links178 a:hover{background:var(--app-soft);color:var(--app-dark);border-left-color:var(--app-primary)}.cmis-shell145 .panel-header{background:linear-gradient(90deg,var(--app-soft),white)}.cmis-shell145 .eco-nav178 summary:focus-visible,.cmis-shell145 .eco-nav178 a:focus-visible{outline-color:var(--app-primary)}.cmis-shell145 .frequency button.active{background:var(--app-primary);border-color:var(--app-primary);color:white}}
