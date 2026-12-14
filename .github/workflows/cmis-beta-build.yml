@@ -1,8 +1,8 @@
-name: CAM-181 - Compilar CMIS-BETA
+name: CAM-182 - Compilar CMIS-BETA
 on:
   push:
     branches:
-      - cam-181-beta-sidebar
+      - cam-182-beta-buttons
     paths:
       - CMIS-BETA-src/**
       - .github/workflows/cmis-beta-build.yml
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/cam-181-beta-sidebar'
+    if: github.ref == 'refs/heads/cam-182-beta-buttons'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -93,7 +93,7 @@ jobs:
           if-no-files-found: error
       - name: Incorporar salida compilada a la rama de migración
         run: |
-          test "$GITHUB_REF" = 'refs/heads/cam-181-beta-sidebar'
+          test "$GITHUB_REF" = 'refs/heads/cam-182-beta-buttons'
           rm -rf CMIS-BETA
           mkdir CMIS-BETA
           cp -a CMIS-BETA-src/dist/. CMIS-BETA/
@@ -104,6 +104,6 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'CAM-181: compilar CMIS-BETA para GitHub Pages'
-          git pull --rebase origin cam-181-beta-sidebar
-          git push origin HEAD:refs/heads/cam-181-beta-sidebar
+          git commit -m 'CAM-182: compilar CMIS-BETA para GitHub Pages'
+          git pull --rebase origin cam-182-beta-buttons
+          git push origin HEAD:refs/heads/cam-182-beta-buttons
