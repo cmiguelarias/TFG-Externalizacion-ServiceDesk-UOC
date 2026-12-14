@@ -11,3 +11,6 @@
 | 5 | CAM-59 | Adaptación nativa CMIS | Acceso a fuente y autorización Figma | Intercambio probado sin sobrescritura |
 
 Pendientes adicionales: catálogos genéricos de competencias/ANS y evaluación de seguridad. Las fechas se fijarán al aprobar el alcance. No iniciar automáticamente nuevos desarrollos.
+
+## ETP
+CAM-68: código 2.1 BETA en main; verificar Pages y navegador. Siguientes incrementos: biblioteca avanzada, mapa del ecosistema y versiones; únicamente con autorización y en preproducción. Anexo 14 en borrador.
