@@ -1496,14 +1496,14 @@ function App() {
 
   return (
     <div className={`app-shell cmis-shell145 density146-${ui146.density} ${ui146.tables?"tables146":""} ${!ui146.icons?"noicons146":""} ${focus146?"focus146":""} ${sidebarCollapsed ? "cmis-collapsed145" : ""} ${mobileMenuOpen ? "cmis-mobile-open145" : ""}`}>
-      <header className="topbar">
-        <div className="brand">
+      <header className="topbar ui-head180">
+        <div className="brand ui-brand180">
           <button type="button" className="cmis-menu145 no-print" aria-label="Mostrar u ocultar navegación" aria-controls="cmis-sidebar145" aria-expanded={typeof window !== "undefined" && window.innerWidth <= 760 ? mobileMenuOpen : !sidebarCollapsed} onClick={() => { if (window.matchMedia("(max-width: 760px)").matches) setMobileMenuOpen(v => !v); else setSidebarCollapsed(v => !v); }}><span aria-hidden="true">☰</span></button>
-          <div className="brand-mark">SD</div>
+          <img className="brand-mark ui-logo180" src="./favicon.png" alt="" width={44} height={44}/>
           <div>
-            <p>Gobierno y control del servicio</p>
-            <h1>CMIS-BETA</h1>
-            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.13</span>
+            <p className="ui-sign180">TFG · UOC · Gobierno y control del servicio</p>
+            <h1 className="ui-title180">CMIS <span>· Cuadro de Mando Integral del Servicio</span></h1>
+            <span className="ui-env180">Preproducción académica · 1.1-dev.13</span>
           </div>
         </div>
         <div className="topbar-tools">
