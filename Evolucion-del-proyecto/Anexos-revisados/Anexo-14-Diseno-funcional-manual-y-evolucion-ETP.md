@@ -34,3 +34,6 @@ Mapa interactivo en preproducción con perspectivas de aplicaciones, ciclo de vi
 
 ## 10. Evolución 2.1-dev.5 — CAM-71
 Centro de versiones y evolución documental: consulta de solo lectura del registro maestro CSV en GitHub con actualización manual y respaldo incorporado hasta CAM-70. Filtros por producto, estado y texto, ficha con impacto en memoria y anexos, referencias a commits, copia de resumen y exportación CSV. Marcas personales de revisión persistentes únicamente en el navegador; no equivalen a aprobación ni escritura en GitHub. Producción y anexos originales intactos. Validación real pendiente antes de RC1.
+
+## 11. Estabilización — CAM-72
+RC1 en preproducción, respaldo CAM-71 actualizado y fase AS-IS seleccionable. Revisión estructural favorable (70 recursos, 2 borradores, 5 logotipos, CSV de 25 CAM); usuario comunica funcionamiento favorable de dev.5. Consultar plan de pruebas y acta parcial ETP. Pruebas reales de RC1 y promoción pendientes.
