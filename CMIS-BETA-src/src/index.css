@@ -4485,3 +4485,41 @@ footer button {
     -webkit-print-color-adjust: exact;
   }
 }
+
+/* CAM-145: navegación lateral y espacio de trabajo */
+@media screen {
+.cmis-shell145 .topbar{height:auto;min-height:64px;padding:8px 18px;gap:12px;border-bottom-width:3px}
+.cmis-shell145 .brand{gap:10px;min-width:0}
+.cmis-shell145 .brand-mark{width:37px;height:37px;flex-shrink:0}
+.cmis-shell145 .brand h1{font-size:23px}
+.cmis-shell145 .brand span{font-size:11px}
+.cmis-shell145 .brand p{font-size:9px}
+.cmis-shell145 .top-meta strong{font-size:16px}
+.cmis-shell145 .ecosystem-open{height:36px}
+.cmis-menu145{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);border-radius:5px;color:white;width:34px;height:34px;flex-shrink:0;font-size:19px;cursor:pointer}
+.cmis-layout145{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start;min-height:calc(100vh - 64px)}
+.cmis-collapsed145 .cmis-layout145{grid-template-columns:58px minmax(0,1fr)}
+.cmis-sidebar145{position:sticky;top:0;min-height:calc(100vh - 64px);background:white;border-right:1px solid var(--line);align-self:stretch}
+.cmis-sidebar145 .view-nav{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;min-height:100%;height:auto;padding:12px 8px;gap:16px;border:0}
+.cmis-sidebar145 .view-tabs{display:flex;flex-direction:column;align-items:stretch;overflow:visible;width:100%;gap:13px}
+.cmis-group145{display:grid;gap:4px;min-width:0}
+.cmis-group-title145{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.045em;color:var(--muted);padding:4px 8px;margin:0}
+.cmis-sidebar145 .view-tabs button{height:auto;min-height:42px;width:100%;justify-content:flex-start;white-space:normal;text-align:left;border:0;border-left:3px solid transparent;border-radius:4px;padding:8px;gap:9px;font-size:12px}
+.cmis-sidebar145 .view-tabs button svg{flex-shrink:0}
+.cmis-sidebar145 .view-tabs button.active{border-left-color:var(--blue);background:#e8f1fa;color:var(--navy);font-weight:700}
+.cmis-side-footer145 a{display:flex;align-items:center;gap:8px;padding:8px;color:var(--navy);font-size:12px;text-decoration:none}
+.cmis-collapsed145 .cmis-group-title145,.cmis-collapsed145 .cmis-label145{display:none}
+.cmis-collapsed145 .cmis-sidebar145 .view-tabs button{justify-content:center;padding:8px 2px}
+.cmis-content145{min-width:0}
+.cmis-content145 main{max-width:none;padding-top:12px}
+.cmis-context145{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 18px;background:white;border-bottom:1px solid var(--line);color:var(--navy)}
+.cmis-context145 strong{font-size:13px}
+.cmis-actions145{position:relative}
+.cmis-actions145 summary{cursor:pointer;border:1px solid var(--line);border-radius:4px;padding:7px 10px;font-size:12px}
+.cmis-actions145 .nav-actions{position:absolute;right:0;top:calc(100% + 5px);display:grid;min-width:190px;width:auto;padding:8px;background:white;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 20px #0002;z-index:20}
+.cmis-actions145 .nav-actions button{display:flex;align-items:center;gap:8px;justify-content:flex-start;color:var(--navy);background:white;cursor:pointer;margin:0}
+.cmis-actions145 .nav-actions .print-button{background:var(--navy);color:white}
+}
+@media screen and (max-width:1100px){.cmis-shell145 .top-meta small{display:none}.cmis-content145 .filter-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:760px){.cmis-shell145 .topbar{flex-direction:row;align-items:center;flex-wrap:wrap}.cmis-shell145 .topbar-tools{width:auto;flex-wrap:wrap}.cmis-shell145 .top-meta{display:none}.cmis-shell145 .brand span{max-width:210px}.cmis-shell145 .brand-mark{display:none}.cmis-shell145 .cmis-layout145{display:block}.cmis-sidebar145{display:none;position:static;min-height:0;border-right:0;border-bottom:1px solid var(--line)}.cmis-mobile-open145 .cmis-sidebar145{display:block}.cmis-mobile-open145 .cmis-group-title145,.cmis-mobile-open145 .cmis-label145{display:initial}.cmis-mobile-open145 .cmis-sidebar145 .view-tabs button{justify-content:flex-start}.cmis-context145{padding:8px 10px;flex-wrap:wrap}.cmis-content145 .filter-bar{grid-template-columns:1fr}}
+@media print{.cmis-layout145,.cmis-content145{display:block!important}.cmis-sidebar145,.cmis-context145,.cmis-menu145{display:none!important}}

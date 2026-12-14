@@ -1148,6 +1148,8 @@ function App() {
   const [frequency, setFrequency] = useState<Frequency>(1);
   const [periodIndex, setPeriodIndex] = useState(3);
   const [view, setView] = useState<View>("resumen");
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [detailFamily, setDetailFamily] = useState<"ANS" | "OLA" | "KPI">("ANS");
   const [notice, setNotice] = useState("");
   const [showEcosystem, setShowEcosystem] = useState(false);
@@ -1321,14 +1323,15 @@ function App() {
   };
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell cmis-shell145 ${sidebarCollapsed ? "cmis-collapsed145" : ""} ${mobileMenuOpen ? "cmis-mobile-open145" : ""}`}>
       <header className="topbar">
         <div className="brand">
+          <button type="button" className="cmis-menu145 no-print" aria-label="Mostrar u ocultar navegación" aria-controls="cmis-sidebar145" aria-expanded={typeof window !== "undefined" && window.innerWidth <= 760 ? mobileMenuOpen : !sidebarCollapsed} onClick={() => { if (window.matchMedia("(max-width: 760px)").matches) setMobileMenuOpen(v => !v); else setSidebarCollapsed(v => !v); }}><span aria-hidden="true">☰</span></button>
           <div className="brand-mark">SD</div>
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS-BETA</h1>
-            <span>Cuadro de Mando Integral del Servicio</span>
+            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.1</span>
           </div>
         </div>
         <div className="topbar-tools">
@@ -1351,38 +1354,43 @@ function App() {
         </div>
       </header>
 
-      <nav className="view-nav" aria-label="Módulos del CMIS">
-        <div className="view-tabs">
-          {(
-            [
-              ["resumen", "grid", "Vista resumen"],
-              ["detalle", "table", "Detalle de indicadores"],
-              ["incumplimientos", "shield", "Incumplimientos y penalizaciones"],
-              ["informe", "file", "Informe de seguimiento"],
-            ] as const
-          ).map(([id, icon, label]) => (
-            <button key={id} className={view === id ? "active" : ""} onClick={() => setView(id)}>
-              <Icon name={icon} />
-              {label}
-            </button>
-          ))}
-        </div>
-        <div className="nav-actions">
+      <div className="cmis-layout145">
+      <aside className="cmis-sidebar145 no-print" id="cmis-sidebar145">
+        <nav className="view-nav" aria-label="Módulos del CMIS">
+          <div className="view-tabs">
+            {([
+              ["Visión general", [["resumen", "grid", "Vista resumen"]]],
+              ["Medición y seguimiento", [["detalle", "table", "Detalle de indicadores"], ["incumplimientos", "shield", "Incumplimientos y penalizaciones"]]],
+              ["Documentación", [["informe", "file", "Informe de seguimiento"]]],
+            ] as const).map(([group, items]) => (
+              <div className="cmis-group145" key={group}>
+                <p className="cmis-group-title145">{group}</p>
+                {items.map(([id, icon, label]) => (
+                  <button type="button" key={id} title={label} aria-label={label} aria-current={view === id ? "page" : undefined} className={view === id ? "active" : ""} onClick={() => {setView(id);setMobileMenuOpen(false);}}>
+                    <Icon name={icon} /><span className="cmis-label145">{label}</span>
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div className="cmis-side-footer145">
+            <a href="../ETP-BETA/" title="Volver a ETP-BETA" aria-label="Volver a ETP-BETA"><span aria-hidden="true">↗</span><span className="cmis-label145">Volver a ETP-BETA</span></a>
+          </div>
+        </nav>
+      </aside>
+      <div className="cmis-content145">
+        <div className="cmis-context145 no-print">
+          <strong>{{resumen:"Vista resumen",detalle:"Detalle de indicadores",incumplimientos:"Incumplimientos y penalizaciones",informe:"Informe de seguimiento"}[view]}</strong>
+          <details className="cmis-actions145">
+            <summary>Acciones de datos y documentos</summary>
+            <div className="nav-actions">
+              <button onClick={() => fileRef.current?.click()}><Icon name="upload" /> Importar CSV</button>
+              <button onClick={exportCsv}><Icon name="download" /> Exportar</button>
+              <button className="print-button" onClick={() => window.print()}><Icon name="print" /> Imprimir / PDF</button>
+            </div>
+          </details>
           <input ref={fileRef} type="file" accept=".csv,text/csv" onChange={importCsv} hidden />
-          <button onClick={() => fileRef.current?.click()}>
-            <Icon name="upload" />
-            Importar CSV
-          </button>
-          <button onClick={exportCsv}>
-            <Icon name="download" />
-            Exportar
-          </button>
-          <button className="print-button" onClick={() => window.print()}>
-            <Icon name="print" />
-            Imprimir
-          </button>
         </div>
-      </nav>
 
       <main>
         <section className="filter-bar" aria-label="Filtros">
@@ -1610,6 +1618,8 @@ function App() {
           <button onClick={() => setShowEcosystem(true)}>Ecosistema tecnológico</button>
         </footer>
       </main>
+      </div>
+      </div>
       {showEcosystem && <EcosystemPanel onClose={closeEcosystem} />}
     </div>
   );

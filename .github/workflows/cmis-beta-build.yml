@@ -1,8 +1,8 @@
-name: CAM-144 - Compilar CMIS-BETA
+name: CAM-145 - Compilar CMIS-BETA
 on:
   push:
     branches:
-      - cam-144-cmis-migration
+      - cam-145-cmis-navigation
     paths:
       - CMIS-BETA-src/**
       - .github/workflows/cmis-beta-build.yml
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/cam-144-cmis-migration'
+    if: github.ref == 'refs/heads/cam-145-cmis-navigation'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -65,7 +65,7 @@ jobs:
           if-no-files-found: error
       - name: Incorporar salida compilada a la rama de migración
         run: |
-          test "$GITHUB_REF" = 'refs/heads/cam-144-cmis-migration'
+          test "$GITHUB_REF" = 'refs/heads/cam-145-cmis-navigation'
           rm -rf CMIS-BETA
           mkdir CMIS-BETA
           cp -a CMIS-BETA-src/dist/. CMIS-BETA/
@@ -76,5 +76,5 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'CAM-144: compilar CMIS-BETA para GitHub Pages'
-          git push origin HEAD:refs/heads/cam-144-cmis-migration
+          git commit -m 'CAM-145: compilar CMIS-BETA para GitHub Pages'
+          git push origin HEAD:refs/heads/cam-145-cmis-navigation
