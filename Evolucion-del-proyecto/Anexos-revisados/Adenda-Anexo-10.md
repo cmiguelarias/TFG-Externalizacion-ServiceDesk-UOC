@@ -14,3 +14,21 @@
 | 10. Accesos | Producción /SCSP/, beta /SCSP-BETA/, original /SCSP-5.1/. | CAM-60 |
 
 El piloto SharePoint/Entra ID es una propuesta de evolución, no una arquitectura desplegada. Referencias: Anexo 10 original §§1, 3–10, CHANGELOG y Anexo 13 propuesto.
+
+## CAM-192.8 — Actualización documental del ecosistema (14/12/2026)
+Borrador complementario; prevalece sobre referencias históricas de versión de este documento, sin sustituir el PDF original. Las versiones corresponden al código contrastado. Se mantienen los entornos académicos diferenciados y sus mecanismos de persistencia propios. Los estilos comunes, logotipos, etiquetas de entorno y navegación no representan cambios en las reglas contractuales ni sincronización automática. La aceptación visual y funcional en navegador sigue pendiente; no se acredita conformidad WCAG. El último despliegue de consolidación ETP estaba en curso al consultar Actions.
+
+### Arquitectura y control de versiones actualizados
+| Aplicación | Producción | Preproducción |
+| --- | --- | --- |
+| ETP | 3.1.1 | 3.1-dev.6 |
+| SCSP | 7.2.1 | 7.2-dev.2 |
+| CMIS | 1.1 | 1.1-dev.13 |
+| EVA | 3.1 | 3.1-dev.9 |
+| GTC | 3.1 | 3.1-dev.12 |
+
+Las cinco aplicaciones se distribuyen en GitHub Pages; ETP centraliza accesos y documentación, no los datos de las otras aplicaciones. CMIS dispone de código y recursos propios en GitHub; la referencia original de Figma se conserva como antecedente. La homogeneización usa UI-Common para cabeceras, navegación, controles y accesibilidad, con conservación de los estados semánticos. Los entornos LAB, cuando proceda, no equivalen a producción académica ni corporativa. El registro CSV se consulta desde GitHub con instantánea de respaldo. La integración por ficheros y la eventual persistencia centralizada no constituyen una implantación corporativa ni una conexión desplegada a GLPI o SharePoint.
+
+[CAM-194](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/e753cf16de7ecc9e794ab62cf0478934bbc28312) · [CAM-192.2](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/faf9552f88acf1d665fcebbe96a17d66a7584e95) · [CI de producción](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400137892) · [Pages de producción](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400266279) · [ETP-BETA anterior](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400917913) · [Consolidación ETP](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/25268725f64ac377bcaaeaaff0b4e6b42bd96634).
+
+Revisión propuesta de memoria: herramientas y metodología en 1.5, modelo de medición en 5.6 y seguimiento/mejora en 5.9, así como conclusiones; comprobar numeración definitiva antes de incorporar.
