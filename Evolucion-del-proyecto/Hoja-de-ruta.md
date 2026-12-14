@@ -22,3 +22,5 @@ CAM-70: mapa del ecosistema incorporado en ETP-BETA; validar selección, navegac
 CAM-71: centro de evolución implementado en beta. Próximo paso: pruebas integrales de los cinco incrementos, incluyendo lectura CSV, respaldo, filtros, revisión local, enlaces, accesibilidad y móvil; candidato RC1 solo tras validación y autorización.
 
 CAM-72: RC1 desplegada en beta para validación; completar P08–P16 del plan de pruebas ETP antes de autorizar producción 3.0 BETA.
+
+CAM-73: código ETP 3.0 BETA publicado en main por autorización del usuario; conservar RC1. Completar evidencias P08–P16 y revisión documental definitiva sin alterar la entrega original.
