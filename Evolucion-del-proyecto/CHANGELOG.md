@@ -75,3 +75,6 @@ Cartera local de hasta 20 servicios, migración de estado anterior válido, sele
 
 ## GTC 2.1-RC1 — CAM-80 · 14/12/2026
 Estabilización de importaciones, objetivos enteros, formato SCSP y bloqueo de escritura si cartera previa inválida. Valoración general favorable de dev.6 por el usuario. Revisión estática RC1 y plan de pruebas parcial. Producción intacta.
+
+## GTC 3.0 BETA — CAM-81 · 14/12/2026
+Promoción autorizada de RC1 a producción; archivo GTC-2.0 idéntico al original. Clave de cartera GTC-PROD-PORTFOLIO-v1 independiente de beta, migración de GTC-TFG-v1 válida y bloqueo si inválida. No se copian datos de pruebas. Despliegue público y pruebas funcionales pendientes de confirmación.
