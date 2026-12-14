@@ -69,3 +69,6 @@ Modelos referencia y personalizado con franjas de cobertura y guardias, mínimos
 
 ## GTC 2.1-dev.5 — CAM-78 · 14/12/2026
 Registro de vacaciones, permisos y otras ausencias por días completos (máximo 366 días por periodo), detección de solapamientos, actualización de cuadrantes, conservación al regenerar, candidatos libres del mismo perfil, conflictos de guardia y persistencia JSON. Retirada restaura asignaciones anteriores cuando procede. No asigna sustitutos automáticamente. Pruebas reales pendientes.
+
+## GTC 2.1-dev.6 — CAM-79 · 14/12/2026
+Cartera local de hasta 20 servicios, migración de estado anterior válido, selección y renombrado, copias individuales y de cartera, informes CSV y exportación de semana para SCSP 6.0 restringida a plantilla original y reglas de referencia. Sin sincronización ni modificación de SCSP. Validación real pendiente.
