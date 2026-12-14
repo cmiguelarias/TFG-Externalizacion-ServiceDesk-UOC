@@ -1,8 +1,8 @@
-name: CAM-157 - Compilar CMIS-BETA
+name: CAM-158 - Compilar CMIS-BETA
 on:
   push:
     branches:
-      - cam-157-cmis-exchange
+      - cam-158-cmis-validation
     paths:
       - CMIS-BETA-src/**
       - .github/workflows/cmis-beta-build.yml
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/cam-157-cmis-exchange'
+    if: github.ref == 'refs/heads/cam-158-cmis-validation'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -44,6 +44,21 @@ jobs:
           assert.equal(initialData.find(x=>x.year===2027&&x.month===4).opened,1245);
           console.log('Catálogo y datos iniciales verificados.');
           JS
+      - name: Pruebas de regresión CAM-158
+        working-directory: CMIS-BETA-src
+        run: node --experimental-strip-types tests/validation.mjs
+      - name: Verificar sintaxis ETP y SCSP
+        run: |
+          python - <<'PY'
+          import re, pathlib, subprocess, tempfile
+          for name in ['ETP-BETA','SCSP-BETA']:
+              source=pathlib.Path(name,'index.html').read_text()
+              for i, script in enumerate(re.findall(r'<script\b[^>]*>(.*?)</script>',source,re.S|re.I)):
+                  with tempfile.NamedTemporaryFile(suffix='.js',mode='w') as f:
+                      f.write(script); f.flush()
+                      subprocess.run(['node','--check',f.name],check=True)
+              print(name, 'sintaxis verificada')
+          PY
       - name: Compilar
         working-directory: CMIS-BETA-src
         run: npx --yes pnpm@10.34.3 build
@@ -65,7 +80,7 @@ jobs:
           if-no-files-found: error
       - name: Incorporar salida compilada a la rama de migración
         run: |
-          test "$GITHUB_REF" = 'refs/heads/cam-157-cmis-exchange'
+          test "$GITHUB_REF" = 'refs/heads/cam-158-cmis-validation'
           rm -rf CMIS-BETA
           mkdir CMIS-BETA
           cp -a CMIS-BETA-src/dist/. CMIS-BETA/
@@ -76,5 +91,5 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'CAM-157: compilar CMIS-BETA para GitHub Pages'
-          git push origin HEAD:refs/heads/cam-157-cmis-exchange
+          git commit -m 'CAM-158: compilar CMIS-BETA para GitHub Pages'
+          git push origin HEAD:refs/heads/cam-158-cmis-validation
