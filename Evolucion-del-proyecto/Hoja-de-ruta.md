@@ -41,3 +41,6 @@ CAM-79: cartera e informes implementados; adaptador SCSP limitado al modelo de r
 CAM-80: RC1 en preproducción; plan de pruebas y acta parcial. Pendientes P08-P16 y autorización de promoción. Conservar producción y datos originales.
 
 CAM-81: código GTC 3.0 BETA promovido a main con archivo histórico y claves separadas; pendientes verificación Pages, pruebas funcionales, integración SCSP ampliada y SharePoint.
+
+## EVA
+CAM-82: entorno independiente con persistencia local; próximos incrementos propuestos de diseño, cartera y ofertas, criterios configurables, evidencias, comparativa e informes. Anexo 15 borrador. Contrastar PCAP, PPT y oferta antes de alterar reglas de referencia.
