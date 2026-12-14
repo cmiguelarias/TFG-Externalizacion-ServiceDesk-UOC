@@ -42,3 +42,6 @@ Promoción autorizada de dev.2 a producción académica, etiquetas de entorno ad
 
 ## ETP 2.1-dev.3 — 14/12/2026 · CAM-69
 Biblioteca avanzada con filtros combinados, ordenación, fichas, lista/tarjetas, enlaces y texto Word, favoritos locales, exportación CSV y comprobación individual HTTP HEAD. Se mantienen los 70 recursos originales y se añaden 2 borradores diferenciados. Historial individual de recursos pendiente. [Desarrollo](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/4bb2e71c360cf8419ececd9351f01757a8bb326b) · [Beta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/e636c7ef25211cec564848c507c66ce1d55e2d31). Validación real pendiente.
+
+## ETP 2.1-dev.4 — 14/12/2026 · CAM-70
+Mapa interactivo con tres perspectivas: aplicaciones, fases y relaciones de intercambio. Navegación a herramientas y entregables; distinción entre acceso común, importación de copias GTC y adaptación CMIS pendiente. Biblioteca dev.3 conservada. [Desarrollo](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/a8155150500b724daa1d4afd992df2d8889f2bf0) · [Beta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/9000a54d78834a0f8d785ead9c2a92da3d71d2ba). Validación real pendiente.
