@@ -25,3 +25,6 @@ Presentación compartida de diálogos, campos, foco, avisos existentes y adaptac
 
 ## CAM-188 · data-actions.css
 Presentación compartida de accesos existentes de importación, exportación, copias e impresión en BETA. Se normalizan etiquetas de EVA y GTC y se corrige el enlace de retorno de EVA hacia ETP-BETA. No añade formatos, no modifica eventos, validaciones, almacenamiento ni esquemas de intercambio. Pendiente de comprobación visual y funcional.
+
+## CAM-189 · accessibility.css
+Refuerzo del foco visible, adaptación de campos y contenedores a pantallas pequeñas, desplazamiento de tablas, reducción de movimiento y foco en colores forzados. No modifica orden de tabulación, semántica, datos ni estilos de impresión. No acredita conformidad WCAG: pendientes pruebas de teclado, contraste, zoom y resoluciones reales en CAM-190.
