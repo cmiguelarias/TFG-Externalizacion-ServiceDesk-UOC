@@ -1503,9 +1503,9 @@ function App() {
           <div>
             <p className="ui-sign180">TFG · UOC · Gobierno y control del servicio</p>
             <h1 className="ui-title180">CMIS <span>· Cuadro de Mando Integral del Servicio</span></h1>
-            <span className="ui-env180 ui-env194" data-env194="beta">Preproducción académica · 1.1-dev.13</span>
           </div>
         </div>
+        <span className="ui-env194 cmis-env195" data-env194="beta">Preproducción académica · 1.1-dev.13</span>
         <div className="topbar-tools">
           <div className="top-meta">
             <span>{activeService156.name} · 2027–2028</span>
