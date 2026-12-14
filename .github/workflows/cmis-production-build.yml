@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: cmis-prod-build-${{ github.ref }}
+  group: cmis-shared-build-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:

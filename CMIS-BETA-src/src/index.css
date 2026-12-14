@@ -4560,3 +4560,6 @@ footer button {
 
 /* CAM-178.3: navegación accesible al inicio del lateral */
 @media screen{.cmis-sidebar145{align-self:start;max-height:calc(100dvh - 8px);overflow-y:auto;min-height:0}.cmis-sidebar145 .view-nav{justify-content:flex-start;gap:8px;min-height:0}.cmis-side-footer145 .eco-nav178{margin:0 0 6px;padding:0 0 6px;border-top:0;border-bottom:1px solid var(--line)}.cmis-side-footer145 .eco-nav178 summary{background:#e8f1fa;border-radius:5px;color:var(--navy)}.cmis-collapsed145 .eco-nav178 summary{justify-content:center}.cmis-collapsed145 .eco-nav178 summary:after{display:none}}@media screen and (max-width:760px){.cmis-sidebar145{max-height:none;overflow:visible}}
+
+/* CAM-178.4 */
+.cmis-sidebar145 .view-tabs button[aria-current=page]{font-weight:700}

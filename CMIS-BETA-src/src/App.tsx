@@ -32,7 +32,7 @@ const MONTHS_SHORT = [
 ];
 type Frequency = 1 | 3 | 6 | 12;
 type Status = "good" | "risk" | "bad" | "na";
-type View = "resumen" | "detalle" | "incumplimientos" | "informe";
+type View = "resumen" | "detalle" | "incumplimientos" | "informe" | "intercambio";
 type Indicator = {
   id: string;
   catalogId: string;
@@ -1175,7 +1175,7 @@ function EcosystemPanel({ onClose }: { onClose: () => void }) {
 }
 
 const uiKey146="CMIS-BETA:ui-preferences-v1";
-const views146=[["resumen","Vista resumen"],["detalle","Detalle de indicadores"],["incumplimientos","Incumplimientos y penalizaciones"],["informe","Informe de seguimiento"]] as const;
+const views146=[["resumen","Vista resumen"],["detalle","Detalle de indicadores"],["incumplimientos","Incumplimientos y penalizaciones"],["informe","Informe de seguimiento"],["intercambio","Intercambio ETP / SCSP"]] as const;
 type Ui146={density:"normal"|"compact"|"comfortable";tables:boolean;icons:boolean;collapsed:boolean;remember:boolean;last:View;favorites:View[]};
 const defaults146:Ui146={density:"normal",tables:false,icons:true,collapsed:false,remember:false,last:"resumen",favorites:[]};
 function load146():Ui146{try{const p=JSON.parse(localStorage.getItem(uiKey146)||"null");if(!p||typeof p!=="object")return defaults146;const valid=(v:unknown):v is View=>views146.some(x=>x[0]===v);return {density:["normal","compact","comfortable"].includes(p.density)?p.density:"normal",tables:p.tables===true,icons:p.icons!==false,collapsed:p.collapsed===true,remember:p.remember===true,last:valid(p.last)?p.last:"resumen",favorites:Array.isArray(p.favorites)?[...new Set<View>(p.favorites.filter(valid))]:[]}}catch{return defaults146}}
@@ -1276,7 +1276,7 @@ function Exchange157({rows,year,month,frequency}:{rows:DataRow[];year:number;mon
    const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
    const link=document.createElement("a");link.href=url;link.download="CMIS-BETA_"+common+"_"+period+".json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setNotice("Resumen exportado. Revisa la correspondencia en ETP antes de utilizarlo en SCSP.");
  };
- return <details className="panel no-print"><summary>Intercambio ETP / SCSP · CAM-157</summary><div className="ans148-body"><p>Exportación mensual consolidada de los 57 indicadores del catálogo CESUS. No modifica registros de SCSP.</p><div className="ans148-filters"><label>ID común ETP <input value={common} onChange={e=>setCommon(e.target.value.toUpperCase())}/></label><label>Proyecto SCSP <input value={target} onChange={e=>setTarget(e.target.value)}/></label><button type="button" onClick={download} disabled={!isDefault156||frequency!==1||rows.length!==1}>Exportar resumen JSON</button></div><p role="status">{notice}</p><p><a href="../ETP-BETA/">Comprobar correspondencias en ETP-BETA</a> · <a href="../SCSP-BETA/">Consultar SCSP-BETA</a></p></div></details>;
+ return <details className="panel no-print" open><summary>Exportación mensual consolidada · CAM-157</summary><div className="ans148-body"><p>Exportación mensual consolidada de los 57 indicadores del catálogo CESUS. No modifica registros de SCSP.</p><div className="ans148-filters"><label>ID común ETP <input value={common} onChange={e=>setCommon(e.target.value.toUpperCase())}/></label><label>Proyecto SCSP <input value={target} onChange={e=>setTarget(e.target.value)}/></label><button type="button" onClick={download} disabled={!isDefault156||frequency!==1||rows.length!==1}>Exportar resumen JSON</button></div><p role="status">{notice}</p><p><a href="../ETP-BETA/">Comprobar correspondencias en ETP-BETA</a> · <a href="../SCSP-BETA/">Consultar SCSP-BETA</a></p></div></details>;
 }
 function App() {
   const [data, setData] = useState<DataRow[]>(loadLocalMeasurements);
@@ -1535,7 +1535,7 @@ function App() {
             {([
               ["Visión general", [["resumen", "grid", "Vista resumen"]]],
               ["Medición y seguimiento", [["detalle", "table", "Detalle de indicadores"], ["incumplimientos", "shield", "Incumplimientos y penalizaciones"]]],
-              ["Documentación", [["informe", "file", "Informe de seguimiento"]]],
+              ["Documentación e intercambio", [["informe", "file", "Informe de seguimiento"], ["intercambio", "external", "Intercambio ETP / SCSP"]]],
             ] as const).map(([group, items]) => (
               <div className="cmis-group145" key={group}>
                 <p className="cmis-group-title145">{group}</p>
@@ -1552,7 +1552,7 @@ function App() {
       </aside>
       <div className="cmis-content145">
         <div className="cmis-context145 no-print">
-          <strong>{{resumen:"Vista resumen",detalle:"Detalle de indicadores",incumplimientos:"Incumplimientos y penalizaciones",informe:"Informe de seguimiento"}[view]}</strong>
+          <strong>{{resumen:"Vista resumen",detalle:"Detalle de indicadores",incumplimientos:"Incumplimientos y penalizaciones",informe:"Informe de seguimiento",intercambio:"Intercambio ETP / SCSP"}[view]}</strong>
           <div className="tools146">
           <button type="button" aria-pressed={ui146.favorites.includes(view)} onClick={()=>toggle146(view)}>{ui146.favorites.includes(view)?"★":"☆"} Favorito</button>
           <button type="button" aria-pressed={focus146} onClick={()=>setFocus146(v=>!v)}>{focus146?"Salir de concentración":"Concentración"}</button>
@@ -1576,7 +1576,7 @@ function App() {
 
       <main>
         <ServiceSelector156/>
-        <Exchange157 rows={rows} year={year} month={period.end} frequency={frequency}/>
+        
         {importFile154&&<Import154 key={importFile154.name+importFile154.records.length} file={importFile154} data={data} onApply={applyImport154} onClose={()=>setImportFile154(null)}/>}
         {showMeasurements151&&<Measurements151 data={data} onSave={saveMeasurement151}/>}
         <section className="filter-bar" aria-label="Filtros">
@@ -1667,7 +1667,9 @@ function App() {
           </div>
         )}
 
-        {!rows.length && view !== "incumplimientos" ? (
+        {view === "intercambio" ? (
+          <section aria-label="Intercambio ETP / SCSP" className="panel no-print"><h2 style={{padding:"12px 14px",margin:0}}>Intercambio ETP / SCSP</h2><Exchange157 rows={rows} year={year} month={period.end} frequency={frequency}/></section>
+        ) : !rows.length && view !== "incumplimientos" ? (
           <section className="empty-state">
             <div className="empty-icon">
               <Icon name="table" size={28} />

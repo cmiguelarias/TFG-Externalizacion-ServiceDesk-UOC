@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: cmis-beta-build-${{ github.ref }}
+  group: cmis-shared-build-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -105,4 +105,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'CAM-178: compilar CMIS-BETA para GitHub Pages'
+          git pull --rebase origin cam-178-prod-navigation
           git push origin HEAD:refs/heads/cam-178-prod-navigation

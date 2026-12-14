@@ -32,7 +32,7 @@ const MONTHS_SHORT = [
 ];
 type Frequency = 1 | 3 | 6 | 12;
 type Status = "good" | "risk" | "bad" | "na";
-type View = "resumen" | "detalle" | "incumplimientos" | "informe";
+type View = "resumen" | "detalle" | "incumplimientos" | "informe" | "intercambio";
 type Indicator = {
   id: string;
   catalogId: string;
@@ -1175,7 +1175,7 @@ function EcosystemPanel({ onClose }: { onClose: () => void }) {
 }
 
 const uiKey146="CMIS-PROD:ui-preferences-v1";
-const views146=[["resumen","Vista resumen"],["detalle","Detalle de indicadores"],["incumplimientos","Incumplimientos y penalizaciones"],["informe","Informe de seguimiento"]] as const;
+const views146=[["resumen","Vista resumen"],["detalle","Detalle de indicadores"],["incumplimientos","Incumplimientos y penalizaciones"],["informe","Informe de seguimiento"],["intercambio","Intercambio ETP / SCSP"]] as const;
 type Ui146={density:"normal"|"compact"|"comfortable";tables:boolean;icons:boolean;collapsed:boolean;remember:boolean;last:View;favorites:View[]};
 const defaults146:Ui146={density:"normal",tables:false,icons:true,collapsed:false,remember:false,last:"resumen",favorites:[]};
 function load146():Ui146{try{const p=JSON.parse(localStorage.getItem(uiKey146)||"null");if(!p||typeof p!=="object")return defaults146;const valid=(v:unknown):v is View=>views146.some(x=>x[0]===v);return {density:["normal","compact","comfortable"].includes(p.density)?p.density:"normal",tables:p.tables===true,icons:p.icons!==false,collapsed:p.collapsed===true,remember:p.remember===true,last:valid(p.last)?p.last:"resumen",favorites:Array.isArray(p.favorites)?[...new Set<View>(p.favorites.filter(valid))]:[]}}catch{return defaults146}}
@@ -1535,7 +1535,7 @@ function App() {
             {([
               ["Visión general", [["resumen", "grid", "Vista resumen"]]],
               ["Medición y seguimiento", [["detalle", "table", "Detalle de indicadores"], ["incumplimientos", "shield", "Incumplimientos y penalizaciones"]]],
-              ["Documentación", [["informe", "file", "Informe de seguimiento"]]],
+              ["Documentación e intercambio", [["informe", "file", "Informe de seguimiento"], ["intercambio", "external", "Intercambio ETP / SCSP"]]],
             ] as const).map(([group, items]) => (
               <div className="cmis-group145" key={group}>
                 <p className="cmis-group-title145">{group}</p>
@@ -1552,7 +1552,7 @@ function App() {
       </aside>
       <div className="cmis-content145">
         <div className="cmis-context145 no-print">
-          <strong>{{resumen:"Vista resumen",detalle:"Detalle de indicadores",incumplimientos:"Incumplimientos y penalizaciones",informe:"Informe de seguimiento"}[view]}</strong>
+          <strong>{{resumen:"Vista resumen",detalle:"Detalle de indicadores",incumplimientos:"Incumplimientos y penalizaciones",informe:"Informe de seguimiento",intercambio:"Intercambio ETP / SCSP"}[view]}</strong>
           <div className="tools146">
           <button type="button" aria-pressed={ui146.favorites.includes(view)} onClick={()=>toggle146(view)}>{ui146.favorites.includes(view)?"★":"☆"} Favorito</button>
           <button type="button" aria-pressed={focus146} onClick={()=>setFocus146(v=>!v)}>{focus146?"Salir de concentración":"Concentración"}</button>
@@ -1576,7 +1576,7 @@ function App() {
 
       <main>
         <ServiceSelector156/>
-        <details className="panel no-print"><summary>Intercambio ETP / SCSP</summary><p>El intercambio consolidado permanece en preproducción hasta promover los receptores compatibles. No se exportan datos de producción al entorno BETA.</p></details>
+        
         {importFile154&&<Import154 key={importFile154.name+importFile154.records.length} file={importFile154} data={data} onApply={applyImport154} onClose={()=>setImportFile154(null)}/>}
         {showMeasurements151&&<Measurements151 data={data} onSave={saveMeasurement151}/>}
         <section className="filter-bar" aria-label="Filtros">
@@ -1667,7 +1667,9 @@ function App() {
           </div>
         )}
 
-        {!rows.length && view !== "incumplimientos" ? (
+        {view === "intercambio" ? (
+          <section aria-label="Intercambio ETP / SCSP" className="panel no-print"><h2 style={{padding:"12px 14px",margin:0}}>Intercambio ETP / SCSP</h2><div className="ans148-body"><p>El intercambio consolidado permanece en preproducción hasta promover los receptores compatibles. No se exportan datos de producción al entorno BETA.</p><p><a href="../ETP/">Consultar ETP</a> · <a href="../SCSP/">Consultar SCSP</a></p></div></section>
+        ) : !rows.length && view !== "incumplimientos" ? (
           <section className="empty-state">
             <div className="empty-icon">
               <Icon name="table" size={28} />
