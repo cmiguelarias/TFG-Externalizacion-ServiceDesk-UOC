@@ -60,3 +60,6 @@ Entorno GTC-BETA y almacenamiento local separado; núcleo de referencia conserva
 
 ## GTC 2.1-dev.2 — CAM-75 · 14/12/2026
 Calendario mensual consultivo, selección de recurso, indicadores de modalidad, horas netas y guardias, navegación al cuadrante semanal. No genera semanas por consulta mensual. Núcleo de cálculo y producción intactos. Validación real pendiente.
+
+## GTC 2.1-dev.3 — CAM-76 · 14/12/2026
+Altas y retirada controlada de refuerzos, perfiles existentes, jornadas y validación reforzada JSON. Plantilla de 13 protegida, máximo técnico 100. Nuevos recursos libres en semanas guardadas; retirada bloqueada si existen asignaciones o guardias. Núcleo de cálculo intacto. Validación real e intercambio SCSP pendientes.
