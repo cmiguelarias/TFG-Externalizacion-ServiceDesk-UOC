@@ -14,3 +14,6 @@ Navegación, cartera, ofertas y criterios configurables, justificaciones, eviden
 
 Desarrollo: https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/f442491d7b450a5ef46b0c0adb573bf20a8a6048
 Publicación beta: https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/5cf3ef5bb6ac2c0713d994fe74f857661f7ef3ca
+
+### CAM-83 — EVA 2.1-dev.2
+Panel ejecutivo ampliado con diferencia entre dos primeras ofertas puntuables, menor importe puntuable, mayor valoración técnica, margen por oferta respecto al umbral y diferencia con primera posición. Accesos directos a vistas y copia JSON; indicador de vista activa, foco visible y adaptación de presentación. Cálculo original idéntico por comparación textual, sin IDs estáticos duplicados; clave beta y producción intactas. No se modifican reglas de adjudicación. Pruebas de navegador pendientes.
