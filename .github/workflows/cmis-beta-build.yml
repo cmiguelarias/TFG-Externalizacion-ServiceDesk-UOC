@@ -1,0 +1,80 @@
+name: CAM-144 - Compilar CMIS-BETA
+on:
+  push:
+    branches:
+      - cam-144-cmis-migration
+    paths:
+      - CMIS-BETA-src/**
+      - .github/workflows/cmis-beta-build.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cmis-beta-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/cam-144-cmis-migration'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar dependencias bloqueadas
+        working-directory: CMIS-BETA-src
+        run: npx --yes pnpm@10.34.3 install --frozen-lockfile
+      - name: Verificar catálogo y periodos
+        working-directory: CMIS-BETA-src
+        run: |
+          node --experimental-strip-types --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { CMIS_CATALOG } from './src/catalog.ts';
+          import { initialData } from './src/data.ts';
+          assert.equal(CMIS_CATALOG.length, 57);
+          assert.equal(new Set(CMIS_CATALOG.map(x => x.id)).size, 57);
+          for (const [family, count] of [['ANS',20],['OLA',6],['KPI',31]]) {
+            assert.equal(CMIS_CATALOG.filter(x => x.family === family).length,count);
+          }
+          assert.equal(initialData.length,24);
+          assert.equal(new Set(initialData.map(x=>x.year+'-'+x.month)).size,24);
+          assert.equal(initialData.find(x=>x.year===2027&&x.month===4).opened,1245);
+          console.log('Catálogo y datos iniciales verificados.');
+          JS
+      - name: Compilar
+        working-directory: CMIS-BETA-src
+        run: npx --yes pnpm@10.34.3 build
+      - name: Comprobar salida estática
+        run: |
+          test -s CMIS-BETA-src/dist/index.html
+          test -s CMIS-BETA-src/dist/favicon.png
+          test -d CMIS-BETA-src/dist/assets
+          grep -q 'CMIS-BETA' CMIS-BETA-src/dist/index.html
+          if grep -Eq '(src|href)="/(assets|src)/' CMIS-BETA-src/dist/index.html; then
+            echo "Rutas absolutas incompatibles con GitHub Pages"
+            exit 1
+          fi
+      - name: Archivar compilación
+        uses: actions/upload-artifact@v4
+        with:
+          name: CMIS-BETA
+          path: CMIS-BETA-src/dist/
+          if-no-files-found: error
+      - name: Incorporar salida compilada a la rama de migración
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/cam-144-cmis-migration'
+          rm -rf CMIS-BETA
+          mkdir CMIS-BETA
+          cp -a CMIS-BETA-src/dist/. CMIS-BETA/
+          git add -f -- CMIS-BETA/
+          if git diff --cached --quiet; then
+            echo "La compilación ya está incorporada"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'CAM-144: compilar CMIS-BETA para GitHub Pages'
+          git push origin HEAD:refs/heads/cam-144-cmis-migration
