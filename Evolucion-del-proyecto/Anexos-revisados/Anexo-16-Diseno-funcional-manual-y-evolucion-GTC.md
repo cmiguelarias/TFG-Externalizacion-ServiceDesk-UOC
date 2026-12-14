@@ -17,3 +17,6 @@ Publicación beta: https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDe
 
 ### CAM-75 — GTC 2.1-dev.2
 Vista mensual de semanas guardadas, navegación de meses, filtro por recurso, indicadores de presencialidad, remoto, ausencias, horas netas y franjas de guardia. Días sin planificación diferenciados de libres y festivos. Seleccionar día abre su cuadrante semanal; consultar mes no genera otras semanas. Núcleo original idéntico al de producción por comparación de código. Pruebas reales y publicación Pages pendientes.
+
+### CAM-76 — GTC 2.1-dev.3
+Gestión de refuerzos hasta 100 recursos, manteniendo los 13 originales y sus perfiles protegidos. Altas con perfil existente y jornada editable; modalidad y habilitación de guardia según tipo. Se añaden como libres a semanas guardadas y solo pueden retirarse si carecen de asignaciones y referencias de guardia. Validación estructural reforzada de JSON; compatibilidad en navegador y SCSP pendiente. Núcleo original idéntico por comparación de código; no se modifican reglas contractuales ni producción. El límite 100 es una decisión técnica del prototipo, no contractual.
