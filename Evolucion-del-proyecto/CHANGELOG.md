@@ -48,3 +48,6 @@ Mapa interactivo con tres perspectivas: aplicaciones, fases y relaciones de inte
 
 ## ETP 2.1-dev.5 — 14/12/2026 · CAM-71
 Centro de evolución con lectura dinámica del registro maestro CAM desde GitHub, respaldo incluido hasta CAM-70, filtros, fichas, exportación CSV y revisión personal local. No modifica registro oficial. [Desarrollo](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/d9754f662aa4c4dc395de8afcbe5dfcd44a97071) · [Beta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/788ac7ed17a089b24503fca8564d27ed27dfea3d). Validación real pendiente.
+
+## ETP 2.1-RC1 — CAM-72 · 14/12/2026
+Candidato en validación: respaldo CAM-71, fase AS-IS seleccionable y revisión estructural. Valoración general favorable del usuario sobre dev.5; pruebas integrales pendientes. Producción intacta.
