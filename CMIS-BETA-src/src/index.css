@@ -4588,3 +4588,7 @@ footer button {
 @media screen and (max-width:600px){.ui-scope183{padding:9px}.ui-scope183 .ui-scope-label183,.ui-scope183 .ui-scope-meta183{flex-basis:100%}.ui-scope183 .ui-scope-row183{gap:6px}.ui-scope183 .ui-scope-select183{font-size:16px}}
 
 @media screen{.ui-scope183 .ans148-body{padding:0}.ui-scope183 .ans148-filters.ui-scope-row183{margin:0;align-items:flex-end}.ui-scope183 .ui-scope-title183{font-family:inherit}.ui-scope183 .panel-note.ui-scope-note183{margin-top:7px}}
+
+/* CAM-195: environment badge aligned to the right of CMIS header. */
+@media screen{.cmis-shell145 .topbar.ui-head180{height:auto;min-height:76px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.cmis-shell145 .topbar.ui-head180>.brand{flex:1 1 340px;min-width:0}.cmis-shell145 .topbar.ui-head180>.cmis-env195{margin-inline-start:auto;flex:0 0 auto;align-self:center;white-space:nowrap;max-width:100%}.cmis-shell145 .topbar.ui-head180>.topbar-tools{flex:0 1 auto;width:auto}}
+@media screen and (max-width:760px){.cmis-shell145 .topbar.ui-head180{min-height:0;gap:8px}.cmis-shell145 .topbar.ui-head180>.brand{flex-basis:100%}.cmis-shell145 .topbar.ui-head180>.cmis-env195{white-space:normal;margin-inline-start:auto}}
