@@ -4,7 +4,7 @@
 | Incremento | Alcance | Estado |
 |---|---|---|
 | dev.1 | Entorno beta y persistencia local independiente | Código publicado; validación pendiente |
-| dev.2 | Diseño, navegación y panel ejecutivo | Propuesto |
+| dev.2 | Diseño, navegación y panel ejecutivo | Código publicado; validación pendiente |
 | dev.3 | Cartera de licitaciones y ofertas configurables | Propuesto |
 | dev.4 | Criterios, ponderaciones, umbrales y fórmulas configurables | Propuesto |
 | dev.5 | Justificación, evidencias, comparativa y sensibilidad | Propuesto |
