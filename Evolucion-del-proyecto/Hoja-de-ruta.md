@@ -24,3 +24,6 @@ CAM-71: centro de evolución implementado en beta. Próximo paso: pruebas integr
 CAM-72: RC1 desplegada en beta para validación; completar P08–P16 del plan de pruebas ETP antes de autorizar producción 3.0 BETA.
 
 CAM-73: código ETP 3.0 BETA publicado en main por autorización del usuario; conservar RC1. Completar evidencias P08–P16 y revisión documental definitiva sin alterar la entrega original.
+
+## GTC
+CAM-74: entorno independiente; próximos incrementos propuestos de diseño, equipos configurables, reglas, planificación mensual, múltiples servicios e informes. Anexo 16 propuesto. Contrastar fuentes contractuales antes de modificar reglas.
