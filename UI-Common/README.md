@@ -4,3 +4,6 @@ Cabecera compartida: logo original 44 px (36 px móvil), altura mínima 76 px, t
 
 ## CAM-181 · sidebar.css
 Menú lateral común de 240/58 px en escritorio (>1000 px), acceso Ecosistema ETP situado tras el control de navegación y antes de favoritos. Se conservan las distintas modalidades de contracción (EVA/GTC ocultan módulos, SCSP agrupa y CMIS usa iconos), las preferencias y los modos móviles existentes. No modifica datos.
+
+## CAM-182 · buttons.css
+Clases opt-in ui-action182 con variantes ui-primary182, ui-secondary182, ui-neutral182 y ui-danger182. Aplicadas a acciones identificadas de forma inequívoca; no afectan a tarjetas de indicadores, pestañas, navegación, semáforos ni lógica de eventos. Altura mínima 34 px, foco visible y estados deshabilitados. Los controles dinámicos no clasificados mantienen sus estilos anteriores.
