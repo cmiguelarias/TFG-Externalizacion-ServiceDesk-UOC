@@ -1,0 +1,16 @@
+# Planificación y gestión de la externalización de un Service Desk
+## ANEXO 16 — Diseño funcional, manual de usuario y evolución de GTC
+
+Carlos Miguel Arias · UOC · Curso 2026–2027 · Borrador 0.1 · 14/12/2026
+
+### Línea base
+GTC 2.0 beta: planificación semanal, 13 recursos de referencia (5 internos y 8 externos, incluido coordinador), turnos, ausencias, guardias, alertas, cobertura y exportación CSV/JSON e impresión. El núcleo y las reglas originales se conservan. Referencias de la aplicación a memoria 5.4.3 y PPT 3.3.2 pendientes de contraste documental para futuras modificaciones.
+
+### CAM-74
+GTC 2.1-dev.1: entorno independiente en GTC-BETA, rama desarrollo-gtc-2.1 y clave local GTC-BETA-TFG-v1. No carga automáticamente datos de producción. Importar únicamente copias autorizadas; preferir datos ficticios. Producción GTC-TFG-v1 intacta. Pruebas de navegador, aislamiento y recuperación pendientes.
+
+### Evolución prevista
+Configuración de equipos y perfiles, reglas de turnos y cobertura, planificación mensual, ausencias y sustituciones, múltiples servicios e informes. Intercambio JSON con SCSP sujeto a pruebas de compatibilidad. No se acredita ejecución contractual. Numeración 16 propuesta, reservando 15 para EVA.
+
+Desarrollo: https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/ebc58d0ea7e439aae372d3fe24a0f7804b610b0e
+Publicación beta: https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/81794a63222e6fafcb8b99ceb2b7b7dabe370e26
