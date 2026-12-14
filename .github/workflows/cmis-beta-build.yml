@@ -1,8 +1,8 @@
-name: CAM-158 - Compilar CMIS-BETA
+name: CAM-178 - Compilar CMIS-BETA
 on:
   push:
     branches:
-      - cam-158-cmis-validation
+      - cam-178-ecosystem-nav
     paths:
       - CMIS-BETA-src/**
       - .github/workflows/cmis-beta-build.yml
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/cam-158-cmis-validation'
+    if: github.ref == 'refs/heads/cam-178-ecosystem-nav'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -51,13 +51,26 @@ jobs:
         run: |
           python - <<'PY'
           import re, pathlib, subprocess, tempfile
-          for name in ['ETP-BETA','SCSP-BETA']:
+          for name in ['ETP-BETA','SCSP-BETA','EVA-BETA','GTC-BETA']:
               source=pathlib.Path(name,'index.html').read_text()
               for i, script in enumerate(re.findall(r'<script\b[^>]*>(.*?)</script>',source,re.S|re.I)):
                   with tempfile.NamedTemporaryFile(suffix='.js',mode='w') as f:
                       f.write(script); f.flush()
                       subprocess.run(['node','--check',f.name],check=True)
               print(name, 'sintaxis verificada')
+          PY
+      - name: Verificar navegación transversal
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          apps=['ETP','SCSP','EVA','GTC','CMIS']
+          for app in apps[1:]:
+              p=Path('CMIS-BETA-src/src/App.tsx' if app=='CMIS' else app+'-BETA/index.html')
+              s=p.read_text(); start=s.index('eco-nav178',s.index('<details class' if app!='CMIS' else '<div className="cmis-side-footer145">'))
+              nav=s[start:s.index('</details>',start)]
+              for dest in apps:
+                  assert ('href="../'+dest+'-BETA/"' in nav)==(dest!=app),(app,dest)
+              print(app,'enlaces BETA correctos')
           PY
       - name: Compilar
         working-directory: CMIS-BETA-src
@@ -80,7 +93,7 @@ jobs:
           if-no-files-found: error
       - name: Incorporar salida compilada a la rama de migración
         run: |
-          test "$GITHUB_REF" = 'refs/heads/cam-158-cmis-validation'
+          test "$GITHUB_REF" = 'refs/heads/cam-178-ecosystem-nav'
           rm -rf CMIS-BETA
           mkdir CMIS-BETA
           cp -a CMIS-BETA-src/dist/. CMIS-BETA/
@@ -91,5 +104,5 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'CAM-158: compilar CMIS-BETA para GitHub Pages'
-          git push origin HEAD:refs/heads/cam-158-cmis-validation
+          git commit -m 'CAM-178: compilar CMIS-BETA para GitHub Pages'
+          git push origin HEAD:refs/heads/cam-178-ecosystem-nav
