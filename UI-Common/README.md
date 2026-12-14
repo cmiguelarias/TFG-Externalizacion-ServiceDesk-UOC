@@ -10,3 +10,6 @@ Clases opt-in ui-action182 con variantes ui-primary182, ui-secondary182, ui-neut
 
 ## CAM-183 · forms.css
 Selector de ámbito activo común en EVA, GTC, CMIS y SCSP: borde corporativo, etiqueta visible, selector adaptable y foco accesible. Se mantienen los identificadores, las acciones de cartera, la confirmación de cambio y los mecanismos de persistencia propios. ETP conserva su función de portal. No se conectan ni sincronizan datos.
+
+## CAM-184 · preferences.css
+Presentación común de los controles de preferencias existentes en SCSP, EVA, GTC y CMIS. Conserva las claves locales, los modos de guardado y las funciones existentes de cada aplicación; no añade funcionalidades de concentración o favoritos donde no existan. ETP conserva sus favoritos documentales. Pendiente de comprobación visual en navegador.
