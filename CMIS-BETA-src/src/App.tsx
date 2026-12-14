@@ -1147,8 +1147,55 @@ const views146=[["resumen","Vista resumen"],["detalle","Detalle de indicadores"]
 type Ui146={density:"normal"|"compact"|"comfortable";tables:boolean;icons:boolean;collapsed:boolean;remember:boolean;last:View;favorites:View[]};
 const defaults146:Ui146={density:"normal",tables:false,icons:true,collapsed:false,remember:false,last:"resumen",favorites:[]};
 function load146():Ui146{try{const p=JSON.parse(localStorage.getItem(uiKey146)||"null");if(!p||typeof p!=="object")return defaults146;const valid=(v:unknown):v is View=>views146.some(x=>x[0]===v);return {density:["normal","compact","comfortable"].includes(p.density)?p.density:"normal",tables:p.tables===true,icons:p.icons!==false,collapsed:p.collapsed===true,remember:p.remember===true,last:valid(p.last)?p.last:"resumen",favorites:Array.isArray(p.favorites)?[...new Set<View>(p.favorites.filter(valid))]:[]}}catch{return defaults146}}
+const measurementLogKey151="CMIS-BETA:measurement-log-v1";
+const fields151=INITIAL_CSV.split("\n")[0].split(";").filter(k=>k!=="year"&&k!=="month");
+const pairExempt151=new Set(["resolvehours","imachours","productivity","regtime","rot"]);
+type Log151={at:string;period:string;reason:string;changes:{field:string;before:number|null;after:number}[]};
+function loadLog151():Log151[]{try{const x=JSON.parse(localStorage.getItem(measurementLogKey151)||"[]");return Array.isArray(x)?x.filter(v=>v&&typeof v.at==="string"&&typeof v.period==="string"&&typeof v.reason==="string"&&Array.isArray(v.changes)):[]}catch{return []}}
+function validate151(row:DataRow){
+ const errors:string[]=[],warnings:string[]=[];
+ for(const k of fields151){if(!Number.isFinite(row[k])||row[k]<0)errors.push(k+": valor ausente o no válido");}
+ for(const k of fields151.filter(k=>k.endsWith("_n"))){const base=k.slice(0,-2),d=row[base+"_d"],n=row[k];if(!pairExempt151.has(base)&&n>d)errors.push(base+": numerador superior al denominador");if(d===0&&n>0)errors.push(base+": numerador sin muestra");}
+ if(row.opened!==row.incidents+row.requests)warnings.push("Entradas distintas de incidencias + peticiones.");
+ if(row.opened!==row.web+row.email+row.phone+row.onsite)warnings.push("Entradas distintas de la suma por canales.");
+ if(fields151.some(k=>k.endsWith("_d")&&row[k]===0))warnings.push("Hay muestras de tamaño cero; sus resultados pueden no ser evaluables.");
+ return {errors,warnings};
+}
+function Measurements151({data,onSave}:{data:DataRow[];onSave:(row:DataRow,reason:string)=>string}){
+ const [y,setY]=useState(2027),[m,setM]=useState(4);
+ const [draft,setDraft]=useState<Record<string,string>|null>(null);
+ const [reason,setReason]=useState(""),[query,setQuery]=useState(""),[review,setReview]=useState(false),[message,setMessage]=useState("");
+ const current=data.find(r=>r.year===y&&r.month===m);
+ const changePeriod=(year:number,month:number)=>{if(draft&&!window.confirm("Descartar los cambios sin guardar?"))return;setY(year);setM(month);setDraft(null);setReview(false);setReason("");setMessage("");};
+ const row:DataRow={year:y,month:m,...Object.fromEntries(fields151.map(k=>[k,draft&&draft[k]?.trim()!==""&&draft[k]!=null?Number(draft[k]):NaN]))};
+ const validation=validate151(row);
+ const changed=fields151.filter(k=>!current||current[k]!==row[k]);
+ const start=()=>{setDraft(Object.fromEntries(fields151.map(k=>[k,current&&Number.isFinite(current[k])?String(current[k]):""])));setReview(false);setReason("");setMessage("");};
+ const logs=loadLog151();
+ const labels=Object.fromEntries([...ans,...ola].map(i=>[i.id,i.label]));
+ const label=(k:string)=>{const b=k.replace(/_[nd]$/,"");return (labels[b]||b)+(k.endsWith("_n")?" · Numerador":k.endsWith("_d")?" · Denominador":"");};
+ return <section className="panel measurements151"><header className="panel-header"><span>CAM-151 · FUENTE DE MEDICIONES</span><h2>Registro mensual y control de cambios</h2></header><div className="ans148-body">
+ <div className="ans148-filters"><label>Ejercicio <select value={y} onChange={e=>changePeriod(Number(e.target.value),m)}><option>2027</option><option>2028</option></select></label><label>Mes <select value={m} onChange={e=>changePeriod(y,Number(e.target.value))}>{MONTHS.map((v,i)=><option key={i} value={i+1}>{v}</option>)}</select></label><span>{current?"Periodo registrado":"Periodo sin datos"}</span><button type="button" onClick={start} disabled={!!draft}>{current?"Editar mediciones":"Registrar periodo"}</button></div>
+ {draft&&<><label>Buscar campo <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Código o denominación"/></label><div className="measure-fields151">{fields151.filter(k=>(k+" "+label(k)).toLowerCase().includes(query.toLowerCase())).map(k=><label key={k}>{label(k)} <small>{k}</small><input type="number" min="0" step="any" value={draft[k]??""} onChange={e=>{setDraft(p=>({...p,[k]:e.target.value}));setReview(false)}}/></label>)}</div><label>Motivo del cambio <input value={reason} maxLength={240} onChange={e=>{setReason(e.target.value);setReview(false)}}/></label><div className="ans148-filters"><button type="button" onClick={()=>setReview(true)}>Validar y revisar</button><button type="button" onClick={()=>{setDraft(null);setReview(false)}}>Cancelar edición</button></div>
+ {review&&<><p>{changed.length} campos modificados · {validation.errors.length} errores · {validation.warnings.length} avisos</p>{validation.errors.map(x=><p key={x} className="measure-error151">{x}</p>)}{validation.warnings.map(x=><p key={x} className="panel-note">{x}</p>)}<div className="table-wrap measure-review151"><table><thead><tr><th>Campo</th><th>Anterior</th><th>Nuevo</th></tr></thead><tbody>{changed.map(k=><tr key={k}><th>{k}</th><td>{current?.[k]??"N/E"}</td><td>{Number.isFinite(row[k])?row[k]:"N/E"}</td></tr>)}</tbody></table></div><button type="button" disabled={!!validation.errors.length||!changed.length||!reason.trim()} onClick={()=>{const result=onSave(row,reason.trim());setMessage(result);if(result.startsWith("Guardado")){setDraft(null);setReview(false);setReason("")}}}>Confirmar y guardar</button></>}</>}
+ <p role="status">{message}</p><details><summary>Historial local de cambios ({logs.length})</summary>{logs.slice().reverse().map((entry,i)=><details key={entry.at+i}><summary>{entry.period} · {entry.at} · {entry.reason} · {entry.changes.length} campos</summary><div className="table-wrap"><table><thead><tr><th>Campo</th><th>Anterior</th><th>Nuevo</th></tr></thead><tbody>{entry.changes.map((c,j)=><tr key={j}><td>{c.field}</td><td>{c.before??"N/E"}</td><td>{c.after}</td></tr>)}</tbody></table></div></details>)}</details><p className="panel-note">Datos simulados. Registro local, no auditable de forma centralizada. Los campos vacíos no se convierten en cero. Los avisos no bloqueantes requieren revisión. No modifica fórmulas ni objetivos.</p></div></section>;
+}
 function App() {
   const [data, setData] = useState<DataRow[]>(loadLocalMeasurements);
+  const [showMeasurements151,setShowMeasurements151]=useState(false);
+  const saveMeasurement151=(row:DataRow,reason:string)=>{
+    const v=validate151(row);if(v.errors.length||!reason.trim())return "No guardado: validación incorrecta.";
+    const old=data.find(r=>r.year===row.year&&r.month===row.month);
+    const changes=fields151.filter(k=>!old||old[k]!==row[k]).map(k=>({field:k,before:old?.[k]??null,after:row[k]}));
+    if(!changes.length)return "Sin cambios.";
+    const next=[...data.filter(r=>r.year!==row.year||r.month!==row.month),row].sort((a,b)=>a.year-b.year||a.month-b.month);
+    const entry:Log151={at:new Date().toISOString(),period:row.year+"-"+String(row.month).padStart(2,"0"),reason,changes};
+    const log=[...loadLog151(),entry];
+    const priorData=localStorage.getItem(MEASUREMENT_STORAGE_KEY);
+    try{localStorage.setItem(MEASUREMENT_STORAGE_KEY,JSON.stringify(next));localStorage.setItem(measurementLogKey151,JSON.stringify(log));}
+    catch{try{if(priorData===null)localStorage.removeItem(MEASUREMENT_STORAGE_KEY);else localStorage.setItem(MEASUREMENT_STORAGE_KEY,priorData)}catch{}return "No guardado: almacenamiento local no disponible.";}
+    setData(next);return "Guardado correctamente.";
+  };
   const [year, setYear] = useState(2027);
   const [frequency, setFrequency] = useState<Frequency>(1);
   const [periodIndex, setPeriodIndex] = useState(3);
@@ -1344,7 +1391,7 @@ function App() {
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS-BETA</h1>
-            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.6</span>
+            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.7</span>
           </div>
         </div>
         <div className="topbar-tools">
@@ -1406,6 +1453,7 @@ function App() {
           <details className="cmis-actions145">
             <summary>Acciones de datos y documentos</summary>
             <div className="nav-actions">
+              <button type="button" onClick={()=>setShowMeasurements151(v=>!v)}><Icon name="table"/> {showMeasurements151?"Ocultar":"Gestionar"} mediciones</button>
               <button onClick={() => fileRef.current?.click()}><Icon name="upload" /> Importar CSV</button>
               <button onClick={exportCsv}><Icon name="download" /> Exportar</button>
               <button className="print-button" onClick={() => window.print()}><Icon name="print" /> Imprimir / PDF</button>
@@ -1415,6 +1463,7 @@ function App() {
         </div>
 
       <main>
+        {showMeasurements151&&<Measurements151 data={data} onSave={saveMeasurement151}/>}
         <section className="filter-bar" aria-label="Filtros">
           <div className="frequency">
             <label>Periodicidad</label>
