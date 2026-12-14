@@ -122,3 +122,18 @@ Favoritos locales y accesos rápidos: hasta ocho vistas, selección desde el mó
 ## CAM-114 — SCSP 7.1-dev.5 (14/12/2026)
 Homogeneización transversal de tarjetas, filtros, tablas y formularios; ajuste de anchura al área útil; filas alternas y foco visible; modo temporal de trabajo ampliado; anchura adaptable del Gantt y recálculo visual al redimensionar; indicadores CTL globales restringidos al panel ejecutivo. No se modifican los datos de proyecto ni las claves de preferencias. Sintaxis JavaScript compilada, 219 IDs estáticos sin duplicados y 21 vistas conservadas. Usuario confirma funcionamiento de CAM-113; CAM-114 pendiente de comprobación visual, funcional y despliegue. Producción sin cambios. [Commit beta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/61c57c5b2bb66f9a51972a34d22a790e749e9356). Siguiente CAM-115: estabilización y pruebas RC1.
 
+
+## CAM-183 a CAM-191 — Homogeneización del ecosistema BETA (14/12/2026)
+
+| CAM | Componente / alcance | Evidencia |
+| --- | --- | --- |
+| CAM-183 | Selectores de ámbito activo | [PR #15](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/pull/15) |
+| CAM-184 | Preferencias visuales | [PR #16](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/pull/16) |
+| CAM-185 | Tablas, filtros y buscadores | [PR #17](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/pull/17) |
+| CAM-186 | Tarjetas de indicadores | [PR #18](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/pull/18) |
+| CAM-187 | Diálogos, formularios y avisos | [PR #19](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/pull/19) |
+| CAM-188 | Acciones de datos y documentos | [PR #20](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/pull/20) |
+| CAM-189 | Accesibilidad y adaptación | [PR #21](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/pull/21) |
+| CAM-190 | Consolidación y regresión | [PR #22](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/pull/22) |
+
+CI acumulada finalizada correctamente: [ejecución 49396056206](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49396056206). La integración en main, el despliegue Pages y las pruebas visuales y funcionales en navegador siguen pendientes. No se acredita conformidad WCAG ni aceptación formal. Producción y LAB sin modificaciones. CAM-191 registra evidencias y actualiza la instantánea documental de ETP-BETA sin alterar versiones publicadas. Revisión propuesta: memoria 5.9 y anexo 10, sujeta a revisión de la memoria final.
