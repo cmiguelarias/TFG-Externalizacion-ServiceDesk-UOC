@@ -1499,7 +1499,7 @@ function App() {
       <header className="topbar">
         <div className="brand">
           <button type="button" className="cmis-menu145 no-print" aria-label="Mostrar u ocultar navegación" aria-controls="cmis-sidebar145" aria-expanded={typeof window !== "undefined" && window.innerWidth <= 760 ? mobileMenuOpen : !sidebarCollapsed} onClick={() => { if (window.matchMedia("(max-width: 760px)").matches) setMobileMenuOpen(v => !v); else setSidebarCollapsed(v => !v); }}><span aria-hidden="true">☰</span></button>
-          <div className="brand-mark">SD</div>
+          <img className="brand-mark" src="./cmis-logo.svg" alt="" width={48} height={48}/>
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS</h1>
