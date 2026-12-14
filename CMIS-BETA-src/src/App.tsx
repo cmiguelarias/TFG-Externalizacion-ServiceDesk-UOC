@@ -1344,7 +1344,7 @@ function App() {
           <div>
             <p>Gobierno y control del servicio</p>
             <h1>CMIS-BETA</h1>
-            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.2</span>
+            <span>Cuadro de Mando Integral del Servicio · Preproducción · 1.1-dev.3</span>
           </div>
         </div>
         <div className="topbar-tools">
@@ -1723,6 +1723,30 @@ function ServiceAccumulatedComparison({ data }: { data: DataRow[] }) {
   );
 }
 
+function Executive147({rows,previous,expected,onNavigate}:{rows:DataRow[];previous:DataRow[];expected:number;onNavigate:(view:View,family?:"ANS"|"OLA"|"KPI")=>void}){
+  const families=["ANS","OLA","KPI"] as const;
+  const records=CMIS_CATALOG.map(indicator=>({indicator,current:catalogResult(rows,indicator),prior:catalogResult(previous,indicator)}));
+  const measured=records.filter(x=>x.current.numeric!=null).length;
+  const failed=records.filter(x=>x.indicator.family==="ANS"&&x.current.status==="Incumple");
+  const preventive=records.filter(x=>x.indicator.family==="ANS"&&x.current.status==="Alerta preventiva");
+  const comparable=rows.length===expected&&previous.length===expected;
+  const newFailures=comparable?failed.filter(x=>["Cumple","Alerta preventiva"].includes(x.prior.status)):[];
+  const recovered=comparable?records.filter(x=>x.indicator.family==="ANS"&&x.prior.status==="Incumple"&&["Cumple","Alerta preventiva"].includes(x.current.status)):[];
+  const [filter,setFilter]=useState<"all"|"failed"|"preventive">("all");
+  const shown=filter==="failed"?failed:filter==="preventive"?preventive:[...failed,...preventive];
+  return <section className="panel exec147" aria-label="Lectura ejecutiva del periodo">
+    <header className="panel-header"><span>LECTURA EJECUTIVA · CAM-147</span><h2>Cobertura de medición y prioridades de seguimiento</h2></header>
+    <div className="exec147-body">
+      <div className="exec147-meta"><strong>{measured} / {records.length} indicadores con resultado</strong><span>{rows.length} / {expected} meses disponibles · {comparable?"Periodos completos comparables":"Comparación limitada: faltan meses en uno o ambos periodos"}</span></div>
+      <div className="exec147-grid">{families.map(f=>{const r=records.filter(x=>x.indicator.family===f),m=r.filter(x=>x.current.numeric!=null).length,p=r.filter(x=>x.prior.numeric!=null).length;return <button key={f} type="button" className="exec147-family" onClick={()=>onNavigate("detalle",f)}><span>{f==="ANS"?"ANS/SLA":f}</span><strong>{m}/{r.length}</strong><div className="exec147-track" aria-hidden="true"><i style={{width:100*m/r.length+"%"}}/></div><small>{r.length-m} sin resultado · {comparable?"Anterior: "+p+"/"+r.length:"Sin comparación completa"}</small></button>})}</div>
+      <div className="exec147-flags"><button type="button" onClick={()=>setFilter("failed")} aria-pressed={filter==="failed"}><b>{failed.length}</b> ANS incumplidos</button><button type="button" onClick={()=>setFilter("preventive")} aria-pressed={filter==="preventive"}><b>{preventive.length}</b> alertas preventivas</button><span><b>{comparable?newFailures.length:"N/E"}</b> nuevos incumplimientos</span><span><b>{comparable?recovered.length:"N/E"}</b> recuperados</span></div>
+      <div className="exec147-heading"><strong>Prioridades de revisión · ANS/SLA</strong><button type="button" onClick={()=>setFilter("all")}>Ver todas</button></div>
+      {shown.length?<div className="table-wrap"><table><thead><tr><th>Indicador</th><th>Resultado</th><th>Objetivo</th><th>Estado</th><th>Anterior</th></tr></thead><tbody>{shown.map(x=><tr key={x.indicator.id}><th>{x.indicator.id} · {x.indicator.name}</th><td>{x.current.result}</td><td>{x.indicator.objective}</td><td>{x.current.status}</td><td>{comparable?x.prior.result:"N/E"}</td></tr>)}</tbody></table></div>:<p className="panel-note">No hay indicadores en esta selección. La ausencia de resultados no acredita cumplimiento.</p>}
+      <p className="panel-note">Cobertura de medición no equivale a cumplimiento. OLA y KPI no reciben nuevos umbrales. Los cambios de estado solo se comparan entre periodos completos; resultados simulados.</p>
+      <button className="drilldown" type="button" onClick={()=>onNavigate("detalle","ANS")}>Consultar detalle ANS/SLA <Icon name="chevron" size={13}/></button>
+    </div>
+  </section>;
+}
 function Dashboard(props: {
   rows: DataRow[];
   data: DataRow[];
@@ -1872,6 +1896,7 @@ function Dashboard(props: {
         />
       </section>
 
+      <Executive147 rows={rows} previous={props.previous} expected={periodLength} onNavigate={props.onNavigate}/>
       <div className="two-col">
         <Panel
           eyebrow="01 · CUMPLIMIENTO CONTRACTUAL"
