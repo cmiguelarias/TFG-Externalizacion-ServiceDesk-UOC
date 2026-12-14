@@ -29,3 +29,5 @@ CAM-73: código ETP 3.0 BETA publicado en main por autorización del usuario; co
 CAM-74: entorno independiente; próximos incrementos propuestos de diseño, equipos configurables, reglas, planificación mensual, múltiples servicios e informes. Anexo 16 propuesto. Contrastar fuentes contractuales antes de modificar reglas.
 
 CAM-75: calendario mensual implementado en GTC-BETA. Validar navegación, filtros, totales y conservación de semanas. Siguiente propuesta: equipos, perfiles y jornadas configurables, previo contraste de fuentes.
+
+CAM-76: gestión de refuerzos implementada en beta; validar altas, retirada, persistencia, importación de copias anteriores y exportación. Configuración de perfiles arbitrarios y plantilla base alternativa pendientes. Siguiente propuesta: reglas parametrizables, previo contraste documental.
