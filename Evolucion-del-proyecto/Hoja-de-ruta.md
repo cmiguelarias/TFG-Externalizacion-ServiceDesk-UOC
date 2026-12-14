@@ -33,3 +33,5 @@ CAM-75: calendario mensual implementado en GTC-BETA. Validar navegación, filtro
 CAM-76: gestión de refuerzos implementada en beta; validar altas, retirada, persistencia, importación de copias anteriores y exportación. Configuración de perfiles arbitrarios y plantilla base alternativa pendientes. Siguiente propuesta: reglas parametrizables, previo contraste documental.
 
 CAM-77: parametrización de validación y guardias en GTC-BETA; pendientes pruebas funcionales y plantillas ordinarias personalizadas. Siguiente propuesta CAM-78: ausencias, sustituciones y ampliación mensual.
+
+CAM-78: ausencias por periodos y candidatos a sustitución implementados en beta. Validar solapamientos, retirada, regeneración, festivos, guardias, JSON y calendario mensual. Siguiente propuesta CAM-79: múltiples servicios e intercambio SCSP.
