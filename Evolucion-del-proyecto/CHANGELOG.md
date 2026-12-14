@@ -137,3 +137,21 @@ Homogeneización transversal de tarjetas, filtros, tablas y formularios; ajuste 
 | CAM-190 | Consolidación y regresión | [PR #22](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/pull/22) |
 
 CI acumulada finalizada correctamente: [ejecución 49396056206](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49396056206). La integración en main, el despliegue Pages y las pruebas visuales y funcionales en navegador siguen pendientes. No se acredita conformidad WCAG ni aceptación formal. Producción y LAB sin modificaciones. CAM-191 registra evidencias y actualiza la instantánea documental de ETP-BETA sin alterar versiones publicadas. Revisión propuesta: memoria 5.9 y anexo 10, sujeta a revisión de la memoria final.
+
+## CAM-194 y CAM-192.2–192.5 — Entornos, promoción y trazabilidad (14/12/2026)
+
+- CAM-194: identificación de entorno académico y versión en las cinco aplicaciones. [Integración](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/e753cf16de7ecc9e794ab62cf0478934bbc28312).
+- CAM-192.2: promoción selectiva de estilos visuales a producción. [Integración](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/faf9552f88acf1d665fcebbe96a17d66a7584e95).
+- CAM-192.3: etiquetas verificadas en los diez entornos y recurso de logo CMIS idéntico en ambos. No se acredita visualización real, disponibilidad de Pages ni regresión funcional.
+- CAM-192.4: [registro maestro actualizado](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/70f839ca807428cbbcb6ac3fe3fc7fd44775fd55).
+- CAM-192.5: actualización documental del catálogo de versiones y de la instantánea del registro en ETP-BETA; producción no se modifica en este paso.
+
+| Aplicación | Producción (código) | Preproducción (código) |
+| --- | --- | --- |
+| ETP | 3.1.1 | 3.1-dev.6 |
+| SCSP | 7.2.1 | 7.2-dev.2 |
+| CMIS | 1.1 | 1.1-dev.13 |
+| EVA | 3.1 | 3.1-dev.9 |
+| GTC | 3.1 | 3.1-dev.12 |
+
+Pendientes: validación visual y funcional, confirmación de Pages, revisión de memoria y anexos. No se incrementan versiones funcionales por esta actualización documental.
