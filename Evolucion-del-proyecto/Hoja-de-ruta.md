@@ -35,3 +35,5 @@ CAM-76: gestión de refuerzos implementada en beta; validar altas, retirada, per
 CAM-77: parametrización de validación y guardias en GTC-BETA; pendientes pruebas funcionales y plantillas ordinarias personalizadas. Siguiente propuesta CAM-78: ausencias, sustituciones y ampliación mensual.
 
 CAM-78: ausencias por periodos y candidatos a sustitución implementados en beta. Validar solapamientos, retirada, regeneración, festivos, guardias, JSON y calendario mensual. Siguiente propuesta CAM-79: múltiples servicios e intercambio SCSP.
+
+CAM-79: cartera e informes implementados; adaptador SCSP limitado al modelo de referencia. Pendiente comprobar migración, aislamiento, recuperación, exportación e importación efectiva en SCSP; siguiente RC1 de estabilización.
