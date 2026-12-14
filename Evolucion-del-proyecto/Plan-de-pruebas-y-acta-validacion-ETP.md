@@ -30,3 +30,6 @@ Resultado: revisión técnica parcial favorable y valoración general favorable 
 Desarrollo: https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/f00d0d997dcb877a62557056cb461c7dbad61a4b
 Publicación beta: https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/b19dc68f9a1e948a53c982f16e92221e3009d84a
 Reversión: recuperar el blob previo 5b4265ace6b6a5dfd8d9361fae5eb6771f27c33a de ETP-BETA, previa autorización.
+
+## Adenda de publicación — CAM-73
+El usuario autoriza continuar y publicar. Código 3.0 BETA actualizado en main: https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/7f731038f59bf6753891cc7abf36efc9874a76e7. Se archiva la producción 2.1 en ETP-2.1/index.html. No se declaran superados P08–P16 sin evidencias individuales; el acta sigue siendo parcial. Verificación efectiva de GitHub Pages pendiente. Reversión: recuperar ETP/index.html desde ETP-2.1/index.html.
