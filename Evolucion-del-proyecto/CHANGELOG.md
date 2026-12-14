@@ -54,3 +54,6 @@ Candidato en validación: respaldo CAM-71, fase AS-IS seleccionable y revisión 
 
 ## ETP 3.0 BETA — CAM-73 · 14/12/2026
 Promoción autorizada a producción académica; copia 2.1 archivada y RC1 conservada. Respaldo hasta CAM-72. [Commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/7f731038f59bf6753891cc7abf36efc9874a76e7). Valoración general favorable de dev.5; no se certifican pruebas individuales pendientes ni despliegue Pages.
+
+## GTC 2.1-dev.1 — CAM-74 · 14/12/2026
+Entorno GTC-BETA y almacenamiento local separado; núcleo de referencia conservado. Validación real pendiente.
