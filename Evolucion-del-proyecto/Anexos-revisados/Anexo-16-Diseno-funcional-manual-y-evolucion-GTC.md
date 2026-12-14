@@ -14,3 +14,6 @@ Configuración de equipos y perfiles, reglas de turnos y cobertura, planificaci�
 
 Desarrollo: https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/ebc58d0ea7e439aae372d3fe24a0f7804b610b0e
 Publicación beta: https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/81794a63222e6fafcb8b99ceb2b7b7dabe370e26
+
+### CAM-75 — GTC 2.1-dev.2
+Vista mensual de semanas guardadas, navegación de meses, filtro por recurso, indicadores de presencialidad, remoto, ausencias, horas netas y franjas de guardia. Días sin planificación diferenciados de libres y festivos. Seleccionar día abre su cuadrante semanal; consultar mes no genera otras semanas. Núcleo original idéntico al de producción por comparación de código. Pruebas reales y publicación Pages pendientes.
