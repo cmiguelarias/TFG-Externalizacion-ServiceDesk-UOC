@@ -1,0 +1,32 @@
+# ETP — Plan de pruebas y acta de validación parcial
+14/12/2026 · CAM-72 · 2.1-RC1 en preproducción · Carlos Miguel Arias · TFG UOC
+
+## Evidencias obtenidas
+| Caso | Resultado | Evidencia |
+|---|---|---|
+| P01 Conservación del inventario | Conforme por inspección | 12 anexos, 34 figuras, 12 tablas, 11 recursos y 1 diagrama web = 70 |
+| P02 Borradores y logotipos | Conforme por inspección | 2 borradores diferenciados, 5 imágenes PNG únicas |
+| P03 CSV oficial | Conforme en comprobación estructural | 25 registros hasta CAM-71, 16 campos por fila, identificadores únicos |
+| P04 Respaldo | Actualizado y comprobado por contenido | Hasta CAM-71 |
+| P05 Identificadores HTML | Conforme por inspección | Sin duplicados estáticos; evoCopy se genera dinámicamente |
+| P06 Producción | Conforme | Blob ef266cd4fe9dc2e3b6cd64d4b2fe628335a4d2 sin modificación |
+| P07 Validación general | Favorable comunicada por el usuario | “ESTA BIEN FUNCIONA”, referida a dev.5, no a cada prueba RC1 |
+
+## Casos funcionales pendientes
+| Caso | Procedimiento | Criterio de aceptación |
+|---|---|---|
+| P08 | Abrir RC1 y navegar por secciones y siete fases | Sin errores, selección y enlaces correctos |
+| P09 | Buscar, combinar filtros, alternar tarjetas/lista y abrir fichas | Resultados coherentes con catálogo |
+| P10 | Copiar visor, descarga y ScreenTip; abrir y descargar recursos | Texto correcto y archivos accesibles; comprobar todos los enlaces |
+| P11 | Guardar favoritos y marcas de revisión, recargar y cambiar filtros | Persistencia local sin modificar registro oficial |
+| P12 | Consultar registro remoto, actualizar y simular desconexión | Registro actualizado o respaldo claramente identificado |
+| P13 | Exportar ambas selecciones CSV y abrirlas | Columnas, caracteres y filas correctos |
+| P14 | Navegar con teclado, comprobar foco, contraste y móvil | Controles accesibles, sin desbordamientos |
+| P15 | Revisar enlaces de aplicaciones y versiones | Destinos correctos; no operar sobre datos reales SCSP beta |
+| P16 | Comprobar consola y restauración en entorno de prueba | Sin errores bloqueantes; recuperación documentada |
+
+## Acta parcial
+Resultado: revisión técnica parcial favorable y valoración general favorable del usuario sobre dev.5. RC1 desplegada únicamente para validación; no hay aceptación integral ni autorización de promoción a producción. Pendiente completar P08–P16 y registrar evidencias reales. La propuesta de producción es ETP 3.0 BETA, sujeta a aprobación. No se modifican los anexos originales.
+Desarrollo: https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/f00d0d997dcb877a62557056cb461c7dbad61a4b
+Publicación beta: https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/b19dc68f9a1e948a53c982f16e92221e3009d84a
+Reversión: recuperar el blob previo 5b4265ace6b6a5dfd8d9361fae5eb6771f27c33a de ETP-BETA, previa autorización.
