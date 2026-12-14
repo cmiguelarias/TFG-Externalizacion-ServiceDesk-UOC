@@ -155,3 +155,6 @@ CI acumulada finalizada correctamente: [ejecución 49396056206](https://github.c
 | GTC | 3.1 | 3.1-dev.12 |
 
 Pendientes: validación visual y funcional, confirmación de Pages, revisión de memoria y anexos. No se incrementan versiones funcionales por esta actualización documental.
+
+## CAM-192.6–192.8 — Consolidación técnica y documental (14/12/2026)
+CI y Pages de CAM-192.2 correctos; Pages de CAM-192.5 correcto. CAM-192.7 consolida catálogo e instantánea de 143 registros en ambos ETP, con despliegue final pendiente de confirmación. CAM-192.8 actualiza las adendas 10 y 12, los manuales propuestos 13–16 y la [propuesta de revisión de memoria](Revision-memoria-CAM-192.8.md). No se sustituyen PDF originales, no se acredita aceptación manual y no se modifica la lógica de las aplicaciones.
