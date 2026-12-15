@@ -101,7 +101,7 @@ Esta sección es el índice de tareas (equivalente TODO); consultar [STATUS](STA
 | T-196-C | Completada documentalmente | CAM-196.6: fichas ETP, SCSP, EVA, CMIS, GTC y comunes; una por aplicación, tres entornos; AUD-01/14 |
 | T-196-D | Borradores preparados | CAM-196.7: manual CMIS, referencias académicas, adendas y contraste de memoria; AUD-02,12,13 |
 | T-196-E | Completada en rama de trabajo | CAM-196.8: comprobaciones documentales de lectura; no generalizar workflows de escritura |
-| T-196-F | Reconstrucción documental realizada; cierre pendiente | CAM-196.9.1 entrada autorizada realizada; CAM-196.9.2 cierre; prueba externa pendiente |
+| T-196-F | Implantación documental cerrada; prueba externa pendiente | CAM-196.9.1 entrada autorizada realizada; CAM-196.9.2 cierre; prueba externa pendiente |
 | T-ETP-01 | Pendiente de autorización | Actualizar instantáneas de registro y referencias de catálogo; AUD-04; no publicar main por ahora |
 | T-ETP-02 | Pendiente de análisis | Segregación de favoritos y revisión documental; AUD-16; preservar compatibilidad |
 | T-ETP-03 | Pendiente de autorización | Revisar title HTML PRO; AUD-18; no cambiar código en implantación documental |
@@ -147,3 +147,7 @@ Borradores y [matriz AC-01–12](Revision-memoria-CAM-192.8.md) preparados; T-TF
 
 ### Evidencia CAM-196.9.1
 [Commit main](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6b121a739f906fd60a82c767edb015055023709f) autorizado y verificado; [Pages](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49485044794): Correcto, commit 6b121a73; ejecución completa exitosa. Solo tres archivos; sin cambios funcionales ni administrativos. Siguiente CAM-196.9.2.
+
+### Cierre CAM-196.9.2
+15/12/2026 — CAM-196.9.2: cierre documental de implantación. Comparación directa 5383cf54..main: un commit, AGENTS.md +78 líneas, CLAUDE.md +7 y README.md +7, cero eliminaciones. Actions 49485044794: jobs build, report-build-status y deploy completados con éxito, comprobados por identificador; la consulta por SHA/evento push no devolvió ejecuciones. No nueva CI ni aceptación funcional. Prueba externa con Claude u otro cliente pendiente. Sin modificaciones de main, aplicaciones, versiones, datos, workflows o permisos.
+Siguiente: prueba externa de continuidad con otro cliente IA en modo lectura; después priorizar T-TFG-01 (PEC4) y T-QA-01, y solicitar autorización específica para correcciones o actualización de respaldo ETP.
