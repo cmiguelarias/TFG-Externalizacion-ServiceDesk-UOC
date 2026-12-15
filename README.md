@@ -212,3 +212,8 @@ Universitat Oberta de Catalunya (UOC)
 ---
 
 *Repositorio documental complementario del Trabajo Final de Grado.*
+
+
+## Gestión permanente del conocimiento y continuidad entre IA
+
+El protocolo común de desarrollo y continuidad se encuentra en [AGENTS.md](./AGENTS.md); Claude utiliza [CLAUDE.md](./CLAUDE.md) como referencia al mismo protocolo. El [índice de evolución documental](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/tree/desarrollo-scsp-6.0/Evolucion-del-proyecto) conserva el registro maestro CAM, historial, hojas de ruta, pruebas y documentación de las aplicaciones. Consultar allí el estado y la continuidad vigentes conforme se implanten. El código publicado y la documentación histórica no se sustituyen por esta ampliación. Los entornos LAB, BETA y PRO conservan sus rutas, versiones y autorizaciones. Esta incorporación se prepara en la rama CAM-196; no autoriza la publicación en producción.
