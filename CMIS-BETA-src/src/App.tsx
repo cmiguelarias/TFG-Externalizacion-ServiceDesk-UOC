@@ -1,7 +1,7 @@
 import { ChangeEvent, ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { CMIS_CATALOG, CatalogIndicator } from "./catalog";
 import { INITIAL_CSV, DataRow, initialData, parseCsv } from "./data";
-import { readMeasurements, persistMeasurements } from "./measurement-protection.mjs";
+import { readMeasurements, persistMeasurements, readRecoveryFile, restoreMeasurements } from "./measurement-protection.mjs";
 
 const MONTHS = [
   "Enero",
@@ -1291,6 +1291,39 @@ function App() {
       return message;
     }
   };
+  const [recoveryNotice198,setRecoveryNotice198]=useState("");
+  const [recovery198,setRecovery198]=useState<{rows:DataRow[];log:unknown[];expected:string|null;expectedLog:string|null}|null>(null);
+  const headers198=INITIAL_CSV.split("\n")[0].split(";");
+  const downloadRecovery198=(previous:boolean)=>{
+    try{
+      const storage=window.localStorage;
+      const content=previous?storage.getItem(MEASUREMENT_STORAGE_KEY+":backup-v1"):JSON.stringify({format:"CMIS-measurements-backup",version:1,key:MEASUREMENT_STORAGE_KEY,logKey:measurementLogKey151,raw:storage.getItem(MEASUREMENT_STORAGE_KEY),logRaw:storage.getItem(measurementLogKey151),createdAt:new Date().toISOString()});
+      if(content===null){setRecoveryNotice198("No existe copia preventiva.");return;}
+      const url=URL.createObjectURL(new Blob([content],{type:"application/json"}));
+      const link=document.createElement("a");link.href=url;link.download="CMIS-BETA-"+activeService156.id+(previous?"-anterior":"-original")+"-"+new Date().toISOString().slice(0,10)+".json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      setRecoveryNotice198("Descarga solicitada. Guarda el fichero localmente; no lo publiques.");
+    }catch{setRecoveryNotice198("No se pudo leer o descargar el almacenamiento.");}
+  };
+  const prepareRecovery198=async(event:ChangeEvent<HTMLInputElement>)=>{
+    const file=event.target.files?.[0];event.target.value="";setRecovery198(null);
+    if(!file)return;
+    try{
+      if(file.size>5*1024*1024)throw Error("La copia supera 5 MB.");
+      const parsed=readRecoveryFile(await file.text(),MEASUREMENT_STORAGE_KEY,measurementLogKey151,headers198);
+      const storage=window.localStorage;
+      setRecovery198({...parsed,expected:storage.getItem(MEASUREMENT_STORAGE_KEY),expectedLog:storage.getItem(measurementLogKey151)});
+      setRecoveryNotice198("Copia validada. Revisa el número de periodos antes de confirmar.");
+    }catch(e){setRecoveryNotice198(e instanceof Error?e.message:"No se pudo preparar la recuperación.");}
+  };
+  const confirmRecovery198=()=>{
+    if(!recovery198||!window.confirm("Se sustituirán las mediciones y su histórico del servicio activo. Se conservará una copia preventiva local. ¿Continuar?"))return;
+    try{
+      const result=restoreMeasurements(window.localStorage,MEASUREMENT_STORAGE_KEY,measurementLogKey151,recovery198.expected,recovery198.expectedLog,recovery198.rows,recovery198.log,headers198);
+      setRecovery198(null);
+      if(result.ok){location.reload();return;}
+      setRecoveryNotice198(result.message);setMeasurementBlock198(result.message);
+    }catch{setRecovery198(null);setRecoveryNotice198("No se pudo restaurar.");setMeasurementBlock198("Restauración no confirmada.");}
+  };
   const [importFile154,setImportFile154]=useState<ImportFile154|null>(null);
   const applyImport154=(incoming:DataRow[],reason:string)=>{
     if(measurementBlock198) return "No guardado: " + measurementBlock198;
@@ -1464,6 +1497,7 @@ function App() {
     setPeriodIndex(Math.floor((referenceMonth - 1) / next));
   };
   const exportCsv = () => {
+    if(measurementBlock198)return;
     const headers = INITIAL_CSV.split("\n")[0].split(";");
     const content = [
       headers.join(";"),
@@ -1478,6 +1512,7 @@ function App() {
     URL.revokeObjectURL(link.href);
   };
   const importCsv = async (event: ChangeEvent<HTMLInputElement>) => {
+    if(measurementBlock198){event.target.value="";return;}
     try {
       const file = event.target.files?.[0];
       if (!file) return;
@@ -1534,7 +1569,7 @@ function App() {
       {measurementBlock198 && <section className="panel no-print" role="alert" style={{padding:"1rem",border:"2px solid #b45309"}}>
         <strong>Protección de mediciones · escritura bloqueada</strong>
         <p>{measurementBlock198}</p>
-        <p>No se han sustituido los datos originales por ejemplos. Conserva el navegador y no borres el almacenamiento. La recuperación se incorporará en el siguiente incremento.</p>
+        <p>No borres el almacenamiento. Descarga el original y revisa una copia válida antes de recuperar. Si falló una escritura, comprueba el estado antes de continuar.</p>
         <button type="button" className="ui-action182 ui-secondary182" onClick={()=>location.reload()}>Volver a comprobar</button>
       </section>}
       <div className="cmis-layout145 ui-layout181">
@@ -1575,11 +1610,11 @@ function App() {
           <details className="cmis-actions145">
             <summary>Acciones de datos y documentos</summary>
             <div className="nav-actions">
-              <button type="button" onClick={()=>setShowMeasurements151(v=>!v)}><Icon name="table"/> {showMeasurements151?"Ocultar":"Gestionar"} mediciones</button>
-              <button onClick={() => fileRef.current?.click()}><Icon name="upload" /> Importar CSV</button>
+              <button disabled={!!measurementBlock198} type="button" onClick={()=>setShowMeasurements151(v=>!v)}><Icon name="table"/> {showMeasurements151?"Ocultar":"Gestionar"} mediciones</button>
+              <button disabled={!!measurementBlock198} onClick={() => fileRef.current?.click()}><Icon name="upload" /> Importar CSV</button>
               <button type="button" onClick={template154}><Icon name="download"/> Plantilla CSV</button>
-              <button onClick={exportCsv}><Icon name="download" /> Exportar</button>
-              <button className="print-button" onClick={() => window.print()}><Icon name="print" /> Imprimir / PDF</button>
+              <button disabled={!!measurementBlock198} onClick={exportCsv}><Icon name="download" /> Exportar</button>
+              <button disabled={!!measurementBlock198} className="print-button" onClick={() => window.print()}><Icon name="print" /> Imprimir / PDF</button>
             </div>
           </details></div>
           <input ref={fileRef} type="file" accept=".csv,text/csv" onChange={importCsv} hidden />
@@ -1587,9 +1622,22 @@ function App() {
 
       <main>
         <ServiceSelector156/>
+        <details className="panel no-print" open={measurementBlock198?true:undefined}>
+          <summary>Copias y recuperación de mediciones</summary>
+          <div className="ans148-body">
+            <p>Servicio: {activeService156.name}. Copias locales de mediciones e histórico; no incluyen expedientes, informes ni preferencias.</p>
+            <div className="ans148-filters">
+              <button type="button" className="ui-action182 ui-secondary182" onClick={()=>downloadRecovery198(false)}>Descargar original</button>
+              <button type="button" className="ui-action182 ui-secondary182" onClick={()=>downloadRecovery198(true)}>Descargar copia anterior</button>
+              <label>Seleccionar copia JSON <input type="file" accept=".json,application/json" onChange={prepareRecovery198}/></label>
+            </div>
+            {recovery198&&<div><p>Periodos: {recovery198.rows.length} · entradas de histórico: {recovery198.log.length}. Se reemplazarán ambos bloques.</p><button type="button" className="ui-action182 ui-primary182" onClick={confirmRecovery198}>Confirmar restauración</button> <button type="button" onClick={()=>setRecovery198(null)}>Cancelar</button></div>}
+            <p role="status">{recoveryNotice198}</p>
+          </div>
+        </details>
         
-        {importFile154&&<Import154 key={importFile154.name+importFile154.records.length} file={importFile154} data={data} onApply={applyImport154} onClose={()=>setImportFile154(null)}/>}
-        {showMeasurements151&&<Measurements151 data={data} onSave={saveMeasurement151}/>}
+        {!measurementBlock198&&importFile154&&<Import154 key={importFile154.name+importFile154.records.length} file={importFile154} data={data} onApply={applyImport154} onClose={()=>setImportFile154(null)}/>}
+        {!measurementBlock198&&showMeasurements151&&<Measurements151 data={data} onSave={saveMeasurement151}/>}
         <section className="filter-bar" aria-label="Filtros">
           <div className="frequency">
             <label>Periodicidad</label>
@@ -1678,7 +1726,7 @@ function App() {
           </div>
         )}
 
-        {view === "intercambio" ? (
+        {measurementBlock198 ? <section className="empty-state"><h2>Mediciones no disponibles</h2><p>La consulta, informes, exportaciones e intercambio quedan suspendidos hasta comprobar o recuperar el almacenamiento.</p></section> : view === "intercambio" ? (
           <section aria-label="Intercambio ETP / SCSP" className="panel no-print"><h2 style={{padding:"12px 14px",margin:0}}>Intercambio ETP / SCSP</h2><Exchange157 rows={rows} year={year} month={period.end} frequency={frequency}/></section>
         ) : !rows.length && view !== "incumplimientos" ? (
           <section className="empty-state">
