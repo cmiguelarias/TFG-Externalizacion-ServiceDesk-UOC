@@ -17,3 +17,6 @@ https://learn.microsoft.com/en-us/graph/api/driveitem-get-content
 https://learn.microsoft.com/en-us/graph/api/driveitem-createuploadsession
 https://learn.microsoft.com/en-us/sharepoint/version-overview
 https://learn.microsoft.com/sharepoint/document-library-version-history-limits
+
+## Nota de vigencia — CAM-196.4 (15/12/2026)
+El diseño original se conserva como propuesta. En main 5383cf54 LAB sigue en proveedor local, config.connected=false, autenticación y Graph no configurados. La referencia histórica a claves SCSP compartidas requiere contextualización: el código SCSP-BETA vigente genera scsp-beta-v7:project:<id>:<base>, con registro y preferencias propios; no se acredita aislamiento funcional completo. Ver [DATA_MODEL](../DATA_MODEL.md) y [ARCHITECTURE](../ARCHITECTURE.md). No se ha conectado tenant, modificado permisos ni migrado datos.

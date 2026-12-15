@@ -170,3 +170,6 @@ Creado [STATUS.md](STATUS.md), actualizado [HANDOFF](HANDOFF.md), índice, hoja 
 
 ## CAM-196.3 — Decisiones y planificación (15/12/2026)
 Creado [DECISIONS](DECISIONS.md) con 24 criterios y referencias; diferenciadas decisiones vigentes, históricas y propuestas. Paletas de cuatro aplicaciones contrastadas en main; ETP pendiente de contraste específico. [Hoja de ruta](Hoja-de-ruta.md) incorpora cola operativa, sin duplicar incidencias ni histórico. Maestro 150 filas, 16 campos e IDs únicos; actualizado STATUS, índice y HANDOFF. Sin cambios técnicos ni publicación. Siguiente CAM-196.4.
+
+## CAM-196.4 — Arquitectura, datos e integraciones (15/12/2026)
+Creados ARCHITECTURE y DATA_MODEL a partir de código main 5383cf54. Inventario de claves y modelos de cinco aplicaciones y LAB; intercambio manual y propuesta SharePoint diferenciados. Documentos CAM-96/97 conservados con notas de vigencia. Maestro 151 registros, 16 campos e IDs únicos; actualizados STATUS, índice, hoja de ruta y HANDOFF. No hay cambios de código ni publicación; siguiente CAM-196.5.

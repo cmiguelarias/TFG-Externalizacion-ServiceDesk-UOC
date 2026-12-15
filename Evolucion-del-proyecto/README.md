@@ -48,3 +48,9 @@ El propietario aprueba la implantación progresiva. [AGENTS.md](https://github.c
 - [DECISIONS.md](DECISIONS.md): criterios vigentes, históricos y propuestas diferenciadas; referencias a CAM y fuentes.
 - [Hoja de ruta](Hoja-de-ruta.md): cola de tareas operativas (equivalente TODO); incidencias detalladas en [STATUS](STATUS.md). [HANDOFF](HANDOFF.md) indica siguiente actuación CAM-196.4.
 - Las hojas de ruta antiguas se mantienen como histórico. No se modifican aplicaciones ni entornos.
+
+## Arquitectura y datos — CAM-196.4 (15/12/2026)
+
+- [ARCHITECTURE.md](ARCHITECTURE.md): componentes, entornos, dependencias e integraciones.
+- [DATA_MODEL.md](DATA_MODEL.md): claves y modelos de datos, segregación, copias y formatos; inventario estático, no datos del usuario.
+- [Intercambio ETP](Integracion/Estándar-intercambio-ETP-v1.md) y [persistencia SharePoint](Integracion/Diseno-persistencia-SharePoint-CAM-97.md): documentos existentes conservados y contextualizados. Siguiente CAM-196.5; ver HANDOFF.

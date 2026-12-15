@@ -79,8 +79,8 @@ Implantación aprobada por el propietario; conservar estructura, historia y ento
 | CAM-196.1 | Preparada y guardada | AGENTS, CLAUDE, README, referencias y HANDOFF inicial; main pendiente de autorización |
 | CAM-196.2 | Realizada | [STATUS](STATUS.md), [HANDOFF](HANDOFF.md), CAM-192.9 y 195 reconciliados; despliegues y pendientes contrastados |
 | CAM-196.3 | Realizada | [DECISIONS](DECISIONS.md) y cola operativa consolidada |
-| CAM-196.4 | Siguiente | Arquitectura, datos e integraciones |
-| CAM-196.5 | Pendiente | Publicación, seguridad y reversión |
+| CAM-196.4 | Realizada | [ARCHITECTURE](ARCHITECTURE.md), [DATA_MODEL](DATA_MODEL.md) e integraciones contextualizadas |
+| CAM-196.5 | Siguiente | Publicación, seguridad y reversión |
 | CAM-196.6 | Pendiente | Memorias específicas de ETP, SCSP, EVA, CMIS y GTC, una por aplicación para sus tres entornos; diseño, pruebas y comunes |
 | CAM-196.7 | Pendiente | Trazabilidad académica y referencias |
 | CAM-196.8 | Pendiente | Automatización documental de solo lectura, informativa al principio |
@@ -94,8 +94,8 @@ Esta sección es el índice de tareas (equivalente TODO); consultar [STATUS](STA
 
 | Tarea | Estado | Dependencia / referencia |
 | --- | --- | --- |
-| T-196-A | Siguiente | CAM-196.4: arquitectura, datos e integraciones; contrastar código y formatos |
-| T-196-B | Pendiente | CAM-196.5: procedimientos de publicación, seguridad y reversión; AUD-09–11 |
+| T-196-A | Completada documentalmente | CAM-196.4: arquitectura, datos e integraciones contrastados estáticamente |
+| T-196-B | Siguiente | CAM-196.5: procedimientos de publicación, seguridad y reversión; AUD-09–11 |
 | T-196-C | Pendiente | CAM-196.6: fichas ETP, SCSP, EVA, CMIS, GTC y comunes; una por aplicación, tres entornos; AUD-01/14 |
 | T-196-D | Pendiente | CAM-196.7: manual CMIS, referencias académicas, adendas y contraste de memoria; AUD-02,12,13 |
 | T-196-E | Pendiente | CAM-196.8: comprobaciones documentales de lectura; no generalizar workflows de escritura |

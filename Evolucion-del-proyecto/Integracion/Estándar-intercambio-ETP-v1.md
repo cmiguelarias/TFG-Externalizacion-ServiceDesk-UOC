@@ -27,3 +27,6 @@ Validar JSON, tipo, versión, entorno, cabecera, correspondencia, estructura de 
 
 ## Alcance CAM-96
 Normalización documental de formatos existentes y prevalidación local ETP-BETA. No se introduce una envoltura incompatible ni se cambian los emisores. El validador ETP no sustituye al receptor ni guarda el fichero. Pruebas funcionales pendientes. CMIS nativo, persistencia SharePoint e identidad Entra ID pendientes.
+
+## Nota de vigencia — CAM-196.4 (15/12/2026)
+Se conserva la especificación original. Consultar [ARCHITECTURE](../ARCHITECTURE.md) y [DATA_MODEL](../DATA_MODEL.md) para el inventario de código actual. La presencia de emisores, validadores o formatos no acredita funcionamiento extremo a extremo ni autorización en PRO. CMIS-PRO contiene etp-cmis-input con environment beta (AUD-15); revisar contrato y alcance antes de cambiarlo. No se modifica la especificación ni los formatos en esta actuación.
