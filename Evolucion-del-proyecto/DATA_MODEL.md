@@ -67,3 +67,6 @@ Fuente única de especificación: [CAM-96](Integracion/Estándar-intercambio-ETP
 
 ## 5. Protección y evolución
 No volcar localStorage ni copias reales a GitHub. Ante modificación de modelo: inventariar claves/formatos y consumidores, exportar copia autorizada, probar migración explícita con ficticios, verificar importación y rollback, conservar historial y actualizar documentación. SharePoint/Entra/Graph son propuesta CAM-97, no almacenamiento central activo. Pendientes: catálogo exhaustivo de campos por aplicación, comprobaciones funcionales de persistencia/recuperación, correspondencia fuente/compilado CMIS y AUD-15/16. No cambiar datos en esta actuación.
+
+## Complemento CMIS — CAM-196.6.4 (15/12/2026)
+La exportación beta residual en fuente PRO no se renderiza en App ni se ofrece en la vista publicada inspeccionada; mantener restricción. AUD-23: loadLocalMeasurements retorna datos iniciales o [] ante estado inválido y useEffect persiste data; riesgo potencial de sustitución sin pérdida acreditada. Ver [memoria CMIS](Aplicaciones/CMIS/README.md), apartados 5 y 7; pruebas de recuperación pendientes. No se ha modificado esquema ni almacenamiento.

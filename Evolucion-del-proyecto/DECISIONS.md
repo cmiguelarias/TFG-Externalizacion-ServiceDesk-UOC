@@ -73,3 +73,6 @@ Paleta propia verificada en :root de ETP e ETP-BETA en main 5383cf54: [memoria E
 
 ## Contraste de DEC-011 — CAM-196.6.3 (15/12/2026)
 En main 5383cf54, la vista de intercambio EVA existe en PRO pero evaIntPayload130 lanza error explícito antes de generar payload; BETA contiene exportación etp-eva-summary con validación y confirmación. LAB es banco de almacenamiento, no motor EVA. La mención histórica de reserva a laboratorio (CAM-131) no autoriza promoción ni demuestra exportación LAB. Se conserva el bloqueo PRO y el criterio de contraste contractual; ver [memoria EVA](Aplicaciones/EVA/README.md). No se introduce nueva decisión funcional.
+
+## Contraste DEC-013/014 — CAM-196.6.4 (15/12/2026)
+App.tsx PRO conserva función Exchange157 con environment beta, pero no la renderiza; bundle PRO confirma vista informativa y restricción. BETA sí renderiza exportación consolidada. Precisión de AUD-15, no nueva decisión funcional. Conservar bloqueo PRO y correspondencia fuente/compilado; ver [memoria CMIS](Aplicaciones/CMIS/README.md). README técnicos CAM-144 se conservan como antecedentes.

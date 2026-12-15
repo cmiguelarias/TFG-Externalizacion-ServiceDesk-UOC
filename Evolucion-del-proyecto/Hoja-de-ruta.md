@@ -107,8 +107,9 @@ Esta sección es el índice de tareas (equivalente TODO); consultar [STATUS](STA
 | T-SCSP-02 | Pendiente de análisis | Validadores EVA/GTC y enlace CMIS PRO; AUD-20; contrastar emisores y receptores |
 | T-SCSP-03 | Pendiente de análisis/pruebas | Cobertura de copia y recuperación del histórico CMIS BETA adicional; AUD-21 |
 | T-EVA-01 | Pendiente de autorización | Metadatos de título PRO; AUD-22 |
-| T-CMIS-01 | Pendiente de análisis | Exportación PRO etiquetada beta; AUD-15; comprobar contrato de intercambio y receptores |
+| T-CMIS-01 | Pendiente de análisis | Función exportadora PRO residual no renderizada; AUD-15; mantener restricción y revisar receptores |
 | T-CMIS-02 | Pendiente de autorización/pruebas | Correspondencia fuente/compilado CAM-195 y regresión; AUD-17 |
+| T-CMIS-03 | Pendiente de análisis/pruebas | Carga inválida y recuperación de mediciones; AUD-23; preservar datos y comprobar errores |
 | T-REG-01 | Pendiente | Reconciliar saltos CAM con evidencia; inventario de ramas y PR #16–21; AUD-06–08; no borrar ni cerrar automáticamente |
 | T-QA-01 | Pendiente | Aceptación manual global: navegación, persistencia, recuperación, importación/exportación, móvil y accesibilidad; informe CAM-192.9 |
 | T-LAB-01 | Propuesta no implantada | CAM-97,165–169: SharePoint, Entra y Graph; requiere permisos, autorización y pruebas, sin secretos |
@@ -124,8 +125,8 @@ Esta sección es el índice de tareas (equivalente TODO); consultar [STATUS](STA
 | ETP | Realizada · CAM-196.6.1 | [Memoria específica](Aplicaciones/ETP/README.md), manual y plan existentes |
 | SCSP | Realizada · CAM-196.6.2 | [Memoria específica](Aplicaciones/SCSP/README.md), manual y planes existentes |
 | EVA | Realizada · CAM-196.6.3 | [Memoria específica](Aplicaciones/EVA/README.md), Anexo 15 y casos pendientes |
-| CMIS | Siguiente · CAM-196.6.4 | README técnicos, pruebas y catálogo; manual específico pendiente |
-| GTC | Pendiente | Anexo 16, plan y acta de validación |
+| CMIS | Realizada · CAM-196.6.4 | [Memoria específica](Aplicaciones/CMIS/README.md), fuentes y pruebas propuestas; manual académico pendiente |
+| GTC | Siguiente · CAM-196.6.5 | Anexo 16, plan y acta de validación |
 | UI-Common / LAB-Common | Pendiente | README y código comunes |
 
 Cada ficha se creará de forma incremental, con referencias a fuentes únicas y sin duplicar maestro CAM ni documentación global. No se asignan todavía nuevos identificadores CAM a subactuaciones sin comprobar disponibilidad.

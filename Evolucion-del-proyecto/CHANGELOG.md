@@ -185,3 +185,6 @@ Creada [ficha SCSP](Aplicaciones/SCSP/README.md); tres entornos, 21 vistas comun
 
 ## CAM-196.6.3 — Memoria específica EVA (15/12/2026)
 Creada [ficha EVA](Aplicaciones/EVA/README.md); tres entornos, modelo, cartera y bloqueo de intercambio PRO contrastados. Anexo 15 y DEC-011 contextualizados; AUD-22 registrada, casos de regresión pendientes. Maestro 155 filas, 16 campos e IDs únicos; STATUS, índice, hoja de ruta y HANDOFF actualizados. Sin cambios técnicos ni publicación. Siguiente CAM-196.6.4 (CMIS).
+
+## CAM-196.6.4 — Memoria específica CMIS (15/12/2026)
+Creada [ficha CMIS](Aplicaciones/CMIS/README.md); fuentes y bundles, catálogo 57, periodos 24, cinco vistas, siete claves y restricción PRO contrastados. AUD-15 precisada, AUD-23 registrada como riesgo potencial; sin corrección ni pruebas nuevas. Maestro 156 filas, 16 campos e IDs únicos; STATUS, índice, hoja de ruta, decisiones, arquitectura, datos y HANDOFF actualizados. Sin cambios técnicos ni publicación. Siguiente CAM-196.6.5 (GTC).

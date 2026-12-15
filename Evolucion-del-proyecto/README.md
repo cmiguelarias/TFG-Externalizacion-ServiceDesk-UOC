@@ -75,3 +75,8 @@ El propietario aprueba la implantación progresiva. [AGENTS.md](https://github.c
 
 - [EVA — memoria técnica, funcional y continuidad](Aplicaciones/EVA/README.md): tres entornos, motor, cartera, intercambio, pruebas y pendientes.
 - ETP, SCSP y EVA disponibles; siguiente CMIS. Consultar STATUS, HANDOFF y hoja de ruta. Sin modificaciones de main.
+
+## Memoria CMIS — CAM-196.6.4 (15/12/2026)
+
+- [CMIS — memoria técnica, funcional y continuidad](Aplicaciones/CMIS/README.md): catálogo, mediciones, incumplimientos, informes, arquitectura React y compilación, diferencias de intercambio, pruebas y pendientes.
+- ETP, SCSP, EVA y CMIS disponibles; siguiente GTC. Manual académico CMIS pendiente. Sin modificaciones de main.

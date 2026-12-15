@@ -67,3 +67,6 @@ La referencia normativa de formatos permanece en [Estándar de intercambio ETP v
 ## 5. Dependencias, mantenimiento y pruebas
 
 Cambios en UI-Common pueden afectar varias aplicaciones y PRO; revisar referencias antes de modificar. Cambios en formato o almacenamiento exigen inventario de emisores/receptores, compatibilidad, copias, validación y reversión. Los procedimientos concretos de publicación y seguridad se documentarán en CAM-196.5; no modificarlos en esta actuación. Las memorias específicas reutilizarán manuales y fuentes. Este inventario no verifica ejecución de cada módulo, exposición efectiva de todas las funciones ni todas las dependencias externas de cada HTML; completar selectivamente por aplicación.
+
+## Complemento CMIS — CAM-196.6.4 (15/12/2026)
+La vista PRO de intercambio es informativa y no renderiza Exchange157, a diferencia de BETA; bundle publicado confirma diferencia. AUD-15 refiere código residual y riesgo futuro, no exportación PRO acreditada. Ver [memoria CMIS](Aplicaciones/CMIS/README.md) para fuentes y salidas exactas, catálogo y alcance. No se ha ejecutado nueva compilación.
