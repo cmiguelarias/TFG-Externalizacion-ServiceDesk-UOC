@@ -1,0 +1,91 @@
+name: CAM-198 - Validar CMIS-BETA sin publicar
+on:
+  push:
+    branches:
+      - cam-198-cmis-measurement-protection
+    paths:
+      - CMIS-BETA-src/**
+      - .github/workflows/cmis-beta-validation.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cmis-beta-validation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/cam-198-cmis-measurement-protection'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: CMIS-BETA-src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Identificar fuente y entorno
+        run: |
+          git rev-parse HEAD
+          node --version
+          test -f pnpm-lock.yaml
+      - name: Pruebas nativas de protección y recuperación
+        run: node --test tests/measurement-protection.test.mjs
+      - name: Instalar dependencias bloqueadas
+        run: npx --yes pnpm@10.34.3 install --frozen-lockfile
+      - name: Verificar catálogo, datos iniciales y compatibilidad
+        run: |
+          node --experimental-strip-types --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { CMIS_CATALOG } from './src/catalog.ts';
+          import { initialData, INITIAL_CSV } from './src/data.ts';
+          import { validMeasurements, readMeasurements } from './src/measurement-protection.mjs';
+          assert.equal(CMIS_CATALOG.length,57);
+          assert.equal(new Set(CMIS_CATALOG.map(x=>x.id)).size,57);
+          for(const [family,count] of [['ANS',20],['OLA',6],['KPI',31]]) assert.equal(CMIS_CATALOG.filter(x=>x.family===family).length,count);
+          assert.equal(initialData.length,24);
+          const headers=INITIAL_CSV.split('\n')[0].split(';');
+          assert.ok(validMeasurements(initialData,headers));
+          const raw=JSON.stringify(initialData);
+          assert.equal(readMeasurements({getItem:()=>raw},'synthetic',headers,[]).status,'valid');
+          console.log('57 indicadores y 24 periodos compatibles.');
+          JS
+      - name: Regresión CAM-158
+        run: node --experimental-strip-types tests/validation.mjs
+      - name: Compilar Vite
+        run: npx --yes pnpm@10.34.3 build
+      - name: Verificar recursos y aislamiento de salida
+        run: |
+          python - <<'PY'
+          import pathlib,re
+          dist=pathlib.Path('dist')
+          html=(dist/'index.html').read_text()
+          assert 'CMIS-BETA' in html
+          assert (dist/'cmis-logo.svg').is_file()
+          assert not re.search(r'(src|href)="/(?:assets|src)/',html)
+          scripts=re.findall(r'<script[^>]+src="([^"]+)"',html)
+          assert scripts
+          for script in scripts:
+              assert script.startswith('./assets/'), script
+              assert (dist/script).is_file(),script
+          js='\n'.join((dist/script).read_text() for script in scripts)
+          for token in ['1.1-dev.14','CMIS-BETA:cmis-mediciones-v2','CMIS-measurements-backup','backup-v1']:
+              assert token in js,token
+          for css in re.findall(r'href="\.\./(UI-Common/[^"?]+)',html):
+              assert (pathlib.Path('..')/css).is_file(),css
+          print('Salida estática, identidad y referencias verificadas.')
+          PY
+          git diff --exit-code -- package.json pnpm-lock.yaml
+      - name: Archivar compilación sin publicar
+        uses: actions/upload-artifact@v4
+        with:
+          name: CMIS-BETA-CAM-198-${{ github.sha }}
+          path: CMIS-BETA-src/dist/
+          if-no-files-found: error
+          retention-days: 14
