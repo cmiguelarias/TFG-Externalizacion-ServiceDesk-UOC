@@ -1,0 +1,24 @@
+// CAM-198.7.2 — production namespace and real academic schema; no user storage.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { INITIAL_CSV, initialData } from "../src/data.ts";
+import {validMeasurements,readMeasurements,persistMeasurements,readRecoveryFile,restoreMeasurements,readRecoveryState} from "../src/measurement-protection.mjs";
+const headers=INITIAL_CSV.split("\n")[0].split(";");
+const m="CMIS-PROD:cmis-mediciones-v2",l="CMIS-PROD:measurement-log-v1";
+const bm="CMIS-BETA:cmis-mediciones-v2",bl="CMIS-BETA:measurement-log-v1";
+const sm=m+":service:svc-demo",sl=l+":service:svc-demo";
+const entry={at:"2026-12-15",period:"2027-01",reason:"Prueba ficticia",changes:[]};
+const raw=JSON.stringify(initialData), updated=initialData.map((r,i)=>i===0?{...r,opened:r.opened+1}:r);
+const store=(items={})=>{const values=new Map(Object.entries(items));return {values,getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)}};
+const source=readFileSync(new URL("../src/App.tsx",import.meta.url),"utf8");
+const expectedKeys=["CMIS-PROD:services-v1","CMIS-PROD:service-desk-incumplimientos-v1","CMIS-PROD:cmis-acciones-contractuales-v1","CMIS-PROD:cmis-mediciones-v2","CMIS-PROD:ui-preferences-v1","CMIS-PROD:measurement-log-v1","CMIS-PROD:cmis-informes-v1"];
+test("PRO retains all seven published storage keys and version",()=>{assert.deepEqual(source.match(/CMIS-PROD:[A-Za-z0-9:-]+/g),expectedKeys);assert.ok(!source.includes("CMIS-BETA"));assert.ok(source.includes("Producción académica · 1.2"));assert.ok(source.includes('const scope156=(key:string)=>isDefault156?key:key+":service:"+activeService156.id;'))});
+test("real academic schema and legacy 24 periods load without writes",()=>{assert.equal(initialData.length,24);assert.equal(new Set(initialData.map(x=>x.year+"-"+x.month)).size,24);assert.ok(validMeasurements(initialData,headers));const s=store({[m]:raw});assert.deepEqual(readMeasurements(s,m,headers,[]).rows,initialData);assert.equal(s.values.size,1);assert.equal(s.getItem(m),raw)});
+test("default empty array stays empty; secondary absent remains empty",()=>{const s=store({[m]:"[]"});assert.deepEqual(readMeasurements(s,m,headers,initialData).rows,[]);assert.deepEqual(readMeasurements(s,sm,headers,[]).rows,[]);assert.equal(s.values.size,1)});
+test("PRO write and backup do not affect BETA or another service",()=>{const s=store({[m]:raw,[bm]:"[]",[bl]:"[]",[sm]:"[]",[sl]:"[]"});assert.equal(persistMeasurements(s,m,l,raw,updated,[entry],headers).ok,true);assert.equal(s.getItem(bm),"[]");assert.equal(s.getItem(bl),"[]");assert.equal(s.getItem(sm),"[]");assert.equal(s.getItem(sl),"[]");assert.equal(JSON.parse(s.getItem(m+":backup-v1")).raw,raw);assert.equal(s.getItem(bm+":backup-v1"),null)});
+test("secondary service write preserves default and BETA",()=>{const s=store({[m]:raw,[bm]:"[]"});assert.equal(persistMeasurements(s,sm,sl,null,[initialData[0]],[entry],headers).ok,true);assert.equal(s.getItem(m),raw);assert.equal(s.getItem(bm),"[]");assert.equal(s.getItem(m+":backup-v1"),null);assert.ok(s.getItem(sm+":backup-v1"))});
+test("cross environment and cross service recovery rejected",()=>{const backup=JSON.stringify({format:"CMIS-measurements-backup",version:1,key:m,logKey:l,raw,logRaw:null});assert.throws(()=>readRecoveryFile(backup,bm,bl,headers));assert.throws(()=>readRecoveryFile(backup,sm,sl,headers));assert.deepEqual(readRecoveryFile(backup,m,l,headers).rows,initialData)});
+test("explicit recovery preserves unrelated storage",()=>{const s=store({[m]:"bad",[bm]:"[]",[sm]:"[]","CMIS-PROD:cmis-informes-v1":"sentinel","CMIS-PROD:ui-preferences-v1":"sentinel"});assert.equal(restoreMeasurements(s,m,l,"bad",null,initialData,[],headers).ok,true);assert.equal(s.getItem(m),raw);assert.equal(s.getItem(bm),"[]");assert.equal(s.getItem(sm),"[]");assert.equal(s.getItem("CMIS-PROD:cmis-informes-v1"),"sentinel");assert.equal(s.getItem("CMIS-PROD:ui-preferences-v1"),"sentinel")});
+test("pending marker scoped to affected service",()=>{const s=store({[sm+":pending-v1"]:"interrupted"});assert.equal(readRecoveryState(s,m,l),"");assert.ok(readRecoveryState(s,sm,sl));assert.equal(readRecoveryState(s,bm,bl),"")});
+test("protected source gates measurement editing and main export",()=>{assert.ok(source.includes("if(measurementBlock198)return;"));assert.ok(source.includes("if(measurementBlock198){event.target.value="));assert.ok(source.includes("{measurementBlock198 ? <section"));assert.ok(!source.includes("localStorage.setItem(MEASUREMENT_STORAGE_KEY"));assert.ok(source.includes("readRecoveryState(window.localStorage,MEASUREMENT_STORAGE_KEY,measurementLogKey151)"))});
