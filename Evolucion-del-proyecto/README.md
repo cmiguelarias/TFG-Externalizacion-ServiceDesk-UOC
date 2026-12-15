@@ -2,7 +2,7 @@
 
 ## Entrada vigente — CAM-196.9.1 (15/12/2026)
 
-**Protocolo oficial en main:** [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/AGENTS.md) · [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/CLAUDE.md) · [README general](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/README.md). Consultar [STATUS](STATUS.md) y [HANDOFF](HANDOFF.md) primero; después [DECISIONS](DECISIONS.md), [hoja de ruta](Hoja-de-ruta.md) y [CAM](Registro-maestro-de-cambios.csv). La rama cam-196-knowledge-protocol se conserva como antecedente y para el validador; sus enlaces históricos no son instrucciones vigentes. [Publicación autorizada](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6b121a739f906fd60a82c767edb015055023709f); únicamente tres archivos. Las fichas y documentos académicos conservan su contenido. Siguiente CAM-196.9.2.
+**Protocolo oficial en main:** [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/AGENTS.md) · [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/CLAUDE.md) · [README general](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/README.md). Consultar [STATUS](STATUS.md) y [HANDOFF](HANDOFF.md) primero; después [DECISIONS](DECISIONS.md), [hoja de ruta](Hoja-de-ruta.md) y [CAM](Registro-maestro-de-cambios.csv). La rama cam-196-knowledge-protocol se conserva como antecedente y para el validador; sus enlaces históricos no son instrucciones vigentes. [Publicación autorizada](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6b121a739f906fd60a82c767edb015055023709f); únicamente tres archivos. Las fichas y documentos académicos conservan su contenido. CAM-196.9.2 cerrado documentalmente; siguiente prueba externa.
 
 ---
 
@@ -120,3 +120,6 @@ El propietario aprueba la implantación progresiva. [AGENTS.md](https://github.c
 
 ## Incorporación autorizada — CAM-196.9.1
 [Commit main](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6b121a739f906fd60a82c767edb015055023709f) y [Pages](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49485044794). Solo tres archivos de entrada; 162 preexistentes idénticos. Ver STATUS y HANDOFF. Siguiente cierre CAM-196.9.2.
+
+## Cierre documental — CAM-196.9.2
+15/12/2026 — CAM-196.9.2: cierre documental de implantación. Comparación directa 5383cf54..main: un commit, AGENTS.md +78 líneas, CLAUDE.md +7 y README.md +7, cero eliminaciones. Actions 49485044794: jobs build, report-build-status y deploy completados con éxito, comprobados por identificador; la consulta por SHA/evento push no devolvió ejecuciones. No nueva CI ni aceptación funcional. Prueba externa con Claude u otro cliente pendiente. Sin modificaciones de main, aplicaciones, versiones, datos, workflows o permisos. Consultar [HANDOFF](HANDOFF.md) para continuidad y [STATUS](STATUS.md) para riesgos. Maestro 163 registros; respaldo ETP 143.
