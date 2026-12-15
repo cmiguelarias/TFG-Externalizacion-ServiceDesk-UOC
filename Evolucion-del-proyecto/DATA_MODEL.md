@@ -70,3 +70,6 @@ No volcar localStorage ni copias reales a GitHub. Ante modificación de modelo: 
 
 ## Complemento CMIS — CAM-196.6.4 (15/12/2026)
 La exportación beta residual en fuente PRO no se renderiza en App ni se ofrece en la vista publicada inspeccionada; mantener restricción. AUD-23: loadLocalMeasurements retorna datos iniciales o [] ante estado inválido y useEffect persiste data; riesgo potencial de sustitución sin pérdida acreditada. Ver [memoria CMIS](Aplicaciones/CMIS/README.md), apartados 5 y 7; pruebas de recuperación pendientes. No se ha modificado esquema ni almacenamiento.
+
+## Complemento LAB — CAM-196.6.6 (15/12/2026)
+[Memoria común](Infraestructura-comun/README.md) precisa límites del proveedor: restore llama write y valida estado actual; puede fallar si está corrupto incluso con copia anterior válida. La fusión previsualizada puede superar 1000 registros y ser rechazada al escribir. AUD-26, pruebas pendientes; no pérdida acreditada ni cambio de esquema. No usar validateEnvelope como validador completo.

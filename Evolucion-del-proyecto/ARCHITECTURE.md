@@ -70,3 +70,6 @@ Cambios en UI-Common pueden afectar varias aplicaciones y PRO; revisar referenci
 
 ## Complemento CMIS — CAM-196.6.4 (15/12/2026)
 La vista PRO de intercambio es informativa y no renderiza Exchange157, a diferencia de BETA; bundle publicado confirma diferencia. AUD-15 refiere código residual y riesgo futuro, no exportación PRO acreditada. Ver [memoria CMIS](Aplicaciones/CMIS/README.md) para fuentes y salidas exactas, catálogo y alcance. No se ha ejecutado nueva compilación.
+
+## Complemento de infraestructura común — CAM-196.6.6 (15/12/2026)
+Consultar [memoria UI-Common/LAB-Common](Infraestructura-comun/README.md) para matriz exacta de referencias de los 15 HTML. CMIS PRO enlaza 11 CSS externos y BETA 7; fuentes y salida muestran esa diferencia, sin acreditar defecto visual. Distinguir estilos enlazados y compilados; no modificar comunes sin evaluar todos los consumidores. LAB permanece local.

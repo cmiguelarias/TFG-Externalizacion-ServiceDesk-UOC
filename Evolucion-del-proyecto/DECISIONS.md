@@ -79,3 +79,6 @@ App.tsx PRO conserva función Exchange157 con environment beta, pero no la rende
 
 ## Contraste DEC-012 — CAM-196.6.5 (15/12/2026)
 El núcleo GTC PRO/BETA en main 5383cf54 es idéntico por comparación textual; se preservan plantilla, reglas y claves. El adaptador histórico exportSCSP es distinto de etp-gtc-summary CAM-141, que PRO bloquea expresamente y BETA prepara con validación y confirmación. Ver [memoria GTC](Aplicaciones/GTC/README.md). No constituye nueva decisión contractual ni prueba de ejecución.
+
+## Contraste de componentes comunes — CAM-196.6.6 (15/12/2026)
+[Memoria de infraestructura común](Infraestructura-comun/README.md) complementa DEC-015–019/021. 11 CSS, referencias directas y fuentes compiladas CMIS diferenciadas; LAB local 0.1-dev.2, copia anterior única y conexión Microsoft 365 desactivada. No se introduce nueva decisión funcional. Cualquier ensayo de comunes debe evitar afectar PRO; AUD-25/26 requieren análisis y pruebas autorizadas.

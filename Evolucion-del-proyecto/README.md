@@ -85,3 +85,8 @@ El propietario aprueba la implantación progresiva. [AGENTS.md](https://github.c
 
 - [GTC — memoria técnica, funcional y continuidad](Aplicaciones/GTC/README.md): reglas, turnos, cartera, guardias, ausencias, escenarios, intercambio y pruebas pendientes.
 - Cinco memorias individuales disponibles. Siguiente infraestructura común UI-Common/LAB-Common. Consultar STATUS, HANDOFF y hoja de ruta. Sin modificaciones de main.
+
+## Infraestructura común — CAM-196.6.6 (15/12/2026)
+
+- [UI-Common y LAB-Common — memoria transversal](Infraestructura-comun/README.md): dependencias de 15 entornos, 11 hojas CSS, proveedor LAB, pruebas y riesgos; reutiliza README técnicos existentes.
+- Cinco memorias individuales y comunes disponibles. Siguiente CAM-196.7: trazabilidad académica y referencias. Consultar STATUS, HANDOFF y hoja de ruta. Sin modificaciones de main.

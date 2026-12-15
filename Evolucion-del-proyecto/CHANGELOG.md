@@ -191,3 +191,6 @@ Creada [ficha CMIS](Aplicaciones/CMIS/README.md); fuentes y bundles, catálogo 5
 
 ## CAM-196.6.5 — Memoria específica GTC (15/12/2026)
 Creada [ficha GTC](Aplicaciones/GTC/README.md); tres entornos, núcleo PRO/BETA idéntico por comparación textual, reglas, límites, cartera y dos formatos de intercambio documentados. Contextualizados Anexo 16, acta y DEC-012; AUD-24 registrada. Maestro 157 filas, 16 campos e IDs únicos; STATUS, índice, hoja de ruta y HANDOFF actualizados. Cinco memorias individuales disponibles. Sin cambios técnicos ni publicación. Siguiente CAM-196.6.6 (infraestructura común).
+
+## CAM-196.6.6 — Memoria de infraestructura común (15/12/2026)
+Creada [ficha UI-Common/LAB-Common](Infraestructura-comun/README.md); 11 CSS, 8 archivos LAB y dependencias de 15 HTML contrastados. AUD-25/26 registradas; prueba histórica CAM-164 referenciada, sin nueva ejecución. Maestro 158 filas, 16 campos e IDs únicos; STATUS, índice, hoja de ruta, decisiones, arquitectura, datos y HANDOFF actualizados. CAM-196.6 completada documentalmente. Sin cambios técnicos ni publicación. Siguiente CAM-196.7.
