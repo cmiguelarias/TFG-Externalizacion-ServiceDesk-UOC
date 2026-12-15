@@ -22,9 +22,9 @@ const [p='protocol',d='documentation',m='published']=process.argv.slice(2);
 console.log('Self-tests:',selfTest());
 if(process.argv.includes('--self-test'))process.exit(0);
 const pt=tree(p),dt=tree(d),mt=tree(m),bt=tree(d,'f19d811cec54b121dc5bcd515db071ca753b9f3e');
-const docs=read(d,Object.keys(dt).filter(x=>x.startsWith(root)&&/\\.(md|csv)$/.test(x)));
+const docs=read(d,Object.keys(dt).filter(x=>x.startsWith(root)&&/\.(md|csv)$/.test(x)));
 const protocol=read(p,['AGENTS.md','CLAUDE.md','README.md'].filter(x=>pt[x]));
-const published=read(m,Object.keys(mt).filter(x=>/^(ETP|SCSP|EVA|CMIS|GTC)(-BETA|-LAB)?\\/index\\.html$/.test(x)||/^CMIS(-BETA)?-src\\/src\\/App\\.tsx$/.test(x)));
+const published=read(m,Object.keys(mt).filter(x=>/^(ETP|SCSP|EVA|CMIS|GTC)(-BETA|-LAB)?\/index\.html$/.test(x)||/^CMIS(-BETA)?-src\/src\/App\.tsx$/.test(x)));
 const result=audit({docs,protocol,published,dt,pt,mt,bt,refs:{main:mt,[sha(m)]:mt,'cam-196-knowledge-protocol':pt,[sha(p)]:pt,'desarrollo-scsp-6.0':dt,[sha(d)]:dt}});
 console.log(JSON.stringify({protocol:sha(p),documentation:sha(d),main:sha(m),...result},null,2));
 // Informative only: findings do not fail this job; runtime errors do.
