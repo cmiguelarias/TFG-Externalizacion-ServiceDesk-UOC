@@ -1,0 +1,111 @@
+name: CAM-198.4.4 - Preparar candidato CMIS-BETA sin publicar
+on:
+  push:
+    branches:
+      - cam-198-cmis-measurement-protection
+    paths:
+      - .github/workflows/cmis-beta-prepare-candidate.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cmis-beta-prepare-candidate-198
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/cam-198-cmis-measurement-protection'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    env:
+      BASE_SHA: '2af418e31f75ec5671857cbf4941bdff5ea8889f'
+      SOURCE_SHA: 'def93c58fd49b9f25a2d1f0c9d702066583119f1'
+      TARGET_BRANCH: cam-198-cmis-beta-release-candidate
+      ARTIFACT_ID: '16899920093'
+      ARTIFACT_SHA256: '38388c0f3a0713d4f51c9a35e7a05ccb7edc4b0526c0cfaab98e7aa30568b783'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Comprobar referencias y recuperar artefacto exacto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$BASE_SHA"
+          test -z "$(git ls-remote origin "refs/heads/$TARGET_BRANCH")"
+          git cat-file -e "$SOURCE_SHA^{commit}"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > "$RUNNER_TEMP/cmis-meta.json"
+          python - <<'PY'
+          import json,os
+          a=json.load(open(os.environ['RUNNER_TEMP']+'/cmis-meta.json'))
+          assert a['workflow_run']['id']==49579453512
+          assert a['workflow_run']['head_sha']==os.environ['SOURCE_SHA']
+          assert a['workflow_run']['head_branch']=='cam-198-cmis-measurement-protection'
+          assert a['digest']=='sha256:'+os.environ['ARTIFACT_SHA256']
+          assert not a['expired']
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/cmis.zip"
+          echo "$ARTIFACT_SHA256  $RUNNER_TEMP/cmis.zip" | sha256sum -c -
+      - name: Preparar árbol candidato desde main y validar contenido
+        run: |
+          set -euo pipefail
+          git switch --detach "$BASE_SHA"
+          git restore --source="$SOURCE_SHA" -- CMIS-BETA-src/src/App.tsx CMIS-BETA-src/src/measurement-protection.mjs CMIS-BETA-src/src/measurement-protection.d.mts CMIS-BETA-src/tests/measurement-protection.test.mjs
+          python - <<'PY'
+          import os,zipfile,pathlib,re,hashlib,subprocess
+          p=pathlib.Path('CMIS-BETA')
+          expected={'assets/index-Clu9ynVS.js':'8f0db1ff327ee5cdde62a9f852fb03a1d7b14a27','assets/index-DRzwaSaW.css':'84da78ffe6d0adf7e5f53ab6240c68b9bfe6a410','index.html':'81a2e3982dbf52b032f08df1cb83bc9ea1d3cab0','cmis-logo.svg':'40a3a7ac23fd9b1e3080e45aab34ffafdda682b1','favicon.png':'17f27cecf94254123fac028d1e7e76e01cdedbf6'}
+          def blob(b): return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          with zipfile.ZipFile(os.environ['RUNNER_TEMP']+'/cmis.zip') as z:
+              files=[n for n in z.namelist() if not n.endswith('/')]
+              assert len(files)==5 and set(files)==set(expected)
+              assert z.testzip() is None
+              data={n:z.read(n) for n in files}
+          old=(p/'index.html').read_text()
+          links=re.findall(r'<link rel="stylesheet" href="\.\./UI-Common/[^"]+">',old)
+          assert len(links)==len(set(links))==7
+          for link in links:
+              href=re.search(r'href="([^"]+)"',link)[1]
+              assert (p/href).is_file()
+          html=data['index.html'].decode('utf-8')
+          assert '</head>' in html and 'UI-Common/' not in html
+          # Reconstruct the previously reviewed HTML using only the seven known links.
+          candidates=[html.replace('</head>',''.join(links)+'</head>'),html.replace('</head>','  '+''.join(links)+'</head>'),html.replace('</head>','\n  '+''.join(links)+'</head>'),html.replace('</head>',''.join(links)+'\n</head>'),html.replace('</head>','  '+''.join(links)+'\n</head>'),html.replace('</head>','\n  '+''.join(links)+'\n</head>')]
+          matching=[x.encode() for x in candidates if blob(x.encode())==expected['index.html']]
+          assert matching, 'HTML no coincide con el candidato revisado'
+          data['index.html']=matching[0]
+          for n,b in data.items():
+              assert blob(b)==expected[n],n
+              if n in ('cmis-logo.svg','favicon.png'): assert (p/n).read_bytes()==b
+              (p/n).parent.mkdir(parents=True,exist_ok=True)
+              (p/n).write_bytes(b)
+          assert all(link in data['index.html'].decode() for link in links)
+          print('Cinco blobs verificados; siete enlaces comunes restaurados.')
+          PY
+          node --test CMIS-BETA-src/tests/measurement-protection.test.mjs
+          git add -- CMIS-BETA/index.html CMIS-BETA/assets/index-Clu9ynVS.js CMIS-BETA/assets/index-DRzwaSaW.css CMIS-BETA-src/src/App.tsx CMIS-BETA-src/src/measurement-protection.mjs CMIS-BETA-src/src/measurement-protection.d.mts CMIS-BETA-src/tests/measurement-protection.test.mjs
+          python - <<'PY'
+          import subprocess
+          expected={'CMIS-BETA/index.html','CMIS-BETA/assets/index-Clu9ynVS.js','CMIS-BETA/assets/index-DRzwaSaW.css','CMIS-BETA-src/src/App.tsx','CMIS-BETA-src/src/measurement-protection.mjs','CMIS-BETA-src/src/measurement-protection.d.mts','CMIS-BETA-src/tests/measurement-protection.test.mjs'}
+          actual=set(subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines())
+          assert actual==expected,(actual,expected)
+          assert not subprocess.check_output(['git','diff','--cached','--diff-filter=D','--name-only'],text=True)
+          PY
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'CAM-198.4.4: candidato CMIS-BETA 1.1-dev.14 verificado, sin publicar'
+          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
+      - name: Crear exclusivamente la rama candidata
+        run: |
+          set -euo pipefail
+          test "$TARGET_BRANCH" = cam-198-cmis-beta-release-candidate
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$BASE_SHA"
+          test -z "$(git ls-remote origin "refs/heads/$TARGET_BRANCH")"
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+          test "$(git ls-remote origin "refs/heads/$TARGET_BRANCH" | cut -f1)" = "$(git rev-parse HEAD)"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$BASE_SHA"
+          git rev-parse HEAD
