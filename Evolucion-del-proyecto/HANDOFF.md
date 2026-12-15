@@ -1,5 +1,21 @@
 # HANDOFF — Continuidad global del proyecto
 
+**Fecha:** 15/12/2026. **Última actuación:** CAM-196.9.2 — cierre documental de implantación.
+
+## Cómo continuar
+Leer [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/AGENTS.md), [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/CLAUDE.md), [STATUS](STATUS.md), [índice](README.md), [DECISIONS](DECISIONS.md), [CAM](Registro-maestro-de-cambios.csv), [historial](CHANGELOG.md) y [hoja de ruta](Hoja-de-ruta.md).
+
+## Último resultado
+15/12/2026 — CAM-196.9.2: cierre documental de implantación. Comparación directa 5383cf54..main: un commit, AGENTS.md +78 líneas, CLAUDE.md +7 y README.md +7, cero eliminaciones. Actions 49485044794: jobs build, report-build-status y deploy completados con éxito, comprobados por identificador; la consulta por SHA/evento push no devolvió ejecuciones. No nueva CI ni aceptación funcional. Prueba externa con Claude u otro cliente pendiente. Sin modificaciones de main, aplicaciones, versiones, datos, workflows o permisos.
+Maestro 163 registros; respaldo ETP 143; cinco memorias y comunes conservados. [Acta](Pruebas-y-validaciones/Acta-continuidad-CAM-196.9.md).
+
+## Siguiente paso
+Siguiente: prueba externa de continuidad con otro cliente IA en modo lectura; después priorizar T-TFG-01 (PEC4) y T-QA-01, y solicitar autorización específica para correcciones o actualización de respaldo ETP.
+No publicar PRO ni actualizar ETP sin autorización. Mantener incidencias STATUS abiertas y documentación académica original intacta.
+
+## Antecedente (CAM-196.9.1)
+# HANDOFF — Continuidad global del proyecto
+
 **Fecha:** 15/12/2026. **Última actuación:** CAM-196.9.1 — incorporación autorizada del protocolo permanente a main. **Ámbito:** tres archivos de entrada en main y actualización documental; aplicaciones, versiones y entornos sin cambios.
 
 ## Cómo continuar
@@ -17,3 +33,4 @@
 Cierre, prueba externa de continuidad, incorporación real PEC4, orden definitivo de anexos, contraste de fuentes, aceptación global y correcciones según STATUS/hoja de ruta. No actualizar respaldo ETP ni promover PRO sin autorización expresa.
 
 **Siguiente paso:** CAM-196.9.2 — cierre de implantación; comprobar resultados y preparar continuidad operativa, sin más cambios en main.
+
