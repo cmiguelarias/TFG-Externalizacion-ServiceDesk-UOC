@@ -73,7 +73,7 @@ La documentación complementaria se organiza mediante una numeración única de 
 | Tablas | Tablas de la memoria disponibles para consulta ampliada. | [Consultar tablas](./Tablas/) |
 | Recursos de consulta | Cronogramas, glosario, registros y otros recursos de apoyo. | [Consultar recursos](./Recursos-de-consulta/) |
 | EVA | Evaluación y Valoración de Ofertas. | [Acceder a EVA](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/EVA/) |
-| CMIS | Cuadro de Mando Integral del Servicio. Prototipo interactivo de medición, monitorización y seguimiento. | [Acceder a CMIS](https://cool-mock-77628942.figma.site/) |
+| CMIS | Cuadro de Mando Integral del Servicio. Prototipo interactivo de medición, monitorización y seguimiento. | [Acceder a CMIS](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/CMIS/) |
 | SCSP | Sistema de Control y Seguimiento del Proyecto. | [Acceder a SCSP](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/SCSP/) |
 | GTC | Gestión de Turnos y Cobertura de los equipos interno y externo. | [Acceder a GTC](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/GTC/) |
 
@@ -110,11 +110,11 @@ Las puntuaciones y la clasificación corresponden a una simulación académica; 
 
 ### CMIS – Cuadro de Mando Integral del Servicio
 
-CMIS es el prototipo interactivo desarrollado en Figma Make, vinculado al apartado 5.6.1.4 de la memoria. Representa los mecanismos de medición, monitorización y seguimiento del modelo objetivo de prestación del servicio (TO-BE), tomando como referencia la tabla 27 y el Anexo 06.
+CMIS es la aplicación web de medición, monitorización y seguimiento, vinculada al apartado 5.6.1.4 de la memoria. Representa los mecanismos de medición, monitorización y seguimiento del modelo objetivo de prestación del servicio (TO-BE), tomando como referencia la tabla 27 y el Anexo 06. Su origen fue un prototipo interactivo desarrollado en Figma Make.
 
 El diseño funcional se organiza en cuatro módulos: vista resumen, detalle de indicadores, incumplimientos y penalizaciones, e informe de seguimiento. La vista resumen publicada incorpora el catálogo de 57 elementos de medición y control, los seis indicadores ejecutivos y la selección mensual, trimestral, semestral y anual para los ejercicios 2027 y 2028.
 
-[Acceder al prototipo interactivo CMIS](https://cool-mock-77628942.figma.site/) · [Consultar figura 31: representación funcional de CMIS](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Figuras/5.6.1.4-Figura-31-Representacion-funcional-CMIS.svg)
+[Acceder a la aplicación CMIS](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/CMIS/) · [Consultar figura 31: representación funcional de CMIS](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/visor.html?archivo=Figuras/5.6.1.4-Figura-31-Representacion-funcional-CMIS.svg)
 
 Los datos representados en el prototipo tienen carácter simulado y finalidad académica.
 
@@ -159,7 +159,7 @@ El ETP se publica en una carpeta independiente mediante GitHub Pages. Es el quin
 | ProjectLibre | Planificación y cronograma del proyecto. |
 | Microsoft Excel | Tablas, matrices y herramientas de gestión. |
 | Microsoft Word | Elaboración de la memoria del TFG. |
-| Figma Make | Desarrollo del prototipo interactivo CMIS. |
+| Figma Make | Prototipo inicial de CMIS (origen histórico; la aplicación actual está en GitHub Pages). |
 | CMIS | Medición, monitorización y seguimiento del servicio. |
 | GitHub / GitHub Pages | Repositorio documental, control de versiones y publicación de recursos. |
 | EVA | Evaluación comparativa académica de ofertas técnicas y económicas. |
