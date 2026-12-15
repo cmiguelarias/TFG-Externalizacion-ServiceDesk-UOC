@@ -200,3 +200,6 @@ Creado manual CMIS provisional, ampliadas adendas 10/12 y propuesta PEC4 con mat
 
 ## CAM-196.8 — Automatización documental informativa (15/12/2026)
 Workflow y script guardados en rama de protocolo; primera ejecución 49483900446 fallida por sintaxis corregida en 48ad8ba638672ffb9f529307f98e5ec52a4d9c18, 49483931757 correcta (6 autopruebas; 159 registros, 0 errores, 2 avisos ETP). Maestro ahora 160 filas, 16 campos e IDs únicos; documentación de alcance y límites actualizada. Sin cambios en main ni workflows previos. Siguiente CAM-196.9.
+
+## CAM-196.9 — Validación documental de continuidad (15/12/2026)
+[Acta](Pruebas-y-validaciones/Acta-continuidad-CAM-196.9.md): recorrido desde protocolo, 18 documentos, 15 versiones/huellas, 160 CAM previos, 24 decisiones, 12 impactos AC. Entrada vigente priorizada en índice. Maestro 161 filas, 16 campos e IDs únicos. Prueba externa pendiente; sin nueva CI ni cambios en main. Siguiente CAM-196.9.1 previa autorización expresa; después cierre.

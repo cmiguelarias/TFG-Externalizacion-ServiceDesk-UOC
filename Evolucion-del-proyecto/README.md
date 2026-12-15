@@ -1,5 +1,13 @@
 # Evolución del proyecto — preproducción documental
 
+## Entrada vigente — CAM-196.9 (15/12/2026)
+
+**Para retomar el trabajo:** leer [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/AGENTS.md), [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/CLAUDE.md), [STATUS.md](STATUS.md) y [HANDOFF.md](HANDOFF.md) antes de consultar el histórico. El HANDOFF global indica la secuencia vigente; las fichas específicas conservan la continuidad local y referencias históricas. Consultar [DECISIONS](DECISIONS.md), [hoja de ruta](Hoja-de-ruta.md) y [registro maestro](Registro-maestro-de-cambios.csv) según alcance. [Acta de continuidad](Pruebas-y-validaciones/Acta-continuidad-CAM-196.9.md). La incorporación del protocolo a main requiere autorización expresa.
+
+**Fuentes por aplicación:** [ETP](Aplicaciones/ETP/README.md) · [SCSP](Aplicaciones/SCSP/README.md) · [EVA](Aplicaciones/EVA/README.md) · [CMIS](Aplicaciones/CMIS/README.md) · [GTC](Aplicaciones/GTC/README.md) · [Comunes](Infraestructura-comun/README.md). [Revisión PEC4](Revision-memoria-CAM-192.8.md). Los apartados siguientes son un histórico de evolución: cifras, versiones, incidencias y siguientes pasos antiguos no son el estado actual. No sustituir documentación original.
+
+---
+
 **Revisión 0.1 · 14/12/2026 · pendiente de aprobación.**
 
 Esta carpeta vive exclusivamente en la rama `desarrollo-scsp-6.0`; no modifica la publicación principal, los 12 anexos originales ni ETP. El Anexo 12 entregado contiene CAM-01–CAM-46. El nuevo registro continúa desde CAM-47; el manual se propone como Anexo 13.
@@ -100,3 +108,6 @@ El propietario aprueba la implantación progresiva. [AGENTS.md](https://github.c
 ## Automatización informativa — CAM-196.8 (15/12/2026)
 - [Workflow](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/.github/workflows/documentation-validation.yml) · [Script](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/scripts/validate-documentation.mjs) · [Ejecución correcta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49483931757). 6 autopruebas, 159 registros comprobados, 0 errores y 2 avisos ETP (corte previo a CAM-196.8). Ver DEPLOYMENT/SECURITY para alcance y límites.
 - Siguiente CAM-196.9: validación independiente de continuidad. No se instala en main ni se cambia publicación.
+
+## Validación de continuidad — CAM-196.9
+[Acta](Pruebas-y-validaciones/Acta-continuidad-CAM-196.9.md): reconstrucción documental satisfactoria, prueba externa pendiente. Siguiente CAM-196.9.1 solo con autorización de entrada en main; después cierre CAM-196.9.2.
