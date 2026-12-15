@@ -1,6 +1,6 @@
 # STATUS — Estado global vigente del ecosistema
 
-**Corte:** 15/12/2026 · CAM-197.11 (posterior a CAM-196.9.5 y CAM-198.8). **Fuente técnica de referencia (corte histórico; ETP-BETA actualizado posteriormente en CAM-197.2):** [main 5383cf5](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/5383cf54eee7c218f5c4e369cacaf503662b8a8b). Esta ficha describe el estado a ese corte; comprobar de nuevo rama, archivos y despliegues antes de intervenir. No sustituye código, CAM ni evidencia de pruebas. Consultar [HANDOFF](HANDOFF.md), [índice](README.md) y [hoja de ruta](Hoja-de-ruta.md).
+**Corte:** 15/12/2026 · CAM-197.12 (posterior a CAM-196.9.5 y CAM-198.8). **Fuente técnica de referencia (corte histórico; ETP-BETA actualizado posteriormente en CAM-197.2):** [main 5383cf5](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/5383cf54eee7c218f5c4e369cacaf503662b8a8b). Esta ficha describe el estado a ese corte; comprobar de nuevo rama, archivos y despliegues antes de intervenir. No sustituye código, CAM ni evidencia de pruebas. Consultar [HANDOFF](HANDOFF.md), [índice](README.md) y [hoja de ruta](Hoja-de-ruta.md).
 
 ## 1. Aplicaciones y entornos
 
@@ -38,7 +38,7 @@ No se acredita disponibilidad continua, conformidad WCAG, conservación comproba
 
 - Protocolo vigente [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/AGENTS.md), [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/CLAUDE.md), [README](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/README.md) incorporado con autorización expresa en [main 6b121a73](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6b121a739f906fd60a82c767edb015055023709f). Rama histórica cam-196-knowledge-protocol 48ad8ba6 conservada con validador informativo; no es punto de entrada vigente.
 - Documentación operativa: rama desarrollo-scsp-6.0, carpeta Evolucion-del-proyecto/. No fusionarla íntegramente con main.
-- Maestro CAM: 194 registros de evolución al cierre de CAM-197.11, 16 campos, IDs únicos; preservados los registros previos y CAM-01–46 de línea base. CAM-192.9 y CAM-195 reconciliados; no se rellenan otros saltos sin evidencia.
+- Maestro CAM: 195 registros de evolución al cierre de CAM-197.12, 16 campos, IDs únicos; preservados los registros previos y CAM-01–46 de línea base. CAM-192.9 y CAM-195 reconciliados; no se rellenan otros saltos sin evidencia.
 - Estado de instantáneas ETP: 168 filas PRO (diferencia 20) y 165 BETA (diferencia 23) respecto al maestro; no actualizar main sin autorización. El acceso remoto apunta al maestro de la rama documental.
 - [DECISIONS](DECISIONS.md) creado; [ARCHITECTURE](ARCHITECTURE.md) y [DATA_MODEL](DATA_MODEL.md) creados; [DEPLOYMENT](DEPLOYMENT.md) y [SECURITY](SECURITY.md) creados; memorias [ETP](Aplicaciones/ETP/README.md), [SCSP](Aplicaciones/SCSP/README.md), [EVA](Aplicaciones/EVA/README.md), [CMIS](Aplicaciones/CMIS/README.md) y [GTC](Aplicaciones/GTC/README.md) creadas; [memoria de infraestructura común](Infraestructura-comun/README.md) creada; trazabilidad académica y manual CMIS provisional preparados; incorporación final PEC4 pendiente; validador documental informativo creado y ejecutado en rama de protocolo; consultar hoja de ruta. Reutilizar manuales, pruebas y documentación existentes.
 
@@ -66,7 +66,7 @@ Prioridades orientativas de auditoría, no resultados contractuales. Cada correc
 | AUD-17 | CAM-195 editó fuentes y recursos compilados; no localizada CI de compilación específica posterior. Verificar correspondencia y regresión. | Media |
 | AUD-18 | ETP-PRO: title HTML contiene BETA y Producción académica simultáneamente; cabecera visible indica PRO. Revisar metadatos cuando se autorice. | Baja |
 | AUD-19 | SCSP-PRO: title HTML conserva BETA junto a Producción académica; revisar metadatos. | Baja |
-| AUD-20 | SCSP-PRO: validadores EVA/GTC comprueban beta, frente a acta histórica CAM-109; enlace CMIS todavía Figma en PRO; corregido en SCSP-BETA 7.2-dev.3 (CAM-197.10), pendiente al promover. Verificar flujo efectivo y compatibilidad. | Media |
+| AUD-20 | SCSP-PRO: validadores EVA/GTC comprueban beta, frente a acta histórica CAM-109; enlace CMIS corregido en SCSP-BETA 7.2-dev.3 (CAM-197.10) y en producción 7.2.2 (CAM-197.12). Verificar flujo efectivo y compatibilidad. | Media |
 | AUD-21 | SCSP-BETA: histórico CMIS en clave adicional fuera de siete bloques fullKeys66; verificar cobertura de exportación/restauración sin inferir pérdida de datos. | Media |
 | AUD-22 | EVA-PRO: title HTML conserva BETA, cabecera visible indica PRO. Revisar metadatos con autorización. | Baja |
 | AUD-23 | CMIS: riesgo de sustitución reproducido en simulación CAM-198.1; corrección y pruebas de recuperación pendientes; sin pérdida real acreditada. | Alta |
@@ -197,3 +197,5 @@ CAM-197.9 (15/12/2026): ETP-BETA 3.1-dev.12 (commit bdc6a16, Pages 49634494829 s
 CAM-197.10 (15/12/2026): SCSP-BETA 7.2-dev.3 (commit abda5e1): los tres enlaces «Abrir CMIS» apuntan a CMIS-BETA y se sustituye la frase desfasada sobre CMIS en Figma (se mantiene el aviso de los JSON exportados). ETP-BETA 3.1-dev.13 (commit 65feaed): muestra SCSP preproducción 7.2-dev.3. Pages 49635957784 success; main bdc6a16 → 65feaed. SCSP PRO, ETP PRO, datos y claves intactos. Pendiente: revisión visual del propietario, README (AUD-02) como paso aparte, y promoción de SCSP y ETP a PRO con autorización expresa (ETP con la regla de claves de CAM-197.9).
 
 CAM-197.11 (15/12/2026): ETP pasa a producción 3.2 (commit d231d0a; main 65feaed → d231d0a; Pages 49637545718 success). Solo ETP/index.html, con autorización expresa. Conserva claves y copia de respaldo de PRO. Versiones en producción: ETP 3.2, CMIS 1.2, SCSP 7.2.1 (sin cambios), EVA 3.1, GTC 3.1. Pendiente: revisión visual del propietario de la página publicada, promoción de SCSP (AUD-20) y README (AUD-02).
+
+CAM-197.12 (15/12/2026): SCSP pasa a producción 7.2.2 (commit 887bc4c; main d231d0a → 887bc4c; Pages 49638899802 success). Solo SCSP/index.html, con autorización expresa; sin enlaces a Figma. Versiones en producción: ETP 3.2, SCSP 7.2.2, CMIS 1.2, EVA 3.1, GTC 3.1. Pendiente: ETP producción muestra aún SCSP 7.2.1, README (AUD-02), revisión visual del propietario.
