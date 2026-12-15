@@ -49,3 +49,7 @@ CAM-196.9.1, solo con autorización expresa: incorporar selectivamente AGENTS.md
 
 ## Adenda de verificación — CAM-196.9.1
 CONT-12 realizado documentalmente: autorización expresa, [commit main](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6b121a739f906fd60a82c767edb015055023709f), tres archivos exactos y 162 blobs preexistentes idénticos. [Pages](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49485044794): Correcto, commit 6b121a73; ejecución completa exitosa. CONT-11 permanece pendiente. El prompt de prueba de la sección 4 debe comenzar ahora por AGENTS.md en main. El resultado previo de 160 registros no se modifica; maestro actual 162. Siguiente cierre CAM-196.9.2.
+
+## Cierre CAM-196.9.2
+15/12/2026 — CAM-196.9.2: cierre documental de implantación. Comparación directa 5383cf54..main: un commit, AGENTS.md +78 líneas, CLAUDE.md +7 y README.md +7, cero eliminaciones. Actions 49485044794: jobs build, report-build-status y deploy completados con éxito, comprobados por identificador; la consulta por SHA/evento push no devolvió ejecuciones. No nueva CI ni aceptación funcional. Prueba externa con Claude u otro cliente pendiente. Sin modificaciones de main, aplicaciones, versiones, datos, workflows o permisos.
+Criterio externo pendiente: desde sesión nueva de otro cliente, reconstruir versiones, última actuación, fuentes y siguiente paso sin copiar conversación ni escribir en el repositorio. Registrar resultado real posteriormente.
