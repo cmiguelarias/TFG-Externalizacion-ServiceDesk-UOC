@@ -1,6 +1,6 @@
 # STATUS — Estado global vigente del ecosistema
 
-**Corte:** 15/12/2026 · CAM-196.9.2. **Fuente técnica contrastada (aplicaciones, sin cambios tras incorporación documental):** [main 5383cf5](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/5383cf54eee7c218f5c4e369cacaf503662b8a8b). Esta ficha describe el estado a ese corte; comprobar de nuevo rama, archivos y despliegues antes de intervenir. No sustituye código, CAM ni evidencia de pruebas. Consultar [HANDOFF](HANDOFF.md), [índice](README.md) y [hoja de ruta](Hoja-de-ruta.md).
+**Corte:** 15/12/2026 · CAM-196.9.4. **Fuente técnica contrastada (aplicaciones, sin cambios tras incorporación documental):** [main 5383cf5](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/5383cf54eee7c218f5c4e369cacaf503662b8a8b). Esta ficha describe el estado a ese corte; comprobar de nuevo rama, archivos y despliegues antes de intervenir. No sustituye código, CAM ni evidencia de pruebas. Consultar [HANDOFF](HANDOFF.md), [índice](README.md) y [hoja de ruta](Hoja-de-ruta.md).
 
 ## 1. Aplicaciones y entornos
 
@@ -38,8 +38,8 @@ No se acredita disponibilidad continua, conformidad WCAG, conservación comproba
 
 - Protocolo vigente [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/AGENTS.md), [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/CLAUDE.md), [README](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/README.md) incorporado con autorización expresa en [main 6b121a73](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6b121a739f906fd60a82c767edb015055023709f). Rama histórica cam-196-knowledge-protocol 48ad8ba6 conservada con validador informativo; no es punto de entrada vigente.
 - Documentación operativa: rama desarrollo-scsp-6.0, carpeta Evolucion-del-proyecto/. No fusionarla íntegramente con main.
-- Maestro CAM: 163 registros de evolución al cierre de CAM-196.9.2, 16 campos, IDs únicos; preservados los registros previos y CAM-01–46 de línea base. CAM-192.9 y CAM-195 reconciliados; no se rellenan otros saltos sin evidencia.
-- Estado de instantáneas ETP: 143 filas en cada entorno, diferencia de 20 filas respecto al corte del maestro; no actualizar main sin autorización. El acceso remoto apunta al maestro de la rama documental.
+- Maestro CAM: 165 registros de evolución al cierre de CAM-196.9.4, 16 campos, IDs únicos; preservados los registros previos y CAM-01–46 de línea base. CAM-192.9 y CAM-195 reconciliados; no se rellenan otros saltos sin evidencia.
+- Estado de instantáneas ETP: 143 filas en cada entorno, diferencia de 22 filas respecto al corte del maestro; no actualizar main sin autorización. El acceso remoto apunta al maestro de la rama documental.
 - [DECISIONS](DECISIONS.md) creado; [ARCHITECTURE](ARCHITECTURE.md) y [DATA_MODEL](DATA_MODEL.md) creados; [DEPLOYMENT](DEPLOYMENT.md) y [SECURITY](SECURITY.md) creados; memorias [ETP](Aplicaciones/ETP/README.md), [SCSP](Aplicaciones/SCSP/README.md), [EVA](Aplicaciones/EVA/README.md), [CMIS](Aplicaciones/CMIS/README.md) y [GTC](Aplicaciones/GTC/README.md) creadas; [memoria de infraestructura común](Infraestructura-comun/README.md) creada; trazabilidad académica y manual CMIS provisional preparados; incorporación final PEC4 pendiente; validador documental informativo creado y ejecutado en rama de protocolo; consultar hoja de ruta. Reutilizar manuales, pruebas y documentación existentes.
 
 ## 4. Incidencias y riesgos abiertos (equivalente a KNOWN_ISSUES)
@@ -48,7 +48,7 @@ Prioridades orientativas de auditoría, no resultados contractuales. Cada correc
 
 | ID auditoría | Estado al corte / acción pendiente | Prioridad |
 | --- | --- | --- |
-| AUD-01 / 14 | Punto de entrada en main autorizado, incorporado y verificado; memorias específicas y comunes disponibles. Descubribilidad documental resuelta; prueba externa con otros clientes IA pendiente. | Parcialmente resuelto |
+| AUD-01 / 14 | Punto de entrada en main autorizado, incorporado y verificado; memorias específicas y comunes disponibles. Descubribilidad resuelta; Claude y recuperación cruzada ChatGPT verificadas documentalmente; Codex/Gemini pendientes no bloqueantes. | Parcialmente resuelto |
 | AUD-02 | README principal aún referencia Figma como acceso principal CMIS. Revisar referencia sin eliminar antecedente. | Media |
 | AUD-03 | Contador histórico de 21 filas conservado; entrada vigente priorizada al principio del índice. No usar cifra histórica como actual. | Media |
 | AUD-04 | Instantáneas ETP 143 frente a 162; mantener consulta remota, actualizar respaldo solo con autorización. | Media |
@@ -76,7 +76,7 @@ Prioridades orientativas de auditoría, no resultados contractuales. Cada correc
 
 ## 5. Trabajo pendiente y alcance académico
 
-Implantación documental cerrada mediante CAM-196.9.2; siguiente actuación: prueba externa de continuidad; protocolo ya incorporado a main, según [Hoja de ruta](Hoja-de-ruta.md). Prueba externa con Claude satisfactoria (CAM-196.9.3); pendiente con otros clientes IA. Correcciones de aplicaciones, aceptación global, consolidación final PEC4 y aprobación de manual CMIS siguen pendientes; la memoria y PDF originales no se han modificado. [Propuesta de revisión académica](Revision-memoria-CAM-192.8.md).
+Implantación documental y continuidad ChatGPT–Claude cerradas mediante CAM-196.9.4; Codex/Gemini pendientes no bloqueantes. Consultar [Hoja de ruta](Hoja-de-ruta.md) y [HANDOFF](HANDOFF.md). Correcciones de aplicaciones, aceptación global, consolidación final PEC4 y aprobación de manual CMIS siguen pendientes; la memoria y PDF originales no se han modificado. [Propuesta de revisión académica](Revision-memoria-CAM-192.8.md).
 
 Actualizar este documento tras intervenciones significativas, únicamente con hechos comprobados y referencias. El historial completo permanece en CAM y Git; no duplicarlo aquí.
 
@@ -92,3 +92,8 @@ Actualizar este documento tras intervenciones significativas, únicamente con he
 ## Cierre CAM-196.9.2
 15/12/2026 — CAM-196.9.2: cierre documental de implantación. Comparación directa 5383cf54..main: un commit, AGENTS.md +78 líneas, CLAUDE.md +7 y README.md +7, cero eliminaciones. Actions 49485044794: jobs build, report-build-status y deploy completados con éxito, comprobados por identificador; la consulta por SHA/evento push no devolvió ejecuciones. No nueva CI ni aceptación funcional. Prueba externa con Claude u otro cliente pendiente. Sin modificaciones de main, aplicaciones, versiones, datos, workflows o permisos.
 Siguiente: prueba externa de continuidad con otro cliente IA en modo lectura; después priorizar T-TFG-01 (PEC4) y T-QA-01, y solicitar autorización específica para correcciones o actualización de respaldo ETP.
+
+## Validación cruzada CAM-196.9.3–4
+CAM-196.9.3 (15/12/2026): [commit Claude cbb6386](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/cbb638620fe22a0507c6c059c34efa17e4ed79c9) registra la reconstrucción documental con Claude en modo lectura y posterior registro autorizado; tres archivos documentales modificados, sin cambios funcionales. Según su registro, 15 versiones coincidentes y 52 ramas; clon superficial, sin comprobación de Actions, PR #16–21 ni protección de ramas. No se acredita carga automática ni aceptación funcional.
+CAM-196.9.4 (15/12/2026): ChatGPT recuperó la actuación de Claude desde AGENTS, HANDOFF, STATUS y maestro, sin necesitar el texto de su conversación. Comparación d18c19f..cbb6386: un commit, exactamente HANDOFF, STATUS y CSV. main permanece en 6b121a73. Maestro previo: 164 registros, 16 campos e IDs únicos. Se reconcilian índice, estado, historial, hoja de ruta y acta, preservando la fila de Claude y el histórico. No se ejecutan pruebas funcionales ni nuevas CI. Validación cruzada documental satisfactoria, no prueba ciega de ChatGPT.
+Siguiente actuación propuesta: T-ETP-01, analizar y preparar la actualización del respaldo ETP (143 frente a 165 registros al cierre; diferencia 22); no publicar ni modificar main sin autorización específica. T-TFG-01 (PEC4) y T-QA-01 siguen prioritarias; correcciones técnicas según riesgo y autorización. Codex y Gemini quedan pendientes, no bloqueantes, para cuando se utilicen.
