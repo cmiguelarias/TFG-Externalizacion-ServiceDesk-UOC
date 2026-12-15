@@ -1,7 +1,7 @@
 import { ChangeEvent, ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { CMIS_CATALOG, CatalogIndicator } from "./catalog";
 import { INITIAL_CSV, DataRow, initialData, parseCsv } from "./data";
-import { readMeasurements, persistMeasurements, readRecoveryFile, restoreMeasurements } from "./measurement-protection.mjs";
+import { readMeasurements, persistMeasurements, readRecoveryFile, restoreMeasurements, readRecoveryState, recoveryLimit } from "./measurement-protection.mjs";
 
 const MONTHS = [
   "Enero",
@@ -1271,7 +1271,7 @@ function App() {
   const expected198 = useRef<string | null>(measurementLoad198.raw);
   const [measurementBlock198, setMeasurementBlock198] = useState(
     measurementLoad198.status === "invalid" ? "Mediciones inválidas. Se conserva el original; no se permiten modificaciones ni importaciones." :
-    measurementLoad198.status === "unavailable" ? "Almacenamiento inaccesible. No se permiten modificaciones ni importaciones." : ""
+    measurementLoad198.status === "unavailable" ? "Almacenamiento inaccesible. No se permiten modificaciones ni importaciones." : (()=>{try{return readRecoveryState(window.localStorage,MEASUREMENT_STORAGE_KEY,measurementLogKey151);}catch{return "Almacenamiento inaccesible.";}})()
   );
   const commitMeasurements198 = (next: DataRow[], entries: Log151[]) => {
     if (measurementBlock198) return "No guardado: " + measurementBlock198;
@@ -1294,13 +1294,13 @@ function App() {
   const [recoveryNotice198,setRecoveryNotice198]=useState("");
   const [recovery198,setRecovery198]=useState<{rows:DataRow[];log:unknown[];expected:string|null;expectedLog:string|null}|null>(null);
   const headers198=INITIAL_CSV.split("\n")[0].split(";");
-  const downloadRecovery198=(previous:boolean)=>{
+  const downloadRecovery198=(previous:boolean,quarantine=false)=>{
     try{
       const storage=window.localStorage;
-      const content=previous?storage.getItem(MEASUREMENT_STORAGE_KEY+":backup-v1"):JSON.stringify({format:"CMIS-measurements-backup",version:1,key:MEASUREMENT_STORAGE_KEY,logKey:measurementLogKey151,raw:storage.getItem(MEASUREMENT_STORAGE_KEY),logRaw:storage.getItem(measurementLogKey151),createdAt:new Date().toISOString()});
+      const content=previous?storage.getItem(MEASUREMENT_STORAGE_KEY+(quarantine?":quarantine-v1":":backup-v1")):JSON.stringify({format:"CMIS-measurements-backup",version:1,key:MEASUREMENT_STORAGE_KEY,logKey:measurementLogKey151,raw:storage.getItem(MEASUREMENT_STORAGE_KEY),logRaw:storage.getItem(measurementLogKey151),createdAt:new Date().toISOString()});
       if(content===null){setRecoveryNotice198("No existe copia preventiva.");return;}
       const url=URL.createObjectURL(new Blob([content],{type:"application/json"}));
-      const link=document.createElement("a");link.href=url;link.download="CMIS-BETA-"+activeService156.id+(previous?"-anterior":"-original")+"-"+new Date().toISOString().slice(0,10)+".json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      const link=document.createElement("a");link.href=url;link.download="CMIS-BETA-"+activeService156.id+(quarantine?"-cuarentena":previous?"-anterior":"-original")+"-"+new Date().toISOString().slice(0,10)+".json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
       setRecoveryNotice198("Descarga solicitada. Guarda el fichero localmente; no lo publiques.");
     }catch{setRecoveryNotice198("No se pudo leer o descargar el almacenamiento.");}
   };
@@ -1308,7 +1308,7 @@ function App() {
     const file=event.target.files?.[0];event.target.value="";setRecovery198(null);
     if(!file)return;
     try{
-      if(file.size>5*1024*1024)throw Error("La copia supera 5 MB.");
+      if(file.size>recoveryLimit)throw Error("La copia supera 12 MiB.");
       const parsed=readRecoveryFile(await file.text(),MEASUREMENT_STORAGE_KEY,measurementLogKey151,headers198);
       const storage=window.localStorage;
       setRecovery198({...parsed,expected:storage.getItem(MEASUREMENT_STORAGE_KEY),expectedLog:storage.getItem(measurementLogKey151)});
@@ -1629,6 +1629,7 @@ function App() {
             <div className="ans148-filters">
               <button type="button" className="ui-action182 ui-secondary182" onClick={()=>downloadRecovery198(false)}>Descargar original</button>
               <button type="button" className="ui-action182 ui-secondary182" onClick={()=>downloadRecovery198(true)}>Descargar copia anterior</button>
+              <button type="button" className="ui-action182 ui-secondary182" onClick={()=>downloadRecovery198(true,true)}>Descargar original en cuarentena</button>
               <label>Seleccionar copia JSON <input type="file" accept=".json,application/json" onChange={prepareRecovery198}/></label>
             </div>
             {recovery198&&<div><p>Periodos: {recovery198.rows.length} · entradas de histórico: {recovery198.log.length}. Se reemplazarán ambos bloques.</p><button type="button" className="ui-action182 ui-primary182" onClick={confirmRecovery198}>Confirmar restauración</button> <button type="button" onClick={()=>setRecovery198(null)}>Cancelar</button></div>}
