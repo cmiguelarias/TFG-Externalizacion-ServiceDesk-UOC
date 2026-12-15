@@ -1,6 +1,7 @@
 import { ChangeEvent, ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { CMIS_CATALOG, CatalogIndicator } from "./catalog";
 import { INITIAL_CSV, DataRow, initialData, parseCsv } from "./data";
+import { readMeasurements, persistMeasurements, readRecoveryFile, restoreMeasurements, readRecoveryState, recoveryLimit } from "./measurement-protection.mjs";
 
 const MONTHS = [
   "Enero",
@@ -280,25 +281,11 @@ function loadLocalBreaches(): BreachRecord[] {
     return isDefault156 ? initialBreaches : [];
   }
 }
-function loadLocalMeasurements(): DataRow[] {
+function loadLocalMeasurements() {
   try {
-    const parsed: unknown = JSON.parse(
-      window.localStorage.getItem(MEASUREMENT_STORAGE_KEY) ?? "null",
-    );
-    if (!Array.isArray(parsed) || !parsed.length) return isDefault156 ? initialData : [];
-    const headers = INITIAL_CSV.split("\n")[0].split(";");
-    const valid = parsed.every(
-      (row) =>
-        row &&
-        typeof row === "object" &&
-        headers.every((key) => Number.isFinite((row as DataRow)[key])) &&
-        [2027, 2028].includes((row as DataRow).year) &&
-        (row as DataRow).month >= 1 &&
-        (row as DataRow).month <= 12,
-    );
-    return valid ? (parsed as DataRow[]) : (isDefault156 ? initialData : []);
+    return readMeasurements(window.localStorage, MEASUREMENT_STORAGE_KEY, INITIAL_CSV.split("\n")[0].split(";"), isDefault156 ? initialData : []);
   } catch {
-    return isDefault156 ? initialData : [];
+    return { status: "unavailable", raw: null, rows: [] as DataRow[] };
   }
 }
 function loadLocalActions(): CorrectiveAction[] {
@@ -1279,33 +1266,86 @@ function Exchange157({rows,year,month,frequency}:{rows:DataRow[];year:number;mon
  return <details className="panel no-print" open><summary>Exportación mensual consolidada · CAM-157</summary><div className="ans148-body"><p>Exportación mensual consolidada de los 57 indicadores del catálogo CESUS. No modifica registros de SCSP.</p><div className="ans148-filters"><label>ID común ETP <input value={common} onChange={e=>setCommon(e.target.value.toUpperCase())}/></label><label>Proyecto SCSP <input value={target} onChange={e=>setTarget(e.target.value)}/></label><button type="button" onClick={download} disabled={!isDefault156||frequency!==1||rows.length!==1} className="ui-action182 ui-secondary182">Exportar resumen JSON</button></div><p role="status">{notice}</p><p><a href="../ETP-BETA/">Comprobar correspondencias en ETP-BETA</a> · <a href="../SCSP-BETA/">Consultar SCSP-BETA</a></p></div></details>;
 }
 function App() {
-  const [data, setData] = useState<DataRow[]>(loadLocalMeasurements);
+  const [measurementLoad198] = useState(loadLocalMeasurements);
+  const [data, setData] = useState<DataRow[]>(() => measurementLoad198.rows);
+  const expected198 = useRef<string | null>(measurementLoad198.raw);
+  const [measurementBlock198, setMeasurementBlock198] = useState(
+    measurementLoad198.status === "invalid" ? "Mediciones inválidas. Se conserva el original; no se permiten modificaciones ni importaciones." :
+    measurementLoad198.status === "unavailable" ? "Almacenamiento inaccesible. No se permiten modificaciones ni importaciones." : (()=>{try{return readRecoveryState(window.localStorage,MEASUREMENT_STORAGE_KEY,measurementLogKey151);}catch{return "Almacenamiento inaccesible.";}})()
+  );
+  const commitMeasurements198 = (next: DataRow[], entries: Log151[]) => {
+    if (measurementBlock198) return "No guardado: " + measurementBlock198;
+    try {
+      const result = persistMeasurements(window.localStorage, MEASUREMENT_STORAGE_KEY, measurementLogKey151,
+        expected198.current, next, entries, INITIAL_CSV.split("\n")[0].split(";"));
+      if (!result.ok) {
+        if (result.blocked) setMeasurementBlock198(result.message);
+        return result.message;
+      }
+      expected198.current = result.raw;
+      setData(next);
+      return null;
+    } catch {
+      const message = "No guardado: almacenamiento inaccesible.";
+      setMeasurementBlock198(message);
+      return message;
+    }
+  };
+  const [recoveryNotice198,setRecoveryNotice198]=useState("");
+  const [recovery198,setRecovery198]=useState<{rows:DataRow[];log:unknown[];expected:string|null;expectedLog:string|null}|null>(null);
+  const headers198=INITIAL_CSV.split("\n")[0].split(";");
+  const downloadRecovery198=(previous:boolean,quarantine=false)=>{
+    try{
+      const storage=window.localStorage;
+      const content=previous?storage.getItem(MEASUREMENT_STORAGE_KEY+(quarantine?":quarantine-v1":":backup-v1")):JSON.stringify({format:"CMIS-measurements-backup",version:1,key:MEASUREMENT_STORAGE_KEY,logKey:measurementLogKey151,raw:storage.getItem(MEASUREMENT_STORAGE_KEY),logRaw:storage.getItem(measurementLogKey151),createdAt:new Date().toISOString()});
+      if(content===null){setRecoveryNotice198("No existe copia preventiva.");return;}
+      const url=URL.createObjectURL(new Blob([content],{type:"application/json"}));
+      const link=document.createElement("a");link.href=url;link.download="CMIS-BETA-"+activeService156.id+(quarantine?"-cuarentena":previous?"-anterior":"-original")+"-"+new Date().toISOString().slice(0,10)+".json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      setRecoveryNotice198("Descarga solicitada. Guarda el fichero localmente; no lo publiques.");
+    }catch{setRecoveryNotice198("No se pudo leer o descargar el almacenamiento.");}
+  };
+  const prepareRecovery198=async(event:ChangeEvent<HTMLInputElement>)=>{
+    const file=event.target.files?.[0];event.target.value="";setRecovery198(null);
+    if(!file)return;
+    try{
+      if(file.size>recoveryLimit)throw Error("La copia supera 12 MiB.");
+      const parsed=readRecoveryFile(await file.text(),MEASUREMENT_STORAGE_KEY,measurementLogKey151,headers198);
+      const storage=window.localStorage;
+      setRecovery198({...parsed,expected:storage.getItem(MEASUREMENT_STORAGE_KEY),expectedLog:storage.getItem(measurementLogKey151)});
+      setRecoveryNotice198("Copia validada. Revisa el número de periodos antes de confirmar.");
+    }catch(e){setRecoveryNotice198(e instanceof Error?e.message:"No se pudo preparar la recuperación.");}
+  };
+  const confirmRecovery198=()=>{
+    if(!recovery198||!window.confirm("Se sustituirán las mediciones y su histórico del servicio activo. Se conservará una copia preventiva local. ¿Continuar?"))return;
+    try{
+      const result=restoreMeasurements(window.localStorage,MEASUREMENT_STORAGE_KEY,measurementLogKey151,recovery198.expected,recovery198.expectedLog,recovery198.rows,recovery198.log,headers198);
+      setRecovery198(null);
+      if(result.ok){location.reload();return;}
+      setRecoveryNotice198(result.message);setMeasurementBlock198(result.message);
+    }catch{setRecovery198(null);setRecoveryNotice198("No se pudo restaurar.");setMeasurementBlock198("Restauración no confirmada.");}
+  };
   const [importFile154,setImportFile154]=useState<ImportFile154|null>(null);
   const applyImport154=(incoming:DataRow[],reason:string)=>{
+    if(measurementBlock198) return "No guardado: " + measurementBlock198;
     const seen=new Set<string>();if(!incoming.length||!reason.trim())return "No guardado: selección vacía.";
     for(const row of incoming){const key=row.year+"-"+row.month;if(seen.has(key)||![2027,2028].includes(row.year)||!Number.isInteger(row.month)||row.month<1||row.month>12||validate151(row).errors.length)return "No guardado: validación incorrecta.";seen.add(key);}
     const next=[...data.filter(r=>!seen.has(r.year+"-"+r.month)),...incoming].sort((a,b)=>a.year-b.year||a.month-b.month);
     const entries:Log151[]=incoming.map(row=>{const old=data.find(r=>r.year===row.year&&r.month===row.month);return {at:new Date().toISOString(),period:row.year+"-"+String(row.month).padStart(2,"0"),reason,changes:fields151.filter(k=>!old||old[k]!==row[k]).map(k=>({field:k,before:old?.[k]??null,after:row[k]}))}}).filter(x=>x.changes.length>0);
     if(!entries.length)return "Sin cambios.";
-    let priorData:string|null=null;let wrote=false;
-    try{priorData=localStorage.getItem(MEASUREMENT_STORAGE_KEY);localStorage.setItem(MEASUREMENT_STORAGE_KEY,JSON.stringify(next));wrote=true;localStorage.setItem(measurementLogKey151,JSON.stringify([...loadLog151(),...entries]));}
-    catch{if(wrote)try{if(priorData===null)localStorage.removeItem(MEASUREMENT_STORAGE_KEY);else localStorage.setItem(MEASUREMENT_STORAGE_KEY,priorData)}catch{}return "No guardado: almacenamiento local no disponible.";}
-    setData(next);return "Guardado correctamente: "+entries.length+" periodos.";
+    const failure = commitMeasurements198(next, entries);
+    return failure ?? ("Guardado correctamente: "+entries.length+" periodos.");
   };
   const template154=()=>{const url=URL.createObjectURL(new Blob(["\uFEFF"+importHeaders154.join(";")+"\n"],{type:"text/csv;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="cmis_plantilla_mediciones.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   const [showMeasurements151,setShowMeasurements151]=useState(false);
   const saveMeasurement151=(row:DataRow,reason:string)=>{
+    if(measurementBlock198) return "No guardado: " + measurementBlock198;
     const v=validate151(row);if(v.errors.length||!reason.trim())return "No guardado: validación incorrecta.";
     const old=data.find(r=>r.year===row.year&&r.month===row.month);
     const changes=fields151.filter(k=>!old||old[k]!==row[k]).map(k=>({field:k,before:old?.[k]??null,after:row[k]}));
     if(!changes.length)return "Sin cambios.";
     const next=[...data.filter(r=>r.year!==row.year||r.month!==row.month),row].sort((a,b)=>a.year-b.year||a.month-b.month);
     const entry:Log151={at:new Date().toISOString(),period:row.year+"-"+String(row.month).padStart(2,"0"),reason,changes};
-    const log=[...loadLog151(),entry];
-    const priorData=localStorage.getItem(MEASUREMENT_STORAGE_KEY);
-    try{localStorage.setItem(MEASUREMENT_STORAGE_KEY,JSON.stringify(next));localStorage.setItem(measurementLogKey151,JSON.stringify(log));}
-    catch{try{if(priorData===null)localStorage.removeItem(MEASUREMENT_STORAGE_KEY);else localStorage.setItem(MEASUREMENT_STORAGE_KEY,priorData)}catch{}return "No guardado: almacenamiento local no disponible.";}
-    setData(next);return "Guardado correctamente.";
+    return commitMeasurements198(next, [entry]) ?? "Guardado correctamente.";
   };
   const [year, setYear] = useState(2027);
   const [frequency, setFrequency] = useState<Frequency>(1);
@@ -1340,9 +1380,7 @@ function App() {
   useEffect(() => {
     window.localStorage.setItem(ACTION_STORAGE_KEY, JSON.stringify(contractActions));
   }, [contractActions]);
-  useEffect(() => {
-    window.localStorage.setItem(MEASUREMENT_STORAGE_KEY, JSON.stringify(data));
-  }, [data]);
+
   useEffect(() => {
     if (!showEcosystem) return;
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -1459,6 +1497,7 @@ function App() {
     setPeriodIndex(Math.floor((referenceMonth - 1) / next));
   };
   const exportCsv = () => {
+    if(measurementBlock198)return;
     const headers = INITIAL_CSV.split("\n")[0].split(";");
     const content = [
       headers.join(";"),
@@ -1473,6 +1512,7 @@ function App() {
     URL.revokeObjectURL(link.href);
   };
   const importCsv = async (event: ChangeEvent<HTMLInputElement>) => {
+    if(measurementBlock198){event.target.value="";return;}
     try {
       const file = event.target.files?.[0];
       if (!file) return;
@@ -1505,7 +1545,7 @@ function App() {
             <h1 className="ui-title180">CMIS <span>· Cuadro de Mando Integral del Servicio</span></h1>
           </div>
         </div>
-        <span className="ui-env194 cmis-env195" data-env194="beta">Preproducción académica · 1.1-dev.13</span>
+        <span className="ui-env194 cmis-env195" data-env194="beta">Preproducción académica · 1.1-dev.14</span>
         <div className="topbar-tools">
           <div className="top-meta">
             <span>{activeService156.name} · 2027–2028</span>
@@ -1526,6 +1566,12 @@ function App() {
         </div>
       </header>
 
+      {measurementBlock198 && <section className="panel no-print" role="alert" style={{padding:"1rem",border:"2px solid #b45309"}}>
+        <strong>Protección de mediciones · escritura bloqueada</strong>
+        <p>{measurementBlock198}</p>
+        <p>No borres el almacenamiento. Descarga el original y revisa una copia válida antes de recuperar. Si falló una escritura, comprueba el estado antes de continuar.</p>
+        <button type="button" className="ui-action182 ui-secondary182" onClick={()=>location.reload()}>Volver a comprobar</button>
+      </section>}
       <div className="cmis-layout145 ui-layout181">
       <aside className="cmis-sidebar145 ui-side181 no-print" id="cmis-sidebar145">
         <nav className="view-nav" aria-label="Módulos del CMIS">
@@ -1564,11 +1610,11 @@ function App() {
           <details className="cmis-actions145">
             <summary>Acciones de datos y documentos</summary>
             <div className="nav-actions">
-              <button type="button" onClick={()=>setShowMeasurements151(v=>!v)}><Icon name="table"/> {showMeasurements151?"Ocultar":"Gestionar"} mediciones</button>
-              <button onClick={() => fileRef.current?.click()}><Icon name="upload" /> Importar CSV</button>
+              <button disabled={!!measurementBlock198} type="button" onClick={()=>setShowMeasurements151(v=>!v)}><Icon name="table"/> {showMeasurements151?"Ocultar":"Gestionar"} mediciones</button>
+              <button disabled={!!measurementBlock198} onClick={() => fileRef.current?.click()}><Icon name="upload" /> Importar CSV</button>
               <button type="button" onClick={template154}><Icon name="download"/> Plantilla CSV</button>
-              <button onClick={exportCsv}><Icon name="download" /> Exportar</button>
-              <button className="print-button" onClick={() => window.print()}><Icon name="print" /> Imprimir / PDF</button>
+              <button disabled={!!measurementBlock198} onClick={exportCsv}><Icon name="download" /> Exportar</button>
+              <button disabled={!!measurementBlock198} className="print-button" onClick={() => window.print()}><Icon name="print" /> Imprimir / PDF</button>
             </div>
           </details></div>
           <input ref={fileRef} type="file" accept=".csv,text/csv" onChange={importCsv} hidden />
@@ -1576,9 +1622,23 @@ function App() {
 
       <main>
         <ServiceSelector156/>
+        <details className="panel no-print" open={measurementBlock198?true:undefined}>
+          <summary>Copias y recuperación de mediciones</summary>
+          <div className="ans148-body">
+            <p>Servicio: {activeService156.name}. Copias locales de mediciones e histórico; no incluyen expedientes, informes ni preferencias.</p>
+            <div className="ans148-filters">
+              <button type="button" className="ui-action182 ui-secondary182" onClick={()=>downloadRecovery198(false)}>Descargar original</button>
+              <button type="button" className="ui-action182 ui-secondary182" onClick={()=>downloadRecovery198(true)}>Descargar copia anterior</button>
+              <button type="button" className="ui-action182 ui-secondary182" onClick={()=>downloadRecovery198(true,true)}>Descargar original en cuarentena</button>
+              <label>Seleccionar copia JSON <input type="file" accept=".json,application/json" onChange={prepareRecovery198}/></label>
+            </div>
+            {recovery198&&<div><p>Periodos: {recovery198.rows.length} · entradas de histórico: {recovery198.log.length}. Se reemplazarán ambos bloques.</p><button type="button" className="ui-action182 ui-primary182" onClick={confirmRecovery198}>Confirmar restauración</button> <button type="button" onClick={()=>setRecovery198(null)}>Cancelar</button></div>}
+            <p role="status">{recoveryNotice198}</p>
+          </div>
+        </details>
         
-        {importFile154&&<Import154 key={importFile154.name+importFile154.records.length} file={importFile154} data={data} onApply={applyImport154} onClose={()=>setImportFile154(null)}/>}
-        {showMeasurements151&&<Measurements151 data={data} onSave={saveMeasurement151}/>}
+        {!measurementBlock198&&importFile154&&<Import154 key={importFile154.name+importFile154.records.length} file={importFile154} data={data} onApply={applyImport154} onClose={()=>setImportFile154(null)}/>}
+        {!measurementBlock198&&showMeasurements151&&<Measurements151 data={data} onSave={saveMeasurement151}/>}
         <section className="filter-bar" aria-label="Filtros">
           <div className="frequency">
             <label>Periodicidad</label>
@@ -1667,7 +1727,7 @@ function App() {
           </div>
         )}
 
-        {view === "intercambio" ? (
+        {measurementBlock198 ? <section className="empty-state"><h2>Mediciones no disponibles</h2><p>La consulta, informes, exportaciones e intercambio quedan suspendidos hasta comprobar o recuperar el almacenamiento.</p></section> : view === "intercambio" ? (
           <section aria-label="Intercambio ETP / SCSP" className="panel no-print"><h2 style={{padding:"12px 14px",margin:0}}>Intercambio ETP / SCSP</h2><Exchange157 rows={rows} year={year} month={period.end} frequency={frequency}/></section>
         ) : !rows.length && view !== "incumplimientos" ? (
           <section className="empty-state">
