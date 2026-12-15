@@ -173,3 +173,6 @@ Creado [DECISIONS](DECISIONS.md) con 24 criterios y referencias; diferenciadas d
 
 ## CAM-196.4 — Arquitectura, datos e integraciones (15/12/2026)
 Creados ARCHITECTURE y DATA_MODEL a partir de código main 5383cf54. Inventario de claves y modelos de cinco aplicaciones y LAB; intercambio manual y propuesta SharePoint diferenciados. Documentos CAM-96/97 conservados con notas de vigencia. Maestro 151 registros, 16 campos e IDs únicos; actualizados STATUS, índice, hoja de ruta y HANDOFF. No hay cambios de código ni publicación; siguiente CAM-196.5.
+
+## CAM-196.5 — Publicación, seguridad y reversión (15/12/2026)
+Creados DEPLOYMENT y SECURITY: cuatro workflows contrastados, autorización y controles de alcance, distinción reversión de código/datos y límites administrativos (protección detallada 403, Pages no accesible). Maestro 152 registros, 16 campos e IDs únicos; actualizado STATUS, índice, hoja de ruta y HANDOFF. No se ejecutan workflows, escaneos ni pruebas de recuperación. Sin cambios técnicos ni publicación. Siguiente CAM-196.6: memoria específica ETP, después restantes aplicaciones y comunes.

@@ -54,3 +54,9 @@ El propietario aprueba la implantación progresiva. [AGENTS.md](https://github.c
 - [ARCHITECTURE.md](ARCHITECTURE.md): componentes, entornos, dependencias e integraciones.
 - [DATA_MODEL.md](DATA_MODEL.md): claves y modelos de datos, segregación, copias y formatos; inventario estático, no datos del usuario.
 - [Intercambio ETP](Integracion/Estándar-intercambio-ETP-v1.md) y [persistencia SharePoint](Integracion/Diseno-persistencia-SharePoint-CAM-97.md): documentos existentes conservados y contextualizados. Siguiente CAM-196.5; ver HANDOFF.
+
+## Publicación y seguridad — CAM-196.5 (15/12/2026)
+
+- [DEPLOYMENT.md](DEPLOYMENT.md): procedimientos de publicación, inventario de workflows, validación y reversión técnica.
+- [SECURITY.md](SECURITY.md): permisos observados, protección de datos, integridad entre agentes y límites de auditoría.
+- Siguiente CAM-196.6: memorias específicas de las aplicaciones e infraestructura común. No se modifican workflows, permisos, código ni Pages.

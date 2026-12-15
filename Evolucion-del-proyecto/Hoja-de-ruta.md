@@ -80,8 +80,8 @@ Implantación aprobada por el propietario; conservar estructura, historia y ento
 | CAM-196.2 | Realizada | [STATUS](STATUS.md), [HANDOFF](HANDOFF.md), CAM-192.9 y 195 reconciliados; despliegues y pendientes contrastados |
 | CAM-196.3 | Realizada | [DECISIONS](DECISIONS.md) y cola operativa consolidada |
 | CAM-196.4 | Realizada | [ARCHITECTURE](ARCHITECTURE.md), [DATA_MODEL](DATA_MODEL.md) e integraciones contextualizadas |
-| CAM-196.5 | Siguiente | Publicación, seguridad y reversión |
-| CAM-196.6 | Pendiente | Memorias específicas de ETP, SCSP, EVA, CMIS y GTC, una por aplicación para sus tres entornos; diseño, pruebas y comunes |
+| CAM-196.5 | Realizada | [DEPLOYMENT](DEPLOYMENT.md), [SECURITY](SECURITY.md); procedimientos y límites administrativos documentados |
+| CAM-196.6 | Siguiente | Memorias específicas de ETP, SCSP, EVA, CMIS y GTC, una por aplicación para sus tres entornos; diseño, pruebas y comunes |
 | CAM-196.7 | Pendiente | Trazabilidad académica y referencias |
 | CAM-196.8 | Pendiente | Automatización documental de solo lectura, informativa al principio |
 | CAM-196.9 | Pendiente | Validación de continuidad entre agentes y cierre |
@@ -95,8 +95,8 @@ Esta sección es el índice de tareas (equivalente TODO); consultar [STATUS](STA
 | Tarea | Estado | Dependencia / referencia |
 | --- | --- | --- |
 | T-196-A | Completada documentalmente | CAM-196.4: arquitectura, datos e integraciones contrastados estáticamente |
-| T-196-B | Siguiente | CAM-196.5: procedimientos de publicación, seguridad y reversión; AUD-09–11 |
-| T-196-C | Pendiente | CAM-196.6: fichas ETP, SCSP, EVA, CMIS, GTC y comunes; una por aplicación, tres entornos; AUD-01/14 |
+| T-196-B | Completada documentalmente | CAM-196.5: procedimientos y riesgos documentados; AUD-09–11 permanecen abiertos |
+| T-196-C | Siguiente | CAM-196.6: fichas ETP, SCSP, EVA, CMIS, GTC y comunes; una por aplicación, tres entornos; AUD-01/14 |
 | T-196-D | Pendiente | CAM-196.7: manual CMIS, referencias académicas, adendas y contraste de memoria; AUD-02,12,13 |
 | T-196-E | Pendiente | CAM-196.8: comprobaciones documentales de lectura; no generalizar workflows de escritura |
 | T-196-F | Pendiente | CAM-196.9: prueba de continuidad independiente y cierre; entrada en main solo con autorización |
@@ -110,3 +110,17 @@ Esta sección es el índice de tareas (equivalente TODO); consultar [STATUS](STA
 | T-TFG-01 | Pendiente | Revisar memoria, anexos 10/12 y manuales propuestos 13–16/CMIS, figuras/tablas, visor/descarga y ScreenTips; no sustituir entregables sin autorización |
 
 **Completadas en esta fase:** auditoría, protocolo en rama de trabajo, estado global, continuidad inicial, reconciliación CAM-192.9/195 y registro de decisiones. Las hojas de ruta y tareas históricas se conservan; su estado histórico no equivale a prioridad actual. No iniciar mejoras funcionales hasta indicación del propietario.
+
+
+### Desglose de CAM-196.6 — memorias específicas (orden operativo)
+
+| Componente | Estado | Fuente a reutilizar |
+| --- | --- | --- |
+| ETP | Siguiente | Anexo 14, hoja de ruta ETP, plan de validación |
+| SCSP | Pendiente | Anexo 13, planes y versiones históricas |
+| EVA | Pendiente | Anexo 15, registros CAM y código |
+| CMIS | Pendiente | README técnicos, pruebas y catálogo; manual específico pendiente |
+| GTC | Pendiente | Anexo 16, plan y acta de validación |
+| UI-Common / LAB-Common | Pendiente | README y código comunes |
+
+Cada ficha se creará de forma incremental, con referencias a fuentes únicas y sin duplicar maestro CAM ni documentación global. No se asignan todavía nuevos identificadores CAM a subactuaciones sin comprobar disponibilidad.
