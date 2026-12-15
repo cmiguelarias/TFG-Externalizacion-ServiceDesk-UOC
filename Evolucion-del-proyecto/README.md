@@ -1,6 +1,12 @@
 # Evolución del proyecto — preproducción documental
 
-## Entrada vigente — CAM-196.9 (15/12/2026)
+## Entrada vigente — CAM-196.9.1 (15/12/2026)
+
+**Protocolo oficial en main:** [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/AGENTS.md) · [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/CLAUDE.md) · [README general](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/README.md). Consultar [STATUS](STATUS.md) y [HANDOFF](HANDOFF.md) primero; después [DECISIONS](DECISIONS.md), [hoja de ruta](Hoja-de-ruta.md) y [CAM](Registro-maestro-de-cambios.csv). La rama cam-196-knowledge-protocol se conserva como antecedente y para el validador; sus enlaces históricos no son instrucciones vigentes. [Publicación autorizada](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6b121a739f906fd60a82c767edb015055023709f); únicamente tres archivos. Las fichas y documentos académicos conservan su contenido. Siguiente CAM-196.9.2.
+
+---
+
+## Entrada histórica — CAM-196.9 (15/12/2026)
 
 **Para retomar el trabajo:** leer [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/AGENTS.md), [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/CLAUDE.md), [STATUS.md](STATUS.md) y [HANDOFF.md](HANDOFF.md) antes de consultar el histórico. El HANDOFF global indica la secuencia vigente; las fichas específicas conservan la continuidad local y referencias históricas. Consultar [DECISIONS](DECISIONS.md), [hoja de ruta](Hoja-de-ruta.md) y [registro maestro](Registro-maestro-de-cambios.csv) según alcance. [Acta de continuidad](Pruebas-y-validaciones/Acta-continuidad-CAM-196.9.md). La incorporación del protocolo a main requiere autorización expresa.
 
@@ -111,3 +117,6 @@ El propietario aprueba la implantación progresiva. [AGENTS.md](https://github.c
 
 ## Validación de continuidad — CAM-196.9
 [Acta](Pruebas-y-validaciones/Acta-continuidad-CAM-196.9.md): reconstrucción documental satisfactoria, prueba externa pendiente. Siguiente CAM-196.9.1 solo con autorización de entrada en main; después cierre CAM-196.9.2.
+
+## Incorporación autorizada — CAM-196.9.1
+[Commit main](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6b121a739f906fd60a82c767edb015055023709f) y [Pages](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49485044794). Solo tres archivos de entrada; 162 preexistentes idénticos. Ver STATUS y HANDOFF. Siguiente cierre CAM-196.9.2.

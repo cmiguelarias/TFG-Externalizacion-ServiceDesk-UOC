@@ -203,3 +203,6 @@ Workflow y script guardados en rama de protocolo; primera ejecución 49483900446
 
 ## CAM-196.9 — Validación documental de continuidad (15/12/2026)
 [Acta](Pruebas-y-validaciones/Acta-continuidad-CAM-196.9.md): recorrido desde protocolo, 18 documentos, 15 versiones/huellas, 160 CAM previos, 24 decisiones, 12 impactos AC. Entrada vigente priorizada en índice. Maestro 161 filas, 16 campos e IDs únicos. Prueba externa pendiente; sin nueva CI ni cambios en main. Siguiente CAM-196.9.1 previa autorización expresa; después cierre.
+
+## CAM-196.9.1 — Publicación autorizada del protocolo (15/12/2026)
+[Main 6b121a73](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6b121a739f906fd60a82c767edb015055023709f): AGENTS y CLAUDE añadidos, README ampliado; 162 archivos previos idénticos. Pages 49485044794: Correcto, commit 6b121a73; ejecución completa exitosa. Maestro 162 filas, 16 campos e IDs únicos. Sin cambios funcionales, workflows, permisos o documentos académicos. Siguiente CAM-196.9.2.

@@ -10,7 +10,7 @@ Clasificación: **vigente** = criterio adoptado; **histórica** = evidencia de u
 | --- | --- | --- |
 | DEC-001 | GitHub es fuente principal de conocimiento; las conversaciones no sustituyen repositorio. Protocolo único AGENTS y referencia CLAUDE; consulta previa y documentación posterior. | Vigente · CAM-196.0–1, aprobación del propietario |
 | DEC-002 | Reutilizar Evolucion-del-proyecto en desarrollo-scsp-6.0; no fusionar íntegramente esa rama histórica con main. Referencias entre ramas y mismo CAM. | Vigente · CAM-196.1–2 |
-| DEC-003 | Una memoria específica por aplicación (ETP, SCSP, EVA, CMIS y GTC, futuras), para sus tres entornos; reutilizar manuales existentes. | Vigente como diseño documental aprobado; implantación CAM-196.6 pendiente |
+| DEC-003 | Una memoria específica por aplicación (ETP, SCSP, EVA, CMIS y GTC, futuras), para sus tres entornos; reutilizar manuales existentes. | Vigente · implantación documental CAM-196.6 completada |
 | DEC-004 | Diferenciar PRO, BETA y LAB; comenzar evoluciones en BETA salvo indicación expresa. No promover PRO ni cambiar permisos/workflows sin autorización. | Vigente · CAM-47,160,196.1 |
 | DEC-005 | Conservar versiones históricas, rutas, formatos, datos y mecanismos de reversión; no eliminar ni renumerar. Copia previa cuando afecte datos; validar migración y restauración. | Vigente · CAM-56,63,73,81,89,119,142 |
 | DEC-006 | Los cambios documentales en main pueden activar Pages. Protocolo en rama de trabajo y publicación posterior explícita; evitar modificaciones no autorizadas de comunes que afecten PRO. | Vigente · CAM-196.1–2; STATUS AUD-11 |
@@ -85,3 +85,6 @@ El núcleo GTC PRO/BETA en main 5383cf54 es idéntico por comparación textual; 
 
 ## Evidencia DEC-024 — CAM-196.8 (15/12/2026)
 [Workflow](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/.github/workflows/documentation-validation.yml) informativo, permisos de lectura, activación limitada. [Ejecución correcta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49483931757) y limitaciones en DEPLOYMENT/SECURITY. No establece protección obligatoria ni autorización automática.
+
+## Evidencia DEC-001/002/004 — CAM-196.9.1
+Autorización expresa del propietario para tres entradas en main y posible Pages documental. [AGENTS vigente](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/AGENTS.md), [CLAUDE](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/CLAUDE.md) y [README](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/README.md), [commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6b121a739f906fd60a82c767edb015055023709f). No se amplía autorización funcional ni se modifica DEC-024: validador en rama de trabajo. Las referencias previas a protocolo pendiente de publicar son históricas.

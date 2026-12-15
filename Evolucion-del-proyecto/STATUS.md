@@ -1,6 +1,6 @@
 # STATUS — Estado global vigente del ecosistema
 
-**Corte:** 15/12/2026 · CAM-196.9. **Fuente técnica contrastada:** [main 5383cf5](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/5383cf54eee7c218f5c4e369cacaf503662b8a8b). Esta ficha describe el estado a ese corte; comprobar de nuevo rama, archivos y despliegues antes de intervenir. No sustituye código, CAM ni evidencia de pruebas. Consultar [HANDOFF](HANDOFF.md), [índice](README.md) y [hoja de ruta](Hoja-de-ruta.md).
+**Corte:** 15/12/2026 · CAM-196.9.1. **Fuente técnica contrastada (aplicaciones, sin cambios tras incorporación documental):** [main 5383cf5](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/5383cf54eee7c218f5c4e369cacaf503662b8a8b). Esta ficha describe el estado a ese corte; comprobar de nuevo rama, archivos y despliegues antes de intervenir. No sustituye código, CAM ni evidencia de pruebas. Consultar [HANDOFF](HANDOFF.md), [índice](README.md) y [hoja de ruta](Hoja-de-ruta.md).
 
 ## 1. Aplicaciones y entornos
 
@@ -12,7 +12,7 @@
 | CMIS | CMIS/ · 1.1 | CMIS-BETA/ · 1.1-dev.13 | CMIS-LAB/ · 0.1-dev.2 |
 | GTC | GTC/ · 3.1 | GTC-BETA/ · 3.1-dev.12 | GTC-LAB/ · 0.1-dev.2 |
 
-Los identificadores se contrastaron en los 15 entornos leyendo index.html o App.tsx (CMIS PRO/BETA) en el commit indicado. No son resultados de pruebas funcionales en navegador. Base de acceso: https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/ ; añadir la ruta correspondiente. No se modifican versiones funcionales en CAM-196.9.
+Los identificadores se contrastaron en los 15 entornos leyendo index.html o App.tsx (CMIS PRO/BETA) en el commit indicado. No son resultados de pruebas funcionales en navegador. Base de acceso: https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/ ; añadir la ruta correspondiente. No se modifican versiones funcionales en CAM-196.9.1.
 
 - ETP: portal de acceso, catálogo y centro documental; el registro remoto es fuente principal. Respaldo integrado de 143 filas por entorno.
 - SCSP: control/seguimiento de proyecto; manual propuesto Anexo 13.
@@ -28,6 +28,7 @@ Los identificadores se contrastaron en los 15 entornos leyendo index.html o App.
 | [CI CAM-192.2](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400137892) | Correcta; alcance, sintaxis y compilación en rama específica |
 | [Pages CAM-192.7](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49401215969) | Correcto, commit 25268725 |
 | [Pages CAM-195](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49402113419) | Correcto, commit 5383cf54 |
+| [Pages CAM-196.9.1](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49485044794) | Correcto, commit 6b121a73; ejecución completa exitosa. Solo documentación, sin promoción funcional. |
 | CAM-195: conformidad visual comunicada por el propietario | Favorable para corrección de cabecera CMIS; sin acta individual adjunta |
 | Aceptación manual global | Pendiente; consultar [informe de cierre](Informes-de-version/Cierre-homogeneizacion-CAM-192.9.md) |
 
@@ -35,10 +36,10 @@ No se acredita disponibilidad continua, conformidad WCAG, conservación comproba
 
 ## 3. Estado del conocimiento
 
-- Protocolo [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/AGENTS.md), [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/CLAUDE.md): rama de trabajo, commit de protocolo 331c2eb9, rama actual 48ad8ba6 con validador; integración a main no autorizada todavía.
+- Protocolo vigente [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/AGENTS.md), [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/CLAUDE.md), [README](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/README.md) incorporado con autorización expresa en [main 6b121a73](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6b121a739f906fd60a82c767edb015055023709f). Rama histórica cam-196-knowledge-protocol 48ad8ba6 conservada con validador informativo; no es punto de entrada vigente.
 - Documentación operativa: rama desarrollo-scsp-6.0, carpeta Evolucion-del-proyecto/. No fusionarla íntegramente con main.
-- Maestro CAM: 161 registros de evolución al cierre de CAM-196.9, 16 campos, IDs únicos; preservados los registros previos y CAM-01–46 de línea base. CAM-192.9 y CAM-195 reconciliados; no se rellenan otros saltos sin evidencia.
-- Estado de instantáneas ETP: 143 filas en cada entorno, diferencia de 18 filas respecto al corte del maestro; no actualizar main sin autorización. El acceso remoto apunta al maestro de la rama documental.
+- Maestro CAM: 162 registros de evolución al cierre de CAM-196.9.1, 16 campos, IDs únicos; preservados los registros previos y CAM-01–46 de línea base. CAM-192.9 y CAM-195 reconciliados; no se rellenan otros saltos sin evidencia.
+- Estado de instantáneas ETP: 143 filas en cada entorno, diferencia de 19 filas respecto al corte del maestro; no actualizar main sin autorización. El acceso remoto apunta al maestro de la rama documental.
 - [DECISIONS](DECISIONS.md) creado; [ARCHITECTURE](ARCHITECTURE.md) y [DATA_MODEL](DATA_MODEL.md) creados; [DEPLOYMENT](DEPLOYMENT.md) y [SECURITY](SECURITY.md) creados; memorias [ETP](Aplicaciones/ETP/README.md), [SCSP](Aplicaciones/SCSP/README.md), [EVA](Aplicaciones/EVA/README.md), [CMIS](Aplicaciones/CMIS/README.md) y [GTC](Aplicaciones/GTC/README.md) creadas; [memoria de infraestructura común](Infraestructura-comun/README.md) creada; trazabilidad académica y manual CMIS provisional preparados; incorporación final PEC4 pendiente; validador documental informativo creado y ejecutado en rama de protocolo; consultar hoja de ruta. Reutilizar manuales, pruebas y documentación existentes.
 
 ## 4. Incidencias y riesgos abiertos (equivalente a KNOWN_ISSUES)
@@ -47,10 +48,10 @@ Prioridades orientativas de auditoría, no resultados contractuales. Cada correc
 
 | ID auditoría | Estado al corte / acción pendiente | Prioridad |
 | --- | --- | --- |
-| AUD-01 / 14 | Protocolo y continuidad creados en ramas de trabajo; punto de entrada en main pendiente de autorización. Memorias específicas y comunes creadas; reconstrucción documental verificada en esta sesión; falta punto de entrada en main y prueba externa con otros clientes. | Alta |
+| AUD-01 / 14 | Punto de entrada en main autorizado, incorporado y verificado; memorias específicas y comunes disponibles. Descubribilidad documental resuelta; prueba externa con otros clientes IA pendiente. | Parcialmente resuelto |
 | AUD-02 | README principal aún referencia Figma como acceso principal CMIS. Revisar referencia sin eliminar antecedente. | Media |
 | AUD-03 | Contador histórico de 21 filas conservado; entrada vigente priorizada al principio del índice. No usar cifra histórica como actual. | Media |
-| AUD-04 | Instantáneas ETP 143 frente a 161; mantener consulta remota, actualizar respaldo solo con autorización. | Media |
+| AUD-04 | Instantáneas ETP 143 frente a 162; mantener consulta remota, actualizar respaldo solo con autorización. | Media |
 | AUD-05 | CAM-192.9 y CAM-195 reconciliados en maestro; cierre documental de este hallazgo. | Resuelto |
 | AUD-06 | Saltos CAM restantes: investigar ramas y commits; no inventar ni renumerar. | Media |
 | AUD-07 | 52 ramas al corte (51 antes de crear rama del protocolo). Inventariar función e histórico sin borrar. | Media |
@@ -75,7 +76,7 @@ Prioridades orientativas de auditoría, no resultados contractuales. Cada correc
 
 ## 5. Trabajo pendiente y alcance académico
 
-Siguiente actuación de implantación: CAM-196.9.1 — incorporación selectiva del protocolo a main, pendiente de autorización expresa; reconstrucción documental verificada en CAM-196.9, según [Hoja de ruta](Hoja-de-ruta.md). Después CAM-196.9.2 cierre; prueba externa con otros clientes IA pendiente. Correcciones de aplicaciones, aceptación global, consolidación final PEC4 y aprobación de manual CMIS siguen pendientes; la memoria y PDF originales no se han modificado. [Propuesta de revisión académica](Revision-memoria-CAM-192.8.md).
+Siguiente actuación de implantación: CAM-196.9.2 — cierre de implantación y registro de pendientes; protocolo ya incorporado a main, según [Hoja de ruta](Hoja-de-ruta.md). Prueba externa con otros clientes IA pendiente. Correcciones de aplicaciones, aceptación global, consolidación final PEC4 y aprobación de manual CMIS siguen pendientes; la memoria y PDF originales no se han modificado. [Propuesta de revisión académica](Revision-memoria-CAM-192.8.md).
 
 Actualizar este documento tras intervenciones significativas, únicamente con hechos comprobados y referencias. El historial completo permanece en CAM y Git; no duplicarlo aquí.
 
@@ -84,3 +85,6 @@ Actualizar este documento tras intervenciones significativas, únicamente con he
 
 ## Validación de continuidad CAM-196.9
 [Acta](Pruebas-y-validaciones/Acta-continuidad-CAM-196.9.md) recoge 10 comprobaciones documentales satisfactorias (una con mejora del índice) y dos pendientes: prueba externa y publicación autorizada. Corte previo de 160 registros, 24 decisiones, 12 impactos AC, cinco memorias y 15 referencias de fuentes coincidentes. No nueva CI ni pruebas funcionales; el maestro ahora contiene 161 filas. No implica que otros clientes carguen automáticamente el protocolo.
+
+## Incorporación autorizada — CAM-196.9.1
+[Commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/6b121a739f906fd60a82c767edb015055023709f) contiene exclusivamente AGENTS.md, CLAUDE.md y ampliación README.md. Comparación de árboles: 162 archivos preexistentes idénticos, 0 eliminaciones, README original íntegro. [Pages](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49485044794): Correcto, commit 6b121a73; ejecución completa exitosa. No se ejecutan nuevas pruebas funcionales ni se amplían permisos. Las referencias históricas al protocolo de la rama de trabajo deben interpretarse como antecedentes; seguir main y HANDOFF global. El validador sigue en rama de trabajo.
