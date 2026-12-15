@@ -1,0 +1,123 @@
+name: CAM-198.7.3 - Validar CMIS-PRO sin publicar
+on:
+  push:
+    branches:
+      - cam-198-cmis-pro-1.2
+    paths:
+      - CMIS-src/**
+      - .github/workflows/cmis-pro-validation.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cmis-pro-validation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/cam-198-cmis-pro-1.2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: CMIS-src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Identificar fuente y entorno
+        run: |
+          git rev-parse HEAD
+          node --version
+          test -f pnpm-lock.yaml
+      - name: Pruebas nativas de protección y aislamiento PRO
+        run: |
+          set -o pipefail
+          node --experimental-strip-types --test tests/measurement-protection.test.mjs tests/production-isolation.test.mjs | tee "$RUNNER_TEMP/cmis-pro-tests.txt"
+          grep -Eq '^# tests 43$|^ℹ tests 43$' "$RUNNER_TEMP/cmis-pro-tests.txt"
+          grep -Eq '^# pass 43$|^ℹ pass 43$' "$RUNNER_TEMP/cmis-pro-tests.txt"
+          grep -Eq '^# fail 0$|^ℹ fail 0$' "$RUNNER_TEMP/cmis-pro-tests.txt"
+      - name: Instalar dependencias bloqueadas
+        run: npx --yes pnpm@10.34.3 install --frozen-lockfile
+      - name: Verificar catálogo, datos iniciales y aislamiento
+        run: |
+          node --experimental-strip-types --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { CMIS_CATALOG } from './src/catalog.ts';
+          import { initialData, INITIAL_CSV } from './src/data.ts';
+          import { validMeasurements } from './src/measurement-protection.mjs';
+          assert.equal(CMIS_CATALOG.length,57);
+          assert.equal(new Set(CMIS_CATALOG.map(x=>x.id)).size,57);
+          for(const [family,count] of [['ANS',20],['OLA',6],['KPI',31]]) assert.equal(CMIS_CATALOG.filter(x=>x.family===family).length,count);
+          assert.equal(initialData.length,24);
+          assert.equal(new Set(initialData.map(x=>x.year+'-'+x.month)).size,24);
+          assert.equal(initialData.find(x=>x.year===2027&&x.month===4).opened,1245);
+          const headers=INITIAL_CSV.split('\n')[0].split(';');
+          assert.equal(headers.length,105);
+          assert.ok(validMeasurements(initialData,headers));
+          console.log('57 indicadores, 24 periodos y 105 campos compatibles.');
+          JS
+          if test -f tests/validation.mjs; then
+            node --experimental-strip-types tests/validation.mjs
+          else
+            echo "No existe tests/validation.mjs en PRO; no se atribuye ejecución de esa regresión."
+          fi
+      - name: Compilar Vite
+        run: npx --yes pnpm@10.34.3 build
+      - name: Conservar once referencias comunes y validar salida
+        run: |
+          python - <<'PY'
+          import pathlib,re,hashlib
+          p=pathlib.Path('dist')
+          html=(p/'index.html').read_text()
+          source=pathlib.Path('index.html').read_text()
+          published=pathlib.Path('../CMIS/index.html').read_text()
+          expected=['environment','header','sidebar','buttons','forms','preferences','tables','indicators','dialogs','data-actions','accessibility']
+          pattern=r'<link rel="stylesheet" href="\.\./UI-Common/([^"]+)\.css"\s*/?>'
+          assert re.findall(pattern,source)==expected
+          assert re.findall(pattern,published)==expected
+          found=re.findall(pattern,html)
+          assert found==[n for n in expected if n in found],found
+          assert len(found)==len(set(found))
+          if found!=expected:
+              html=re.sub(pattern,'',html)
+              assert '</head>' in html
+              html=html.replace('</head>',''.join('  <link rel="stylesheet" href="../UI-Common/'+n+'.css">\n' for n in expected)+'</head>',1)
+              (p/'index.html').write_text(html)
+          assert re.findall(pattern,html)==expected
+          for n in expected: assert (pathlib.Path('../UI-Common')/(n+'.css')).is_file()
+          assert '<title>CMIS · Cuadro de Mando Integral del Servicio</title>' in html
+          assert 'noindex, nofollow' in html
+          assert not re.search(r'(src|href)="/(?:assets|src)/',html)
+          assert './cmis-logo.svg' in html
+          for name in ['favicon.png','cmis-logo.svg']:
+              assert (p/name).read_bytes()==(pathlib.Path('../CMIS')/name).read_bytes(),name
+          scripts=re.findall(r'<script[^>]+src="([^"]+)"',html)
+          assert scripts
+          for name in scripts:
+              assert name.startswith('./assets/') and (p/name).is_file(),name
+          css=re.findall(r'href="(\./assets/[^"]+\.css)"',html)
+          assert css and all((p/name).is_file() for name in css)
+          js='\n'.join((p/name).read_text() for name in scripts)
+          for token in ['Producción académica','1.2','CMIS-PROD:cmis-mediciones-v2','CMIS-PROD:measurement-log-v1','CMIS-PROD:cmis-informes-v1','CMIS-measurements-backup','backup-v1','pending-v1','quarantine-v1']:
+              assert token in js,token
+          assert 'CMIS-BETA:' not in js
+          print('Once referencias UI-Common, identidad PRO y recursos verificados.')
+          for f in sorted(p.rglob('*')):
+              if f.is_file():
+                  b=f.read_bytes()
+                  print(f.relative_to(p),len(b),'sha256='+hashlib.sha256(b).hexdigest(),'gitblob='+hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest())
+          PY
+          git diff --exit-code
+      - name: Archivar compilación validada sin publicar
+        uses: actions/upload-artifact@v4
+        with:
+          name: CMIS-PRO-CAM-198-${{ github.sha }}
+          path: CMIS-src/dist/
+          if-no-files-found: error
+          retention-days: 14
