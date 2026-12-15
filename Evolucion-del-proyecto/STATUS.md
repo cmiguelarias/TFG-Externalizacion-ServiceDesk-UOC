@@ -76,7 +76,7 @@ Prioridades orientativas de auditoría, no resultados contractuales. Cada correc
 
 ## 5. Trabajo pendiente y alcance académico
 
-Implantación documental cerrada mediante CAM-196.9.2; siguiente actuación: prueba externa de continuidad; protocolo ya incorporado a main, según [Hoja de ruta](Hoja-de-ruta.md). Prueba externa con otros clientes IA pendiente. Correcciones de aplicaciones, aceptación global, consolidación final PEC4 y aprobación de manual CMIS siguen pendientes; la memoria y PDF originales no se han modificado. [Propuesta de revisión académica](Revision-memoria-CAM-192.8.md).
+Implantación documental cerrada mediante CAM-196.9.2; siguiente actuación: prueba externa de continuidad; protocolo ya incorporado a main, según [Hoja de ruta](Hoja-de-ruta.md). Prueba externa con Claude satisfactoria (CAM-196.9.3); pendiente con otros clientes IA. Correcciones de aplicaciones, aceptación global, consolidación final PEC4 y aprobación de manual CMIS siguen pendientes; la memoria y PDF originales no se han modificado. [Propuesta de revisión académica](Revision-memoria-CAM-192.8.md).
 
 Actualizar este documento tras intervenciones significativas, únicamente con hechos comprobados y referencias. El historial completo permanece en CAM y Git; no duplicarlo aquí.
 
