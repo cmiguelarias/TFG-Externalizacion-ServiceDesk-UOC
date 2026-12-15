@@ -1,11 +1,13 @@
 # HANDOFF — Continuidad global del proyecto
 
-**Fecha:** 15/12/2026. **Última actuación:** CAM-197.2 — incorporación del respaldo ETP-BETA a main.
+**Fecha:** 15/12/2026. **Última actuación:** CAM-197.2.1 — confirmación de Pages; aceptación BETA pendiente.
 
 ## Cómo continuar
 Leer [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/AGENTS.md), [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/CLAUDE.md), [STATUS](STATUS.md), [índice](README.md), [DECISIONS](DECISIONS.md), [CAM](Registro-maestro-de-cambios.csv), [historial](CHANGELOG.md) y [hoja de ruta](Hoja-de-ruta.md).
 
 ## Último resultado
+CAM-197.2.1 (15/12/2026): confirmación posterior de [Pages 49572990613](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49572990613), ejecución completed/success; build, report-build-status y deploy completed/success. main sigue en e7f7f2f244c2daa0369e0e6e82471656e4446f99. Intento de acceso directo desde entorno de prueba sin resolución DNS (curl código 6); no se pudo abrir la aplicación real ni ejecutar pruebas de navegador. No atribuir el fallo de acceso a Pages. P11–P13 y aceptación funcional siguen pendientes; comprobar desde sesión privada del propietario o navegador con acceso. Sin cambios en aplicaciones ni nueva publicación. Maestro 168 tras registrar esta comprobación; respaldo BETA 165, PRO 143.
+
 CAM-197.2 (15/12/2026): autorizada la actuación BETA mediante conformidad del propietario al siguiente paso. [Commit main](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/e7f7f2f244c2daa0369e0e6e82471656e4446f99) idéntico al candidato 09208ff6e03b617de8b3b3f92af2f39af3f75740; diff exclusivamente ETP-BETA/index.html, dos líneas modificadas. El parser ejecutado coincide textualmente con evoParse del HTML: 165 filas, 16 campos, IDs únicos, coincidencia con maestro y rechazo de CSV incorrecto; 143 registros previos conservados. Consulta remota, almacenamiento, diseño y versión funcional sin cambios. Pages 49572990613 observado in_progress; conclusión pendiente. No se acredita aún despliegue satisfactorio. [Evidencia Pages](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49572990613). No se ha realizado prueba de navegador, red o aceptación funcional. Maestro 167 registros al cierre; respaldo BETA en main 165 (diferencia 2), PRO 143 (diferencia 24); LAB sin registro equivalente.
 
 CAM-197.1 (15/12/2026): T-ETP-01 preparado en rama cam-197-etp-snapshot, [commit candidato](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/09208ff6e03b617de8b3b3f92af2f39af3f75740). Fuente fijada al [maestro de 165 registros](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/16ed0dc1b3532c6fb6bec5b2cec117ad36eb01c8/Evolucion-del-proyecto/Registro-maestro-de-cambios.csv). Ambos HTML publicados contienen 143 filas idénticas a las correspondientes del maestro; 22 ausentes, ninguna eliminada o alterada. LAB no tiene registro equivalente. Candidato BETA: solo constante EVO_SNAPSHOT y mensaje inicial (165 registros, corte CAM-196.9.4); decodificación JSON idéntica al maestro y resto del HTML idéntico. Sin cambio de versión, almacenamiento, consulta remota o catálogo. Sin publicación ni pruebas de navegador/CI. Maestro ahora 166; candidato 165 (diferencia 1 por trazabilidad de esta actuación); publicados 143 (diferencia 23).
@@ -18,7 +20,7 @@ CAM-196.9.4 (15/12/2026): ChatGPT recuperó la actuación de Claude desde AGENTS
 Maestro 165 registros; respaldo ETP 143 (diferencia 22); cinco memorias y comunes conservados. [Acta](Pruebas-y-validaciones/Acta-continuidad-CAM-196.9.md).
 
 ## Siguiente paso
-Siguiente: comprobar Pages si aún pendiente y realizar aceptación manual ETP-BETA (consulta remota y respaldo ante fallo de red, filtros y revisión personal). CAM-197.3: preparar actualización PRO y promover únicamente con autorización expresa. PEC4 y QA siguen prioritarias.
+Siguiente: aceptación manual ETP-BETA: abrir página, confirmar consulta remota, buscar CAM-196.9.4, probar filtro, marcar/revertir revisión de prueba y simular fallo bloqueando solo solicitud del CSV remoto en sesión privada. Criterio: respaldo inicial de 165 registros y mensaje de contingencia. No promover PRO sin aceptación y autorización expresa CAM-197.3.
 
 ## Antecedente (CAM-196.9.1)
 # HANDOFF — Continuidad global del proyecto
