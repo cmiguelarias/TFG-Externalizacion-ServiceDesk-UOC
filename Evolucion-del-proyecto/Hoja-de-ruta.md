@@ -118,7 +118,7 @@ Esta sección es el índice de tareas (equivalente TODO); consultar [STATUS](STA
 | T-REG-01 | Pendiente | Reconciliar saltos CAM con evidencia; inventario de ramas y PR #16–21; AUD-06–08; no borrar ni cerrar automáticamente |
 | T-QA-01 | Pendiente | Aceptación manual global: navegación, persistencia, recuperación, importación/exportación, móvil y accesibilidad; informe CAM-192.9 |
 | T-LAB-01 | Propuesta no implantada | CAM-97,165–169: SharePoint, Entra y Graph; requiere permisos, autorización y pruebas, sin secretos |
-| T-TFG-01 | Pendiente | Revisar memoria, anexos 10/12 y manuales propuestos 13–16/CMIS, figuras/tablas, visor/descarga y ScreenTips; no sustituir entregables sin autorización |
+| T-TFG-01 | Aplazada temporalmente por el propietario; pendiente de reanudación | Revisar memoria, anexos 10/12 y manuales propuestos 13–16/CMIS, figuras/tablas, visor/descarga y ScreenTips; no sustituir entregables sin autorización |
 
 **Completadas en esta fase:** auditoría, protocolo en rama de trabajo, estado global, continuidad inicial, reconciliación CAM-192.9/195 y registro de decisiones. Las hojas de ruta y tareas históricas se conservan; su estado histórico no equivale a prioridad actual. No iniciar mejoras funcionales hasta indicación del propietario.
 
@@ -242,3 +242,21 @@ Siguiente CAM-198.8: cierre técnico/documental de la evolución y actualizació
 ## CAM-198.8 — Cierre técnico/documental CMIS
 CAM-198.8 (15/12/2026): cierre técnico/documental del incremento T-CMIS-03 / AUD-23, PRO 1.2 y BETA 1.1-dev.14 publicadas, LAB intacto. Pages PRO 49585350320 confirmado nuevamente, tres jobs correctos. CI BETA 34/34 y PRO 43/43; aceptación parcial BETA comunicada, aceptación PRO y recuperación en navegador pendientes. [Acta de cierre](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/desarrollo-scsp-6.0/Evolucion-del-proyecto/Pruebas-y-validaciones/Acta-cierre-CAM-198-CMIS.md) con diez controles pendientes y riesgos; actualizados manual CMIS provisional, adendas 10/12 y propuesta PEC4. Sin cambios en main, aplicaciones, workflows, datos ni entregables originales. Maestro 187 al cierre.
 Siguiente: priorizar T-TFG-01 (PEC4), contrastar memoria real, consolidar anexos y enlaces; T-QA-01 conserva pruebas pendientes. Otras correcciones técnicas según prioridad y autorización, sin regenerar instantáneas ETP por cada CAM.
+
+## Planificación técnica vigente — CAM-196.9.5 (15/12/2026)
+Decisión vigente del propietario: aplazar temporalmente revisión académica CAM-199/T-TFG-01 (no cancelada); preservar plazo académico y retomar con memoria definitiva cuando indique. Priorizar CAM-200.1, análisis de aislamiento de preferencias/favoritos ETP PRO/BETA sin modificar producción; primero lectura y comprobación de claves, compatibilidad y riesgos. CAM-200 a CAM-209 son identificadores propuestos/reservados en planificación, no actuaciones ejecutadas ni autorización de publicación. T-QA-01 sigue abierto. Antes de continuar, efectuar prueba de actualización de conocimiento en Claude sin sincronización manual; si no detecta cambio, sincronizar fuente documental y repetir. No regenerar instantáneas ETP por cada CAM.
+
+| CAM reservado (propuesta) | Ámbito | Prioridad | Tarea existente | Alcance |
+| --- | --- | --- | --- | --- |
+| CAM-200 | ETP | Alta | T-ETP-02 / AUD-16 | Separar preferencias, favoritos y revisión documental PRO/BETA; conservar claves antiguas y diseñar migración compatible; comenzar CAM-200.1 en lectura. |
+| CAM-201 | SCSP | Alta | T-SCSP-02 / AUD-20; T-CMIS-01 / AUD-15 | Contrastar validadores EVA/GTC, enlace CMIS y contratos de intercambio; no ampliar exportación PRO sin autorización. |
+| CAM-202 | LAB | Alta | T-COM-02 / AUD-26 | Protección, copias, recuperación de corrupción, cuota y límite de fusión, con datos ficticios. |
+| CAM-203 | CMIS | Media | Riesgo residual CAM-198.8 | Analizar selector de servicio inválido y prevenir escritura en ámbito equivocado, inicialmente BETA. |
+| CAM-204 | SCSP | Media | T-SCSP-03 / AUD-21 | Verificar y ampliar cobertura de copias del histórico CMIS BETA adicional. |
+| CAM-205 | ETP, SCSP, EVA, GTC | Media | T-ETP-03, T-SCSP-01, T-EVA-01, T-GTC-01 / AUD-18,19,22,24 | Corregir metadatos de título e identificadores; no cambiar lógica. |
+| CAM-206 | CMIS | Media | T-COM-01 / AUD-25; T-CMIS-02 / AUD-17 | Revisar paridad CSS y consumidores, correspondencia fuente/compilado y regresiones; no igualar estilos a ciegas. |
+| CAM-207 | Todas | Alta | T-QA-01 | Validación funcional global y regresión, incluidos controles pendientes de CMIS; los casos críticos pueden adelantarse. |
+| CAM-208 | ETP | Media | Mantenimiento T-ETP-01; AUD-02 y referencias | Revisar catálogo, enlaces y registro de evolución; actualizar respaldo solo si se autoriza. |
+| CAM-209 | GitHub | Baja | T-REG-01 / AUD-06–08; AUD-09–11 | Inventariar ramas, PR #16–21 y workflows/protección en lectura; no cerrar, borrar ni cambiar permisos sin autorización. |
+
+La tabla amplía y enlaza tareas existentes, no las sustituye ni duplica el registro CAM. AUD-09–11, AUD-02, revisión académica y riesgos restantes no se cierran por esta planificación. SharePoint/Entra/Graph sigue propuesta futura LAB. Codex, Gemini y Copilot no ensayados en esta actuación.
