@@ -212,3 +212,10 @@ Universitat Oberta de Catalunya (UOC)
 ---
 
 *Repositorio documental complementario del Trabajo Final de Grado.*
+
+
+## Gestión permanente del conocimiento y continuidad entre IA
+
+Desde CAM-196.9.1 (15/12/2026), [AGENTS.md](./AGENTS.md) es el punto de entrada permanente del protocolo común; [CLAUDE.md](./CLAUDE.md) remite a él. Consultar primero [estado vigente](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/desarrollo-scsp-6.0/Evolucion-del-proyecto/STATUS.md) y [continuidad HANDOFF](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/desarrollo-scsp-6.0/Evolucion-del-proyecto/HANDOFF.md), después el [índice documental](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/desarrollo-scsp-6.0/Evolucion-del-proyecto/README.md), las [decisiones](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/desarrollo-scsp-6.0/Evolucion-del-proyecto/DECISIONS.md), la [hoja de ruta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/desarrollo-scsp-6.0/Evolucion-del-proyecto/Hoja-de-ruta.md) y el [registro maestro CAM](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/desarrollo-scsp-6.0/Evolucion-del-proyecto/Registro-maestro-de-cambios.csv). La documentación operativa y las memorias de las cinco aplicaciones permanecen en la rama `desarrollo-scsp-6.0`; no fusionarla íntegramente con main. El validador informativo permanece en `cam-196-knowledge-protocol`.
+
+La incorporación es exclusivamente documental y no modifica las aplicaciones, sus datos, versiones, entornos, workflows ni los recursos académicos originales. Las publicaciones funcionales en PRO siguen requiriendo autorización expresa. Los clientes de IA que no lean las instrucciones automáticamente deben consultarlas explícitamente.
