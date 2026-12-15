@@ -1,11 +1,13 @@
 # HANDOFF — Continuidad global del proyecto
 
-**Fecha:** 15/12/2026. **Última actuación:** CAM-197.2.1 — confirmación de Pages; aceptación BETA pendiente.
+**Fecha:** 15/12/2026. **Última actuación:** CAM-197.3 — candidato PRO aislado; aceptación BETA y publicación pendientes.
 
 ## Cómo continuar
 Leer [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/AGENTS.md), [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/CLAUDE.md), [STATUS](STATUS.md), [índice](README.md), [DECISIONS](DECISIONS.md), [CAM](Registro-maestro-de-cambios.csv), [historial](CHANGELOG.md) y [hoja de ruta](Hoja-de-ruta.md).
 
 ## Último resultado
+CAM-197.3 (15/12/2026): candidato PRO preparado en rama cam-197-3-etp-pro-snapshot, [commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/9693b5279b4b24107cdde672aac40035f2a4ac6f). Instantánea de 168 registros fijada al [maestro](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/baf6dabfda788cd1649e1a6d55a8121f1a658180/Evolucion-del-proyecto/Registro-maestro-de-cambios.csv). 16 campos, IDs únicos, todos los 143 registros PRO y 165 BETA conservados. Decodificación JSON idéntica al maestro de corte. Diff exclusivamente ETP/index.html, constante EVO_SNAPSHOT y mensaje de corte; resto HTML idéntico. Sin cambio de versión, datos locales, diseño o lógica. main permanece en e7f7f2f244c2daa0369e0e6e82471656e4446f99; no se ha publicado PRO ni ejecutado CI o pruebas de navegador. Aceptación BETA no confirmada por el propietario; no se presume superada. Maestro 169 al cierre, candidato 168, PRO publicado 143, BETA 165.
+
 CAM-197.2.1 (15/12/2026): confirmación posterior de [Pages 49572990613](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49572990613), ejecución completed/success; build, report-build-status y deploy completed/success. main sigue en e7f7f2f244c2daa0369e0e6e82471656e4446f99. Intento de acceso directo desde entorno de prueba sin resolución DNS (curl código 6); no se pudo abrir la aplicación real ni ejecutar pruebas de navegador. No atribuir el fallo de acceso a Pages. P11–P13 y aceptación funcional siguen pendientes; comprobar desde sesión privada del propietario o navegador con acceso. Sin cambios en aplicaciones ni nueva publicación. Maestro 168 tras registrar esta comprobación; respaldo BETA 165, PRO 143.
 
 CAM-197.2 (15/12/2026): autorizada la actuación BETA mediante conformidad del propietario al siguiente paso. [Commit main](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/e7f7f2f244c2daa0369e0e6e82471656e4446f99) idéntico al candidato 09208ff6e03b617de8b3b3f92af2f39af3f75740; diff exclusivamente ETP-BETA/index.html, dos líneas modificadas. El parser ejecutado coincide textualmente con evoParse del HTML: 165 filas, 16 campos, IDs únicos, coincidencia con maestro y rechazo de CSV incorrecto; 143 registros previos conservados. Consulta remota, almacenamiento, diseño y versión funcional sin cambios. Pages 49572990613 observado in_progress; conclusión pendiente. No se acredita aún despliegue satisfactorio. [Evidencia Pages](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49572990613). No se ha realizado prueba de navegador, red o aceptación funcional. Maestro 167 registros al cierre; respaldo BETA en main 165 (diferencia 2), PRO 143 (diferencia 24); LAB sin registro equivalente.
@@ -20,7 +22,7 @@ CAM-196.9.4 (15/12/2026): ChatGPT recuperó la actuación de Claude desde AGENTS
 Maestro 165 registros; respaldo ETP 143 (diferencia 22); cinco memorias y comunes conservados. [Acta](Pruebas-y-validaciones/Acta-continuidad-CAM-196.9.md).
 
 ## Siguiente paso
-Siguiente: aceptación manual ETP-BETA: abrir página, confirmar consulta remota, buscar CAM-196.9.4, probar filtro, marcar/revertir revisión de prueba y simular fallo bloqueando solo solicitud del CSV remoto en sesión privada. Criterio: respaldo inicial de 165 registros y mensaje de contingencia. No promover PRO sin aceptación y autorización expresa CAM-197.3.
+Siguiente: completar aceptación manual BETA (P11–P13 y respaldo ante fallo de red), obtener autorización expresa de publicación PRO y solo entonces incorporar el candidato exclusivamente ETP/index.html a main; comprobar alcance y Pages. No promover por conformidad genérica con el siguiente paso. PEC4 y QA siguen prioritarias.
 
 ## Antecedente (CAM-196.9.1)
 # HANDOFF — Continuidad global del proyecto
