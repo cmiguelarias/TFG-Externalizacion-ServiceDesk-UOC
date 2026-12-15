@@ -1,0 +1,38 @@
+name: Validación documental informativa
+on:
+  push:
+    branches: [cam-196-knowledge-protocol]
+    paths:
+      - '.github/workflows/documentation-validation.yml'
+      - 'scripts/validate-documentation.mjs'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'README.md'
+permissions:
+  contents: read
+jobs:
+  documentation:
+    if: github.ref == 'refs/heads/cam-196-knowledge-protocol'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Protocolo (commit del evento)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: protocol
+          persist-credentials: false
+      - name: Documentación vigente
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: desarrollo-scsp-6.0
+          path: documentation
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Código publicado (lectura)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          path: published
+          persist-credentials: false
+      - name: Comprobar estructura y trazabilidad
+        run: node protocol/scripts/validate-documentation.mjs protocol documentation published
