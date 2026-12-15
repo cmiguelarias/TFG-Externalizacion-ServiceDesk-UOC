@@ -77,8 +77,8 @@ Implantación aprobada por el propietario; conservar estructura, historia y ento
 | --- | --- | --- |
 | CAM-196.0 | Realizada | Auditoría inicial y propuesta |
 | CAM-196.1 | Preparada y guardada | AGENTS, CLAUDE, README, referencias y HANDOFF inicial; main pendiente de autorización |
-| CAM-196.2 | Pendiente | STATUS global, continuidad y reconciliación CAM-192.9 y 195; estado de despliegues y pendientes |
-| CAM-196.3 | Pendiente | DECISIONS y planificación/tareas |
+| CAM-196.2 | Realizada | [STATUS](STATUS.md), [HANDOFF](HANDOFF.md), CAM-192.9 y 195 reconciliados; despliegues y pendientes contrastados |
+| CAM-196.3 | Siguiente | DECISIONS y planificación/tareas |
 | CAM-196.4 | Pendiente | Arquitectura, datos e integraciones |
 | CAM-196.5 | Pendiente | Publicación, seguridad y reversión |
 | CAM-196.6 | Pendiente | Memorias específicas de ETP, SCSP, EVA, CMIS y GTC, una por aplicación para sus tres entornos; diseño, pruebas y comunes |

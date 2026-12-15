@@ -35,3 +35,10 @@ El propietario aprueba la implantación progresiva. [AGENTS.md](https://github.c
 - [CHANGELOG](CHANGELOG.md) y [Hoja de ruta](Hoja-de-ruta.md): referencias para historial y planificación. El índice se ampliará a medida que existan STATUS, DECISIONS, ARCHITECTURE, DATA_MODEL, DEPLOYMENT y SECURITY.
 - Se prevé una memoria específica de ETP, SCSP, EVA, CMIS y GTC en Aplicaciones/, reutilizando los manuales, planes de pruebas y fuentes existentes. No habrá un maestro CAM alternativo ni una memoria duplicada por entorno.
 - Documentos actuales adicionales: [Anexo 14](Anexos-revisados/Anexo-14-Diseno-funcional-manual-y-evolucion-ETP.md), [Anexo 15](Anexos-revisados/Anexo-15-Diseno-funcional-manual-y-evolucion-EVA.md), [Anexo 16](Anexos-revisados/Anexo-16-Diseno-funcional-manual-y-evolucion-GTC.md), [revisión de memoria](Revision-memoria-CAM-192.8.md), [informe de cierre técnico](Informes-de-version/Cierre-homogeneizacion-CAM-192.9.md), [intercambio ETP](Integracion/Estándar-intercambio-ETP-v1.md) y [persistencia SharePoint](Integracion/Diseno-persistencia-SharePoint-CAM-97.md).
+
+## Estado vigente — CAM-196.2 (15/12/2026)
+
+- [STATUS.md](STATUS.md): fuente resumida de versiones, despliegues, incidencias conocidas y limitaciones.
+- [HANDOFF.md](HANDOFF.md): continuidad actualizada; siguiente paso CAM-196.3.
+- [Registro maestro CAM](Registro-maestro-de-cambios.csv): consultar el CSV para el histórico y STATUS para la cifra de corte. Reconciliados CAM-192.9 y CAM-195. La cifra anterior de 146 corresponde al cierre de CAM-196.1.
+- No se modifica main ni se actualizan instantáneas ETP en esta fase. Consultar [hoja de ruta](Hoja-de-ruta.md) para memorias específicas y restantes fases.

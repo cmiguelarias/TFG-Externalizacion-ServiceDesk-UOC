@@ -1,0 +1,71 @@
+# STATUS — Estado global vigente del ecosistema
+
+**Corte:** 15/12/2026 · CAM-196.2. **Fuente técnica contrastada:** [main 5383cf5](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/5383cf54eee7c218f5c4e369cacaf503662b8a8b). Esta ficha describe el estado a ese corte; comprobar de nuevo rama, archivos y despliegues antes de intervenir. No sustituye código, CAM ni evidencia de pruebas. Consultar [HANDOFF](HANDOFF.md), [índice](README.md) y [hoja de ruta](Hoja-de-ruta.md).
+
+## 1. Aplicaciones y entornos
+
+| Aplicación | PRO (ruta y versión) | BETA (ruta y versión) | LAB (ruta y versión) |
+| --- | --- | --- | --- |
+| ETP | ETP/ · 3.1.1 | ETP-BETA/ · 3.1-dev.6 | ETP-LAB/ · 0.1-dev.2 |
+| SCSP | SCSP/ · 7.2.1 | SCSP-BETA/ · 7.2-dev.2 | SCSP-LAB/ · 0.1-dev.2 |
+| EVA | EVA/ · 3.1 | EVA-BETA/ · 3.1-dev.9 | EVA-LAB/ · 0.1-dev.2 |
+| CMIS | CMIS/ · 1.1 | CMIS-BETA/ · 1.1-dev.13 | CMIS-LAB/ · 0.1-dev.2 |
+| GTC | GTC/ · 3.1 | GTC-BETA/ · 3.1-dev.12 | GTC-LAB/ · 0.1-dev.2 |
+
+Los identificadores se contrastaron en los 15 entornos leyendo index.html o App.tsx (CMIS PRO/BETA) en el commit indicado. No son resultados de pruebas funcionales en navegador. Base de acceso: https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/ ; añadir la ruta correspondiente. No se modifican versiones funcionales en CAM-196.2.
+
+- ETP: portal de acceso, catálogo y centro documental; el registro remoto es fuente principal. Respaldo integrado de 143 filas por entorno.
+- SCSP: control/seguimiento de proyecto; manual propuesto Anexo 13.
+- EVA: evaluación y valoración académica de ofertas; manual propuesto Anexo 15.
+- CMIS: medición y seguimiento; fuentes CMIS-src y CMIS-BETA-src, salidas estáticas separadas. Manual específico pendiente.
+- GTC: turnos y cobertura; manual propuesto Anexo 16.
+- LAB: bancos de prueba locales; Entra ID y Graph no configurados en la auditoría. No acredita persistencia centralizada. Referencias [LAB-Common](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/LAB-Common/README.md) e [Integracion/](Integracion/).
+
+## 2. Publicación y validación
+
+| Evidencia | Resultado acreditado |
+| --- | --- |
+| [CI CAM-192.2](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400137892) | Correcta; alcance, sintaxis y compilación en rama específica |
+| [Pages CAM-192.7](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49401215969) | Correcto, commit 25268725 |
+| [Pages CAM-195](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49402113419) | Correcto, commit 5383cf54 |
+| CAM-195: conformidad visual comunicada por el propietario | Favorable para corrección de cabecera CMIS; sin acta individual adjunta |
+| Aceptación manual global | Pendiente; consultar [informe de cierre](Informes-de-version/Cierre-homogeneizacion-CAM-192.9.md) |
+
+No se acredita disponibilidad continua, conformidad WCAG, conservación comprobada de datos de navegador ni validación extremo a extremo. La última CI citada es anterior a CAM-195. No se ha ejecutado nueva compilación de CMIS en esta actuación. No publicar PRO ni modificar workflows sin autorización expresa.
+
+## 3. Estado del conocimiento
+
+- Protocolo [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/AGENTS.md), [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/CLAUDE.md): rama de trabajo, commit 331c2eb9; integración a main no autorizada todavía.
+- Documentación operativa: rama desarrollo-scsp-6.0, carpeta Evolucion-del-proyecto/. No fusionarla íntegramente con main.
+- Maestro CAM: 149 registros de evolución al cierre de CAM-196.2, 16 campos, IDs únicos; preservados los registros previos y CAM-01–46 de línea base. CAM-192.9 y CAM-195 reconciliados; no se rellenan otros saltos sin evidencia.
+- Estado de instantáneas ETP: 143 filas en cada entorno, diferencia de 6 filas respecto al corte del maestro; no actualizar main sin autorización. El acceso remoto apunta al maestro de la rama documental.
+- Memorias específicas de las cinco aplicaciones, decisiones, arquitectura/datos, seguridad, despliegue y automatización: previstas, no implantadas todavía; consultar hoja de ruta. Reutilizar manuales, pruebas y documentación existentes.
+
+## 4. Incidencias y riesgos abiertos (equivalente a KNOWN_ISSUES)
+
+Prioridades orientativas de auditoría, no resultados contractuales. Cada corrección funcional o administrativa requiere alcance autorizado.
+
+| ID auditoría | Estado al corte / acción pendiente | Prioridad |
+| --- | --- | --- |
+| AUD-01 / 14 | Protocolo y continuidad creados en ramas de trabajo; punto de entrada en main pendiente de autorización. Completar memorias específicas. | Alta |
+| AUD-02 | README principal aún referencia Figma como acceso principal CMIS. Revisar referencia sin eliminar antecedente. | Media |
+| AUD-03 | Contador histórico de 21 filas conservado; índice enlaza a este estado vigente. No usar cifra histórica como actual. | Media |
+| AUD-04 | Instantáneas ETP 143 frente a 149; mantener consulta remota, actualizar respaldo solo con autorización. | Media |
+| AUD-05 | CAM-192.9 y CAM-195 reconciliados en maestro; cierre documental de este hallazgo. | Resuelto |
+| AUD-06 | Saltos CAM restantes: investigar ramas y commits; no inventar ni renumerar. | Media |
+| AUD-07 | 52 ramas al corte (51 antes de crear rama del protocolo). Inventariar función e histórico sin borrar. | Media |
+| AUD-08 | PR abiertas #16–21: revisar si están superadas o pendientes; no cerrar automáticamente. | Media |
+| AUD-09 | Workflows antiguos limitados a ramas específicas; revisar cobertura y generalización antes de proponer cambios. | Alta |
+| AUD-10 | main figura como no protegida en API de ramas; reglas administrativas no comprobadas íntegramente. No modificar permisos. | Alta |
+| AUD-11 | Commits en main han desencadenado Pages; separar documentación y exigir autorización. Configuración de Pages no accesible en auditoría. | Alta |
+| AUD-12 | Referencias técnicas/históricas desactualizadas; contrastar manuales con versiones vigentes. | Media |
+| AUD-13 | Dos PDF Anexo 11 distintos por hash; registro consolidado en Anexo 12 y Recursos-de-consulta. Identificar referencia vigente sin eliminar. | Media |
+| AUD-15 | CMIS-PRO contiene exportación etp-cmis-input con environment beta; inspeccionado en App.tsx. Revisar contrato de intercambio antes de corregir. | Media |
+| AUD-16 | ETP PRO y BETA comparten claves de favoritos y revisión documental; no implica por sí solo pérdida de datos. Analizar segregación y compatibilidad. | Media |
+| AUD-17 | CAM-195 editó fuentes y recursos compilados; no localizada CI de compilación específica posterior. Verificar correspondencia y regresión. | Media |
+
+## 5. Trabajo pendiente y alcance académico
+
+Siguiente actuación de implantación: CAM-196.3 — DECISIONS y planificación/tareas, según [Hoja de ruta](Hoja-de-ruta.md). Después memorias específicas y demás fases aprobadas. Correcciones de aplicaciones, aceptación global, manual CMIS y consolidación PEC4 siguen pendientes; la memoria y PDF originales no se han modificado. [Propuesta de revisión académica](Revision-memoria-CAM-192.8.md).
+
+Actualizar este documento tras intervenciones significativas, únicamente con hechos comprobados y referencias. El historial completo permanece en CAM y Git; no duplicarlo aquí.
