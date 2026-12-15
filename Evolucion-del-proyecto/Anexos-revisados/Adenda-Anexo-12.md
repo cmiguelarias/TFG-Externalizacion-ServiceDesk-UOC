@@ -67,3 +67,16 @@ No se renumeran los 46 registros originales. El maestro de evolución posterior 
 [CAM-194](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/e753cf16de7ecc9e794ab62cf0478934bbc28312) · [CAM-192.2](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/faf9552f88acf1d665fcebbe96a17d66a7584e95) · [CI de producción](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400137892) · [Pages de producción](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400266279) · [ETP-BETA anterior](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400917913) · [Consolidación ETP](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/25268725f64ac377bcaaeaaff0b4e6b42bd96634).
 
 [Registro maestro editable](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/desarrollo-scsp-6.0/Evolucion-del-proyecto/Registro-maestro-de-cambios.csv).
+
+## CAM-196.7 — Consolidación y trazabilidad de la evolución (15/12/2026)
+Se conserva la línea base original de 46 CAM (01–46) según esta adenda histórica. El maestro posterior contiene 159 filas de evolución al cierre de CAM-196.7 (16 campos, IDs únicos), no 159 cambios aceptados ni un recuento de funcionalidades. Los CAM-192.9 y 195 se reconciliaron retrospectivamente mediante CAM-196.2, sin renumerar ni completar saltos sin evidencia. Las instantáneas ETP siguen con 143 filas; diferencia 16. No se ha actualizado main.
+
+| Grupo | Aportación documental | Situación |
+| --- | --- | --- |
+| CAM-192.9 / 195 | Cierre técnico y cabecera CMIS | Pages confirmado y conformidad visual de cabecera; aceptación global pendiente |
+| CAM-196.0–196.5 | Auditoría, protocolo, estado, decisiones, arquitectura, datos, publicación y seguridad | Documentación guardada; protocolo en rama de trabajo |
+| CAM-196.6.1–196.6.5 | Memorias específicas de las cinco aplicaciones | Creadas; no nuevas pruebas funcionales |
+| CAM-196.6.6 | Infraestructura común | Dependencias y riesgos documentados |
+| CAM-196.7 | Manual CMIS provisional y propuesta de incorporación académica | Borradores, no sustituyen entrega original |
+
+[Maestro editable](../Registro-maestro-de-cambios.csv) · [Archivo directo](https://raw.githubusercontent.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/desarrollo-scsp-6.0/Evolucion-del-proyecto/Registro-maestro-de-cambios.csv) · [STATUS](../STATUS.md) · [Matriz de incorporación AC-01–12](../Revision-memoria-CAM-192.8.md). La matriz de impacto anterior queda como antecedente; la propuesta actual incluye evolución EVA, GTC, ETP, SCSP y CMIS. El maestro sigue siendo fuente única para el detalle de CAM y sus referencias. No sumar recuentos como si fueran actuaciones aprobadas ni modificar el PDF original. La integración final en PEC4 y la numeración de nuevos anexos se mantienen pendientes.

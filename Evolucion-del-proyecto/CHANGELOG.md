@@ -194,3 +194,6 @@ Creada [ficha GTC](Aplicaciones/GTC/README.md); tres entornos, núcleo PRO/BETA 
 
 ## CAM-196.6.6 — Memoria de infraestructura común (15/12/2026)
 Creada [ficha UI-Common/LAB-Common](Infraestructura-comun/README.md); 11 CSS, 8 archivos LAB y dependencias de 15 HTML contrastados. AUD-25/26 registradas; prueba histórica CAM-164 referenciada, sin nueva ejecución. Maestro 158 filas, 16 campos e IDs únicos; STATUS, índice, hoja de ruta, decisiones, arquitectura, datos y HANDOFF actualizados. CAM-196.6 completada documentalmente. Sin cambios técnicos ni publicación. Siguiente CAM-196.7.
+
+## CAM-196.7 — Trazabilidad académica y referencias (15/12/2026)
+Creado manual CMIS provisional, ampliadas adendas 10/12 y propuesta PEC4 con matriz AC-01–12, enlaces/ScreenTips y textos orientativos. Copia PEC3 de 08/12 contrastada parcialmente; numeración y última memoria pendientes. Maestro 159 filas, 16 campos e IDs únicos; actualizado STATUS, índice, hoja de ruta, memoria CMIS y HANDOFF. Sin cambios técnicos ni publicación ni sustitución de originales. Siguiente CAM-196.8.

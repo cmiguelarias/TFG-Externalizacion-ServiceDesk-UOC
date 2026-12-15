@@ -90,3 +90,9 @@ El propietario aprueba la implantación progresiva. [AGENTS.md](https://github.c
 
 - [UI-Common y LAB-Common — memoria transversal](Infraestructura-comun/README.md): dependencias de 15 entornos, 11 hojas CSS, proveedor LAB, pruebas y riesgos; reutiliza README técnicos existentes.
 - Cinco memorias individuales y comunes disponibles. Siguiente CAM-196.7: trazabilidad académica y referencias. Consultar STATUS, HANDOFF y hoja de ruta. Sin modificaciones de main.
+
+## Documentación académica — CAM-196.7 (15/12/2026)
+
+- [Propuesta acumulativa PEC4 y matriz AC-01–12](Revision-memoria-CAM-192.8.md): textos, referencias, visor, descarga y ScreenTip; pendiente de incorporar a memoria definitiva.
+- [Adenda Anexo 10](Anexos-revisados/Adenda-Anexo-10.md) y [Adenda Anexo 12](Anexos-revisados/Adenda-Anexo-12.md) ampliadas.
+- [Manual CMIS (Anexo 17 provisional)](Anexos-revisados/Anexo-17-Diseno-funcional-manual-y-evolucion-CMIS.md) creado como borrador; consultar manuales 13–16 y memorias específicas. Sin modificación de originales ni main. Siguiente CAM-196.8.

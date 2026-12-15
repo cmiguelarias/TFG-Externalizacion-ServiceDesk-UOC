@@ -82,8 +82,8 @@ Implantación aprobada por el propietario; conservar estructura, historia y ento
 | CAM-196.4 | Realizada | [ARCHITECTURE](ARCHITECTURE.md), [DATA_MODEL](DATA_MODEL.md) e integraciones contextualizadas |
 | CAM-196.5 | Realizada | [DEPLOYMENT](DEPLOYMENT.md), [SECURITY](SECURITY.md); procedimientos y límites administrativos documentados |
 | CAM-196.6 | Realizada documentalmente | Memorias específicas de ETP, SCSP, EVA, CMIS y GTC, una por aplicación para sus tres entornos; diseño, pruebas y comunes |
-| CAM-196.7 | Siguiente | Trazabilidad académica y referencias |
-| CAM-196.8 | Pendiente | Automatización documental de solo lectura, informativa al principio |
+| CAM-196.7 | Realizada documentalmente | Trazabilidad académica y referencias |
+| CAM-196.8 | Siguiente | Automatización documental de solo lectura, informativa al principio |
 | CAM-196.9 | Pendiente | Validación de continuidad entre agentes y cierre |
 
 Cada memoria específica reutilizará sus manuales y fuentes; dividir archivos solo si aporta valor. Registrar pruebas, incidencias, versiones, decisiones y siguientes pasos. No inventar estados ni promover a PRO sin autorización. No aplicar cambios de código derivados de la auditoría sin acuerdo específico. Ver [HANDOFF](HANDOFF.md).
@@ -97,8 +97,8 @@ Esta sección es el índice de tareas (equivalente TODO); consultar [STATUS](STA
 | T-196-A | Completada documentalmente | CAM-196.4: arquitectura, datos e integraciones contrastados estáticamente |
 | T-196-B | Completada documentalmente | CAM-196.5: procedimientos y riesgos documentados; AUD-09–11 permanecen abiertos |
 | T-196-C | Completada documentalmente | CAM-196.6: fichas ETP, SCSP, EVA, CMIS, GTC y comunes; una por aplicación, tres entornos; AUD-01/14 |
-| T-196-D | Siguiente | CAM-196.7: manual CMIS, referencias académicas, adendas y contraste de memoria; AUD-02,12,13 |
-| T-196-E | Pendiente | CAM-196.8: comprobaciones documentales de lectura; no generalizar workflows de escritura |
+| T-196-D | Borradores preparados | CAM-196.7: manual CMIS, referencias académicas, adendas y contraste de memoria; AUD-02,12,13 |
+| T-196-E | Siguiente | CAM-196.8: comprobaciones documentales de lectura; no generalizar workflows de escritura |
 | T-196-F | Pendiente | CAM-196.9: prueba de continuidad independiente y cierre; entrada en main solo con autorización |
 | T-ETP-01 | Pendiente de autorización | Actualizar instantáneas de registro y referencias de catálogo; AUD-04; no publicar main por ahora |
 | T-ETP-02 | Pendiente de análisis | Segregación de favoritos y revisión documental; AUD-16; preservar compatibilidad |
@@ -128,8 +128,11 @@ Esta sección es el índice de tareas (equivalente TODO); consultar [STATUS](STA
 | ETP | Realizada · CAM-196.6.1 | [Memoria específica](Aplicaciones/ETP/README.md), manual y plan existentes |
 | SCSP | Realizada · CAM-196.6.2 | [Memoria específica](Aplicaciones/SCSP/README.md), manual y planes existentes |
 | EVA | Realizada · CAM-196.6.3 | [Memoria específica](Aplicaciones/EVA/README.md), Anexo 15 y casos pendientes |
-| CMIS | Realizada · CAM-196.6.4 | [Memoria específica](Aplicaciones/CMIS/README.md), fuentes y pruebas propuestas; manual académico pendiente |
+| CMIS | Realizada · CAM-196.6.4 | [Memoria específica](Aplicaciones/CMIS/README.md), fuentes y pruebas propuestas; [manual provisional](Anexos-revisados/Anexo-17-Diseno-funcional-manual-y-evolucion-CMIS.md) creado |
 | GTC | Realizada · CAM-196.6.5 | [Memoria específica](Aplicaciones/GTC/README.md), Anexo 16 y acta |
 | UI-Common / LAB-Common | Realizada · CAM-196.6.6 | [Memoria de infraestructura común](Infraestructura-comun/README.md), README y pruebas existentes |
 
 Cada ficha se creará de forma incremental, con referencias a fuentes únicas y sin duplicar maestro CAM ni documentación global. No se asignan todavía nuevos identificadores CAM a subactuaciones sin comprobar disponibilidad.
+
+### Continuidad académica CAM-196.7
+Borradores y [matriz AC-01–12](Revision-memoria-CAM-192.8.md) preparados; T-TFG-01 sigue pendiente de incorporación real a la PEC4, numeración final y aprobación. No sustituir originales. Siguiente CAM-196.8.
