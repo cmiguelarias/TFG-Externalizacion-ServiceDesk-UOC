@@ -1,11 +1,13 @@
 # HANDOFF — Continuidad global del proyecto
 
-**Fecha:** 15/12/2026. **Última actuación:** CAM-197.5 — cierre técnico/documental de instantáneas ETP.
+**Fecha:** 15/12/2026. **Última actuación:** CAM-198.1 — análisis y diseño de protección de mediciones CMIS.
 
 ## Cómo continuar
 Leer [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/AGENTS.md), [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/CLAUDE.md), [STATUS](STATUS.md), [índice](README.md), [DECISIONS](DECISIONS.md), [CAM](Registro-maestro-de-cambios.csv), [historial](CHANGELOG.md) y [hoja de ruta](Hoja-de-ruta.md).
 
 ## Último resultado
+CAM-198.1 (15/12/2026): análisis T-CMIS-03 / AUD-23 sobre [App.tsx BETA](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/2af418e31f75ec5671857cbf4941bdff5ea8889f/CMIS-BETA-src/src/App.tsx), blob 8f6b8252887e17439e056f4d842a12c8b8965e35. Reproducción JS de loadLocalMeasurements contrastada textualmente tras retirar anotaciones TS; almacenamiento ficticio y cabecera reducida year/month/test. Simulado efecto de escritura de montaje. 11 casos: ausencia inicializa; válido conserva; JSON roto, objeto incorrecto, array vacío del servicio principal y fallo transitorio de lectura sustituyen por ejemplos; JSON roto de servicio secundario sustituye por []; vacío secundario conserva; mes decimal y duplicados aceptados; error de cuota lanza excepción sin cambiar valor. Riesgo reproducido en aislamiento, no pérdida real ni ejecución de React/navegador. Vías de escritura: efecto data, saveMeasurement151, applyImport154; lectura previa a try en guardado mensual y reversión de mejor esfuerzo. No se modifica código ni main; maestro 172 al cierre.
+
 CAM-197.5 (15/12/2026): cierre técnico/documental de la actualización de instantáneas T-ETP-01 / AUD-04. [Pages PRO 49574743099](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49574743099) completed/success; build, report-build-status y deploy correctos; main permanece en 2af418e31f75ec5671857cbf4941bdff5ea8889f. PRO 168, BETA 165, maestro 171 al cierre (diferencias 3 y 6); el maestro remoto sigue siendo fuente principal. Aceptación general BETA comunicada por el propietario en CAM-197.4; P11–P13, desconexión y aceptación detallada pendientes en T-QA-01. No se regeneran instantáneas por cada CAM; futuras actualizaciones y revisión de catálogo/referencias quedan como mantenimiento separado sujeto a autorización. Sin cambios en aplicaciones, datos ni main.
 
 CAM-197.4 (15/12/2026): el propietario comunica «BETA funciona correctamente y autorizo el pase a producción». Aceptación general BETA comunicada, no evidencia individual de P11–P13 ni de desconexión. [Commit PRO](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/2af418e31f75ec5671857cbf4941bdff5ea8889f) idéntico al candidato 9693b5279b4b24107cdde672aac40035f2a4ac6f; solo ETP/index.html, constante EVO_SNAPSHOT y mensaje de corte; resto HTML idéntico. 168 registros, 16 campos, IDs únicos; los 143 previos conservados. Versiones, almacenamiento, diseño, BETA, LAB y restantes aplicaciones intactos. Pages 49574743099: queued; conclusión pendiente. Verificación final pendiente. [Evidencia Pages](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49574743099). No se realiza aceptación funcional independiente en navegador. Maestro 170 registros al cierre; respaldo PRO 168 (diferencia 2), BETA 165 (diferencia 5); instantáneas de contingencia, maestro remoto vigente.
@@ -26,7 +28,7 @@ CAM-196.9.4 (15/12/2026): ChatGPT recuperó la actuación de Claude desde AGENTS
 Maestro 165 registros; respaldo ETP 143 (diferencia 22); cinco memorias y comunes conservados. [Acta](Pruebas-y-validaciones/Acta-continuidad-CAM-196.9.md).
 
 ## Siguiente paso
-Siguiente actuación propuesta: CAM-198, análisis T-CMIS-03 / AUD-23 de persistencia y recuperación de mediciones inválidas, inicialmente BETA y datos ficticios. Contrastar fuentes, reproducir riesgo y definir pruebas antes de implementar; no afirmar pérdida real ni promover PRO sin autorización. Mantener T-TFG-01 (PEC4) y T-QA-01 prioritarias.
+Siguiente: CAM-198.2 implementar protección de mediciones en rama aislada BETA, añadir pruebas reproducibles con datos ficticios, sin modificar PRO, workflows ni datos reales. T-TFG-01 y T-QA-01 siguen prioritarias.
 
 ## Antecedente (CAM-196.9.1)
 # HANDOFF — Continuidad global del proyecto
