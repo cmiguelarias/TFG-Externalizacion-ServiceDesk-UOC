@@ -1,7 +1,7 @@
 # Planificación y gestión de la externalización de un Service Desk
 ## ANEXO 17 (provisional) — Diseño funcional, manual de usuario y evolución de CMIS
 
-**Revisión 0.1 · 15/12/2026 · Borrador para PEC4.** Numeración pendiente del orden de referencia definitivo de la memoria. No sustituye Anexo 06, Anexo 10 ni el prototipo original. Fuente de implementación: [main 5383cf54](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/5383cf54eee7c218f5c4e369cacaf503662b8a8b). El contenido describe diseño y funcionamiento previsto del prototipo académico, contrastado mediante lectura de código; no es un acta de aceptación ni un nuevo análisis contractual.
+**Revisión 0.2 · 15/12/2026 · Borrador para PEC4.** Numeración pendiente del orden de referencia definitivo de la memoria. No sustituye Anexo 06, Anexo 10 ni el prototipo original. Fuente de implementación: [main 5383cf54](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/5383cf54eee7c218f5c4e369cacaf503662b8a8b). El contenido describe diseño y funcionamiento previsto del prototipo académico, contrastado mediante lectura de código; no es un acta de aceptación ni un nuevo análisis contractual.
 
 ## 1. Objeto y alcance
 CMIS materializa el modelo de medición y seguimiento del Service Desk mediante un cuadro de mando interactivo. Facilita la consulta de actividad, resultados, desviaciones e informes y el registro de actuaciones asociadas. Conserva Figma Make como antecedente del diseño y amplía su uso mediante una publicación estática en GitHub Pages. GLPI sigue siendo la herramienta ITSM de referencia del proyecto; no hay conexión real acreditada a GLPI ni fuentes corporativas. Los datos iniciales 2027–2028 son simulados. El prototipo no determina penalidades ni aprueba decisiones contractuales de forma automática.
@@ -9,8 +9,8 @@ CMIS materializa el modelo de medición y seguimiento del Service Desk mediante 
 ## 2. Arquitectura y versiones
 | Entorno | Versión | Acceso |
 | --- | --- | --- |
-| Producción académica | 1.1 | [CMIS](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/CMIS/) |
-| Preproducción académica | 1.1-dev.13 | [CMIS-BETA](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/CMIS-BETA/) |
+| Producción académica | 1.2 | [CMIS](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/CMIS/) |
+| Preproducción académica | 1.1-dev.14 | [CMIS-BETA](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/CMIS-BETA/) |
 | Laboratorio | 0.1-dev.2 | [CMIS-LAB](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/CMIS-LAB/) |
 
 PRO y BETA utilizan React, TypeScript, Vite y Tailwind, con árboles fuente y salidas compiladas independientes. LAB es un banco de almacenamiento ficticio, no una réplica funcional. ETP organiza el acceso, SCSP controla el proyecto y CMIS conserva su función especializada. La arquitectura, claves y procedimientos técnicos se desarrollan en [memoria CMIS](../Aplicaciones/CMIS/README.md), [arquitectura](../ARCHITECTURE.md), [modelo de datos](../DATA_MODEL.md) y [publicación](../DEPLOYMENT.md).
@@ -69,3 +69,10 @@ Evidencia disponible: [CI CAM-192.2](https://github.com/cmiguelarias/TFG-Externa
 - [Adenda Anexo 10](Adenda-Anexo-10.md) · [Adenda Anexo 12](Adenda-Anexo-12.md) · [Propuesta de actualización PEC4](../Revision-memoria-CAM-192.8.md).
 
 **Estado documental:** borrador Markdown, no PDF definitivo ni documento entregado. Revisar coherencia, referencias, capturas, numeración, fuente contractual y extensión antes de incorporar a PEC4. La memoria debe conservar una explicación autónoma del modelo y sus aportaciones, sin trasladar todo el contenido esencial a este anexo.
+
+## CAM-198.8 — Cierre técnico/documental CMIS
+CAM-198.8 (15/12/2026): cierre técnico/documental del incremento T-CMIS-03 / AUD-23, PRO 1.2 y BETA 1.1-dev.14 publicadas, LAB intacto. Pages PRO 49585350320 confirmado nuevamente, tres jobs correctos. CI BETA 34/34 y PRO 43/43; aceptación parcial BETA comunicada, aceptación PRO y recuperación en navegador pendientes. [Acta de cierre](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/desarrollo-scsp-6.0/Evolucion-del-proyecto/Pruebas-y-validaciones/Acta-cierre-CAM-198-CMIS.md) con diez controles pendientes y riesgos; actualizados manual CMIS provisional, adendas 10/12 y propuesta PEC4. Sin cambios en main, aplicaciones, workflows, datos ni entregables originales. Maestro 187 al cierre.
+Siguiente: priorizar T-TFG-01 (PEC4), contrastar memoria real, consolidar anexos y enlaces; T-QA-01 conserva pruebas pendientes. Otras correcciones técnicas según prioridad y autorización, sin regenerar instantáneas ETP por cada CAM.
+
+### Copias y recuperación de mediciones (PRO 1.2 / BETA 1.1-dev.14)
+En el servicio activo, abrir «Copias y recuperación de mediciones». Descargar el original o copia anterior; conservar fuera del navegador. Seleccionar JSON de copia válido del mismo servicio y entorno, revisar previsualización, confirmar restauración y recargar. Si hay bloqueo, no borrar almacenamiento; descargar original y cuarentena si disponibles. La copia solo incluye mediciones e histórico, no informes, expedientes ni preferencias. El límite de copia/importación es 12 MiB, sujeto a cuota del navegador. No es copia central. No realizar pruebas destructivas con datos habituales. Consultar el acta para límites y resultados.
