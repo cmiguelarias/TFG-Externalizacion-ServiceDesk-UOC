@@ -197,3 +197,6 @@ Creada [ficha UI-Common/LAB-Common](Infraestructura-comun/README.md); 11 CSS, 8 
 
 ## CAM-196.7 — Trazabilidad académica y referencias (15/12/2026)
 Creado manual CMIS provisional, ampliadas adendas 10/12 y propuesta PEC4 con matriz AC-01–12, enlaces/ScreenTips y textos orientativos. Copia PEC3 de 08/12 contrastada parcialmente; numeración y última memoria pendientes. Maestro 159 filas, 16 campos e IDs únicos; actualizado STATUS, índice, hoja de ruta, memoria CMIS y HANDOFF. Sin cambios técnicos ni publicación ni sustitución de originales. Siguiente CAM-196.8.
+
+## CAM-196.8 — Automatización documental informativa (15/12/2026)
+Workflow y script guardados en rama de protocolo; primera ejecución 49483900446 fallida por sintaxis corregida en 48ad8ba638672ffb9f529307f98e5ec52a4d9c18, 49483931757 correcta (6 autopruebas; 159 registros, 0 errores, 2 avisos ETP). Maestro ahora 160 filas, 16 campos e IDs únicos; documentación de alcance y límites actualizada. Sin cambios en main ni workflows previos. Siguiente CAM-196.9.

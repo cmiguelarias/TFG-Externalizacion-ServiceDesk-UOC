@@ -63,7 +63,7 @@ ETP conserva diseño de portal; no se ha localizado la misma familia de variable
 | ID | Decisión / justificación | Estado y evidencia |
 | --- | --- | --- |
 | DEC-023 | Conservar doce anexos de línea base, adendas y manuales propuestos separados; registrar impacto acumulativo en memoria, anexos, figuras, tablas, visor/descarga y ScreenTip cuando proceda. Contrastar PPT, PCAP y oferta para criterios contractuales; no inventar resultados. | Vigente · AGENTS, CAM-192.8; [revisión de memoria](Revision-memoria-CAM-192.8.md) |
-| DEC-024 | Automatización documental inicialmente informativa, permisos de lectura, sin commits ni despliegues automáticos. Protección obligatoria y cambios administrativos solo con autorización. | Propuesta aprobada para implantación progresiva CAM-196.8; no implantada |
+| DEC-024 | Automatización documental inicialmente informativa, permisos de lectura, sin commits ni despliegues automáticos. Protección obligatoria y cambios administrativos solo con autorización. | Implantada en rama de trabajo CAM-196.8; no obligatoria ni instalada en main |
 
 ## 6. Mantenimiento
 Consultar este registro antes de intervenir. Añadir decisiones nuevas con su justificación y evidencia, marcar las sustituidas mediante referencias y mantener detalles específicos en la memoria de cada aplicación. No convertir una opción, un requisito futuro o una prioridad de auditoría en una decisión técnica implantada. No modificar código por el mero registro de una decisión.
@@ -82,3 +82,6 @@ El núcleo GTC PRO/BETA en main 5383cf54 es idéntico por comparación textual; 
 
 ## Contraste de componentes comunes — CAM-196.6.6 (15/12/2026)
 [Memoria de infraestructura común](Infraestructura-comun/README.md) complementa DEC-015–019/021. 11 CSS, referencias directas y fuentes compiladas CMIS diferenciadas; LAB local 0.1-dev.2, copia anterior única y conexión Microsoft 365 desactivada. No se introduce nueva decisión funcional. Cualquier ensayo de comunes debe evitar afectar PRO; AUD-25/26 requieren análisis y pruebas autorizadas.
+
+## Evidencia DEC-024 — CAM-196.8 (15/12/2026)
+[Workflow](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/.github/workflows/documentation-validation.yml) informativo, permisos de lectura, activación limitada. [Ejecución correcta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49483931757) y limitaciones en DEPLOYMENT/SECURITY. No establece protección obligatoria ni autorización automática.

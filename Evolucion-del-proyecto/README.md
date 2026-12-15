@@ -96,3 +96,7 @@ El propietario aprueba la implantación progresiva. [AGENTS.md](https://github.c
 - [Propuesta acumulativa PEC4 y matriz AC-01–12](Revision-memoria-CAM-192.8.md): textos, referencias, visor, descarga y ScreenTip; pendiente de incorporar a memoria definitiva.
 - [Adenda Anexo 10](Anexos-revisados/Adenda-Anexo-10.md) y [Adenda Anexo 12](Anexos-revisados/Adenda-Anexo-12.md) ampliadas.
 - [Manual CMIS (Anexo 17 provisional)](Anexos-revisados/Anexo-17-Diseno-funcional-manual-y-evolucion-CMIS.md) creado como borrador; consultar manuales 13–16 y memorias específicas. Sin modificación de originales ni main. Siguiente CAM-196.8.
+
+## Automatización informativa — CAM-196.8 (15/12/2026)
+- [Workflow](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/.github/workflows/documentation-validation.yml) · [Script](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/scripts/validate-documentation.mjs) · [Ejecución correcta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49483931757). 6 autopruebas, 159 registros comprobados, 0 errores y 2 avisos ETP (corte previo a CAM-196.8). Ver DEPLOYMENT/SECURITY para alcance y límites.
+- Siguiente CAM-196.9: validación independiente de continuidad. No se instala en main ni se cambia publicación.

@@ -51,3 +51,6 @@ Incidencias con detalle y prioridad en STATUS; tareas en Hoja-de-ruta. Mantener 
 - [ ] Commit verificado, limitaciones y pendientes documentados.
 
 Este checklist es un criterio de revisión; no equivale a una comprobación automática de todos los archivos ni a una aceptación formal.
+
+## CAM-196.8 — Alcance del control informativo (15/12/2026)
+El [validador](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/scripts/validate-documentation.mjs) examina patrones limitados de credenciales en Markdown/CSV de la rama documental y tres entradas de protocolo. Reporta tipos, cantidades y rutas, no valores coincidentes. [Ejecución](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49483931757) sin avisos de esos patrones en el corte comprobado; no acredita ausencia de secretos en código, binarios, historial, otras ramas o datos personales. No sustituye revisión humana, escaneo especializado ni controles de acceso. La comparación de árboles permite señalar rutas fuera de alcance orientativo, pero no verifica autorización humana; no ejecuta correcciones. El workflow tiene contents: read, no persiste credenciales y no publica. Ver DEPLOYMENT. No se modifican permisos ni controles administrativos.

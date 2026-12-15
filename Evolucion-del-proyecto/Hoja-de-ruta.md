@@ -83,8 +83,8 @@ Implantación aprobada por el propietario; conservar estructura, historia y ento
 | CAM-196.5 | Realizada | [DEPLOYMENT](DEPLOYMENT.md), [SECURITY](SECURITY.md); procedimientos y límites administrativos documentados |
 | CAM-196.6 | Realizada documentalmente | Memorias específicas de ETP, SCSP, EVA, CMIS y GTC, una por aplicación para sus tres entornos; diseño, pruebas y comunes |
 | CAM-196.7 | Realizada documentalmente | Trazabilidad académica y referencias |
-| CAM-196.8 | Siguiente | Automatización documental de solo lectura, informativa al principio |
-| CAM-196.9 | Pendiente | Validación de continuidad entre agentes y cierre |
+| CAM-196.8 | Realizada en rama de trabajo | Automatización documental de solo lectura, informativa al principio |
+| CAM-196.9 | Siguiente | Validación de continuidad entre agentes y cierre |
 
 Cada memoria específica reutilizará sus manuales y fuentes; dividir archivos solo si aporta valor. Registrar pruebas, incidencias, versiones, decisiones y siguientes pasos. No inventar estados ni promover a PRO sin autorización. No aplicar cambios de código derivados de la auditoría sin acuerdo específico. Ver [HANDOFF](HANDOFF.md).
 
@@ -98,8 +98,8 @@ Esta sección es el índice de tareas (equivalente TODO); consultar [STATUS](STA
 | T-196-B | Completada documentalmente | CAM-196.5: procedimientos y riesgos documentados; AUD-09–11 permanecen abiertos |
 | T-196-C | Completada documentalmente | CAM-196.6: fichas ETP, SCSP, EVA, CMIS, GTC y comunes; una por aplicación, tres entornos; AUD-01/14 |
 | T-196-D | Borradores preparados | CAM-196.7: manual CMIS, referencias académicas, adendas y contraste de memoria; AUD-02,12,13 |
-| T-196-E | Siguiente | CAM-196.8: comprobaciones documentales de lectura; no generalizar workflows de escritura |
-| T-196-F | Pendiente | CAM-196.9: prueba de continuidad independiente y cierre; entrada en main solo con autorización |
+| T-196-E | Completada en rama de trabajo | CAM-196.8: comprobaciones documentales de lectura; no generalizar workflows de escritura |
+| T-196-F | Siguiente | CAM-196.9: prueba de continuidad independiente y cierre; entrada en main solo con autorización |
 | T-ETP-01 | Pendiente de autorización | Actualizar instantáneas de registro y referencias de catálogo; AUD-04; no publicar main por ahora |
 | T-ETP-02 | Pendiente de análisis | Segregación de favoritos y revisión documental; AUD-16; preservar compatibilidad |
 | T-ETP-03 | Pendiente de autorización | Revisar title HTML PRO; AUD-18; no cambiar código en implantación documental |
@@ -136,3 +136,6 @@ Cada ficha se creará de forma incremental, con referencias a fuentes únicas y 
 
 ### Continuidad académica CAM-196.7
 Borradores y [matriz AC-01–12](Revision-memoria-CAM-192.8.md) preparados; T-TFG-01 sigue pendiente de incorporación real a la PEC4, numeración final y aprobación. No sustituir originales. Siguiente CAM-196.8.
+
+### Evidencia CAM-196.8
+[Validación informativa](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49483931757) correcta tras corrección de sintaxis; avisos ETP pendientes. No se integra workflow en main ni se cambia protección. Siguiente CAM-196.9: validación de continuidad independiente; autorización de entrada en main y cierre posteriores.
