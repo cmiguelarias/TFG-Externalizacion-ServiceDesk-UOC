@@ -15,3 +15,6 @@ Cada incremento requiere aprobación; no modificar ETP publicado, SCSP, EVA, GTC
 
 ## Nota de vigencia — CAM-196.3 (15/12/2026)
 La tabla precedente conserva la planificación histórica ETP 2.1. No usar sus estados como estado actual. Consultar [STATUS](STATUS.md) para versiones vigentes, [Hoja de ruta](Hoja-de-ruta.md) para tareas actuales (T-ETP-01/02) y [DECISIONS](DECISIONS.md) para criterios. La memoria específica de ETP se incorporará en CAM-196.6. No se modifica la aplicación ni se reabren tareas históricas automáticamente.
+
+## Continuidad ETP — CAM-196.6.1 (15/12/2026)
+[Memoria ETP](Aplicaciones/ETP/README.md) creada. Consultar hoja de ruta general T-ETP-01/02/03 y T-QA-01; conservar esta planificación histórica, no duplicar tareas operativas.

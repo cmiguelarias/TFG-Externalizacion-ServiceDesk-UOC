@@ -1,0 +1,59 @@
+# ETP — Memoria técnica, funcional y continuidad específica
+
+**Corte:** 15/12/2026 · CAM-196.6.1 · [main 5383cf54](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/5383cf54eee7c218f5c4e369cacaf503662b8a8b). Esta ficha operativa cubre PRO, BETA y LAB. No sustituye el manual académico ni duplica el registro CAM. Estado contrastado mediante lectura estática, no aceptación funcional.
+
+## 1. Entrada y fuentes de referencia
+Antes de intervenir, leer [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/AGENTS.md), [STATUS](../../STATUS.md), [HANDOFF global](../../HANDOFF.md), [DECISIONS](../../DECISIONS.md), [hoja de ruta](../../Hoja-de-ruta.md). Consultar [manual propuesto Anexo 14](../../Anexos-revisados/Anexo-14-Diseno-funcional-manual-y-evolucion-ETP.md), [plan y acta parcial](../../Plan-de-pruebas-y-acta-validacion-ETP.md), [hoja ETP histórica](../../Hoja-de-ruta-ETP.md), [registro CAM](../../Registro-maestro-de-cambios.csv) y [CHANGELOG](../../CHANGELOG.md). Esta ficha actúa como README, instrucciones específicas, estado, diseño, tareas y HANDOFF de ETP; referencias globales cubren arquitectura, datos, seguridad y publicación.
+
+## 2. Alcance y entornos
+ETP = Ecosistema Tecnológico del Proyecto. Portal estático de acceso a aplicaciones, entregables, versiones y evolución académica; no motor de valoración, turnos, medición o seguimiento, ni base de datos común.
+
+| Entorno | Versión de cabecera | Fuente | Acceso |
+| --- | --- | --- | --- |
+| PRO | 3.1.1 | [ETP/index.html](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/5383cf54eee7c218f5c4e369cacaf503662b8a8b/ETP/index.html) | [Abrir](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/ETP/) |
+| BETA | 3.1-dev.6 | [ETP-BETA/index.html](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/5383cf54eee7c218f5c4e369cacaf503662b8a8b/ETP-BETA/index.html) | [Abrir](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/ETP-BETA/) |
+| LAB | 0.1-dev.2 | [ETP-LAB/index.html](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/5383cf54eee7c218f5c4e369cacaf503662b8a8b/ETP-LAB/index.html) | [Abrir](https://cmiguelarias.github.io/TFG-Externalizacion-ServiceDesk-UOC/ETP-LAB/) |
+
+PRO/BETA usan HTML/CSS/JavaScript, sin compilación específica acreditada. LAB usa módulos y estilo LAB-Common y no es una réplica del portal completo. Mantener rutas históricas y referencias archivadas, sin borrar ni restaurar automáticamente.
+
+## 3. Inventario funcional contrastado
+| Módulo / responsabilidad | PRO | BETA | LAB |
+| --- | --- | --- | --- |
+| Inicio y accesos rápidos | Sí | Sí | Portal de laboratorio |
+| Aplicaciones y mapa interactivo del ecosistema | Sí | Sí | Enlaces LAB, sin mapa completo |
+| Versiones y evolución | Sí | Sí | No consta catálogo equivalente |
+| Biblioteca documental, fichas, filtros y acciones visor/descarga/ScreenTip | Sí | Sí | No consta biblioteca equivalente |
+| Consulta del maestro, filtros, ficha CAM, exportación y revisión local | Sí | Sí | No |
+| Correspondencias de proyectos | No consta sección | Sí | No consta módulo equivalente |
+| Validador de intercambio JSON | No consta sección | Sí | Validación de registros LAB, distinta |
+| Asistente de persistencia SharePoint | No consta sección | Sí, orientativo/manual | Consola tecnológica sin conexión |
+| Almacenamiento experimental y recuperación | No es su función | No es su función | Proveedor LAB local |
+
+Identificadores de secciones compartidas: aplicaciones, ecosistema, entornos, documentacion; BETA añade integracion-proyectos, validador-intercambio, persistencia-sharepoint. No promover esos módulos a PRO automáticamente. ETP no debe leer carteras de otras aplicaciones ni escribir su almacenamiento. Las fichas y el catálogo deben distinguir función y destino por entorno.
+
+## 4. Diseño propio del portal
+CSS :root de ambos HTML principales coincide al corte. Variables: navy #132e49; navy2 #1d4665; ink #172e42; muted #526678; paper #f3f6f9; line #dce4eb; white #ffffff; teal #087b78; radio 15 px. Mantener estructura propia del portal y logotipo PNG embebido; los demás logos se resuelven desde appLogos. No recolorear otras aplicaciones por usar estos tokens. Referencia común [UI-Common/README](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/5383cf54eee7c218f5c4e369cacaf503662b8a8b/UI-Common/README.md); ambos HTML cargan environment, header, buttons, tables, indicators, dialogs, data-actions y accessibility CSS. LAB usa LAB-Common/style.css y environment.css. La adaptación y accesibilidad requieren pruebas reales.
+
+## 5. Datos e integraciones
+Fuente única de detalle: [DATA_MODEL](../../DATA_MODEL.md), apartado ETP; [ARCHITECTURE](../../ARCHITECTURE.md).
+- PRO/BETA comparten favoritos y marcas de revisión locales (etp-library-favorites-v1, etp-evolution-reviewed-v1); no son aprobaciones. Conservar claves hasta decisión de segregación autorizada.
+- BETA mantiene ETP-BETA-INTEGRACION-v1, correspondencias locales, no integridad referencial automática entre aplicaciones.
+- Maestro remoto CSV en rama desarrollo-scsp-6.0 y respaldo embebido (143 filas al corte en ambos HTML). La diferencia respecto al maestro se consulta en STATUS. El portal no escribe el maestro en GitHub. Ante error de red, distinguir respaldo de consulta remota.
+- [Intercambio ETP v1](../../Integracion/Estándar-intercambio-ETP-v1.md) y [diseño SharePoint](../../Integracion/Diseno-persistencia-SharePoint-CAM-97.md). El validador BETA inspecciona formatos de intercambio, no reemplaza validaciones de los receptores. El asistente manual genera referencias orientativas, no autentica ni sincroniza. LAB config.connected=false; sin Graph/Entra conectado.
+- No subir copias del navegador ni información real al repositorio público.
+
+## 6. Evolución y decisiones específicas
+Consultar el maestro por producto ETP. Hitos: CAM-66–73 (portal, biblioteca, mapa, registro, RC1, promoción); CAM-90–92 (catálogo y correspondencias); CAM-96/97 (prevalidación y asistente manual); CAM-120–122 (fichas homogéneas y separación CMIS-SCSP); CAM-192.5/7 (catálogo de diez entornos y respaldo de registro). La última consolidación ETP se verificó en Pages [49401215969](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49401215969); último despliegue conjunto observado [49402113419](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49402113419). Criterios DEC-004/005/006/008/009/016/017/020/021. No confundir historial de versiones con estado actual.
+
+## 7. Pruebas y recuperación
+Reutilizar [acta ETP](../../Plan-de-pruebas-y-acta-validacion-ETP.md). P01–P07 documentados históricamente, P08–P16 sin evidencia individual completa; no trasladar una validación de 2.1-RC1 como aceptación de 3.1.1. Repetir según alcance: navegación, filtros, enlaces y descargas/ScreenTip, favoritos y revisión, remoto/respaldo, CSV, móvil/teclado, consola y recuperación. En BETA añadir pruebas de correspondencias, validación de cuatro formatos y asistente manual; en LAB pruebas de almacenamiento local con datos ficticios. No ejecutadas en esta actuación.
+Publicación/reversión: [DEPLOYMENT](../../DEPLOYMENT.md), [SECURITY](../../SECURITY.md). Revisar diff y versión/entorno, preservar datos, mantener PRO intacto, no sustituir toda la rama histórica; reversión selectiva autorizada desde commit válido, no confundir con recuperación de datos locales.
+
+## 8. Incidencias y tareas abiertas
+- T-ETP-01 / AUD-04: respaldo de 143 filas desactualizado frente al maestro; actualizar catálogo y referencias a nuevos documentos solo con autorización.
+- T-ETP-02 / AUD-16: claves compartidas; analizar compatibilidad antes de separación.
+- AUD-18: title HTML de PRO dice «ETP 3.1.1 BETA · Ecosistema Tecnológico del Proyecto · Producción académica», mientras cabecera visible dice «Producción académica · 3.1.1». Posible incoherencia de identificación en pestaña; revisar con autorización, sin cambio en esta fase.
+- T-QA-01: aceptación manual pendiente. Ver STATUS y hoja de ruta. No asumir que las notas históricas sobre SharePoint, SCSP o versiones siguen vigentes.
+
+## 9. HANDOFF específico ETP
+Fecha 15/12/2026; última tarea CAM-196.6.1: creación de memoria específica y contextualización de Anexo 14, plan y hoja histórica. Versiones sin cambios. Evidencia: fuentes fijadas a main 5383cf54, blobs PRO 619d4cd4cb4dd60a906b716564c26731b8c3da43, BETA 32172cf2c3ea59a287c4d2ccd441272864dcf801, LAB 71b138f8d79d1bb0326cecd369363321d61109ec. Comprobaciones de código y estructura documental, no ejecución funcional ni datos privados. Próximo trabajo ETP: T-ETP-01/02, AUD-18 y pruebas cuando el propietario autorice. Próximo paso global: CAM-196.6.2 memoria SCSP. Actualizar este apartado tras cada intervención ETP significativa y enlazar nuevo CAM, commit y evidencias; no duplicar historia.

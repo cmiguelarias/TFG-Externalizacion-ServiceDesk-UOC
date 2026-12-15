@@ -176,3 +176,6 @@ Creados ARCHITECTURE y DATA_MODEL a partir de código main 5383cf54. Inventario 
 
 ## CAM-196.5 — Publicación, seguridad y reversión (15/12/2026)
 Creados DEPLOYMENT y SECURITY: cuatro workflows contrastados, autorización y controles de alcance, distinción reversión de código/datos y límites administrativos (protección detallada 403, Pages no accesible). Maestro 152 registros, 16 campos e IDs únicos; actualizado STATUS, índice, hoja de ruta y HANDOFF. No se ejecutan workflows, escaneos ni pruebas de recuperación. Sin cambios técnicos ni publicación. Siguiente CAM-196.6: memoria específica ETP, después restantes aplicaciones y comunes.
+
+## CAM-196.6.1 — Memoria específica ETP (15/12/2026)
+Creada [ficha ETP](Aplicaciones/ETP/README.md), tres entornos contrastados, paleta propia y módulos exclusivos BETA documentados. Contextualizados Anexo 14, acta y hoja histórica; AUD-18 registrada sin corregir. Maestro 153 registros, 16 campos e IDs únicos; STATUS, índice, hoja de ruta, decisiones y HANDOFF actualizados. Sin cambios técnicos ni publicación. Siguiente CAM-196.6.2 (SCSP).

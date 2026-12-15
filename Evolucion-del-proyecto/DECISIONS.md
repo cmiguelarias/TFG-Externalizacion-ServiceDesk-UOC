@@ -67,3 +67,6 @@ ETP conserva diseño de portal; no se ha localizado la misma familia de variable
 
 ## 6. Mantenimiento
 Consultar este registro antes de intervenir. Añadir decisiones nuevas con su justificación y evidencia, marcar las sustituidas mediante referencias y mantener detalles específicos en la memoria de cada aplicación. No convertir una opción, un requisito futuro o una prioridad de auditoría en una decisión técnica implantada. No modificar código por el mero registro de una decisión.
+
+## Complemento de contraste ETP — CAM-196.6.1 (15/12/2026)
+Paleta propia verificada en :root de ETP e ETP-BETA en main 5383cf54: [memoria ETP, diseño](Aplicaciones/ETP/README.md#4-diseño-propio-del-portal). Completa el contraste pendiente de DEC-016, sin cambiar la decisión ni introducir colores nuevos. La tabla anterior conserva su corte histórico.

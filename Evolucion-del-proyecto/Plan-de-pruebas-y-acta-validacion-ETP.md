@@ -33,3 +33,6 @@ Reversión: recuperar el blob previo 5b4265ace6b6a5dfd8d9361fae5eb6771f27c33a de
 
 ## Adenda de publicación — CAM-73
 El usuario autoriza continuar y publicar. Código 3.0 BETA actualizado en main: https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/7f731038f59bf6753891cc7abf36efc9874a76e7. Se archiva la producción 2.1 en ETP-2.1/index.html. No se declaran superados P08–P16 sin evidencias individuales; el acta sigue siendo parcial. Verificación efectiva de GitHub Pages pendiente. Reversión: recuperar ETP/index.html desde ETP-2.1/index.html.
+
+## Nota de continuidad — CAM-196.6.1 (15/12/2026)
+[Memoria específica ETP](Aplicaciones/ETP/README.md) referencia este plan. Los resultados P01–P07 corresponden a su versión histórica y P08–P16 siguen sin evidencias individuales completas. Pages CAM-192.7 confirmado; no sustituye pruebas funcionales. Añadir regresión de módulos exclusivos BETA y almacenamiento LAB cuando se autoricen pruebas. No se ha ejecutado ningún caso nuevo en esta actuación.

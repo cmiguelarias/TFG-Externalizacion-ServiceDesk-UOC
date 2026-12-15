@@ -55,3 +55,6 @@ ETP: producción 3.1.1, preproducción 3.1-dev.6. En «Versiones y evolución de
 | GTC | 3.1 | 3.1-dev.12 |
 
 [CAM-194](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/e753cf16de7ecc9e794ab62cf0478934bbc28312) · [CAM-192.2](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/faf9552f88acf1d665fcebbe96a17d66a7584e95) · [CI de producción](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400137892) · [Pages de producción](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400266279) · [ETP-BETA anterior](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/actions/runs/49400917913) · [Consolidación ETP](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/25268725f64ac377bcaaeaaff0b4e6b42bd96634).
+
+## Nota de vigencia — CAM-196.6.1 (15/12/2026)
+Consultar [memoria específica ETP](../Aplicaciones/ETP/README.md) para estado de código y alcance vigentes. PRO 3.1.1, BETA 3.1-dev.6 y LAB 0.1-dev.2; Pages de CAM-192.7 confirmado. No confundir afirmaciones históricas con estado actual. No se acredita aceptación funcional nueva, sincronización ni aislamiento completo. Se conserva el documento original como borrador académico.
