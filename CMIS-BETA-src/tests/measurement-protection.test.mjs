@@ -14,7 +14,7 @@ test("corrupt original",()=>{const s=storage({m:"{broken"});assert.equal(save(s,
 test("corrupt log",()=>{const s=storage({m:original,l:"{}"});assert.equal(save(s).blocked,true);assert.equal(s.getItem("l"),"{}");assert.equal(s.getItem("m"),original)});
 test("quota on measurements",()=>{const s=storage({m:original},(op,k)=>op==="set"&&k==="m");assert.equal(save(s).ok,false);assert.equal(s.getItem("m"),original)});
 test("quota on log restores measurements",()=>{const s=storage({m:original},(op,k)=>op==="set"&&k==="l");assert.equal(save(s).ok,false);assert.equal(s.getItem("m"),original)});
-test("failed rollback blocks editing",()=>{let writes=0;const s=storage({m:original},(op,k)=>op==="set"&&(k==="l"||++writes>1));assert.equal(save(s).blocked,true)});
+test("failed rollback blocks editing",()=>{let writes=0;const s=storage({m:original},(op,k)=>op==="set"&&(k==="l"||(k==="m"&&++writes>1)));assert.equal(save(s).blocked,true);assert.equal(JSON.parse(s.getItem("m:backup-v1")).raw,original)});
 test("first explicit save",()=>{const s=storage();assert.equal(save(s,null).ok,true)});
 test("invalid candidate",()=>{const s=storage({m:original});assert.equal(persistMeasurements(s,"m","l",original,[row,row],[entry],headers).ok,false);assert.equal(s.getItem("m"),original)});
 
