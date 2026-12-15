@@ -78,8 +78,8 @@ Implantación aprobada por el propietario; conservar estructura, historia y ento
 | CAM-196.0 | Realizada | Auditoría inicial y propuesta |
 | CAM-196.1 | Preparada y guardada | AGENTS, CLAUDE, README, referencias y HANDOFF inicial; main pendiente de autorización |
 | CAM-196.2 | Realizada | [STATUS](STATUS.md), [HANDOFF](HANDOFF.md), CAM-192.9 y 195 reconciliados; despliegues y pendientes contrastados |
-| CAM-196.3 | Siguiente | DECISIONS y planificación/tareas |
-| CAM-196.4 | Pendiente | Arquitectura, datos e integraciones |
+| CAM-196.3 | Realizada | [DECISIONS](DECISIONS.md) y cola operativa consolidada |
+| CAM-196.4 | Siguiente | Arquitectura, datos e integraciones |
 | CAM-196.5 | Pendiente | Publicación, seguridad y reversión |
 | CAM-196.6 | Pendiente | Memorias específicas de ETP, SCSP, EVA, CMIS y GTC, una por aplicación para sus tres entornos; diseño, pruebas y comunes |
 | CAM-196.7 | Pendiente | Trazabilidad académica y referencias |
@@ -87,3 +87,26 @@ Implantación aprobada por el propietario; conservar estructura, historia y ento
 | CAM-196.9 | Pendiente | Validación de continuidad entre agentes y cierre |
 
 Cada memoria específica reutilizará sus manuales y fuentes; dividir archivos solo si aporta valor. Registrar pruebas, incidencias, versiones, decisiones y siguientes pasos. No inventar estados ni promover a PRO sin autorización. No aplicar cambios de código derivados de la auditoría sin acuerdo específico. Ver [HANDOFF](HANDOFF.md).
+
+### Cola operativa consolidada — CAM-196.3 (15/12/2026)
+
+Esta sección es el índice de tareas (equivalente TODO); consultar [STATUS](STATUS.md) para el detalle de incidencias y [DECISIONS](DECISIONS.md) para criterios. Las prioridades son orientativas de planificación; no representan autorización de ejecución de correcciones ni fechas comprometidas. La secuencia de CAM-196 continúa según tabla anterior.
+
+| Tarea | Estado | Dependencia / referencia |
+| --- | --- | --- |
+| T-196-A | Siguiente | CAM-196.4: arquitectura, datos e integraciones; contrastar código y formatos |
+| T-196-B | Pendiente | CAM-196.5: procedimientos de publicación, seguridad y reversión; AUD-09–11 |
+| T-196-C | Pendiente | CAM-196.6: fichas ETP, SCSP, EVA, CMIS, GTC y comunes; una por aplicación, tres entornos; AUD-01/14 |
+| T-196-D | Pendiente | CAM-196.7: manual CMIS, referencias académicas, adendas y contraste de memoria; AUD-02,12,13 |
+| T-196-E | Pendiente | CAM-196.8: comprobaciones documentales de lectura; no generalizar workflows de escritura |
+| T-196-F | Pendiente | CAM-196.9: prueba de continuidad independiente y cierre; entrada en main solo con autorización |
+| T-ETP-01 | Pendiente de autorización | Actualizar instantáneas de registro y referencias de catálogo; AUD-04; no publicar main por ahora |
+| T-ETP-02 | Pendiente de análisis | Segregación de favoritos y revisión documental; AUD-16; preservar compatibilidad |
+| T-CMIS-01 | Pendiente de análisis | Exportación PRO etiquetada beta; AUD-15; comprobar contrato de intercambio y receptores |
+| T-CMIS-02 | Pendiente de autorización/pruebas | Correspondencia fuente/compilado CAM-195 y regresión; AUD-17 |
+| T-REG-01 | Pendiente | Reconciliar saltos CAM con evidencia; inventario de ramas y PR #16–21; AUD-06–08; no borrar ni cerrar automáticamente |
+| T-QA-01 | Pendiente | Aceptación manual global: navegación, persistencia, recuperación, importación/exportación, móvil y accesibilidad; informe CAM-192.9 |
+| T-LAB-01 | Propuesta no implantada | CAM-97,165–169: SharePoint, Entra y Graph; requiere permisos, autorización y pruebas, sin secretos |
+| T-TFG-01 | Pendiente | Revisar memoria, anexos 10/12 y manuales propuestos 13–16/CMIS, figuras/tablas, visor/descarga y ScreenTips; no sustituir entregables sin autorización |
+
+**Completadas en esta fase:** auditoría, protocolo en rama de trabajo, estado global, continuidad inicial, reconciliación CAM-192.9/195 y registro de decisiones. Las hojas de ruta y tareas históricas se conservan; su estado histórico no equivale a prioridad actual. No iniciar mejoras funcionales hasta indicación del propietario.

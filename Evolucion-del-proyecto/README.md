@@ -42,3 +42,9 @@ El propietario aprueba la implantación progresiva. [AGENTS.md](https://github.c
 - [HANDOFF.md](HANDOFF.md): continuidad actualizada; siguiente paso CAM-196.3.
 - [Registro maestro CAM](Registro-maestro-de-cambios.csv): consultar el CSV para el histórico y STATUS para la cifra de corte. Reconciliados CAM-192.9 y CAM-195. La cifra anterior de 146 corresponde al cierre de CAM-196.1.
 - No se modifica main ni se actualizan instantáneas ETP en esta fase. Consultar [hoja de ruta](Hoja-de-ruta.md) para memorias específicas y restantes fases.
+
+## Decisiones y planificación — CAM-196.3 (15/12/2026)
+
+- [DECISIONS.md](DECISIONS.md): criterios vigentes, históricos y propuestas diferenciadas; referencias a CAM y fuentes.
+- [Hoja de ruta](Hoja-de-ruta.md): cola de tareas operativas (equivalente TODO); incidencias detalladas en [STATUS](STATUS.md). [HANDOFF](HANDOFF.md) indica siguiente actuación CAM-196.4.
+- Las hojas de ruta antiguas se mantienen como histórico. No se modifican aplicaciones ni entornos.
