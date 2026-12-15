@@ -158,3 +158,6 @@ Pendientes: validación visual y funcional, confirmación de Pages, revisión de
 
 ## CAM-192.6–192.8 — Consolidación técnica y documental (14/12/2026)
 CI y Pages de CAM-192.2 correctos; Pages de CAM-192.5 correcto. CAM-192.7 consolida catálogo e instantánea de 143 registros en ambos ETP, con despliegue final pendiente de confirmación. CAM-192.8 actualiza las adendas 10 y 12, los manuales propuestos 13–16 y la [propuesta de revisión de memoria](Revision-memoria-CAM-192.8.md). No se sustituyen PDF originales, no se acredita aceptación manual y no se modifica la lógica de las aplicaciones.
+
+## CAM-196.0–196.1 — Memoria permanente multi-IA (15/12/2026)
+Auditoría inicial sin escrituras, propuesta ampliada a memoria global y específica de las cinco aplicaciones, aprobación del propietario. Protocolo común AGENTS y referencia CLAUDE, README de entrada en rama `cam-196-knowledge-protocol`: [commit](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/331c2eb9ad788d193730886ee44d4f55ec5affb4). Actualización del índice, CAM, hoja de ruta e inicio de HANDOFF en la rama documental existente. No se altera main, código, versiones, datos ni Pages. Pendientes: autorización de incorporación documental a main, reconciliación CAM-192.9/195 y estado global, memorias específicas, pruebas y controles documentales.

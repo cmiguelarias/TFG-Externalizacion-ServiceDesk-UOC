@@ -69,3 +69,21 @@ Favoritos locales y accesos rápidos: hasta ocho vistas, selección desde el mó
 ## CAM-114 — SCSP 7.1-dev.5 (14/12/2026)
 Homogeneización transversal de tarjetas, filtros, tablas y formularios; ajuste de anchura al área útil; filas alternas y foco visible; modo temporal de trabajo ampliado; anchura adaptable del Gantt y recálculo visual al redimensionar; indicadores CTL globales restringidos al panel ejecutivo. No se modifican los datos de proyecto ni las claves de preferencias. Sintaxis JavaScript compilada, 219 IDs estáticos sin duplicados y 21 vistas conservadas. Usuario confirma funcionamiento de CAM-113; CAM-114 pendiente de comprobación visual, funcional y despliegue. Producción sin cambios. [Commit beta](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/61c57c5b2bb66f9a51972a34d22a790e749e9356). Siguiente CAM-115: estabilización y pruebas RC1.
 
+## CAM-196 — Gestión permanente del conocimiento (15/12/2026)
+
+Implantación aprobada por el propietario; conservar estructura, historia y entornos. La rama de trabajo `cam-196-knowledge-protocol` se prepara desde main; documentación operativa en esta rama existente, sin fusionar íntegramente código histórico a main. Publicación de instrucciones en main requiere autorización expresa por el riesgo de Pages.
+
+| Actuación | Estado | Alcance |
+| --- | --- | --- |
+| CAM-196.0 | Realizada | Auditoría inicial y propuesta |
+| CAM-196.1 | Preparada y guardada | AGENTS, CLAUDE, README, referencias y HANDOFF inicial; main pendiente de autorización |
+| CAM-196.2 | Pendiente | STATUS global, continuidad y reconciliación CAM-192.9 y 195; estado de despliegues y pendientes |
+| CAM-196.3 | Pendiente | DECISIONS y planificación/tareas |
+| CAM-196.4 | Pendiente | Arquitectura, datos e integraciones |
+| CAM-196.5 | Pendiente | Publicación, seguridad y reversión |
+| CAM-196.6 | Pendiente | Memorias específicas de ETP, SCSP, EVA, CMIS y GTC, una por aplicación para sus tres entornos; diseño, pruebas y comunes |
+| CAM-196.7 | Pendiente | Trazabilidad académica y referencias |
+| CAM-196.8 | Pendiente | Automatización documental de solo lectura, informativa al principio |
+| CAM-196.9 | Pendiente | Validación de continuidad entre agentes y cierre |
+
+Cada memoria específica reutilizará sus manuales y fuentes; dividir archivos solo si aporta valor. Registrar pruebas, incidencias, versiones, decisiones y siguientes pasos. No inventar estados ni promover a PRO sin autorización. No aplicar cambios de código derivados de la auditoría sin acuerdo específico. Ver [HANDOFF](HANDOFF.md).

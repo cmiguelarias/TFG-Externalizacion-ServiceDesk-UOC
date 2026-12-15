@@ -24,3 +24,14 @@ Esta carpeta vive exclusivamente en la rama `desarrollo-scsp-6.0`; no modifica l
 6. Actualizar adendas/manual, identificar textos y figuras afectados; consolidar anexos o memoria solo tras aprobación. No sobrescribir la entrega académica.
 
 El registro CSV es la fuente versionable del Excel. No contiene datos personales ni información operativa real. Las pruebas declaradas en sesión no se presentan como validación operativa. La creación del proyecto interno de seguimiento en SCSP se efectuará, si se autoriza, en el navegador del usuario; esta carpeta no modifica sus datos locales.
+
+
+## Protocolo permanente multi-IA — CAM-196 (15/12/2026)
+
+El propietario aprueba la implantación progresiva. [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/AGENTS.md) es el punto de entrada común durante la implantación; [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/cam-196-knowledge-protocol/CLAUDE.md) remite a él. El protocolo está guardado en una rama de trabajo; no se ha integrado en main. No autoriza publicaciones de producción ni cambios de permisos o workflows.
+
+- [HANDOFF.md](HANDOFF.md): continuidad operativa inicial, actualizar tras cada intervención significativa.
+- Registro maestro: 146 filas de evolución al cerrar CAM-196.1. La cifra anterior de 21 registros corresponde a una etapa histórica, no al estado vigente. Las instantáneas de ETP permanecen sin cambios (143 filas).
+- [CHANGELOG](CHANGELOG.md) y [Hoja de ruta](Hoja-de-ruta.md): referencias para historial y planificación. El índice se ampliará a medida que existan STATUS, DECISIONS, ARCHITECTURE, DATA_MODEL, DEPLOYMENT y SECURITY.
+- Se prevé una memoria específica de ETP, SCSP, EVA, CMIS y GTC en Aplicaciones/, reutilizando los manuales, planes de pruebas y fuentes existentes. No habrá un maestro CAM alternativo ni una memoria duplicada por entorno.
+- Documentos actuales adicionales: [Anexo 14](Anexos-revisados/Anexo-14-Diseno-funcional-manual-y-evolucion-ETP.md), [Anexo 15](Anexos-revisados/Anexo-15-Diseno-funcional-manual-y-evolucion-EVA.md), [Anexo 16](Anexos-revisados/Anexo-16-Diseno-funcional-manual-y-evolucion-GTC.md), [revisión de memoria](Revision-memoria-CAM-192.8.md), [informe de cierre técnico](Informes-de-version/Cierre-homogeneizacion-CAM-192.9.md), [intercambio ETP](Integracion/Estándar-intercambio-ETP-v1.md) y [persistencia SharePoint](Integracion/Diseno-persistencia-SharePoint-CAM-97.md).
