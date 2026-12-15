@@ -182,3 +182,6 @@ Creada [ficha ETP](Aplicaciones/ETP/README.md), tres entornos contrastados, pale
 
 ## CAM-196.6.2 — Memoria específica SCSP (15/12/2026)
 Creada [ficha SCSP](Aplicaciones/SCSP/README.md); tres entornos, 21 vistas comunes, diferencias CMIS y almacenamiento contrastados. Contextualizados Anexo 13 y planes 6/7. AUD-19–21 registrados sin corregir. Maestro 154 filas, 16 campos e IDs únicos; STATUS, índice, hoja de ruta y HANDOFF actualizados. Sin cambios técnicos ni publicación. Siguiente CAM-196.6.3 (EVA).
+
+## CAM-196.6.3 — Memoria específica EVA (15/12/2026)
+Creada [ficha EVA](Aplicaciones/EVA/README.md); tres entornos, modelo, cartera y bloqueo de intercambio PRO contrastados. Anexo 15 y DEC-011 contextualizados; AUD-22 registrada, casos de regresión pendientes. Maestro 155 filas, 16 campos e IDs únicos; STATUS, índice, hoja de ruta y HANDOFF actualizados. Sin cambios técnicos ni publicación. Siguiente CAM-196.6.4 (CMIS).

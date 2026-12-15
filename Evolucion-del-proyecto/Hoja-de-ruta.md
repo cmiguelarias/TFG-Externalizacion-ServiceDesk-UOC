@@ -106,6 +106,7 @@ Esta sección es el índice de tareas (equivalente TODO); consultar [STATUS](STA
 | T-SCSP-01 | Pendiente de autorización | Metadatos de título PRO; AUD-19 |
 | T-SCSP-02 | Pendiente de análisis | Validadores EVA/GTC y enlace CMIS PRO; AUD-20; contrastar emisores y receptores |
 | T-SCSP-03 | Pendiente de análisis/pruebas | Cobertura de copia y recuperación del histórico CMIS BETA adicional; AUD-21 |
+| T-EVA-01 | Pendiente de autorización | Metadatos de título PRO; AUD-22 |
 | T-CMIS-01 | Pendiente de análisis | Exportación PRO etiquetada beta; AUD-15; comprobar contrato de intercambio y receptores |
 | T-CMIS-02 | Pendiente de autorización/pruebas | Correspondencia fuente/compilado CAM-195 y regresión; AUD-17 |
 | T-REG-01 | Pendiente | Reconciliar saltos CAM con evidencia; inventario de ramas y PR #16–21; AUD-06–08; no borrar ni cerrar automáticamente |
@@ -122,8 +123,8 @@ Esta sección es el índice de tareas (equivalente TODO); consultar [STATUS](STA
 | --- | --- | --- |
 | ETP | Realizada · CAM-196.6.1 | [Memoria específica](Aplicaciones/ETP/README.md), manual y plan existentes |
 | SCSP | Realizada · CAM-196.6.2 | [Memoria específica](Aplicaciones/SCSP/README.md), manual y planes existentes |
-| EVA | Siguiente · CAM-196.6.3 | Anexo 15, registros CAM y código |
-| CMIS | Pendiente | README técnicos, pruebas y catálogo; manual específico pendiente |
+| EVA | Realizada · CAM-196.6.3 | [Memoria específica](Aplicaciones/EVA/README.md), Anexo 15 y casos pendientes |
+| CMIS | Siguiente · CAM-196.6.4 | README técnicos, pruebas y catálogo; manual específico pendiente |
 | GTC | Pendiente | Anexo 16, plan y acta de validación |
 | UI-Common / LAB-Common | Pendiente | README y código comunes |
 

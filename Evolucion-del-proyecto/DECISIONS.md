@@ -70,3 +70,6 @@ Consultar este registro antes de intervenir. Añadir decisiones nuevas con su ju
 
 ## Complemento de contraste ETP — CAM-196.6.1 (15/12/2026)
 Paleta propia verificada en :root de ETP e ETP-BETA en main 5383cf54: [memoria ETP, diseño](Aplicaciones/ETP/README.md#4-diseño-propio-del-portal). Completa el contraste pendiente de DEC-016, sin cambiar la decisión ni introducir colores nuevos. La tabla anterior conserva su corte histórico.
+
+## Contraste de DEC-011 — CAM-196.6.3 (15/12/2026)
+En main 5383cf54, la vista de intercambio EVA existe en PRO pero evaIntPayload130 lanza error explícito antes de generar payload; BETA contiene exportación etp-eva-summary con validación y confirmación. LAB es banco de almacenamiento, no motor EVA. La mención histórica de reserva a laboratorio (CAM-131) no autoriza promoción ni demuestra exportación LAB. Se conserva el bloqueo PRO y el criterio de contraste contractual; ver [memoria EVA](Aplicaciones/EVA/README.md). No se introduce nueva decisión funcional.

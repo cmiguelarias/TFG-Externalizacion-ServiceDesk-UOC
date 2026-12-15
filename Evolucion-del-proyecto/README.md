@@ -70,3 +70,8 @@ El propietario aprueba la implantación progresiva. [AGENTS.md](https://github.c
 
 - [SCSP — memoria técnica, funcional y continuidad](Aplicaciones/SCSP/README.md): PRO, BETA, LAB, 21 vistas, diferencias CMIS, claves, pruebas y pendientes.
 - ETP y SCSP disponibles; siguiente EVA. Ver STATUS, HANDOFF y hoja de ruta. Sin modificaciones de main.
+
+## Memoria EVA — CAM-196.6.3 (15/12/2026)
+
+- [EVA — memoria técnica, funcional y continuidad](Aplicaciones/EVA/README.md): tres entornos, motor, cartera, intercambio, pruebas y pendientes.
+- ETP, SCSP y EVA disponibles; siguiente CMIS. Consultar STATUS, HANDOFF y hoja de ruta. Sin modificaciones de main.
