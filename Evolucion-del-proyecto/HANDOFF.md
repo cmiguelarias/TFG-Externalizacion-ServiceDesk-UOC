@@ -1,11 +1,13 @@
 # HANDOFF — Continuidad global del proyecto
 
-**Fecha:** 15/12/2026. **Última actuación:** CAM-196.9.4 — validación cruzada ChatGPT–Claude y reconciliación documental.
+**Fecha:** 15/12/2026. **Última actuación:** CAM-197.1 — preparación del respaldo ETP-BETA.
 
 ## Cómo continuar
 Leer [AGENTS.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/AGENTS.md), [CLAUDE.md](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/main/CLAUDE.md), [STATUS](STATUS.md), [índice](README.md), [DECISIONS](DECISIONS.md), [CAM](Registro-maestro-de-cambios.csv), [historial](CHANGELOG.md) y [hoja de ruta](Hoja-de-ruta.md).
 
 ## Último resultado
+CAM-197.1 (15/12/2026): T-ETP-01 preparado en rama cam-197-etp-snapshot, [commit candidato](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/commit/09208ff6e03b617de8b3b3f92af2f39af3f75740). Fuente fijada al [maestro de 165 registros](https://github.com/cmiguelarias/TFG-Externalizacion-ServiceDesk-UOC/blob/16ed0dc1b3532c6fb6bec5b2cec117ad36eb01c8/Evolucion-del-proyecto/Registro-maestro-de-cambios.csv). Ambos HTML publicados contienen 143 filas idénticas a las correspondientes del maestro; 22 ausentes, ninguna eliminada o alterada. LAB no tiene registro equivalente. Candidato BETA: solo constante EVO_SNAPSHOT y mensaje inicial (165 registros, corte CAM-196.9.4); decodificación JSON idéntica al maestro y resto del HTML idéntico. Sin cambio de versión, almacenamiento, consulta remota o catálogo. Sin publicación ni pruebas de navegador/CI. Maestro ahora 166; candidato 165 (diferencia 1 por trazabilidad de esta actuación); publicados 143 (diferencia 23).
+
 CAM-196.9.4 (15/12/2026): ChatGPT recuperó la actuación de Claude desde AGENTS, HANDOFF, STATUS y maestro, sin necesitar el texto de su conversación. Comparación d18c19f..cbb6386: un commit, exactamente HANDOFF, STATUS y CSV. main permanece en 6b121a73. Maestro previo: 164 registros, 16 campos e IDs únicos. Se reconcilian índice, estado, historial, hoja de ruta y acta, preservando la fila de Claude y el histórico. No se ejecutan pruebas funcionales ni nuevas CI. Validación cruzada documental satisfactoria, no prueba ciega de ChatGPT.
 
 15/12/2026 — CAM-196.9.3: prueba externa de continuidad con Claude en modo lectura. Reconstruyó estado, versiones, decisiones, incidencias y siguiente paso solo desde el repositorio. Pendiente repetirla con Codex y Gemini. Limitaciones: clon superficial; no se verificaron Actions, PR #16–21 ni protección de ramas; no es prueba funcional ni acredita carga automática de instrucciones por otros clientes.
@@ -14,8 +16,7 @@ CAM-196.9.4 (15/12/2026): ChatGPT recuperó la actuación de Claude desde AGENTS
 Maestro 165 registros; respaldo ETP 143 (diferencia 22); cinco memorias y comunes conservados. [Acta](Pruebas-y-validaciones/Acta-continuidad-CAM-196.9.md).
 
 ## Siguiente paso
-Siguiente actuación propuesta: T-ETP-01, analizar y preparar la actualización del respaldo ETP (143 frente a 165 registros al cierre; diferencia 22); no publicar ni modificar main sin autorización específica. T-TFG-01 (PEC4) y T-QA-01 siguen prioritarias; correcciones técnicas según riesgo y autorización. Codex y Gemini quedan pendientes, no bloqueantes, para cuando se utilicen.
-No publicar PRO ni actualizar ETP sin autorización. Mantener incidencias STATUS abiertas y documentación académica original intacta.
+Siguiente: validar candidato aislado y solicitar autorización específica para incorporar exclusivamente ETP-BETA/index.html a main (puede activar Pages). Mantener PRO y LAB intactos; no fusionar documentación histórica. Actualizar respaldo PRO solo con autorización posterior. PEC4 y QA siguen prioritarias.
 
 ## Antecedente (CAM-196.9.1)
 # HANDOFF — Continuidad global del proyecto
