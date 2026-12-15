@@ -76,7 +76,7 @@ jobs:
           html=data['index.html'].decode('utf-8')
           assert '</head>' in html and 'UI-Common/' not in html
           # Reconstruct the previously reviewed HTML using only the seven known links.
-          candidates=[html.replace('</head>',''.join(links)+'</head>'),html.replace('</head>','  '+''.join(links)+'</head>'),html.replace('</head>','\n  '+''.join(links)+'</head>'),html.replace('</head>',''.join(links)+'\n</head>'),html.replace('</head>','  '+''.join(links)+'\n</head>'),html.replace('</head>','\n  '+''.join(links)+'\n</head>')]
+          candidates=[html.replace('</head>',''.join('  '+link+'\n' for link in links)+'</head>')]
           matching=[x.encode() for x in candidates if blob(x.encode())==expected['index.html']]
           assert matching, 'HTML no coincide con el candidato revisado'
           data['index.html']=matching[0]
