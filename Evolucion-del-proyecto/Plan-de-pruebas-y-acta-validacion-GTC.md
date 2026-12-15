@@ -29,3 +29,6 @@ Resultado: revisión estática favorable, validación funcional formal incomplet
 
 ### CAM-81 — autorización y promoción
 El usuario autoriza la promoción. Se archiva el código original de GTC 2.0 y se verifica identidad de blob. Se adapta RC1 a producción con clave de cartera separada y migración de datos válidos antiguos. Commit e097002d9b38ca4682dae6679680cd8db5a3b681. P08–P16 permanecen pendientes de ejecución formal; la autorización no equivale a resultados individuales. Despliegue Pages por verificar. La versión histórica comparte la clave antigua, usarla solo para consulta.
+
+## Nota de continuidad — CAM-196.6.5 (15/12/2026)
+[Memoria específica GTC](Aplicaciones/GTC/README.md) referencia esta acta. P01–P07 son evidencia histórica RC1; P08–P16 siguen pendientes formalmente. Comparación textual confirma igualdad del núcleo PRO/BETA vigente; no se han ejecutado casos de cálculo. Añadir regresión de CAM-132–142, informes, escenarios y ambos formatos de intercambio, migración y bloqueo por cartera inválida. El despliegue conjunto Pages 49402113419 es antecedente técnico, no aceptación funcional. Conservar resultados anteriores.

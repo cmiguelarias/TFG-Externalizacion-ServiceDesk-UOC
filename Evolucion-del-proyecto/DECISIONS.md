@@ -76,3 +76,6 @@ En main 5383cf54, la vista de intercambio EVA existe en PRO pero evaIntPayload13
 
 ## Contraste DEC-013/014 — CAM-196.6.4 (15/12/2026)
 App.tsx PRO conserva función Exchange157 con environment beta, pero no la renderiza; bundle PRO confirma vista informativa y restricción. BETA sí renderiza exportación consolidada. Precisión de AUD-15, no nueva decisión funcional. Conservar bloqueo PRO y correspondencia fuente/compilado; ver [memoria CMIS](Aplicaciones/CMIS/README.md). README técnicos CAM-144 se conservan como antecedentes.
+
+## Contraste DEC-012 — CAM-196.6.5 (15/12/2026)
+El núcleo GTC PRO/BETA en main 5383cf54 es idéntico por comparación textual; se preservan plantilla, reglas y claves. El adaptador histórico exportSCSP es distinto de etp-gtc-summary CAM-141, que PRO bloquea expresamente y BETA prepara con validación y confirmación. Ver [memoria GTC](Aplicaciones/GTC/README.md). No constituye nueva decisión contractual ni prueba de ejecución.

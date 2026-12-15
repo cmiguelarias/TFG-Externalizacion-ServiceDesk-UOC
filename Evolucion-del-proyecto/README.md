@@ -80,3 +80,8 @@ El propietario aprueba la implantación progresiva. [AGENTS.md](https://github.c
 
 - [CMIS — memoria técnica, funcional y continuidad](Aplicaciones/CMIS/README.md): catálogo, mediciones, incumplimientos, informes, arquitectura React y compilación, diferencias de intercambio, pruebas y pendientes.
 - ETP, SCSP, EVA y CMIS disponibles; siguiente GTC. Manual académico CMIS pendiente. Sin modificaciones de main.
+
+## Memoria GTC — CAM-196.6.5 (15/12/2026)
+
+- [GTC — memoria técnica, funcional y continuidad](Aplicaciones/GTC/README.md): reglas, turnos, cartera, guardias, ausencias, escenarios, intercambio y pruebas pendientes.
+- Cinco memorias individuales disponibles. Siguiente infraestructura común UI-Common/LAB-Common. Consultar STATUS, HANDOFF y hoja de ruta. Sin modificaciones de main.
