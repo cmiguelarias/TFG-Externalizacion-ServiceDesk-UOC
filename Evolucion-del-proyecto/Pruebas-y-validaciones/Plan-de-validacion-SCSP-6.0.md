@@ -20,3 +20,6 @@
 | VAL-SCSP-14 | Piloto SharePoint | Probar permisos, dos equipos, concurrencia, reversión y versionado. | Bloqueado hasta CAM-62 y autorización; datos ficticios únicamente. | Bloqueada | Por registrar |
 
 Para cada ejecución, registrar fecha, versión/commit, entorno, datos de prueba, resultado real, evidencia, incidencia y revisor. Criterio de salida: casos críticos superados, incidencias críticas cerradas, restauración probada y aprobación expresa. Las comprobaciones simuladas comunicadas (22, 26, 37, 28, 29, 28 y 18 en dev.4–9 y publicación respectivamente) se documentan como antecedentes declarados, no suman pruebas reales únicas ni sustituyen estos casos.
+
+## Nota de vigencia — CAM-196.6.2 (15/12/2026)
+[Memoria SCSP](../Aplicaciones/SCSP/README.md) referencia este plan histórico. CAM-99 introduce prefijos BETA separados en código; no dar por superada VAL-SCSP-11 sin prueba real. Las 14 vistas y bloqueos históricos corresponden a 6.0; consultar plan SCSP 7 y ficha vigente para alcance actual. No se han ejecutado casos nuevos.

@@ -65,3 +65,8 @@ El propietario aprueba la implantación progresiva. [AGENTS.md](https://github.c
 
 - [ETP — memoria técnica, funcional y continuidad](Aplicaciones/ETP/README.md): PRO, BETA y LAB, diseño propio, referencias de pruebas, decisiones y pendientes.
 - Siguiente SCSP, después EVA, CMIS, GTC e infraestructura común. Consultar HANDOFF y hoja de ruta. No se crean manuales duplicados ni se modifica main.
+
+## Memoria SCSP — CAM-196.6.2 (15/12/2026)
+
+- [SCSP — memoria técnica, funcional y continuidad](Aplicaciones/SCSP/README.md): PRO, BETA, LAB, 21 vistas, diferencias CMIS, claves, pruebas y pendientes.
+- ETP y SCSP disponibles; siguiente EVA. Ver STATUS, HANDOFF y hoja de ruta. Sin modificaciones de main.

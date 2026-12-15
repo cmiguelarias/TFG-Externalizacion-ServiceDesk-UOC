@@ -179,3 +179,6 @@ Creados DEPLOYMENT y SECURITY: cuatro workflows contrastados, autorización y co
 
 ## CAM-196.6.1 — Memoria específica ETP (15/12/2026)
 Creada [ficha ETP](Aplicaciones/ETP/README.md), tres entornos contrastados, paleta propia y módulos exclusivos BETA documentados. Contextualizados Anexo 14, acta y hoja histórica; AUD-18 registrada sin corregir. Maestro 153 registros, 16 campos e IDs únicos; STATUS, índice, hoja de ruta, decisiones y HANDOFF actualizados. Sin cambios técnicos ni publicación. Siguiente CAM-196.6.2 (SCSP).
+
+## CAM-196.6.2 — Memoria específica SCSP (15/12/2026)
+Creada [ficha SCSP](Aplicaciones/SCSP/README.md); tres entornos, 21 vistas comunes, diferencias CMIS y almacenamiento contrastados. Contextualizados Anexo 13 y planes 6/7. AUD-19–21 registrados sin corregir. Maestro 154 filas, 16 campos e IDs únicos; STATUS, índice, hoja de ruta y HANDOFF actualizados. Sin cambios técnicos ni publicación. Siguiente CAM-196.6.3 (EVA).
