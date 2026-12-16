@@ -1547,7 +1547,7 @@ function App() {
             <h1 className="ui-title180">CMIS <span>· Cuadro de Mando Integral del Servicio</span></h1>
           </div>
         </div>
-        <div className="env74"><div className="env74-seg" role="group" aria-label="Versión de la aplicación"><span className="ui-env194 cmis-env195" data-env194="beta" aria-current="true">Preproducción · 1.3-dev.1</span><a className="env74-alt" href="../CMIS/" title="Abrir la versión de producción en esta pestaña">Producción · 1.2</a></div><small className="env74-tip">Pulsa Ctrl+F5 para ver las últimas actualizaciones</small></div>
+        <div className="env74"><div className="env74-seg" role="group" aria-label="Versión de la aplicación"><span className="ui-env194 cmis-env195" data-env194="beta" aria-current="true">Preproducción · 1.3-dev.2</span><a className="env74-alt" href="../CMIS/" title="Abrir la versión de producción en esta pestaña">Producción · 1.3</a></div><small className="env74-tip">Pulsa Ctrl+F5 para ver las últimas actualizaciones</small></div>
         <div className="topbar-tools">
           <div className="top-meta">
             <span>{activeService156.name} · 2027–2028</span>
