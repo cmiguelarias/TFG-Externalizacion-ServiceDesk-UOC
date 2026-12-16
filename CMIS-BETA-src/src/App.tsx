@@ -1547,7 +1547,7 @@ function App() {
             <h1 className="ui-title180">CMIS <span>· Cuadro de Mando Integral del Servicio</span></h1>
           </div>
         </div>
-        <div className="env74"><div className="env74-seg" role="group" aria-label="Versión de la aplicación"><span className="ui-env194 cmis-env195" data-env194="beta" aria-current="true">Preproducción · 1.5-dev.2</span><a className="env74-alt" href="../CMIS/" title="Abrir la versión de producción en esta pestaña">Producción · 1.5</a></div><small className="env74-tip">Pulsa Ctrl+F5 para ver las últimas actualizaciones</small></div>
+        <div className="env74"><div className="env74-seg" role="group" aria-label="Versión de la aplicación"><span className="ui-env194 cmis-env195" data-env194="beta" aria-current="true">Preproducción · 1.5-dev.3</span><a className="env74-alt" href="../CMIS/" title="Abrir la versión de producción en esta pestaña">Producción · 1.5</a></div><small className="env74-tip">Pulsa Ctrl+F5 para ver las últimas actualizaciones</small></div>
       </header>
       <div className="src74" role="note"><span className="src74-ico" aria-hidden="true">i</span><span><strong>Datos exportados simulados de GLPI</strong> · finalidad académica · no hay datos reales</span></div>
 
@@ -1673,12 +1673,10 @@ function App() {
             </select>
           </div>
           <div className="comparison">
-            <span>Comparación</span>
-            <strong>{previousLabel}</strong>
+            <span>Periodo seleccionado</span>
+            <strong>{periodTitle}</strong>
             <small>
-              {previous.length
-                ? `Periodo disponible · fuente común ${data.length} meses`
-                : "Sin datos comparables"}
+              {(frequency === 1 ? "Mensual" : frequency === 3 ? "Trimestral" : frequency === 6 ? "Semestral" : "Anual") + " · Ejercicio " + year + (frequency > 1 ? " · " + MONTHS[period.start - 1] + " a " + MONTHS[period.end - 1].toLowerCase() : "")}
             </small>
           </div>
         </section>
