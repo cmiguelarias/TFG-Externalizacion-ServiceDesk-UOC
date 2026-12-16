@@ -1547,24 +1547,7 @@ function App() {
             <h1 className="ui-title180">CMIS <span>· Cuadro de Mando Integral del Servicio</span></h1>
           </div>
         </div>
-        <div className="env74"><div className="env74-seg" role="group" aria-label="Versión de la aplicación"><span className="ui-env194 cmis-env195" data-env194="beta" aria-current="true">Preproducción · 1.4-dev.1</span><a className="env74-alt" href="../CMIS/" title="Abrir la versión de producción en esta pestaña">Producción · 1.4</a></div><small className="env74-tip">Pulsa Ctrl+F5 para ver las últimas actualizaciones</small></div>
-        <div className="topbar-tools">
-          <div className="top-meta">
-            <span>{activeService156.name} · 2027–2028</span>
-            <strong>{periodTitle.toUpperCase()}</strong>
-          </div>
-          <button
-            ref={ecosystemButtonRef}
-            className="ecosystem-open"
-            onClick={() => setShowEcosystem(true)}
-          >
-            <Icon name="ecosystem" size={17} />
-            <span>
-              Ecosistema
-              <small>4 aplicaciones</small>
-            </span>
-          </button>
-        </div>
+        <div className="env74"><div className="env74-seg" role="group" aria-label="Versión de la aplicación"><span className="ui-env194 cmis-env195" data-env194="beta" aria-current="true">Preproducción · 1.4-dev.2</span><a className="env74-alt" href="../CMIS/" title="Abrir la versión de producción en esta pestaña">Producción · 1.4</a></div><small className="env74-tip">Pulsa Ctrl+F5 para ver las últimas actualizaciones</small></div>
       </header>
       <div className="src74" role="note"><span className="src74-ico" aria-hidden="true">i</span><span><strong>Datos exportados simulados de GLPI</strong> · finalidad académica · no hay datos reales</span></div>
 
@@ -1599,7 +1582,7 @@ function App() {
         </nav>
       </aside>
       <div className="cmis-content145">
-        <Bar74 home={home74} view={view} periodTitle={periodTitle} onGo={go74} onHome={()=>{setHome74(true);window.scrollTo(0,0);}}/>
+        <Bar74 home={home74} view={view} scope={activeService156.name+" · 2027–2028"} periodTitle={periodTitle} onGo={go74} onHome={()=>{setHome74(true);window.scrollTo(0,0);}}/>
         <div className="cmis-context145 no-print">
           <strong>{home74?"Inicio":{resumen:"Vista resumen",detalle:"Detalle de indicadores",incumplimientos:"Incumplimientos y penalizaciones",informe:"Informe de seguimiento",intercambio:"Intercambio ETP / SCSP"}[view]}</strong>
           <div className="tools146">
@@ -6748,7 +6731,7 @@ const areas74 = [
   { id: "documentar", title: "Documentar", text: "Informe de seguimiento e intercambio ETP / SCSP", icon: "▧", views: [["informe", "Informe de seguimiento"], ["intercambio", "Intercambio ETP / SCSP"]] },
 ] as const;
 
-function Bar74(props: { home: boolean; view: View; periodTitle: string; onGo: (v: View) => void; onHome: () => void }) {
+function Bar74(props: { home: boolean; view: View; scope: string; periodTitle: string; onGo: (v: View) => void; onHome: () => void }) {
   const area = props.home ? undefined : areas74.find((a) => a.views.some((v) => v[0] === props.view));
   return (
     <div id="bar74" className="bar74 no-print">
@@ -6762,7 +6745,7 @@ function Bar74(props: { home: boolean; view: View; periodTitle: string; onGo: (v
             {a.title}
           </button>
         ))}
-        <span className="b74-proj">{props.periodTitle}</span>
+        <span className="b74-proj">{props.scope} · {props.periodTitle}</span>
       </div>
       {area && area.views.length > 1 && (
         <div className="b74-tabs" role="group" aria-label={"Secciones de " + area.title}>
