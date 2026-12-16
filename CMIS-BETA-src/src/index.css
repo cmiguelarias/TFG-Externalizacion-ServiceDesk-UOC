@@ -4599,7 +4599,8 @@ footer button {
 .cmis-shell145 .cmis-sidebar145,.cmis-shell145 .cmis-menu145,.cmis-shell145 .fav74,.cmis-shell145 .prefs146,.cmis-shell145 .cmis-content145 main>.ui-scope183{display:none!important}
 .cmis-shell145 .cmis-content145{width:100%;max-width:1240px;margin-left:auto;margin-right:auto;padding:0 16px;box-sizing:border-box}
 .cmis-shell145 .cmis-content145 main{padding-left:0;padding-right:0}
-body .cmis-shell145>.topbar{padding-left:max(16px,calc((100% - 1240px)/2 + 16px));padding-right:max(16px,calc((100% - 1240px)/2 + 16px))}
+.cmis-shell145>header.topbar.ui-head180{padding-left:max(16px,calc((100% - 1240px)/2 + 16px))!important;padding-right:max(16px,calc((100% - 1240px)/2 + 16px))!important}
+@media screen and (max-width:760px){.cmis-shell145>header.topbar.ui-head180{padding-left:10px!important;padding-right:10px!important}}
 .cmis-shell145.home74 main>details.panel,.cmis-shell145.home74 .academic-banner{display:none}
 .env74{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
 .env74-seg{display:inline-flex;border:1px solid #d9cdeb;border-radius:20px;overflow:hidden;background:transparent}
