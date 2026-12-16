@@ -4635,3 +4635,5 @@ footer button {
 .src74{display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 16px;background:var(--app-soft,#eee8f6);color:var(--app-dark,#49316d);border-bottom:1px solid #d9cdeb;font-size:.9rem;line-height:1.35;text-align:center}
 .src74-ico{flex:none;width:18px;height:18px;border-radius:50%;background:var(--app-dark,#49316d);color:#fff;font-size:.75rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-style:italic}
 @media print{.src74{border:0;background:none;padding:2px 0;font-size:10pt}.src74-ico{display:none}}
+/* CMIS 1.6 · la línea de servicio y periodo se parte en pantallas medias */
+@media screen and (min-width:601px) and (max-width:900px){.bar74 .b74-main{flex-wrap:wrap}.bar74 .b74-proj{margin-left:0;flex:1 1 100%;text-align:right;padding:0 4px 6px;white-space:normal;order:5}}

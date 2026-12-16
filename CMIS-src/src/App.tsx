@@ -1547,7 +1547,7 @@ function App() {
             <h1 className="ui-title180">CMIS <span>· Cuadro de Mando Integral del Servicio</span></h1>
           </div>
         </div>
-        <div className="env74"><div className="env74-seg" role="group" aria-label="Versión de la aplicación"><a className="env74-alt" href="../CMIS-BETA/" title="Abrir la versión de preproducción en esta pestaña">Preproducción · 1.4-dev.2</a><span className="ui-env194 cmis-env195" data-env194="production" aria-current="true">Producción · 1.5</span></div><small className="env74-tip">Pulsa Ctrl+F5 para ver las últimas actualizaciones</small></div>
+        <div className="env74"><div className="env74-seg" role="group" aria-label="Versión de la aplicación"><a className="env74-alt" href="../CMIS-BETA/" title="Abrir la versión de preproducción en esta pestaña">Preproducción · 1.5-dev.3</a><span className="ui-env194 cmis-env195" data-env194="production" aria-current="true">Producción · 1.6</span></div><small className="env74-tip">Pulsa Ctrl+F5 para ver las últimas actualizaciones</small></div>
       </header>
       <div className="src74" role="note"><span className="src74-ico" aria-hidden="true">i</span><span><strong>Datos exportados simulados de GLPI</strong> · finalidad académica · no hay datos reales</span></div>
 
@@ -1582,7 +1582,7 @@ function App() {
         </nav>
       </aside>
       <div className="cmis-content145">
-        <Bar74 home={home74} view={view} scope={activeService156.name+" · 2027–2028"} periodTitle={periodTitle} onGo={go74} onHome={()=>{setHome74(true);window.scrollTo(0,0);}}/>
+        <Bar74 home={home74} view={view} scope={activeService156.name+" · "+(frequency===1?"Mensual":frequency===3?"Trimestral":frequency===6?"Semestral":"Anual")+" · Ejercicio "+year+(frequency===12?"":" · "+period.label)} onGo={go74} onHome={()=>{setHome74(true);window.scrollTo(0,0);}}/>
         <div className="cmis-context145 no-print">
           <strong>{home74?"Inicio":{resumen:"Vista resumen",detalle:"Detalle de indicadores",incumplimientos:"Incumplimientos y penalizaciones",informe:"Informe de seguimiento",intercambio:"Intercambio ETP / SCSP"}[view]}</strong>
           <div className="tools146">
@@ -1673,12 +1673,10 @@ function App() {
             </select>
           </div>
           <div className="comparison">
-            <span>Comparación</span>
-            <strong>{previousLabel}</strong>
+            <span>Periodo seleccionado</span>
+            <strong>{periodTitle}</strong>
             <small>
-              {previous.length
-                ? `Periodo disponible · fuente común ${data.length} meses`
-                : "Sin datos comparables"}
+              {(frequency === 1 ? "Mensual" : frequency === 3 ? "Trimestral" : frequency === 6 ? "Semestral" : "Anual") + " · Ejercicio " + year + (frequency > 1 ? " · " + MONTHS[period.start - 1] + " a " + MONTHS[period.end - 1].toLowerCase() : "")}
             </small>
           </div>
         </section>
@@ -6731,7 +6729,7 @@ const areas74 = [
   { id: "documentar", title: "Documentar", text: "Informe de seguimiento e intercambio ETP / SCSP", icon: "▧", views: [["informe", "Informe de seguimiento"], ["intercambio", "Intercambio ETP / SCSP"]] },
 ] as const;
 
-function Bar74(props: { home: boolean; view: View; scope: string; periodTitle: string; onGo: (v: View) => void; onHome: () => void }) {
+function Bar74(props: { home: boolean; view: View; scope: string; onGo: (v: View) => void; onHome: () => void }) {
   const area = props.home ? undefined : areas74.find((a) => a.views.some((v) => v[0] === props.view));
   return (
     <div id="bar74" className="bar74 no-print">
@@ -6745,7 +6743,7 @@ function Bar74(props: { home: boolean; view: View; scope: string; periodTitle: s
             {a.title}
           </button>
         ))}
-        <span className="b74-proj">{props.scope} · {props.periodTitle}</span>
+        <span className="b74-proj">{props.scope}</span>
       </div>
       {area && area.views.length > 1 && (
         <div className="b74-tabs" role="group" aria-label={"Secciones de " + area.title}>
