@@ -1353,6 +1353,8 @@ function App() {
   const [ui146,setUi146]=useState<Ui146>(load146);
   const [view,setView]=useState<View>(()=>ui146.remember?ui146.last:"resumen");
   const [sidebarCollapsed,setSidebarCollapsed]=useState(ui146.collapsed);
+  const [home74,setHome74]=useState(true);
+  const go74=(v:View)=>{setHome74(false);setView(v);window.scrollTo(0,0);};
   const [focus146,setFocus146]=useState(false);
   const [notice146,setNotice146]=useState("");
   useEffect(()=>{try{localStorage.setItem(uiKey146,JSON.stringify(ui146));setNotice146("")}catch{setNotice146("No se pudieron guardar las preferencias.")}},[ui146]);
@@ -1535,7 +1537,7 @@ function App() {
   };
 
   return (
-    <div className={`app-shell cmis-shell145 density146-${ui146.density} ${ui146.tables?"tables146":""} ${!ui146.icons?"noicons146":""} ${focus146?"focus146":""} ${sidebarCollapsed ? "cmis-collapsed145" : ""} ${mobileMenuOpen ? "cmis-mobile-open145" : ""}`}>
+    <div className={`app-shell cmis-shell145 density146-${ui146.density} ${ui146.tables?"tables146":""} ${!ui146.icons?"noicons146":""} ${focus146?"focus146":""} ${home74?"home74":""} ${sidebarCollapsed ? "cmis-collapsed145" : ""} ${mobileMenuOpen ? "cmis-mobile-open145" : ""}`}>
       <header className="topbar ui-head180">
         <div className="brand ui-brand180">
           <button type="button" className="cmis-menu145 no-print" aria-label="Mostrar u ocultar navegación" aria-controls="cmis-sidebar145" aria-expanded={typeof window !== "undefined" && window.innerWidth <= 760 ? mobileMenuOpen : !sidebarCollapsed} onClick={() => { if (window.matchMedia("(max-width: 760px)").matches) setMobileMenuOpen(v => !v); else setSidebarCollapsed(v => !v); }}><span aria-hidden="true">☰</span></button>
@@ -1545,7 +1547,7 @@ function App() {
             <h1 className="ui-title180">CMIS <span>· Cuadro de Mando Integral del Servicio</span></h1>
           </div>
         </div>
-        <span className="ui-env194 cmis-env195" data-env194="production">Producción académica · 1.2</span>
+        <div className="env74"><div className="env74-seg" role="group" aria-label="Versión de la aplicación"><a className="env74-alt" href="../CMIS-BETA/" title="Abrir la versión de preproducción en esta pestaña">Preproducción · 1.3-dev.1</a><span className="ui-env194 cmis-env195" data-env194="production" aria-current="true">Producción · 1.3</span></div><small className="env74-tip">Pulsa Ctrl+F5 para ver las últimas actualizaciones</small></div>
         <div className="topbar-tools">
           <div className="top-meta">
             <span>{activeService156.name} · 2027–2028</span>
@@ -1597,10 +1599,11 @@ function App() {
         </nav>
       </aside>
       <div className="cmis-content145">
+        <Bar74 home={home74} view={view} periodTitle={periodTitle} onGo={go74} onHome={()=>{setHome74(true);window.scrollTo(0,0);}}/>
         <div className="cmis-context145 no-print">
-          <strong>{{resumen:"Vista resumen",detalle:"Detalle de indicadores",incumplimientos:"Incumplimientos y penalizaciones",informe:"Informe de seguimiento",intercambio:"Intercambio ETP / SCSP"}[view]}</strong>
+          <strong>{home74?"Inicio":{resumen:"Vista resumen",detalle:"Detalle de indicadores",incumplimientos:"Incumplimientos y penalizaciones",informe:"Informe de seguimiento",intercambio:"Intercambio ETP / SCSP"}[view]}</strong>
           <div className="tools146">
-          <button type="button" aria-pressed={ui146.favorites.includes(view)} onClick={()=>toggle146(view)}>{ui146.favorites.includes(view)?"★":"☆"} Favorito</button>
+          <button type="button" className="fav74" aria-pressed={ui146.favorites.includes(view)} onClick={()=>toggle146(view)}>{ui146.favorites.includes(view)?"★":"☆"} Favorito</button>
           <button type="button" aria-pressed={focus146} onClick={()=>setFocus146(v=>!v)}>{focus146?"Salir de concentración":"Concentración"}</button>
           <details className="prefs146"><summary>Preferencias</summary><div className="prefs-body146">
           <label>Densidad <select value={ui146.density} onChange={e=>setUi146(p=>({...p,density:e.target.value as Ui146["density"]}))}><option value="normal">Normal</option><option value="compact">Compacta</option><option value="comfortable">Cómoda</option></select></label>
@@ -1727,7 +1730,9 @@ function App() {
           </div>
         )}
 
-        {measurementBlock198 ? <section className="empty-state"><h2>Mediciones no disponibles</h2><p>La consulta, informes, exportaciones e intercambio quedan suspendidos hasta comprobar o recuperar el almacenamiento.</p></section> : view === "intercambio" ? (
+        {measurementBlock198 ? <section className="empty-state"><h2>Mediciones no disponibles</h2><p>La consulta, informes, exportaciones e intercambio quedan suspendidos hasta comprobar o recuperar el almacenamiento.</p></section> : home74 ? (
+          <Home74 rows={rows} previous={previous} periodTitle={periodTitle} previousLabel={previousLabel} evaluable={evaluable.length} compliant={compliant.length} olaNumerator={olaNumerator} olaDenominator={olaDenominator} satisfaction={satisfaction} opened={opened} backlog={last?.backlog??0} onGo={go74}/>
+        ) : view === "intercambio" ? (
           <section aria-label="Intercambio ETP / SCSP" className="panel no-print"><h2 style={{padding:"12px 14px",margin:0}}>Intercambio ETP / SCSP</h2><div className="ans148-body"><p>El intercambio consolidado permanece en preproducción hasta promover los receptores compatibles. No se exportan datos de producción al entorno BETA.</p><p><a href="../ETP/">Consultar ETP</a> · <a href="../SCSP/">Consultar SCSP</a></p></div></section>
         ) : !rows.length && view !== "incumplimientos" ? (
           <section className="empty-state">
@@ -6734,6 +6739,118 @@ function LegacyReport(props: {
         </p>
       </div>
     </article>
+  );
+}
+
+const areas74 = [
+  { id: "resumen", title: "Resumen", text: "Estado general, alertas y evolución", icon: "▦", views: [["resumen", "Vista resumen"]] },
+  { id: "medicion", title: "Medición", text: "Indicadores e incumplimientos", icon: "✓", views: [["detalle", "Detalle de indicadores"], ["incumplimientos", "Incumplimientos y penalizaciones"]] },
+  { id: "documentar", title: "Documentar", text: "Informe de seguimiento e intercambio ETP / SCSP", icon: "▧", views: [["informe", "Informe de seguimiento"], ["intercambio", "Intercambio ETP / SCSP"]] },
+] as const;
+
+function Bar74(props: { home: boolean; view: View; periodTitle: string; onGo: (v: View) => void; onHome: () => void }) {
+  const area = props.home ? undefined : areas74.find((a) => a.views.some((v) => v[0] === props.view));
+  return (
+    <div id="bar74" className="bar74 no-print">
+      <div className="b74-main">
+        <button type="button" className="b74-home" aria-current={props.home ? "page" : undefined} onClick={props.onHome}>
+          <span aria-hidden="true">←</span>
+          <span className="b74-lbl"> Inicio</span>
+        </button>
+        {areas74.map((a) => (
+          <button type="button" key={a.id} className="b74-area" aria-current={area?.id === a.id ? "true" : undefined} onClick={() => props.onGo(a.views[0][0] as View)}>
+            {a.title}
+          </button>
+        ))}
+        <span className="b74-proj">{props.periodTitle}</span>
+      </div>
+      {area && area.views.length > 1 && (
+        <div className="b74-tabs" role="group" aria-label={"Secciones de " + area.title}>
+          {area.views.map((v) => (
+            <button type="button" key={v[0]} className="b74-tab" aria-current={props.view === v[0] ? "page" : undefined} onClick={() => props.onGo(v[0] as View)}>
+              {v[1]}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Home74(props: {
+  rows: DataRow[];
+  previous: DataRow[];
+  periodTitle: string;
+  previousLabel: string;
+  evaluable: number;
+  compliant: number;
+  olaNumerator: number;
+  olaDenominator: number;
+  satisfaction: number | null;
+  opened: number;
+  backlog: number;
+  onGo: (v: View) => void;
+}) {
+  const { rows, previous } = props;
+  const ansNow = props.evaluable ? (props.compliant / props.evaluable) * 100 : null;
+  const prevEval = ans.filter((i) => state(value(previous, i), i) !== "na");
+  const prevOk = prevEval.filter((i) => ["good", "risk"].includes(state(value(previous, i), i)));
+  const ansPrev = prevEval.length ? (prevOk.length / prevEval.length) * 100 : null;
+  const olaNow = props.olaDenominator ? (props.olaNumerator / props.olaDenominator) * 100 : null;
+  const deviations = ans.filter((i) => state(value(rows, i), i) === "bad").length;
+  const cmp = metricComparison(ansNow, ansPrev, "pp", "higher");
+  const hasRows = rows.length > 0;
+  return (
+    <section className="home74" aria-label="Inicio del cuadro de mando">
+      <div className="h74-ban">
+        <div>
+          <p className="h74-eyebrow">Estado del servicio · {props.periodTitle}</p>
+          <h2 className="h74-title" tabIndex={-1}>CMIS · Cuadro de Mando Integral del Servicio</h2>
+          {hasRows ? (
+            <div className="h74-win">
+              <strong>{formatPct(ansNow)}</strong>
+              <span>cumplimiento de ANS/SLA · {props.compliant} de {props.evaluable} mediciones evaluables</span>
+              <span>{cmp.text} frente a {props.previousLabel} · {deviations} {deviations === 1 ? "desviación" : "desviaciones"}</span>
+            </div>
+          ) : (
+            <div className="h74-win">
+              <strong>Sin mediciones</strong>
+              <span>No hay datos para {props.periodTitle}. Importa mediciones simuladas o elige otro periodo.</span>
+            </div>
+          )}
+          <div className="h74-acts">
+            <button type="button" className="h74-btn1" onClick={() => props.onGo("resumen")}>Ver resumen</button>
+            <button type="button" className="h74-btn2" onClick={() => props.onGo("incumplimientos")}>Ver incumplimientos</button>
+          </div>
+        </div>
+        <div className="h74-ban-side">
+          <h3>Indicadores clave</h3>
+          <dl className="h74-kpis">
+            <div><dt>OLA en plazo</dt><dd>{formatPct(olaNow)}</dd></div>
+            <div><dt>Satisfacción</dt><dd>{formatPct(props.satisfaction, 0)}</dd></div>
+            <div><dt>Actividad</dt><dd>{hasRows ? formatNumber(props.opened) : "N/E"}</dd></div>
+            <div><dt>Pendientes</dt><dd>{hasRows ? formatNumber(props.backlog) : "N/E"}</dd></div>
+          </dl>
+        </div>
+      </div>
+      <h3 className="h74-h">¿Qué quieres hacer?</h3>
+      <div className="h74-grid">
+        {areas74.map((a) => (
+          <button type="button" key={a.id} className="h74-card" onClick={() => props.onGo(a.views[0][0] as View)}>
+            <span className="h74-ico" aria-hidden="true">{a.icon}</span>
+            <span>
+              <b>{a.title}</b>
+              <small>{a.text}</small>
+            </span>
+          </button>
+        ))}
+      </div>
+      <p className="h74-foot">
+        Prototipo funcional académico. Todos los datos son simulados y no constituyen certificación contractual.
+        <br />
+        Otras aplicaciones: <a href="../ETP/">ETP</a><a href="../SCSP/">SCSP</a><a href="../EVA/">EVA</a><a href="../GTC/">GTC</a>
+      </p>
+    </section>
   );
 }
 
