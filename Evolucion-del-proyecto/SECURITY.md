@@ -7,7 +7,7 @@
 | --- | --- |
 | Visibilidad | API de repositorio: public. Archivos, commits y ramas no son espacio privado; BETA/LAB tampoco. |
 | Rama principal | API: main, protected=false. |
-| Rulesets del repositorio | Consulta GET devuelve lista vacía al corte; no acredita ausencia de reglas heredadas o controles externos. |
+| Rulesets del repositorio | Consulta GET devuelve lista vacía al corte; no acredita ausencia de reglas heredadas o controles externos. Actualización CAM-197.145 (16/12/2026): el propietario autorizó y se activó el ruleset «Proteccion suave de main» (Active; solo Restrict deletions y Block force pushes; sin pull request); main figura protegida. |
 | Protección detallada | Endpoint branches/main/protection devuelve 403 (Resource not accessible by integration). No se puede verificar configuración completa con esta conexión. |
 | Pages | Endpoint administrativo no accesible desde la conexión. Actions confirma despliegues de main; no asumir reglas no verificadas. |
 | Permisos | Metadatos de repositorio informan push/admin disponibles; capacidad efectiva depende del endpoint e integración. No equivale a autorización del propietario para cambios administrativos. |
