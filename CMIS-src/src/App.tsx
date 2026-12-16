@@ -1547,7 +1547,7 @@ function App() {
             <h1 className="ui-title180">CMIS <span>· Cuadro de Mando Integral del Servicio</span></h1>
           </div>
         </div>
-        <div className="env74"><div className="env74-seg" role="group" aria-label="Versión de la aplicación"><a className="env74-alt" href="../CMIS-BETA/" title="Abrir la versión de preproducción en esta pestaña">Preproducción · 1.5-dev.3</a><span className="ui-env194 cmis-env195" data-env194="production" aria-current="true">Producción · 1.6</span></div><small className="env74-tip">Pulsa Ctrl+F5 para ver las últimas actualizaciones</small></div>
+        <div className="env74"><div className="env74-seg" role="group" aria-label="Versión de la aplicación"><a className="env74-alt" href="../CMIS-BETA/" title="Abrir la versión de preproducción en esta pestaña">Preproducción · 1.6-dev.2</a><span className="ui-env194 cmis-env195" data-env194="production" aria-current="true">Producción · 1.7</span></div><small className="env74-tip">Pulsa Ctrl+F5 para ver las últimas actualizaciones</small></div>
       </header>
       <div className="src74" role="note"><span className="src74-ico" aria-hidden="true">i</span><span><strong>Datos exportados simulados de GLPI</strong> · finalidad académica · no hay datos reales</span></div>
 
@@ -1908,7 +1908,6 @@ function ServiceAccumulatedComparison({ data }: { data: DataRow[] }) {
       compliance: evaluable.length ? (compliant.length / evaluable.length) * 100 : null,
     };
   });
-  const delta = metricComparison(years[1].compliance, years[0].compliance, "pp", "higher");
   return (
     <div className="service-comparison">
       <div>
@@ -1926,11 +1925,6 @@ function ServiceAccumulatedComparison({ data }: { data: DataRow[] }) {
           {formatNumber(years[1].activity)} solicitudes · satisfacción{" "}
           {formatPct(years[1].satisfaction, 0)}
         </small>
-      </div>
-      <div className={`service-delta comparison-${delta.assessment}`}>
-        <span>2028 frente a 2027</span>
-        <b>{delta.text}</b>
-        <small>Evolución acumulada · {years[0].months + years[1].months} meses simulados</small>
       </div>
     </div>
   );
@@ -1965,31 +1959,28 @@ function Alerts153({rows,previous,expected,onNavigate}:{rows:DataRow[];previous:
  return <section className="panel alerts153"><header className="panel-header"><span>CAM-153 · SUPERVISIÓN OPERATIVA</span><h2>Centro de desviaciones y alertas</h2></header><div className="ans148-body">
  <div className="alerts153-stats">{(["Prioritaria","Seguimiento","Calidad del dato"] as const).map(s=><button type="button" key={s} aria-pressed={level===s} onClick={()=>setLevel(level===s?"all":s)}><strong>{alerts.filter(x=>x.level===s).length}</strong><span>{s}</span></button>)}</div>
  <div className="ans148-filters"><label>Familia <select value={family} onChange={e=>setFamily(e.target.value)}><option value="all">Todas</option><option>ANS</option><option>OLA</option><option>KPI</option><option value="DATA">Mediciones</option></select></label><label>Prioridad de revisión <select value={level} onChange={e=>setLevel(e.target.value)}><option value="all">Todas</option><option>Prioritaria</option><option>Seguimiento</option><option>Calidad del dato</option></select></label><label>Buscar <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ID, indicador o alerta"/></label><button type="button" onClick={()=>{setFamily("all");setLevel("all");setQuery("")}}>Limpiar</button><button type="button" onClick={download} disabled={!filtered.length}>Exportar selección</button></div>
- <p className="panel-note">{filtered.length} de {alerts.length} alertas · {comparable?"Recurrencia evaluada contra el periodo anterior completo":"Recurrencia no evaluable: comparación incompleta"}. Clasificación de revisión, no prioridad contractual del ticket.</p>
+ <p className="panel-note">{filtered.length} de {alerts.length} alertas · Clasificación de revisión, no prioridad contractual del ticket.</p>
  <div className="table-wrap"><table><thead><tr><th>Indicador / referencia</th><th>Clasificación</th><th>Prioridad de revisión</th><th>Resultado</th><th>Observación</th></tr></thead><tbody>{filtered.map(x=><tr key={x.id}><th>{x.family==="DATA"?x.title:<button className="ans148-link" type="button" onClick={()=>onNavigate("detalle",x.family as "ANS"|"OLA"|"KPI")}>{x.id} · {x.title}</button>}<small>{x.reference}</small></th><td>{x.kind}</td><td>{x.level}</td><td>{x.result}</td><td>{x.detail}</td></tr>)}</tbody></table></div>
  {!filtered.length&&<p>No hay alertas para la selección. La ausencia de alertas no certifica el cumplimiento.</p>}
  <p className="panel-note">Alertas calculadas a partir de las mediciones del periodo. No crean expedientes ni penalidades automáticamente. La valoración contractual y las decisiones de seguimiento corresponden a SCSP; el intercambio se desarrollará en CAM-157. Datos simulados.</p></div></section>;
 }
 function Executive147({rows,previous,expected,onNavigate}:{rows:DataRow[];previous:DataRow[];expected:number;onNavigate:(view:View,family?:"ANS"|"OLA"|"KPI")=>void}){
   const families=["ANS","OLA","KPI"] as const;
-  const records=CMIS_CATALOG.map(indicator=>({indicator,current:catalogResult(rows,indicator),prior:catalogResult(previous,indicator)}));
+  const records=CMIS_CATALOG.map(indicator=>({indicator,current:catalogResult(rows,indicator)}));
   const measured=records.filter(x=>x.current.numeric!=null).length;
   const failed=records.filter(x=>x.indicator.family==="ANS"&&x.current.status==="Incumple");
   const preventive=records.filter(x=>x.indicator.family==="ANS"&&x.current.status==="Alerta preventiva");
-  const comparable=rows.length===expected&&previous.length===expected;
-  const newFailures=comparable?failed.filter(x=>["Cumple","Alerta preventiva"].includes(x.prior.status)):[];
-  const recovered=comparable?records.filter(x=>x.indicator.family==="ANS"&&x.prior.status==="Incumple"&&["Cumple","Alerta preventiva"].includes(x.current.status)):[];
   const [filter,setFilter]=useState<"all"|"failed"|"preventive">("all");
   const shown=filter==="failed"?failed:filter==="preventive"?preventive:[...failed,...preventive];
   return <section className="panel exec147" aria-label="Lectura ejecutiva del periodo">
     <header className="panel-header"><span>LECTURA EJECUTIVA · CAM-147</span><h2>Cobertura de medición y prioridades de seguimiento</h2></header>
     <div className="exec147-body">
-      <div className="exec147-meta"><strong>{measured} / {records.length} indicadores con resultado</strong><span>{rows.length} / {expected} meses disponibles · {comparable?"Periodos completos comparables":"Comparación limitada: faltan meses en uno o ambos periodos"}</span></div>
-      <div className="exec147-grid">{families.map(f=>{const r=records.filter(x=>x.indicator.family===f),m=r.filter(x=>x.current.numeric!=null).length,p=r.filter(x=>x.prior.numeric!=null).length;return <button key={f} type="button" className="exec147-family" onClick={()=>onNavigate("detalle",f)}><span>{f==="ANS"?"ANS/SLA":f}</span><strong>{m}/{r.length}</strong><div className="exec147-track" aria-hidden="true"><i style={{width:100*m/r.length+"%"}}/></div><small>{r.length-m} sin resultado · {comparable?"Anterior: "+p+"/"+r.length:"Sin comparación completa"}</small></button>})}</div>
-      <div className="exec147-flags"><button type="button" onClick={()=>setFilter("failed")} aria-pressed={filter==="failed"}><b>{failed.length}</b> ANS incumplidos</button><button type="button" onClick={()=>setFilter("preventive")} aria-pressed={filter==="preventive"}><b>{preventive.length}</b> alertas preventivas</button><span><b>{comparable?newFailures.length:"N/E"}</b> nuevos incumplimientos</span><span><b>{comparable?recovered.length:"N/E"}</b> recuperados</span></div>
+      <div className="exec147-meta"><strong>{measured} / {records.length} indicadores con resultado</strong><span>{rows.length} / {expected} meses disponibles</span></div>
+      <div className="exec147-grid">{families.map(f=>{const r=records.filter(x=>x.indicator.family===f),m=r.filter(x=>x.current.numeric!=null).length;return <button key={f} type="button" className="exec147-family" onClick={()=>onNavigate("detalle",f)}><span>{f==="ANS"?"ANS/SLA":f}</span><strong>{m}/{r.length}</strong><div className="exec147-track" aria-hidden="true"><i style={{width:100*m/r.length+"%"}}/></div><small>{r.length-m} sin resultado</small></button>})}</div>
+      <div className="exec147-flags"><button type="button" onClick={()=>setFilter("failed")} aria-pressed={filter==="failed"}><b>{failed.length}</b> ANS incumplidos</button><button type="button" onClick={()=>setFilter("preventive")} aria-pressed={filter==="preventive"}><b>{preventive.length}</b> alertas preventivas</button></div>
       <div className="exec147-heading"><strong>Prioridades de revisión · ANS/SLA</strong><button type="button" onClick={()=>setFilter("all")}>Ver todas</button></div>
-      {shown.length?<div className="table-wrap"><table><thead><tr><th>Indicador</th><th>Resultado</th><th>Objetivo</th><th>Estado</th><th>Anterior</th></tr></thead><tbody>{shown.map(x=><tr key={x.indicator.id}><th>{x.indicator.id} · {x.indicator.name}</th><td>{x.current.result}</td><td>{x.indicator.objective}</td><td>{x.current.status}</td><td>{comparable?x.prior.result:"N/E"}</td></tr>)}</tbody></table></div>:<p className="panel-note">No hay indicadores en esta selección. La ausencia de resultados no acredita cumplimiento.</p>}
-      <p className="panel-note">Cobertura de medición no equivale a cumplimiento. OLA y KPI no reciben nuevos umbrales. Los cambios de estado solo se comparan entre periodos completos; resultados simulados.</p>
+      {shown.length?<div className="table-wrap"><table><thead><tr><th>Indicador</th><th>Resultado</th><th>Objetivo</th><th>Estado</th></tr></thead><tbody>{shown.map(x=><tr key={x.indicator.id}><th>{x.indicator.id} · {x.indicator.name}</th><td>{x.current.result}</td><td>{x.indicator.objective}</td><td>{x.current.status}</td></tr>)}</tbody></table></div>:<p className="panel-note">No hay indicadores en esta selección. La ausencia de resultados no acredita cumplimiento.</p>}
+      <p className="panel-note">Cobertura de medición no equivale a cumplimiento. OLA y KPI no reciben nuevos umbrales. Resultados simulados.</p>
       <button className="drilldown" type="button" onClick={()=>onNavigate("detalle","ANS")}>Consultar detalle ANS/SLA <Icon name="chevron" size={13}/></button>
     </div>
   </section>;
@@ -2021,28 +2012,6 @@ function Dashboard(props: {
   const olaCompliance = props.olaDenominator
     ? (props.olaNumerator / props.olaDenominator) * 100
     : null;
-  const previousEvaluable = ans.filter(
-    (indicator) => state(value(props.previous, indicator), indicator) !== "na",
-  );
-  const previousCompliant = previousEvaluable.filter((indicator) =>
-    ["good", "risk"].includes(state(value(props.previous, indicator), indicator)),
-  );
-  const previousAns = previousEvaluable.length
-    ? (previousCompliant.length / previousEvaluable.length) * 100
-    : null;
-  const previousOlaDenominator = ola.reduce(
-    (total, indicator) => total + pair(props.previous, indicator.id)[1],
-    0,
-  );
-  const previousOlaNumerator = ola.reduce(
-    (total, indicator) => total + pair(props.previous, indicator.id)[0],
-    0,
-  );
-  const previousOla = previousOlaDenominator
-    ? (previousOlaNumerator / previousOlaDenominator) * 100
-    : null;
-  const previousOpened = props.previous.length ? sum(props.previous, "opened") : null;
-  const previousBacklog = props.previous.at(-1)?.backlog ?? null;
   const periodLength = period.end - period.start + 1;
   const dashboardPeriodLabel =
     periodLength === 1
@@ -2087,7 +2056,6 @@ function Dashboard(props: {
           note={`${props.compliant} de ${props.evaluable} mediciones evaluables`}
           tone={ansCompliance == null ? "na" : ansCompliance < 100 ? "bad" : "good"}
           accent="ans"
-          comparison={metricComparison(ansCompliance, previousAns, "pp", "higher")}
           onClick={() => props.onNavigate("detalle", "ANS")}
         />
         <KpiCard
@@ -2096,7 +2064,6 @@ function Dashboard(props: {
           value={formatPct(olaCompliance)}
           note={`${formatNumber(props.olaNumerator)} de ${formatNumber(props.olaDenominator)} · sin umbral agregado`}
           accent="ola"
-          comparison={metricComparison(olaCompliance, previousOla, "pp", "higher")}
           onClick={() => props.onNavigate("detalle", "OLA")}
         />
         <KpiCard
@@ -2106,12 +2073,6 @@ function Dashboard(props: {
           note={`Objetivo >80 % · ${stateLabel[state(props.satisfaction, general[5])]}`}
           tone={state(props.satisfaction, general[5])}
           accent="ans"
-          comparison={metricComparison(
-            props.satisfaction,
-            ratio(props.previous, "sat"),
-            "pp",
-            "higher",
-          )}
           onClick={() => props.onNavigate("detalle", "ANS")}
         />
         <KpiCard
@@ -2120,7 +2081,6 @@ function Dashboard(props: {
           value={formatNumber(props.opened)}
           note={`${formatNumber(sum(rows, "incidents"))} incidencias · ${formatNumber(sum(rows, "requests"))} peticiones`}
           accent="activity"
-          comparison={metricComparison(props.opened, previousOpened, "n", "neutral")}
           onClick={() => props.onNavigate("detalle", "KPI")}
         />
         <KpiCard
@@ -2130,7 +2090,6 @@ function Dashboard(props: {
           note={`Backlog de incidencias · Peticiones pendientes: N/E`}
           tone={props.backlog ? "risk" : "good"}
           accent="activity"
-          comparison={metricComparison(props.backlog, previousBacklog, "n", "lower")}
           onClick={() => props.onNavigate("detalle", "KPI")}
         />
         <KpiCard
@@ -6772,14 +6731,10 @@ function Home74(props: {
   backlog: number;
   onGo: (v: View) => void;
 }) {
-  const { rows, previous } = props;
+  const { rows } = props;
   const ansNow = props.evaluable ? (props.compliant / props.evaluable) * 100 : null;
-  const prevEval = ans.filter((i) => state(value(previous, i), i) !== "na");
-  const prevOk = prevEval.filter((i) => ["good", "risk"].includes(state(value(previous, i), i)));
-  const ansPrev = prevEval.length ? (prevOk.length / prevEval.length) * 100 : null;
   const olaNow = props.olaDenominator ? (props.olaNumerator / props.olaDenominator) * 100 : null;
   const deviations = ans.filter((i) => state(value(rows, i), i) === "bad").length;
-  const cmp = metricComparison(ansNow, ansPrev, "pp", "higher");
   const hasRows = rows.length > 0;
   return (
     <section className="home74" aria-label="Inicio del cuadro de mando">
@@ -6791,7 +6746,7 @@ function Home74(props: {
             <div className="h74-win">
               <strong>{formatPct(ansNow)}</strong>
               <span>cumplimiento de ANS/SLA · {props.compliant} de {props.evaluable} mediciones evaluables</span>
-              <span>{cmp.text} frente a {props.previousLabel} · {deviations} {deviations === 1 ? "desviación" : "desviaciones"}</span>
+              <span>{deviations} {deviations === 1 ? "desviación" : "desviaciones"}</span>
             </div>
           ) : (
             <div className="h74-win">
