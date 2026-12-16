@@ -1547,12 +1547,11 @@ function App() {
             <h1 className="ui-title180">CMIS <span>· Cuadro de Mando Integral del Servicio</span></h1>
           </div>
         </div>
-        <div className="env74"><div className="env74-seg" role="group" aria-label="Versión de la aplicación"><a className="env74-alt" href="../CMIS-BETA/" title="Abrir la versión de preproducción en esta pestaña">Preproducción · 1.3-dev.1</a><span className="ui-env194 cmis-env195" data-env194="production" aria-current="true">Producción · 1.3</span></div><small className="env74-tip">Pulsa Ctrl+F5 para ver las últimas actualizaciones</small></div>
+        <div className="env74"><div className="env74-seg" role="group" aria-label="Versión de la aplicación"><a className="env74-alt" href="../CMIS-BETA/" title="Abrir la versión de preproducción en esta pestaña">Preproducción · 1.3-dev.4</a><span className="ui-env194 cmis-env195" data-env194="production" aria-current="true">Producción · 1.4</span></div><small className="env74-tip">Pulsa Ctrl+F5 para ver las últimas actualizaciones</small></div>
         <div className="topbar-tools">
           <div className="top-meta">
             <span>{activeService156.name} · 2027–2028</span>
             <strong>{periodTitle.toUpperCase()}</strong>
-            <small>Tabla 27 · Anexo 06 · Datos simulados con finalidad académica</small>
           </div>
           <button
             ref={ecosystemButtonRef}
@@ -1567,6 +1566,7 @@ function App() {
           </button>
         </div>
       </header>
+      <div className="src74" role="note"><span className="src74-ico" aria-hidden="true">i</span><span><strong>Datos exportados simulados de GLPI</strong> · finalidad académica · no hay datos reales</span></div>
 
       {measurementBlock198 && <section className="panel no-print" role="alert" style={{padding:"1rem",border:"2px solid #b45309"}}>
         <strong>Protección de mediciones · escritura bloqueada</strong>
