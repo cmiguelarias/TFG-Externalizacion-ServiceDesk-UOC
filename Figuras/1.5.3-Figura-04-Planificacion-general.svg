@@ -36,7 +36,7 @@
   <text x="1841.49" y="72.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16456E">Oct</text>
   <rect x="14.00" y="91.00" width="1866.00" height="38.00" rx="5" fill="#70409A" stroke="none" stroke-width="1"/>
   <text x="29.00" y="118.00" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="white">PLANIFICACIÓN ACADÉMICA</text>
-  <text x="1862.00" y="117.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="600" text-anchor="end" fill="white">23/09/2026 – 25/01/2027</text>
+  <text x="1862.00" y="117.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="600" text-anchor="end" fill="white">23/09/2026 – 18/01/2027</text>
   <rect x="14.00" y="129.00" width="1866.00" height="57.00" rx="0" fill="#F5F8FB" stroke="none" stroke-width="1"/>
   <line x1="1114.00" y1="129.00" x2="1114.00" y2="186.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
   <line x1="1191.02" y1="129.00" x2="1191.02" y2="186.00" stroke="#D6E0E8" stroke-width="1" stroke-dasharray="3 4"/>
@@ -168,12 +168,12 @@
   <line x1="1100.00" y1="414.00" x2="1100.00" y2="471.00" stroke="#DDE5EC" stroke-width="1"/>
   <line x1="14.00" y1="471.00" x2="1880.00" y2="471.00" stroke="#E0E7EE" stroke-width="1"/>
   <text x="29.00" y="450.09" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#203448">Fase 5 · PEC5: Defensa y evaluación del proyecto</text>
-  <text x="695.00" y="450.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">11/01/27 – 25/01/27</text>
+  <text x="695.00" y="450.50" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#52677A">11/01/27 – 18/01/27</text>
   <text x="839.00" y="432.50" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#70409A">HA5</text>
   <text x="839.00" y="450.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">Evaluación externa y cierre</text>
   <text x="839.00" y="468.50" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#203448">PEC5</text>
-  <rect x="1276.41" y="433.00" width="12.56" height="19.00" rx="3" fill="#70409A" stroke="none" stroke-width="1"/>
-  <path d="M1288.13 435.5 L1295.13 442.5 L1288.13 449.5 L1281.13 442.5Z" fill="#70409A" stroke="white" stroke-width="1.3"/>
+  <rect x="1276.41" y="433.00" width="6.70" height="19.00" rx="3" fill="#70409A" stroke="none" stroke-width="1"/>
+  <path d="M1282.27 435.5 L1289.27 442.5 L1282.27 449.5 L1275.27 442.5Z" fill="#70409A" stroke="white" stroke-width="1.3"/>
   <rect x="14.00" y="479.00" width="1866.00" height="38.00" rx="5" fill="#287842" stroke="none" stroke-width="1"/>
   <text x="29.00" y="506.00" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="white">PEC3 · SUBFASES DEL PROYECTO Y CIERRE DOCUMENTAL</text>
   <text x="1862.00" y="505.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="600" text-anchor="end" fill="white">15/07/2026 – 31/12/2028</text>
