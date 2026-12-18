@@ -1547,7 +1547,7 @@ function App() {
             <h1 className="ui-title180">CMIS <span>· Cuadro de Mando Integral del Servicio</span></h1>
           </div>
         </div>
-        <div className="env74"><div className="env74-seg" role="group" aria-label="Versión de la aplicación"><span className="ui-env194 cmis-env195" data-env194="beta" aria-current="true">Preproducción · 1.8-beta.1</span><a className="env74-alt" href="../CMIS/" title="Abrir la versión de producción en esta pestaña">Producción · 1.7</a></div><small className="env74-tip">Pulsa Ctrl+F5 para ver las últimas actualizaciones</small></div>
+        <div className="env74"><div className="env74-seg" role="group" aria-label="Versión de la aplicación"><span className="ui-env194 cmis-env195" data-env194="beta" aria-current="true">Preproducción · 1.8-beta.2</span><a className="env74-alt" href="../CMIS/" title="Abrir la versión de producción en esta pestaña">Producción · 1.7.1</a></div><small className="env74-tip">Pulsa Ctrl+F5 para ver las últimas actualizaciones</small></div>
       </header>
       <div className="src74" role="note"><span className="src74-ico" aria-hidden="true">i</span><span><strong>Datos exportados simulados de GLPI</strong> · finalidad académica · no hay datos reales</span></div>
 
